@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # İlim Yolu kalite kapıları. Bütün adımları çalıştırır, sonunda özet verir.
 # Herhangi bir adım başarısızsa 1 ile çıkar. Entegrasyon testi için: KAPI_ENTEGRASYON=1 bash tool/kapi.sh
+# Windows: Git Bash ile bash tool/kapi.sh
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -16,6 +17,13 @@ adim() {
 }
 atla() { ekle "⏭  $1 (atlandı: $2)"; }
 
+# Üretilen metin sınıfları ARB ile eşleşmeli; biçim ve analizden önce denetlenir.
+if [ -f packages/ilim_l10n/l10n.yaml ]; then
+  adim "Yerelleştirme" bash tool/l10n_kontrol.sh
+else
+  atla "Yerelleştirme" "packages/ilim_l10n/l10n.yaml yok"
+fi
+
 if [ -f pubspec.yaml ]; then
   adim "Biçim" dart format --output=none --set-exit-if-changed .
   adim "Analiz" dart analyze --fatal-infos
@@ -24,7 +32,11 @@ else
 fi
 
 for d in packages/* tools/* apps/* backend/*; do
-  [ -d "$d/test" ] || continue
+  [ -f "$d/pubspec.yaml" ] || continue
+  if [ ! -d "$d/test" ]; then
+    atla "Test: $d" "test/ klasörü yok"
+    continue
+  fi
   if grep -qE "sdk:[[:space:]]*flutter" "$d/pubspec.yaml" 2>/dev/null; then
     adim "Test: $d" sh -c "cd '$d' && flutter test"
   else
@@ -33,6 +45,8 @@ for d in packages/* tools/* apps/* backend/*; do
 done
 
 adim "Sınır" bash tool/sinir_kontrol.sh
+adim "Sınır (geçişli)" bash -c "set -o pipefail; dart pub deps --json | dart tool/sinir_gecisli.dart"
+adim "Sınır öz testi" bash tool/test/sinir_kontrol_test.sh
 
 if [ -f tools/icerik_cli/bin/icerik_cli.dart ]; then
   adim "İçerik" dart run tools/icerik_cli/bin/icerik_cli.dart validate

@@ -6,7 +6,7 @@ Her aşama bitince bu dosyayı güncelle: durum, tarih, kısa özet, kapı sonuc
 
 | Aşama | Başlık | Durum | Tarih | Kapı | Not |
 |---|---|---|---|---|---|
-| A0 | İskelet, araçlar ve kurallar | bekliyor | | | |
+| A0 | İskelet, araçlar ve kurallar | tamam | 2026-12-13 | yeşil | Workspace, sınır betiği, l10n, CI ve inceleme düzeltmeleri. Emülatörde açılış kullanıcı tarafından Android Studio'da doğrulandı. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta |
 | A1 | İçerik şeması ve soru paketi hattı | bekliyor | | | |
 | A2 | Tasarım sistemi ve üç tema | bekliyor | | | |
 | A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | bekliyor | | | |
@@ -34,7 +34,14 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 
 ## Sonraya kalanlar
 
-- (Aşama dışı fark edilen işler buraya yazılır.)
+- A1: `FeatureModule.init(ModuleContext)` çağrısı.
+- A1/A3: iOS'ta `user.db` iCloud yedeğinden hariç tutulmalı.
+- A7: birleşik release manifestinde izin denetimi (kaynak manifest taraması eklenti izinlerini görmez); yayın imzası.
+- B1'den önce karar: çevrimdışı ve çevrimiçi yapı flavor ile mi, ayrı uygulama klasörüyle mi ayrılacak (Dal 2 eklentileri çevrimdışı APK'ya girmemeli).
+- B1: Dal 2'nin yalnızca `package:ilim_features/module_api.dart` import etmesi kuralı betiğe eklenecek; uygulama `test/` altında çevrimiçi testler için muafiyet.
+- `.claude/skills/cevrimdisi-sinir` metni güncel değil (`ilim_l10n`, yasak liste dosyası, iki katmanlı arayüz).
+- `jq` kurulu değil: biçimlendirme hook'u çalışmıyor.
+- CI henüz GitHub'da çalışmadı.
 
 ## Kararlar günlüğü
 
@@ -52,3 +59,5 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 - 2026-12-13: Aşama başına model ve efor otomatik: `/asama-yurut` planı `planlayici-*`, uygulamayı `uygulayici-*` alt ajanlarına yaptırır (`.claude/asama-ayarlari.json`); ultracode denetimleri aşama sonunda seçmeli.
 - 2026-12-13: Erken YZ hattı: hoca sunumu için B0, B5 ve isteğe bağlı B6, A3'ten sonra A4–A7 ile paralel (ADR 0008).
 - 2026-12-13: Puan barı kapasitede uçtan uca dolar; tur sürer ve fazlası aynı barda taşma katmanında birikir. Bar ve seri rozeti görünümü v3 (soru dilimleri, Nur yıldızlı eşikler, seri madalyonu).
+- 2026-12-13: A0: Türkçe ARB ayrı `ilim_l10n` paketinde (ADR 0010); `FeatureModule` saf çekirdek + `UiFeatureModule` sarmalayıcı (ADR 0009); `material_ui` paketi (ADR 0011); Dart alt sınırı ^3.14.0; GitHub Actions eklendi.
+- 2026-12-13: Android otomatik yedekleme kapalı (`allowBackup=false`): çocuk verisi cihazdan çıkmaz; bedeli, telefon değişiminde profil ve skorların taşınmaması.

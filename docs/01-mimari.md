@@ -37,6 +37,7 @@ Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
 | `ilim_offline_data` | `ilim_core`, drift, sqlite3 | `content.db` (salt okunur paket), `user.db` (yazılabilir), depo uygulamaları, göçler |
 | `ilim_ui` | `ilim_core`, Flutter, flutter_svg | Tokenlar, 3 tema (`ThemeExtension`), bileşenler, zeminler, animasyon yardımcıları |
 | `ilim_audio` | `ilim_core`, flutter_soloud | `AudioService`, `HapticService` |
+| `ilim_l10n` | Flutter, flutter_localizations, intl, material_ui | Türkçe ARB ve üretilen `AppLocalizations` (ADR 0010) |
 | `ilim_features` | yukarıdakiler, Riverpod, go_router | Ekranlar, yönlendirme, sağlayıcılar |
 | `tools/icerik_cli` | `ilim_core`, yaml, sqlite3 | İçerik doğrulama ve paketleme |
 | Dal 2 paketleri | Dal 1'in yalnızca `ilim_core` arayüzleri | Bkz. `plan/dal-2-cevrimici` |
@@ -49,24 +50,29 @@ Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
 ## Durum yönetimi ve akış
 
 - Riverpod 3: ekran başına `Notifier`/`AsyncNotifier`; `RoundEngine` saf Dart sınıfıdır, sağlayıcı onu sarar ve `Clock` ile `AudioService` enjekte edilir.
-- go_router: `/profil-olustur`, `/` (ana), `/ayarlar`, `/tur`, `/sonuc/:runId`, `/siralama`, `/profil`, `/gecmis`, `/kunye`. `FeatureModule.routes` ek rotalar ekler. Akıllı Rehber ve "Yarışman Hazır!" kartı ana ekran üzerinde alt sayfa olarak açılır; [Değiştir] `/ayarlar`'ı "bu tur için" kipinde açar.
+- go_router: `/profil-olustur`, `/` (ana), `/ayarlar`, `/tur`, `/sonuc/:runId`, `/siralama`, `/profil`, `/gecmis`, `/kunye`. `UiFeatureModule.routes` ek rotalar ekler. Akıllı Rehber ve "Yarışman Hazır!" kartı ana ekran üzerinde alt sayfa olarak açılır; [Değiştir] `/ayarlar`'ı "bu tur için" kipinde açar.
 - Tema: `themeModeProvider` (otomatik/oyun/cam/modern) + `visualQualityProvider` + platform erişilebilirlik bayrakları.
 
 ## Genişleme noktaları (Dal 2 için)
 
 ```dart
+// packages/ilim_core (saf Dart)
 abstract interface class FeatureModule {
   String get id;
-  List<RouteBase> get routes;                 // go_router rotaları
-  List<HomeCardBuilder> get homeCards;        // ana ekrana ek kartlar
-  List<SettingsSectionBuilder> get settingsSections;
   List<LeaderboardSource> get leaderboardSources; // "Herkes" sekmesi
   IntentParser? get intentParser;             // yapay zekâ ayrıştırıcısı (yoksa kural tabanlı)
   Future<void> init(ModuleContext context);   // OutboxReader, ContentPackSource erişimi
 }
+
+// packages/ilim_features (Flutter)
+abstract interface class UiFeatureModule implements FeatureModule {
+  List<RouteBase> get routes;                 // go_router rotaları
+  List<HomeCardBuilder> get homeCards;        // ana ekrana ek kartlar
+  List<SettingsSectionBuilder> get settingsSections;
+}
 ```
 
-`ilim_core` Flutter'a bağımlı olmadığı için `RouteBase` gibi Flutter türleri `ilim_features` içindeki ince bir sarmalayıcıda tanımlanabilir; arayüzün çekirdeği (`id`, `init`, `leaderboardSources`, `intentParser`) `ilim_core`'dadır. Bu ayrım A0'da netleştirilip ADR'ye yazılır.
+`ilim_core` Flutter'a bağımlı olmadığı için `RouteBase` gibi Flutter türleri `ilim_features` içindeki ince sarmalayıcıdadır. Dal 2, `ilim_features`'tan yalnızca `package:ilim_features/module_api.dart` dosyasını import eder (ADR 0009).
 
 ## Akıllı Rehber (niyet ayrıştırma)
 

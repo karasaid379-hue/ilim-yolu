@@ -12,8 +12,11 @@
 | [0006](0006-dal-siniri-ve-genisleme-noktalari.md) | İki dalın ayrılması ve genişleme noktaları | Kabul |
 | [0007](0007-akilli-rehber.md) | Akıllı Rehber: niyet sözleşmesi ve değiştirilebilir yapay zekâ sağlayıcısı | Kabul |
 | [0008](0008-erken-yz-hatti.md) | Erken YZ hattı: B0, B5 ve isteğe bağlı B6, A3'ten sonra | Kabul |
+| [0009](0009-feature-module-sarmalayici.md) | `FeatureModule` çekirdeği ve Flutter sarmalayıcısı | Kabul |
+| [0010](0010-yerellestirme-paketi.md) | Yerelleştirme ayrı pakette: `ilim_l10n` | Kabul |
+| [0011](0011-material-ui.md) | Material bileşenleri `material_ui` paketinden | Kabul |
 
-Sonraki kayıtlar (aşamalarda yazılacak): JSON Schema doğrulayıcı seçimi (A1), `FeatureModule` Flutter sarmalayıcısı (A0), barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
+Sonraki kayıtlar (aşamalarda yazılacak): JSON Schema doğrulayıcı seçimi (A1), barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
 
 ## Şablon
 

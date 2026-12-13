@@ -1,0 +1,17 @@
+name: ilim_offline_data
+description: İlim Yolu ilim_offline_data.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ilim_core: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

@@ -26,6 +26,7 @@ Dart pub workspace ile monorepo. Ayrıntı ve diyagram: `docs/01-mimari.md`.
 | `packages/ilim_offline_data` | 1 | drift: `content.db` (salt okunur soru paketi, FTS5) + `user.db` (profiller, ayarlar, turlar, outbox) |
 | `packages/ilim_features` | 1 | Ekranlar ve Riverpod sağlayıcıları |
 | `packages/ilim_audio` | 1 | Ses ve titreşim servisi (flutter_soloud + HapticFeedback) |
+| `packages/ilim_l10n` | 1 | Türkçe ARB ve üretilen AppLocalizations |
 | `tools/icerik_cli` | 1 | YAML soru kaynağı → şema doğrulama → SQLite paket + manifest |
 | `packages/ilim_online_contracts` | 2 | Saf Dart: API veri sözleşmeleri |
 | `packages/ilim_online_data` | 2 | Sunucu istemcisi, outbox gönderici, önbellek |
@@ -58,7 +59,7 @@ dart run tools/icerik_cli/bin/icerik_cli.dart build   # content/ → paket (A1'd
 
 ## Kod kuralları
 
-- Kod tanımlayıcıları İngilizce; kullanıcıya görünen bütün metinler Türkçe ve ARB dosyalarında (`apps/ilim_yolu/lib/l10n`). Türkçe büyük/küçük harf için `toUpperCase()` değil `tr` yerel ayarlı dönüşüm kullan (i/İ, ı/I).
+- Kod tanımlayıcıları İngilizce; kullanıcıya görünen bütün metinler Türkçe ve ARB dosyalarında (`packages/ilim_l10n/lib/l10n`). Türkçe büyük/küçük harf için `toUpperCase()` değil `tr` yerel ayarlı dönüşüm kullan (i/İ, ı/I).
 - `analysis_options.yaml`: `strict-casts`, `strict-raw-types`, `strict-inference` açık; `very_good_analysis` veya `flutter_lints` + ek kurallar.
 - Saf mantık (`ilim_core`) Flutter'a bağımlı olmaz ve %90+ birim test kapsamı hedefler.
 - Widget'lar küçük ve test edilebilir; iş mantığı Riverpod sağlayıcılarında/servislerde.

@@ -1,0 +1,13 @@
+name: icerik_cli
+description: İlim Yolu icerik_cli (saf Dart).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  ilim_core: any
+
+dev_dependencies:
+  test: ^1.32.0

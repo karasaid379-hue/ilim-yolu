@@ -1,50 +1,123 @@
 #!/usr/bin/env bash
 # İlim Yolu sınır kontrolü:
-#  - Dal 1 paketleri Dal 2 paketlerini import edemez ve pubspec'te bağımlılık olarak alamaz.
-#  - Dal 1 paketlerinde ağ, analitik ve reklam paketleri yasaktır.
-#  - Uygulamada Dal 2 importu yalnızca lib/main_online.dart ve lib/online/ altında olabilir.
-# macOS ve Linux'ta çalışır (yalnızca POSIX grep ifadeleri).
+#  - Dal 1 paketleri (packages/* ve tools/* altındaki, Dal 2 adı taşımayan her klasör)
+#    Dal 2 paketlerini import edemez ve pubspec'te bağımlılık olarak alamaz.
+#  - Dal 1 paketlerinde ve uygulamada ağ, analitik ve reklam paketleri yasaktır
+#    (liste: tool/yasak_paketler.txt).
+#  - Uygulamada Dal 2 ve çevrimiçi kod importu yalnızca lib/main_online.dart ve
+#    lib/online/ altında olabilir.
+#  - Yayın Android manifestleri (main, release, offline) INTERNET izni isteyemez;
+#    ana manifest android:allowBackup="false" içermek zorundadır.
+# Geçişli bağımlılık grafiği ayrıca tool/sinir_gecisli.dart ile denetlenir.
+# macOS, Linux ve Windows (Git Bash) üzerinde çalışır.
+# Öz testi: bash tool/test/sinir_kontrol_test.sh (SINIR_KOK ile taranan kök değiştirilir).
 set -u
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BETIK_DIZINI="$(cd "$(dirname "$0")" && pwd)"
+ROOT="${SINIR_KOK:-$(dirname "$BETIK_DIZINI")}"
 
-DAL1="packages/ilim_core packages/ilim_ui packages/ilim_offline_data packages/ilim_features packages/ilim_audio tools/icerik_cli"
-DAL2="ilim_online_contracts ilim_online_data ilim_online_features ilim_server ilim_server_client"
-YASAK="http dio web_socket_channel serverpod_client firebase_core firebase_analytics firebase_crashlytics supabase_flutter google_mobile_ads sentry_flutter amplitude_flutter mixpanel_flutter appsflyer_sdk facebook_app_events"
+# Dal 2 paket adları kalıpla yakalanır; yeni paket eklemek betiği değiştirmeyi gerektirmez.
+DAL2="ilim_online_[a-z0-9_]+|ilim_server[a-z0-9_]*"
+YASAK="$(tr -d '\r' < "$BETIK_DIZINI/yasak_paketler.txt" | grep -vE '^[[:space:]]*(#|$)' | paste -sd '|' -)"
+if [ -z "$YASAK" ]; then
+  echo "HATA: yasaklı paket listesi okunamadı"
+  exit 1
+fi
+
+# Tırnak içindeki .dart yolu: package: ya da göreli yol ile bir Dal 2 klasörüne ulaşan.
+DAL2_IMPORT="['\"](package:|[^'\":]*/)?($DAL2)/[^'\"]*\\.dart['\"]"
+# Uygulamanın çevrimiçi koduna (online/ klasörü veya main_online.dart) ulaşan yol.
+CEVRIMICI_IMPORT="['\"](package:ilim_yolu/([^'\"]*/)?|([^'\":]*/)?)(online/[^'\"]*|main_online)\\.dart['\"]"
 
 hata=0
 
-for d in $DAL1; do
-  [ -d "$ROOT/$d" ] || continue
-  dizinler=""
-  for alt in lib test bin; do
-    [ -d "$ROOT/$d/$alt" ] && dizinler="$dizinler $ROOT/$d/$alt"
+pubspec_denetle() {
+  # $1: depo köküne göre klasör, $2: paket adı kalıbı, $3: hata metni
+  local pubspec="$ROOT/$1/pubspec.yaml"
+  [ -f "$pubspec" ] || return 0
+  if grep -nE "^[[:space:]]+[\"']?($2)[\"']?[[:space:]]*:" "$pubspec"; then
+    echo "HATA: $1 pubspec'inde $3"; hata=1
+  fi
+}
+
+for yol in "$ROOT"/packages/*/ "$ROOT"/tools/*/; do
+  [ -d "$yol" ] || continue
+  yol="${yol%/}"
+  case "${yol##*/}" in
+    ilim_online_* | ilim_server*) continue ;;
+  esac
+  d="${yol#"$ROOT"/}"
+  dizinler=()
+  for alt in lib test bin integration_test hook tool example; do
+    [ -d "$yol/$alt" ] && dizinler+=("$yol/$alt")
   done
-  for p in $DAL2; do
-    # grep, var olmayan dizinde hata koduyla döner; bu yüzden yalnızca var olan dizinlere bakılır.
-    if [ -n "$dizinler" ] && grep -rnE "package:$p/" $dizinler; then
-      echo "HATA: $d Dal 2 paketini import ediyor: $p"; hata=1
-    fi
-    if [ -f "$ROOT/$d/pubspec.yaml" ] && grep -nE "^[[:space:]]+$p:" "$ROOT/$d/pubspec.yaml"; then
-      echo "HATA: $d pubspec'inde Dal 2 bağımlılığı: $p"; hata=1
-    fi
-  done
-  for y in $YASAK; do
-    if [ -f "$ROOT/$d/pubspec.yaml" ] && grep -nE "^[[:space:]]+$y:" "$ROOT/$d/pubspec.yaml"; then
-      echo "HATA: $d pubspec'inde yasaklı paket: $y"; hata=1
-    fi
-  done
+  # grep, var olmayan dizinde hata koduyla döner; bu yüzden yalnızca var olan dizinlere bakılır.
+  if [ "${#dizinler[@]}" -gt 0 ] && grep -rnE --include='*.dart' "$DAL2_IMPORT" "${dizinler[@]}"; then
+    echo "HATA: $d Dal 2 paketini import ediyor"; hata=1
+  fi
+  pubspec_denetle "$d" "$DAL2" "Dal 2 bağımlılığı"
+  pubspec_denetle "$d" "$YASAK" "yasaklı paket"
 done
 
-APP="$ROOT/apps/ilim_yolu/lib"
-if [ -d "$APP" ]; then
-  for p in $DAL2; do
-    ihlal=$(grep -rnE "package:$p/" "$APP" --include=*.dart 2>/dev/null | grep -v "/main_online.dart:" | grep -v "/online/")
-    if [ -n "$ihlal" ]; then
-      echo "$ihlal"
-      echo "HATA: uygulamanın çevrimdışı kodu Dal 2 importu içeriyor: $p (yalnızca main_online.dart ve lib/online/ olabilir)"; hata=1
-    fi
-  done
+# Uygulamada Dal 2 paket bağımlılığı serbesttir (main_online), yasaklı paketler değildir.
+pubspec_denetle "apps/ilim_yolu" "$YASAK" "yasaklı paket"
+
+APP="$ROOT/apps/ilim_yolu"
+dizinler=()
+for alt in lib test integration_test; do
+  [ -d "$APP/$alt" ] && dizinler+=("$APP/$alt")
+done
+if [ "${#dizinler[@]}" -gt 0 ]; then
+  ihlal=""
+  while IFS= read -r satir; do
+    # Yalnızca dosya yolu önekine bakılır; satır içeriği muafiyet vermez.
+    case "$satir" in
+      "") ;;
+      "$APP/lib/main_online.dart:"* | "$APP/lib/online/"*) ;;
+      *) ihlal="$ihlal$satir
+" ;;
+    esac
+  done <<SATIRLAR
+$(grep -rnE --include='*.dart' -e "$DAL2_IMPORT" -e "$CEVRIMICI_IMPORT" "${dizinler[@]}")
+SATIRLAR
+  if [ -n "$ihlal" ]; then
+    printf '%s' "$ihlal"
+    echo "HATA: uygulamanın çevrimdışı kodu Dal 2 veya çevrimiçi kod import ediyor (yalnızca lib/main_online.dart ve lib/online/ olabilir)"; hata=1
+  fi
 fi
+
+# XML'i tek satıra indirir ve yorumları atar (öğeler birden çok satıra bölünebilir).
+xml_duz() {
+  tr '\r\n' '  ' < "$1" | awk '{
+    s = $0; out = ""
+    while ((i = index(s, "<!--")) > 0) {
+      out = out substr(s, 1, i - 1); s = substr(s, i + 4)
+      j = index(s, "-->")
+      if (j == 0) { s = ""; break }
+      s = substr(s, j + 3)
+    }
+    print out s
+  }'
+}
+
+# debug ve profile bilerek dışarıda: hot reload ve DevTools için izin gerekir.
+for tur in main release offline; do
+  manifest="$APP/android/app/src/$tur/AndroidManifest.xml"
+  [ -f "$manifest" ] || continue
+  duz="$(xml_duz "$manifest")"
+  # tools:node="remove" izni birleşik manifestten siler; ihlal değildir.
+  if printf '%s\n' "$duz" \
+    | grep -oE "<uses-permission[^>]*android\.permission\.INTERNET[^>]*>" \
+    | grep -qvE "tools:node=[\"']remove[\"']"; then
+    echo "HATA: $tur AndroidManifest.xml INTERNET izni istiyor (Dal 1 yayın yapısında yasak)"; hata=1
+  fi
+  if printf '%s\n' "$duz" | grep -qE "android:allowBackup=[\"']true[\"']"; then
+    echo "HATA: $tur AndroidManifest.xml yedeklemeyi açıyor (allowBackup=\"true\")"; hata=1
+  fi
+  if [ "$tur" = "main" ] \
+    && ! printf '%s\n' "$duz" | grep -qE "<application[^>]*android:allowBackup=[\"']false[\"']"; then
+    echo "HATA: main AndroidManifest.xml application öğesinde android:allowBackup=\"false\" yok"; hata=1
+  fi
+done
 
 if [ "$hata" -eq 0 ]; then
   echo "Sınır kontrolü: temiz"

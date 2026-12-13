@@ -1,0 +1,18 @@
+name: ilim_yolu_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/ilim_core
+  - packages/ilim_ui
+  - packages/ilim_offline_data
+  - packages/ilim_audio
+  - packages/ilim_l10n
+  - packages/ilim_features
+  - tools/icerik_cli
+  - apps/ilim_yolu
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

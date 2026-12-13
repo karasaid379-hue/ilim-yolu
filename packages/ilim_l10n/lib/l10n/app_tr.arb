@@ -1,0 +1,7 @@
+{
+  "@@locale": "tr",
+  "appTitle": "İlim Yolu",
+  "@appTitle": {
+    "description": "Uygulamanın adı; başlıkta ve ana ekranda görünür."
+  }
+}

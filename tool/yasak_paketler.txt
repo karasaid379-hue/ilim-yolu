@@ -1,0 +1,27 @@
+# Dal 1 ve uygulamada yasak paketler (ağ, analitik, reklam, çökme raporlayıcı).
+# Her satır genişletilmiş düzenli ifadedir ve paket adının tamamıyla eşleşir.
+# tool/sinir_kontrol.sh (pubspec) ve tool/sinir_gecisli.dart (geçişli grafik) okur.
+http
+dio
+[a-z0-9_]+_http
+web_socket
+web_socket_channel
+socket_io[a-z0-9_]*
+grpc
+graphql[a-z0-9_]*
+serverpod[a-z0-9_]*
+firebase_[a-z0-9_]+
+cloud_[a-z0-9_]+
+supabase[a-z0-9_]*
+webview_[a-z0-9_]+
+cached_network_[a-z0-9_]+
+[a-z0-9_]*cache_manager[a-z0-9_]*
+google_fonts
+google_mobile_ads
+sentry[a-z0-9_]*
+posthog[a-z0-9_]*
+onesignal[a-z0-9_]*
+amplitude_flutter
+mixpanel_flutter
+appsflyer_sdk
+facebook_app_events
