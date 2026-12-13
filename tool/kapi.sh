@@ -2,6 +2,12 @@
 # İlim Yolu kalite kapıları. Bütün adımları çalıştırır, sonunda özet verir.
 # Herhangi bir adım başarısızsa 1 ile çıkar. Entegrasyon testi için: KAPI_ENTEGRASYON=1 bash tool/kapi.sh
 # Windows: Git Bash ile bash tool/kapi.sh
+# sqlite3 build hook'u, yolda ASCII dışı büyük harf (ör. İ) varsa derlenemez.
+# Hem deponun kendisi hem pub önbelleği ASCII bir yolda olmalıdır. Windows
+# kullanıcı adında böyle bir harf varsa depoyu kullanıcı klasörünün dışına
+# klonlayın (ör. C:\ilim_yolu) ve PUB_CACHE'i ayarlayın (ör. C:\pub-cache).
+# Yanlış yolla bir kez çalıştırıldıysa sonrasında "Could not find a command
+# named ...hook.dill" hatası kalır: .dart_tool/hooks_runner silinir.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -22,6 +28,12 @@ if [ -f packages/ilim_l10n/l10n.yaml ]; then
   adim "Yerelleştirme" bash tool/l10n_kontrol.sh
 else
   atla "Yerelleştirme" "packages/ilim_l10n/l10n.yaml yok"
+fi
+
+if [ -f packages/ilim_offline_data/build.yaml ]; then
+  adim "Drift üretimi" bash tool/drift_kontrol.sh
+else
+  atla "Drift üretimi" "packages/ilim_offline_data/build.yaml yok"
 fi
 
 if [ -f pubspec.yaml ]; then
@@ -48,11 +60,7 @@ adim "Sınır" bash tool/sinir_kontrol.sh
 adim "Sınır (geçişli)" bash -c "set -o pipefail; dart pub deps --json | dart tool/sinir_gecisli.dart"
 adim "Sınır öz testi" bash tool/test/sinir_kontrol_test.sh
 
-if [ -f tools/icerik_cli/bin/icerik_cli.dart ]; then
-  adim "İçerik" dart run tools/icerik_cli/bin/icerik_cli.dart validate
-else
-  atla "İçerik" "A1'de gelecek"
-fi
+adim "İçerik" bash tool/icerik_kontrol.sh
 
 if [ -f apps/ilim_yolu/integration_test/offline_smoke_test.dart ] && [ "${KAPI_ENTEGRASYON:-0}" = "1" ]; then
   adim "Çevrimdışı gerileme" sh -c "cd apps/ilim_yolu && flutter test integration_test/offline_smoke_test.dart"

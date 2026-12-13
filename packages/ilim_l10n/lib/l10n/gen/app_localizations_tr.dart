@@ -11,4 +11,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appTitle => 'İlim Yolu';
+
+  @override
+  String get devPackLabel => 'Geliştirme paketi';
+
+  @override
+  String get dataErrorTitle => 'Veriler açılamadı';
+
+  @override
+  String get dataErrorBody =>
+      'Hiçbir kayıt silinmedi. Uygulamayı kapatıp yeniden açın. Sorun sürerse uygulamayı güncelleyin.';
 }

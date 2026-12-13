@@ -15,7 +15,8 @@ build/
 coverage/
 
 # Üretilen içerik paketleri (kaynak YAML depoda, çıktı değil)
-apps/ilim_yolu/assets/content/*.db
+apps/ilim_yolu/assets/content/*
+!apps/ilim_yolu/assets/content/README.md
 tools/icerik_cli/out/
 
 # Gizli bilgiler

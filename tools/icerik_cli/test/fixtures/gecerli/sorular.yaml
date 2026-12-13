@@ -1,0 +1,56 @@
+# Kukla veri: dinî bilgi içermez.
+- id: hadis-9001
+  konu: kuran_hadis.hadis
+  seviye: [filiz]
+  zorluk: kolay
+  soru: "Kukla soru metni hangisi?"
+  siklar: ["Kukla A", "Kukla B"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  hadis:
+    eser: "Kukla Derleme"
+    numara: "1"
+    numaralandirma: "kukla"
+    derece: sahih
+    degerlendiren: "Kukla Kişi"
+    tercume_kaynagi: "Kukla Tercüme"
+  durum: onayli
+  yazar: kukla-yazar
+  onaylayan: kukla-onay
+  onay_tarihi: "2026-01-15"
+  surum: 1
+- id: namaz-9001
+  konu: ilmihal.namaz
+  seviye: [filiz]
+  zorluk: kolay
+  soru: "Kukla namaz sorusu hangisi?"
+  siklar: ["Kukla A", "Kukla B"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  durum: taslak
+  yazar: kukla-yazar
+  surum: 1
+- id: hadis-9002
+  konu: kuran_hadis.hadis
+  seviye: [genc]
+  zorluk: zor
+  soru: "Kukla eğitici soru hangisi?"
+  siklar: ["Kukla A", "Kukla B", "Kukla C"]
+  dogru: 2
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser", cilt: 1, sayfa: 2, bolum: "Kukla Bölüm", url: "https://example.org/kukla" }]
+  hadis:
+    eser: "Kukla Derleme"
+    numara: "2"
+    numaralandirma: "kukla"
+    derece: mevzu
+    degerlendiren: "Kukla Kişi"
+    tercume_kaynagi: "Kukla Tercüme"
+  etiketler: [uydurma-egitimi]
+  durum: onayli
+  yazar: kukla-yazar
+  onaylayan: kukla-onay
+  onay_tarihi: "2028-02-29"
+  surum: 2

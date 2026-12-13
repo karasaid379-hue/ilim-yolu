@@ -96,6 +96,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İlim Yolu'**
   String get appTitle;
+
+  /// Onaylanmamış sorular içeren geliştirme paketi yüklüyken ekranın üstünde görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geliştirme paketi'**
+  String get devPackLabel;
+
+  /// Kullanıcı verisi açılışta açılamadığında gösterilen ekranın başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veriler açılamadı'**
+  String get dataErrorTitle;
+
+  /// Kullanıcı verisi açılamadığında ne yapılacağını anlatan metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hiçbir kayıt silinmedi. Uygulamayı kapatıp yeniden açın. Sorun sürerse uygulamayı güncelleyin.'**
+  String get dataErrorBody;
 }
 
 class _AppLocalizationsDelegate

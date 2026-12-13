@@ -51,11 +51,18 @@ Teknoloji: Flutter (güncel kararlı), Riverpod 3, go_router, drift, flutter_sol
 dart pub get                      # kökte, tüm workspace için
 dart format .                     # biçimlendirme
 dart analyze                      # statik analiz (uyarı = hata kabul edilir)
-bash tool/kapi.sh                 # tüm kapılar: format, analyze, test, sınır, içerik
+bash tool/kapi.sh                 # tüm kapılar: yerelleştirme, drift üretimi, format, analyze, test, sınır, içerik
 bash tool/sinir_kontrol.sh        # Dal 1 → Dal 2 import yasağı
 cd apps/ilim_yolu && flutter run -t lib/main_offline.dart
-dart run tools/icerik_cli/bin/icerik_cli.dart build   # content/ → paket (A1'de yazılır)
+dart run tools/icerik_cli/bin/icerik_cli.dart validate   # içerik doğrulama (stats: dağılım)
+dart run tools/icerik_cli/bin/icerik_cli.dart build      # content/ → yayın paketi (yalnızca onaylı)
+dart run tools/icerik_cli/bin/icerik_cli.dart build --include-drafts --out apps/ilim_yolu/assets/content   # geliştirme paketi
+bash tool/icerik_kontrol.sh       # doğrulama + deterministik paket
+bash tool/drift_kontrol.sh        # drift'in ürettiği kod güncel mi
+cd packages/ilim_offline_data && dart run build_runner build   # drift kod üretimi
 ```
+
+Windows kullanıcı adında `İ` gibi bir harf varsa sqlite3 build hook'u düşer: `PUB_CACHE` ASCII bir klasör olmalı (ör. `C:\pub-cache`). Depo yolu da ASCII olmalı.
 
 ## Kod kuralları
 

@@ -1,0 +1,13 @@
+# Kukla veri: dinî bilgi içermez.
+- id: namaz-9001
+  konu: ilmihal.namaz
+  seviye: [filiz]
+ zorluk: kolay
+  soru: "Kukla soru metni hangisi?"
+  siklar: ["Kukla A", "Kukla B"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  durum: taslak
+  yazar: kukla-yazar
+  surum: 1

@@ -20,7 +20,7 @@ Uygulama tamamen çevrimdışı çalışmalı: binlerce soru, filtreli rastgele 
 
 drift + sqlite3. İki veritabanı:
 
-- **content.db**: salt okunur, `tools/icerik_cli` tarafından YAML'dan deterministik üretilir, `manifest.json` (sürüm, sha256) ile gelir. Güncelleme = dosyayı değiştirmek (B4'te imzalı paket).
+- **content.db**: salt okunur, `tools/icerik_cli` tarafından YAML'dan deterministik üretilir, `manifest.json` (sürüm, sha256) ile gelir. Güncelleme = dosyayı değiştirmek (B4'te imzalı paket). Ayrıntı: [0013](0013-content-db-sozlesmesi.md).
 - **user.db**: profiller, ayarlar, turlar, cevaplar, rozetler ve `outbox`. Göçler sürümlü ve testli.
 
 Tur kaydı, cevaplar ve outbox kaydı **tek işlemde** yazılır. FTS5 araması Türkçe karakterlerle test edilir.

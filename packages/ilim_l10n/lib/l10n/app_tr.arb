@@ -3,5 +3,17 @@
   "appTitle": "İlim Yolu",
   "@appTitle": {
     "description": "Uygulamanın adı; başlıkta ve ana ekranda görünür."
+  },
+  "devPackLabel": "Geliştirme paketi",
+  "@devPackLabel": {
+    "description": "Onaylanmamış sorular içeren geliştirme paketi yüklüyken ekranın üstünde görünür."
+  },
+  "dataErrorTitle": "Veriler açılamadı",
+  "@dataErrorTitle": {
+    "description": "Kullanıcı verisi açılışta açılamadığında gösterilen ekranın başlığı."
+  },
+  "dataErrorBody": "Hiçbir kayıt silinmedi. Uygulamayı kapatıp yeniden açın. Sorun sürerse uygulamayı güncelleyin.",
+  "@dataErrorBody": {
+    "description": "Kullanıcı verisi açılamadığında ne yapılacağını anlatan metin."
   }
 }

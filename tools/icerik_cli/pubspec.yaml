@@ -7,7 +7,15 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  args: ^2.7.0
+  collection: ^1.19.1
+  crypto: ^3.0.8
   ilim_core: any
+  ilim_offline_data: any
+  path: ^1.9.1
+  source_span: ^1.10.2
+  yaml: ^3.1.4
 
 dev_dependencies:
+  sqlite3: ^3.9.3
   test: ^1.32.0

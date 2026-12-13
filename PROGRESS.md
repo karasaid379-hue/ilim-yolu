@@ -7,7 +7,7 @@ Her aşama bitince bu dosyayı güncelle: durum, tarih, kısa özet, kapı sonuc
 | Aşama | Başlık | Durum | Tarih | Kapı | Not |
 |---|---|---|---|---|---|
 | A0 | İskelet, araçlar ve kurallar | tamam | 2026-12-13 | yeşil | Workspace, sınır betiği, l10n, CI ve inceleme düzeltmeleri. Emülatörde açılış kullanıcı tarafından Android Studio'da doğrulandı. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta |
-| A1 | İçerik şeması ve soru paketi hattı | bekliyor | | | |
+| A1 | İçerik şeması ve soru paketi hattı | tamam | 2026-12-13 | yeşil (emülatör testi dahil) | validate/stats/build, content.db (FTS5) + user.db, depolar, paket kurucu. Plan: planlayici-opus, uygulama: uygulayici-sonnet; inceleme ve içerik denetimi iş akışıyla |
 | A2 | Tasarım sistemi ve üç tema | bekliyor | | | |
 | A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | bekliyor | | | |
 | A4 | Yarışma motoru | bekliyor | | | |
@@ -34,14 +34,21 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 
 ## Sonraya kalanlar
 
-- A1: `FeatureModule.init(ModuleContext)` çağrısı.
-- A1/A3: iOS'ta `user.db` iCloud yedeğinden hariç tutulmalı.
+- A7: iOS yedekten hariç tutma kodu (`AppDelegate.swift`) Windows'ta derlenemedi; macOS'ta derle ve cihazda doğrula.
 - A7: birleşik release manifestinde izin denetimi (kaynak manifest taraması eklenti izinlerini görmez); yayın imzası.
 - B1'den önce karar: çevrimdışı ve çevrimiçi yapı flavor ile mi, ayrı uygulama klasörüyle mi ayrılacak (Dal 2 eklentileri çevrimdışı APK'ya girmemeli).
 - B1: Dal 2'nin yalnızca `package:ilim_features/module_api.dart` import etmesi kuralı betiğe eklenecek; uygulama `test/` altında çevrimiçi testler için muafiyet.
-- `.claude/skills/cevrimdisi-sinir` metni güncel değil (`ilim_l10n`, yasak liste dosyası, iki katmanlı arayüz).
 - `jq` kurulu değil: biçimlendirme hook'u çalışmıyor.
 - CI henüz GitHub'da çalışmadı.
+- İçerik (editör): `hadis-0006`'da "DOĞRULANACAK" notu yok, onay koruması bu kayıtta çalışmaz; açıklama ve derecesi docs/05'teki ihtilafı yansıtmıyor.
+- İçerik (editör): `hadis-0001..0005` tercümeleri doğrulanmadı; çoğu kaynakta cilt/sayfa eksik; Fidan için 3 soru 4 şıklı.
+- İçerik (politika): künye alanları en az iki harf / numara en az bir rakam ister (`kunye-eksik`); `kaynak.eser` için `--` gibi yer tutucular hâlâ geçiyor.
+- A2: "Geliştirme paketi" şeridi ve veri hatası ekranı tasarım tokenlarına bağlanacak, golden testleri eklenecek; kırmızı şeritte durum çubuğu simgeleri koyu kalıyor.
+- A2: veri hatası ekranının metni ekipçe gözden geçirilmeli.
+- A3: `json_schema_lite` `IntentValidator` için `ilim_core`'a taşınacak; `user.db` için `PRAGMA secure_delete = ON` profil silme ekranıyla değerlendirilecek.
+- A7: yayın derleme betiği (önce paket, `--min-questions 300`), `assets/content` içindeki geliştirme paketi yayına girmemeli, `packVersion` düzeni.
+- B1: `FeatureModule.init` için zaman aşımı (takılan modül açılışı bekletir).
+- B4: imzalı soru paketi.
 
 ## Kararlar günlüğü
 
@@ -61,3 +68,7 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 - 2026-12-13: Puan barı kapasitede uçtan uca dolar; tur sürer ve fazlası aynı barda taşma katmanında birikir. Bar ve seri rozeti görünümü v3 (soru dilimleri, Nur yıldızlı eşikler, seri madalyonu).
 - 2026-12-13: A0: Türkçe ARB ayrı `ilim_l10n` paketinde (ADR 0010); `FeatureModule` saf çekirdek + `UiFeatureModule` sarmalayıcı (ADR 0009); `material_ui` paketi (ADR 0011); Dart alt sınırı ^3.14.0; GitHub Actions eklendi.
 - 2026-12-13: Android otomatik yedekleme kapalı (`allowBackup=false`): çocuk verisi cihazdan çıkmaz; bedeli, telefon değişiminde profil ve skorların taşınmaması.
+- 2026-12-13: A1: şema doğrulaması yerleşik (ADR 0012; `json_schema` paketi `http` getiriyor); content.db sözleşmesi ADR 0013.
+- 2026-12-13: Geliştirme paketi debug/profile'da kabul edilir ve etiketlenir, release reddeder.
+- 2026-12-13: `onayli` soruda "DOĞRULANACAK" notu, boş zorunlu alan veya yer tutucu künye yayın paketini durdurur.
+- 2026-12-13: Ortam: Windows kullanıcı yolundaki `İ` sqlite3 build hook'unu bozuyor; kullanıcı değişkeni `PUB_CACHE=C:\pub-cache` (depo yolu da ASCII olmalı).

@@ -16,6 +16,7 @@ Bu klasör, İlim Yolu bilgi yarışması uygulamasını **Claude Code ile aşam
 - Git
 - Claude Code (terminal, VS Code veya masaüstü)
 - Dal 2 için: Docker (PostgreSQL ve Serverpod için)
+- Windows: deponun ve pub önbelleğinin yolunda ASCII dışı büyük harf (ör. `İ`) olmamalı; `sqlite3` derleme adımı başarısız olur. Kullanıcı adınızda varsa depoyu `C:\ilim_yolu` gibi bir yola koyun ve `PUB_CACHE` değişkenini `C:\pub-cache` yapın.
 
 ## Başlarken
 

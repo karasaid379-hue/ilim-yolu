@@ -19,8 +19,10 @@ dependencies:
   ilim_core: any
   ilim_features: any
   ilim_l10n: any
+  ilim_offline_data: any
   ilim_ui: any
   material_ui: ^1.13.0
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -30,3 +32,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    # İçerik paketi burada üretilir (bkz. assets/content/README.md).
+    - assets/content/

@@ -9,15 +9,16 @@ Amaç: Dal 1 tek başına eksiksiz bir uygulama olarak yayınlanabilsin; Dal 2 e
 
 ## Paket grupları
 
-- **Dal 1:** `ilim_core`, `ilim_ui`, `ilim_offline_data`, `ilim_features`, `ilim_audio`, `tools/icerik_cli`
+- **Dal 1:** `ilim_core`, `ilim_ui`, `ilim_offline_data`, `ilim_features`, `ilim_l10n`, `ilim_audio`, `tools/icerik_cli`
 - **Dal 2:** `ilim_online_contracts`, `ilim_online_data`, `ilim_online_features`, `backend/ilim_server`
 
 ## Kurallar
 
 1. Dal 1 paketlerinin `pubspec.yaml` ve `import` satırlarında Dal 2 paketi geçemez.
-2. Dal 1'de ağ istemcisi paketi yok: `http`, `dio`, `web_socket_channel`, `serverpod_client`, `firebase_*`, `supabase*`, analitik ve reklam SDK'ları yasak. Android `INTERNET` izni Dal 1 yapısında (`main_offline`) gerekmez; gerekirse yalnızca Dal 2 flavor'ında eklenir.
-3. Dal 2, Dal 1'e **yalnızca** `ilim_core` içindeki arayüzler üzerinden bağlanır:
-   - `FeatureModule`: ek sekme/ekran/ayar kaydı (`routes`, `homeCards`, `settingsSections`, `leaderboardSources`).
+2. Dal 1'de ağ istemcisi paketi yok: `http`, `dio`, `web_socket_channel`, `serverpod_client`, `firebase_*`, `supabase*`, analitik ve reklam SDK'ları yasak. Android `INTERNET` izni Dal 1 yapısında (`main_offline`) gerekmez; gerekirse yalnızca Dal 2 flavor'ında eklenir. Yasaklı paketlerin tam listesi `tool/yasak_paketler.txt` dosyasındadır.
+3. Dal 2, Dal 1'e **yalnızca** `ilim_core` içindeki arayüzler (ve `package:ilim_features/module_api.dart`, ADR 0009) üzerinden bağlanır:
+   - `FeatureModule` (`ilim_core`, saf Dart): `id`, `leaderboardSources`, `intentParser`, `init`.
+   - `UiFeatureModule` (`ilim_features`, Flutter): `FeatureModule`'e ek sekme/ekran/ayar kaydı (`routes`, `homeCards`, `settingsSections`).
    - `OutboxReader`: Dal 1'in doldurduğu giden kutusunu okumak ve "gönderildi" işaretlemek.
    - `ContentPackSource`: yeni soru paketini indirip doğrulamak için.
 4. İki giriş noktası vardır: `apps/ilim_yolu/lib/main_offline.dart` hiçbir modül kaydetmez; `main_online.dart` Dal 2 modüllerini `FeatureModule` listesine ekler. Ortak başlatma `bootstrap(modules)` fonksiyonundadır.
@@ -28,6 +29,7 @@ Amaç: Dal 1 tek başına eksiksiz bir uygulama olarak yayınlanabilsin; Dal 2 e
 
 ```bash
 bash tool/sinir_kontrol.sh
+dart pub deps --json | dart tool/sinir_gecisli.dart   # geçişli bağımlılık grafiği
 ```
 
 İhlalde betik dosya ve satırı yazar ve sıfırdan farklı kodla çıkar. Yeni bir Dal 2 paketi eklediğinde betikteki listeye de ekle.

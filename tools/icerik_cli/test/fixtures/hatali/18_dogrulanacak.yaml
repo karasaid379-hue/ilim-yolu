@@ -1,0 +1,22 @@
+# Kukla veri: dinî bilgi içermez.
+- id: hadis-9001
+  konu: kuran_hadis.hadis
+  seviye: [filiz]
+  zorluk: kolay
+  soru: "Kukla soru metni hangisi?"
+  siklar: ["Kukla A", "Kukla B"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  hadis:
+    eser: "Kukla Derleme"
+    numara: "1"
+    numaralandirma: "kukla"
+    derece: sahih
+    degerlendiren: "Kukla Kişi"
+    tercume_kaynagi: "DOĞRULANACAK: Kukla Tercüme"
+  durum: onayli
+  yazar: kukla-yazar
+  onaylayan: kukla-onay
+  onay_tarihi: "2026-01-15"
+  surum: 1

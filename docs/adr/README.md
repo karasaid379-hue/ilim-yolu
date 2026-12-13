@@ -15,8 +15,10 @@
 | [0009](0009-feature-module-sarmalayici.md) | `FeatureModule` çekirdeği ve Flutter sarmalayıcısı | Kabul |
 | [0010](0010-yerellestirme-paketi.md) | Yerelleştirme ayrı pakette: `ilim_l10n` | Kabul |
 | [0011](0011-material-ui.md) | Material bileşenleri `material_ui` paketinden | Kabul |
+| [0012](0012-yaml-ve-yerlesik-json-schema.md) | YAML soru kaynağı ve yerleşik JSON Schema doğrulayıcı | Kabul |
+| [0013](0013-content-db-sozlesmesi.md) | content.db paket sözleşmesi | Kabul |
 
-Sonraki kayıtlar (aşamalarda yazılacak): JSON Schema doğrulayıcı seçimi (A1), barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
+Sonraki kayıtlar (aşamalarda yazılacak): barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
 
 ## Şablon
 

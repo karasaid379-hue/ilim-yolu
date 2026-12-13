@@ -21,7 +21,7 @@ content/
 2. İlgili dosyaya kaydı ekle. Kimlik `önek-0001` biçimindedir ve bir kez kullanıldıysa (silinse bile) tekrar kullanılmaz.
 3. `durum: taslak`, `yazar: <adın>`, `surum: 1`.
 4. Kaynak yaz: eser, mümkünse cilt/sayfa veya bölüm. Hadis içeriyorsa `hadis` alanı **zorunludur** (`docs/05-hadis-rehberi.md`).
-5. Kontrol et: `dart run tools/icerik_cli/bin/icerik_cli.dart validate` (A1 aşamasından sonra çalışır).
+5. Kontrol et: `dart run tools/icerik_cli/bin/icerik_cli.dart validate`.
 6. Değişikliği bir dal (branch) ve birleştirme isteğiyle (PR) gönder; açıklamaya "içerik" etiketi koy.
 
 ## Onay akışı
@@ -35,6 +35,26 @@ content/
 
 Kural: Uygulama paketine yalnızca `onayli` sorular girer. Claude veya yapay zekâ yalnızca `taslak` önerir.
 
+`validate` ayrıca şunları denetler:
+
+- **HATA:** soru, şık, açıklama, sade açıklama (yazılmışsa), kaynak eseri, yazar, onaylayan, hadis ve ayet künyesi alanlarından biri boş (yalnız boşluk); künyede yer tutucu (`-`, `?`): hadis `eser`, `numaralandirma`, `degerlendiren`, `tercume_kaynagi` ve ayet `sure`, `meal_kaynagi` en az iki harf, hadis `numara` ve `ayet` en az bir rakam içermeli; yalnız boşluk veya büyük/küçük harfle ayrılan iki şık; aynı metin ve şıklara sahip iki `onayli` soru; `content/sorular` içinde hiç soru dosyası olmaması.
+- **UYARI:** aynı soru metninin ikinci kez yazılması; Fidan için 12, Filiz için 20 kelimeyi aşan soru; `content/sorular` içinde uzantısı `.yaml` / `.yml` olmayan dosya (okunmaz).
+
+`onayli` bir sorunun hiçbir metin alanında (kaynak notu ve inceleme notu dahil) "DOĞRULANACAK" kalamaz: `validate` hata verir ve paket üretilmez. Not, doğrulama yapılıp silinmeden soru onaylanmaz. `taslak` ve `inceleme` kayıtları bu kuraldan etkilenmez.
+
+## Araç komutları
+
+Depo kökünden, `dart run tools/icerik_cli/bin/icerik_cli.dart <komut>`:
+
+| Komut | Ne yapar |
+|---|---|
+| `validate` | Soru dosyalarını, konu ağacını ve değerlendirme setini doğrular. `HATA` paketlemeyi durdurur, `UYARI` durdurmaz. |
+| `stats` | Konu × seviye × zorluk dağılımını gösterir. |
+| `build` | Yayın paketi (`content.db`, `manifest.json`): yalnızca `onayli`. Çıktı: `tools/icerik_cli/out`. |
+| `build --include-drafts --out apps/ilim_yolu/assets/content` | Geliştirme paketi: `taslak` ve `inceleme` de girer; yalnızca debug ve profile yapılarında açılır. |
+
+`build` ayrıca `--pack-version` ve `--created-at` alır. Paket biçimi: `docs/adr/0013-content-db-sozlesmesi.md`.
+
 ## Yazım ölçütleri (özet)
 
 - Tek doğru cevap; "hepsi/hiçbiri" yok.
@@ -46,4 +66,4 @@ Kural: Uygulama paketine yalnızca `onayli` sorular girer. Claude veya yapay zek
 
 ## Örnek taslaklar hakkında
 
-`sorular/ornek-taslak.yaml` tasarım prototiplerindeki 10 soruyu ve 13 ek örneği içerir. Prototipteki iki soru düzeltildi (abdest sorusuna mezhep eklendi; "ilk sure" ifadesi netleştirildi). Hadis metinleri ezberden yazıldığı için hepsinde "DOĞRULANACAK" notu vardır: onaylı tercümeden birebir alınmadan `onayli` yapılmamalıdır.
+`sorular/ornek-taslak.yaml` tasarım prototiplerindeki 10 soruyu ve 13 ek örneği içerir. Prototipteki iki soru düzeltildi (abdest sorusuna mezhep eklendi; "ilk sure" ifadesi netleştirildi). Hadis metinleri ezberden yazılmıştır: onaylı tercümeden birebir alınmadan `onayli` yapılmamalıdır. `hadis-0001`–`hadis-0005` kayıtlarında "DOĞRULANACAK" notu vardır. **`hadis-0006` kaydında bu not yoktur**, bu yüzden yukarıdaki denetim onu durdurmaz; şıklarındaki hadis metinleri, künyesi ve baskı bilgisi doğrulanmadan onaylanmamalıdır.

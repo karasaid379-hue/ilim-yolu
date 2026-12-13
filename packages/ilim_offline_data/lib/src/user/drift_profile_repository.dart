@@ -1,0 +1,149 @@
+/// Profil deposu (user.db).
+library;
+
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+import 'package:ilim_core/ilim_core.dart';
+
+// Üretilen tablo sınıfı ilim_core'daki ProfileSettings ile aynı adda.
+import 'user_database.dart' hide ProfileSettings;
+
+/// [ProfileRepository] uygulaması.
+final class DriftProfileRepository implements ProfileRepository {
+  /// Bir depo oluşturur.
+  DriftProfileRepository(this._database, {this._clock = const SystemClock()});
+
+  final UserDatabase _database;
+  final Clock _clock;
+
+  @override
+  Future<List<Profile>> all() async {
+    final query = _database.select(_database.profiles)
+      ..orderBy([(p) => OrderingTerm(expression: p.id)]);
+    return [for (final row in await query.get()) _toProfile(row)];
+  }
+
+  @override
+  Future<Profile?> byId(int id) async {
+    final query = _database.select(_database.profiles)
+      ..where((p) => p.id.equals(id));
+    final row = await query.getSingleOrNull();
+    return row == null ? null : _toProfile(row);
+  }
+
+  @override
+  Future<Profile?> lastUsed() async {
+    final query = _database.select(_database.profiles)
+      ..orderBy([
+        (p) => OrderingTerm(expression: p.lastUsedAt, mode: OrderingMode.desc),
+        (p) => OrderingTerm(expression: p.id, mode: OrderingMode.desc),
+      ])
+      ..limit(1);
+    final row = await query.getSingleOrNull();
+    return row == null ? null : _toProfile(row);
+  }
+
+  @override
+  Future<Profile> create({
+    required String name,
+    required int age,
+    required String avatarId,
+    ThemeChoice themeChoice = ThemeChoice.auto,
+  }) async {
+    final now = toDbTime(_clock.now());
+    final row = await _database
+        .into(_database.profiles)
+        .insertReturning(
+          ProfilesCompanion.insert(
+            name: name,
+            age: age,
+            level: AgeLevel.fromAge(age).name,
+            themeMode: themeChoice.name,
+            avatarId: avatarId,
+            createdAt: now,
+            lastUsedAt: now,
+          ),
+        );
+    return _toProfile(row);
+  }
+
+  @override
+  Future<void> update(Profile profile) async {
+    final query = _database.update(_database.profiles)
+      ..where((p) => p.id.equals(profile.id));
+    // Oluşturulma anı değişmez.
+    await query.write(
+      ProfilesCompanion(
+        name: Value(profile.name),
+        age: Value(profile.age),
+        level: Value(profile.level.name),
+        themeMode: Value(profile.themeChoice.name),
+        avatarId: Value(profile.avatarId),
+        lastUsedAt: Value(toDbTime(profile.lastUsedAt)),
+      ),
+    );
+  }
+
+  @override
+  Future<void> markUsed(int id) async {
+    final query = _database.update(_database.profiles)
+      ..where((p) => p.id.equals(id));
+    await query.write(
+      ProfilesCompanion(lastUsedAt: Value(toDbTime(_clock.now()))),
+    );
+  }
+
+  @override
+  Future<void> delete(int id) async {
+    // Ayar, tur, cevap, rozet ve giden kutusu satırları zincirleme silinir.
+    final query = _database.delete(_database.profiles)
+      ..where((p) => p.id.equals(id));
+    await query.go();
+  }
+
+  @override
+  Future<ProfileSettings> settingsFor(int profileId) async {
+    final query = _database.select(_database.profileSettings)
+      ..where((s) => s.profileId.equals(profileId));
+    final row = await query.getSingleOrNull();
+    if (row == null) return ProfileSettings();
+    return ProfileSettings(
+      mixed: row.mixed,
+      topicIds: (jsonDecode(row.topicIdsJson) as List<Object?>).cast<String>(),
+      difficulty: Difficulty.values.byName(row.difficulty),
+      count: row.count,
+      mode: QuizMode.values.byName(row.mode),
+      penalty: row.penalty,
+      remember: row.remember,
+    );
+  }
+
+  @override
+  Future<void> saveSettings(int profileId, ProfileSettings settings) async {
+    await _database
+        .into(_database.profileSettings)
+        .insertOnConflictUpdate(
+          ProfileSettingsCompanion.insert(
+            profileId: Value(profileId),
+            mixed: settings.mixed,
+            topicIdsJson: jsonEncode(settings.topicIds.toList()..sort()),
+            difficulty: settings.difficulty.name,
+            count: settings.count,
+            mode: settings.mode.name,
+            penalty: settings.penalty,
+            remember: settings.remember,
+          ),
+        );
+  }
+
+  Profile _toProfile(ProfileRow row) => Profile(
+    id: row.id,
+    name: row.name,
+    age: row.age,
+    avatarId: row.avatarId,
+    createdAt: fromDbTime(row.createdAt),
+    lastUsedAt: fromDbTime(row.lastUsedAt),
+    themeChoice: ThemeChoice.values.byName(row.themeMode),
+  );
+}

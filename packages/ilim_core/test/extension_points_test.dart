@@ -20,11 +20,12 @@ final class _FakePacks implements ContentPackSource {
   String get id => 'sahte';
 
   @override
-  Future<ContentPackManifest?> latest() async => const ContentPackManifest(
+  Future<ContentPackManifest?> latest() async => ContentPackManifest(
     packVersion: '0.0.1',
     schemaVersion: 1,
     questionCount: 3,
     sha256: 'abc',
+    createdAt: DateTime.utc(2026, 1, 1),
     dev: true,
   );
 }

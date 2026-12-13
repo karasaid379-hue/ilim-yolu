@@ -1,0 +1,94 @@
+-- content.db: salt okunur soru paketi.
+-- Şemanın tek kaynağı bu dosyadır; icerik_cli paketi ContentPackWriter ile yazar.
+-- Değişiklikte ilim_core içindeki contentSchemaVersion artırılır.
+-- Pakette zaman damgası yoktur (aynı girdi aynı dosyayı üretir).
+
+CREATE TABLE pack_meta (
+    "key" TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+) AS PackMetaRow;
+
+-- Gruplar ve alt konular. Grup satırında parent_id ve min_level boştur,
+-- group_id kendi kimliğidir.
+CREATE TABLE topics (
+    id TEXT NOT NULL PRIMARY KEY,
+    group_id TEXT NOT NULL REFERENCES topics (id),
+    parent_id TEXT NULL REFERENCES topics (id),
+    name TEXT NOT NULL,
+    sort_order INTEGER NOT NULL,
+    -- AgeLevel sıra numarası.
+    min_level INTEGER NULL CHECK (min_level BETWEEN 0 AND 3),
+    icon TEXT NULL
+) AS TopicRow;
+
+-- Akıllı Rehber'in eşleştirdiği anahtar kelimeler; topic_id grup da olabilir.
+CREATE TABLE topic_aliases (
+    topic_id TEXT NOT NULL REFERENCES topics (id),
+    alias TEXT NOT NULL,
+    alias_norm TEXT NOT NULL,
+    PRIMARY KEY (topic_id, alias)
+) AS TopicAliasRow;
+
+CREATE TABLE questions (
+    id TEXT NOT NULL PRIMARY KEY,
+    topic_id TEXT NOT NULL REFERENCES topics (id),
+    -- Seviye bit maskesi: fidan 1, filiz 2, genc 4, yetiskin 8.
+    levels INTEGER NOT NULL CHECK (levels BETWEEN 1 AND 15),
+    difficulty TEXT NOT NULL CHECK (difficulty IN ('kolay', 'orta', 'zor')),
+    text TEXT NOT NULL,
+    choices_json TEXT NOT NULL,
+    answer_index INTEGER NOT NULL CHECK (answer_index BETWEEN 0 AND 3),
+    explanation TEXT NOT NULL,
+    explanation_simple TEXT NULL,
+    tags_json TEXT NOT NULL,
+    -- Geri çekilen soru pakete girmez.
+    status TEXT NOT NULL CHECK (status IN ('taslak', 'inceleme', 'onayli')),
+    version INTEGER NOT NULL
+) AS QuestionRow;
+
+CREATE INDEX questions_topic ON questions (topic_id, difficulty);
+
+CREATE TABLE sources (
+    id INTEGER NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT NULL,
+    publisher TEXT NULL,
+    year INTEGER NULL,
+    url TEXT NULL,
+    license TEXT NULL
+) AS SourceRow;
+
+CREATE TABLE question_sources (
+    question_id TEXT NOT NULL REFERENCES questions (id),
+    source_id INTEGER NOT NULL REFERENCES sources (id),
+    sort_order INTEGER NOT NULL,
+    locator TEXT NULL,
+    PRIMARY KEY (question_id, sort_order)
+) AS QuestionSourceRow;
+
+CREATE TABLE hadith_refs (
+    question_id TEXT NOT NULL PRIMARY KEY REFERENCES questions (id),
+    collection TEXT NOT NULL,
+    number TEXT NOT NULL,
+    numbering TEXT NOT NULL,
+    grade TEXT NOT NULL CHECK (grade IN ('sahih', 'hasen', 'zayif', 'mevzu')),
+    grader TEXT NOT NULL,
+    translation_source TEXT NOT NULL
+) AS HadithRefRow;
+
+CREATE TABLE ayah_refs (
+    question_id TEXT NOT NULL PRIMARY KEY REFERENCES questions (id),
+    surah TEXT NOT NULL,
+    ayah TEXT NOT NULL,
+    translation_source TEXT NOT NULL
+) AS AyahRefRow;
+
+-- Sütunlar ilim_core normalizeForSearch çıktısıyla doldurulur; sorgu
+-- buildFtsQuery ile aynı biçime çevrilir. topic_name: konu grubunun ve alt
+-- konunun adı.
+CREATE VIRTUAL TABLE questions_fts USING fts5(
+    question_id UNINDEXED,
+    text,
+    topic_name,
+    tokenize = 'unicode61 remove_diacritics 2'
+);

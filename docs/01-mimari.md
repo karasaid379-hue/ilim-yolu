@@ -15,6 +15,7 @@ flowchart TB
   F --> AUD[ilim_audio]
   DATA --> CORE
   CLI[tools/icerik_cli] --> PACK[(content.db + manifest)]
+  CLI -- ContentPackWriter --> DATA
   PACK --> DATA
   subgraph D2[Dal 2 – yalnızca ekler]
     OF[ilim_online_features<br/>OnlineModule] --> OD[ilim_online_data<br/>istemci, outbox gönderici]
@@ -34,18 +35,44 @@ Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
 | Paket | Bağımlılıklar | Sorumluluk |
 |---|---|---|
 | `ilim_core` | yalnızca saf Dart | Modeller (`Question`, `Topic`, `Profile`, `Round`, `AnswerOutcome`), `ScoringPolicy`, `RoundEngine` (durum makinesi), `AgeLevel`/`AppTheme` eşlemesi, cihaz sıralaması hesapları, rozet kuralları, Akıllı Rehber çekirdeği (`QuizIntent`, `IntentValidator`, `IntentResolver`, `RuleBasedIntentParser`), arayüzler (`QuestionRepository`, `ProfileRepository`, `RoundRepository`, `MistakeRepository`, `FeatureModule`, `OutboxReader`, `ContentPackSource`, `IntentParser`, `Clock`) |
-| `ilim_offline_data` | `ilim_core`, drift, sqlite3 | `content.db` (salt okunur paket), `user.db` (yazılabilir), depo uygulamaları, göçler |
+| `ilim_offline_data` | `ilim_core`, drift, sqlite3, crypto (saf Dart) | `content.db` (salt okunur paket) ve kurulumu, `user.db` (yazılabilir), depo uygulamaları, göçler, paket yazıcısı |
 | `ilim_ui` | `ilim_core`, Flutter, flutter_svg | Tokenlar, 3 tema (`ThemeExtension`), bileşenler, zeminler, animasyon yardımcıları |
 | `ilim_audio` | `ilim_core`, flutter_soloud | `AudioService`, `HapticService` |
 | `ilim_l10n` | Flutter, flutter_localizations, intl, material_ui | Türkçe ARB ve üretilen `AppLocalizations` (ADR 0010) |
 | `ilim_features` | yukarıdakiler, Riverpod, go_router | Ekranlar, yönlendirme, sağlayıcılar |
-| `tools/icerik_cli` | `ilim_core`, yaml, sqlite3 | İçerik doğrulama ve paketleme |
+| `tools/icerik_cli` | `ilim_core`, `ilim_offline_data` (paket yazıcısı), yaml, args | İçerik doğrulama ve paketleme |
 | Dal 2 paketleri | Dal 1'in yalnızca `ilim_core` arayüzleri | Bkz. `plan/dal-2-cevrimici` |
 
 ## Veri
 
-- **content.db** (salt okunur): `topics(id, group_id, parent_id, name, order, min_level)`, `topic_aliases(topic_id, alias)` (konu ağacındaki grup ve alt konu anahtar kelimeleri; Akıllı Rehber için), `questions(id, topic_id, levels, difficulty, text, choices_json, answer_index, explanation, status, version)`, `sources(id, title, author, publisher, year, url, license)`, `question_sources(question_id, source_id, locator)`, `hadith_refs(question_id, collection, number, numbering, grade, grader, translation_source)`, FTS5 tablosu `questions_fts(text, topic_name)`. Paket `manifest.json` ile gelir.
-- **user.db**: `profiles(id, name, age, level, theme_mode, avatar_id, created_at, last_used_at)`, `profile_settings(profile_id, mixed, topic_ids_json, difficulty /* easy|medium|hard|mixed */, count, mode /* classic|relaxed|untimed */, penalty, remember)`, `rounds(run_id, profile_id, config_json, source /* standard|review */, mode, pack_version, started_at, finished_at, paused, raw_score, streak_bonus, score, bar_capacity, right, wrong, late, best_streak, median_correct_ms)`, `round_answers(run_id, idx, question_id, choice, correct, reading_ms, answer_ms, points, bonus)`, `outbox(id, kind, payload_json, created_at, sent_at)`, `badges(profile_id, badge_id, earned_at)`, `app_meta(key, value)`.
+### content.db (salt okunur)
+
+Şemanın tek kaynağı `ilim_offline_data` içindeki `content.drift`; sözleşme: ADR 0013.
+
+- `pack_meta(key, value)`
+- `topics(id, group_id, parent_id, name, sort_order, min_level, icon)`: gruplar ve alt konular.
+- `topic_aliases(topic_id, alias, alias_norm)`: konu ağacındaki grup ve alt konu anahtar kelimeleri (Akıllı Rehber için).
+- `questions(id, topic_id, levels /* bit maskesi */, difficulty, text, choices_json, answer_index, explanation, explanation_simple, tags_json, status, version)`
+- `sources(id, title, author, publisher, year, url, license)`, `question_sources(question_id, source_id, sort_order, locator)`
+- `hadith_refs(question_id, collection, number, numbering, grade, grader, translation_source)`, `ayah_refs(question_id, surah, ayah, translation_source)`
+- FTS5 `questions_fts(question_id, text, topic_name)`: `normalizeForSearch` çıktısı; `topic_name` grup adı ve alt konu adıdır.
+
+Paket `manifest.json` ile gelir ve pakette zaman damgası yoktur.
+
+### user.db
+
+- `profiles(id, name, age, level, theme_mode, avatar_id, created_at, last_used_at)`
+- `profile_settings(profile_id, mixed, topic_ids_json, difficulty /* easy|medium|hard|mixed */, count, mode /* classic|relaxed|untimed */, penalty, remember)`
+- `rounds(run_id, profile_id, config_json, source /* standard|review */, mode, pack_version, started_at, finished_at, paused, raw_score, streak_bonus, score, bar_capacity, correct_count, wrong_count, late_count, best_streak, median_correct_ms)`
+- `round_answers(run_id, idx, question_id, choice, correct, reading_ms, answer_ms, points, bonus)`
+- `outbox(id, profile_id, kind, payload_json, created_at, sent_at)`: yükte ad, yaş, seviye ve puan yoktur.
+- `badges(profile_id, badge_id, earned_at)`, `app_meta(key, value)`
+
+Profile bağlı bütün satırlar profille birlikte silinir (`ON DELETE CASCADE`). Zaman damgaları UTC mikrosaniyedir. Tur, cevaplar ve outbox kaydı tek işlemde yazılır. Şema kaydı `drift_schemas/` altındadır; güncelliği `tool/drift_kontrol.sh` denetler.
+
+### Açılış
+
+`bootstrap` uygulama destek klasörü altında `content/` ve `user/` açar (`OfflineDataEnvironment`), paketi `ContentPackInstaller` ile kurar, modüllerin `init` çağrısını yapar (hata atan modül eklenmez) ve depoları Riverpod sağlayıcılarına verir. Android'de yedekleme manifestte kapalıdır; iOS'ta iki klasör her açılışta yedekten hariç tutulur.
 
 ## Durum yönetimi ve akış
 

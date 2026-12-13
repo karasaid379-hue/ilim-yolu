@@ -8,7 +8,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('çevrimdışı uygulama açılır', (tester) async {
-    app.main();
+    await app.main();
     await tester.pumpAndSettle();
     expect(find.text('İlim Yolu'), findsOneWidget);
   });
