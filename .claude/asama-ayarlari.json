@@ -1,0 +1,221 @@
+{
+  "$aciklama": "/asama-yurut bu dosyayı okur: her aşamanın planını ve uygulamasını buradaki alt ajanlara yaptırır. Alt ajanların modeli ve eforu .claude/agents/*.md başlığında sabittir. Değiştirmek için bu dosyayı veya ajan dosyasını düzenleyin.",
+  "yonetici": {
+    "model": "sonnet",
+    "effort": "medium",
+    "not": "asama-yurut skill başlığında ayarlıdır; ağır işi alt ajanlar yapar"
+  },
+  "yedek_planlayici": {
+    "planlayici-fable": "planlayici-opus-derin"
+  },
+  "ajanlar": {
+    "planlayici-fable": {
+      "model": "fable",
+      "effort": "xhigh"
+    },
+    "planlayici-opus-derin": {
+      "model": "opus",
+      "effort": "xhigh"
+    },
+    "planlayici-opus": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "planlayici-opus-orta": {
+      "model": "opus",
+      "effort": "medium"
+    },
+    "uygulayici-opus": {
+      "model": "opus",
+      "effort": "high"
+    },
+    "uygulayici-sonnet": {
+      "model": "sonnet",
+      "effort": "high"
+    },
+    "uygulayici-sonnet-orta": {
+      "model": "sonnet",
+      "effort": "medium"
+    }
+  },
+  "ultracode_istemleri": {
+    "soru": "ultracode: content/sorular altındaki her soru dosyasını icerik-yazimi ve hadis-kurallari skill'lerine göre denetle; her bulguyu bağımsız bir ajana doğrulat, tek raporda topla. Dosyaları değiştirme. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "ekran": "ultracode: her bileşeni ve ekranı design/canvas-kaynak ile design/onizleme'ye karşı karşılaştır (Cam zemini, bar ve seri madalyonu için docs/06-tasarim-sistemi.md v3); farkları ikinci bir ajanla doğrulat ve tek özet ver. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "test": "ultracode: testleri çalıştır ve kırmızıları düzelt; testleri zayıflatma veya atlama; iki tur üst üste ilerleme olmazsa dur.",
+    "rehber": "ultracode: RuleBasedIntentParser tablo testlerini ve content/yz-degerlendirme/ornek.jsonl karşılaştırmasını çalıştır; tam eşleşme %90'ın altındaysa hataları sınıflandırıp düzelt, fetva reddi %100 olana kadar devam et; iki tur üst üste ilerleme olmazsa dur.",
+    "puan": "ultracode: ilim_core puanlama ve durum makinesi testlerini çalıştır; docs/03-puanlama-ve-siralama.md'deki bütün vektörleri (715, 768, 1.105, en yüksek toplam 115n − 45) test olarak doğrula, eksik uç durum testlerini ekle ve kırmızıları düzelt; testleri zayıflatma.",
+    "erisim": "ultracode: her ekranı Semantics etiketi, kontrast (≥ 4.5:1), 44 dp dokunma hedefi ve 1.6 metin ölçeğinde taşma açısından denetle; bulguları ikinci bir ajanla doğrulat ve öncelik sırasıyla raporla. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "hata": "ultracode: tüm paketlerde hata taraması yap; her bulguyu bağımsız bir ajana çürütmeye çalıştır, kalanları önem sırasıyla raporla. Kod değiştirme. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "kararsiz": "ultracode: test paketini art arda çalıştırıp ara sıra başarısız olan testleri bul; iki tur üst üste yeni bulgu çıkmazsa dur.",
+    "guvenlik": "ultracode: backend/ilim_server altındaki her uç noktayı kimlik doğrulama, yetki, girdi doğrulama, tekrar gönderim ve kişisel veri sızıntısı açısından denetle; her bulguyu ayrı bir ajanla doğrulat ve önem sırasıyla raporla. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "yzdeger": "ultracode: content/yz-degerlendirme setini 300 örneğe çıkar: bir grup ajan farklı yaş ve üsluplarda yeni Türkçe komutlar yazsın, başka ajanlar beklenen niyeti bağımsız etiketlesin; anlaşmazlıkları bana listele, uyuşanları niyet şemasına göre doğrulayıp ekle.",
+    "yzguv": "ultracode: AssistantEndpoint ve LlmIntentParser'ı fetva, bilgi sorusu, kişisel veri, istem enjeksiyonu, bozuk JSON ve zaman aşımı senaryolarıyla denetle; her bulguyu ayrı bir ajanla doğrulat. Tarama ajanları sonnet, doğrulama ajanları opus olsun.",
+    "yayin": "ultracode: yayın öncesi tam güvenlik taraması: sunucu, istemci ve yapılandırma dosyalarında açıkları ara; her bulguyu bağımsız bir ajana çürütmeye çalıştır; kalanları önem sırasıyla raporla. Tarama ajanları sonnet, doğrulama ajanları opus olsun."
+  },
+  "asamalar": {
+    "A0": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozet": "–"
+    },
+    "A1": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet",
+      "ultracode": {
+        "denetim": [
+          "soru"
+        ]
+      },
+      "ozet": "uygulamadan sonra soru dosyalarının toplu denetimi"
+    },
+    "A2": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozel": [
+        {
+          "gorevler": [
+            "CamZemin",
+            "IyScoreBar",
+            "IyStreakBadge"
+          ],
+          "uygulama": "uygulayici-opus"
+        }
+      ],
+      "ultracode": {
+        "denetim": [
+          "ekran",
+          "test"
+        ]
+      },
+      "ozet": "uygulamadan sonra ekran–tasarım karşılaştırması, test düzeltme döngüsü"
+    },
+    "A3": {
+      "plan": "planlayici-fable",
+      "uygulama": "uygulayici-opus",
+      "ultracode": {
+        "plan": "ultracode: A3 için plan dosyasına ve ilgili docs/ belgelerine göre Akıllı Rehber ayrıştırıcısı ve sesli komut konusunda üç bağımsız uygulama planı çıkar; uç durumlar ve riskler açısından birbirine karşı değerlendir, en sağlamını gerekçesiyle öner. Kod yazma. Taslakları ve karşılaştırmayı opus ile yap.",
+        "denetim": [
+          "rehber",
+          "ekran"
+        ]
+      },
+      "ozet": "isteğe bağlı çok açılı plan; ayrıştırıcı düzeltme döngüsü, ekran–tasarım karşılaştırması"
+    },
+    "A4": {
+      "plan": "planlayici-fable",
+      "uygulama": "uygulayici-opus",
+      "ultracode": {
+        "plan": "ultracode: A4 için plan dosyasına ve ilgili docs/ belgelerine göre puanlama motoru, seri, süre modları, durum makinesi ve bar dolumu konusunda üç bağımsız uygulama planı çıkar; uç durumlar ve riskler açısından birbirine karşı değerlendir, en sağlamını gerekçesiyle öner. Kod yazma. Taslakları ve karşılaştırmayı opus ile yap.",
+        "denetim": [
+          "puan",
+          "ekran"
+        ]
+      },
+      "ozet": "isteğe bağlı çok açılı plan; puanlama vektörleri döngüsü, ekran–tasarım karşılaştırması"
+    },
+    "A5": {
+      "plan": "planlayici-opus-orta",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozet": "–"
+    },
+    "A6": {
+      "plan": "planlayici-opus-orta",
+      "uygulama": "uygulayici-sonnet",
+      "ultracode": {
+        "denetim": [
+          "erisim"
+        ]
+      },
+      "ozet": "uygulamadan sonra erişilebilirlik denetimi"
+    },
+    "A7": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozel": [
+        {
+          "gorevler": [
+            "performans"
+          ],
+          "uygulama": "uygulayici-opus"
+        }
+      ],
+      "ultracode": {
+        "denetim": [
+          "hata",
+          "kararsiz",
+          "test"
+        ]
+      },
+      "ozet": "yayın öncesi hata taraması, kararsız test avı, test döngüsü"
+    },
+    "B0": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet",
+      "erken_yz": true,
+      "deep_research": "/deep-research Türkiye'de KVKK'ya uygun küçük ölçekli sunucu ve yönetilen PostgreSQL seçenekleri, aylık maliyetleri ve veri yerleşimi şartları",
+      "ozet": "planlamadan önce /deep-research (barındırma ve KVKK)"
+    },
+    "B1": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-opus",
+      "ultracode": {
+        "denetim": [
+          "guvenlik"
+        ]
+      },
+      "ozet": "uygulamadan sonra uç nokta güvenlik denetimi"
+    },
+    "B2": {
+      "plan": "planlayici-fable",
+      "uygulama": "uygulayici-opus",
+      "ultracode": {
+        "plan": "ultracode: B2 için plan dosyasına ve ilgili docs/ belgelerine göre sunucu puanlaması, tekrar gönderim ve hile önleme konusunda üç bağımsız uygulama planı çıkar; uç durumlar ve riskler açısından birbirine karşı değerlendir, en sağlamını gerekçesiyle öner. Kod yazma. Taslakları ve karşılaştırmayı opus ile yap.",
+        "denetim": [
+          "guvenlik",
+          "puan"
+        ]
+      },
+      "ozet": "isteğe bağlı çok açılı plan; güvenlik denetimi, puanlama vektörleri"
+    },
+    "B3": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozet": "–"
+    },
+    "B4": {
+      "plan": "planlayici-opus-orta",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ozet": "–"
+    },
+    "B5": {
+      "plan": "planlayici-fable",
+      "uygulama": "uygulayici-opus",
+      "erken_yz": true,
+      "ultracode": {
+        "plan": "ultracode: B5 için plan dosyasına ve ilgili docs/ belgelerine göre sağlayıcı katmanı, istem, doğrulama, kişisel veri temizliği ve kurala dönüş konusunda üç bağımsız uygulama planı çıkar; uç durumlar ve riskler açısından birbirine karşı değerlendir, en sağlamını gerekçesiyle öner. Kod yazma. Taslakları ve karşılaştırmayı opus ile yap.",
+        "denetim": [
+          "yzdeger",
+          "yzguv"
+        ]
+      },
+      "ozet": "isteğe bağlı çok açılı plan; değerlendirme setini 300 örneğe çıkarma, YZ güvenlik denetimi"
+    },
+    "B6": {
+      "plan": "planlayici-opus",
+      "uygulama": "uygulayici-sonnet",
+      "erken_yz": true,
+      "ozet": "–"
+    },
+    "B7": {
+      "plan": "planlayici-opus-orta",
+      "uygulama": "uygulayici-sonnet-orta",
+      "ultracode": {
+        "denetim": [
+          "yayin"
+        ]
+      },
+      "deep_research": "/deep-research App Store Kids kategorisi ve Google Play Families politikasında yapay zekâ özellikleri ve veri paylaşımı şartları (güncel)",
+      "ozet": "yayın öncesi güvenlik taraması; /deep-research (mağaza çocuk kuralları)"
+    }
+  }
+}

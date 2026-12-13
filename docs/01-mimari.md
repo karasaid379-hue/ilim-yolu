@@ -1,0 +1,98 @@
+# Mimari
+
+## Genel yapı
+
+```mermaid
+flowchart TB
+  subgraph App[apps/ilim_yolu]
+    MO[main_offline.dart] --> BS[bootstrap(modules)]
+    MN[main_online.dart · Dal 2] --> BS
+  end
+  BS --> F[ilim_features<br/>ekranlar + Riverpod]
+  F --> UI[ilim_ui<br/>3 tema + bileşenler]
+  F --> CORE[ilim_core<br/>modeller, puanlama, motor, arayüzler]
+  F --> DATA[ilim_offline_data<br/>drift: content.db + user.db]
+  F --> AUD[ilim_audio]
+  DATA --> CORE
+  CLI[tools/icerik_cli] --> PACK[(content.db + manifest)]
+  PACK --> DATA
+  subgraph D2[Dal 2 – yalnızca ekler]
+    OF[ilim_online_features<br/>OnlineModule] --> OD[ilim_online_data<br/>istemci, outbox gönderici]
+    OD --> OC[ilim_online_contracts]
+    OC --> CORE
+    SRV[backend/ilim_server<br/>Serverpod + PostgreSQL] --> OC
+  end
+  MN -. kayıt .-> OF
+  OF -. FeatureModule .-> CORE
+  OD -. OutboxReader .-> CORE
+```
+
+Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
+
+## Paketler
+
+| Paket | Bağımlılıklar | Sorumluluk |
+|---|---|---|
+| `ilim_core` | yalnızca saf Dart | Modeller (`Question`, `Topic`, `Profile`, `Round`, `AnswerOutcome`), `ScoringPolicy`, `RoundEngine` (durum makinesi), `AgeLevel`/`AppTheme` eşlemesi, cihaz sıralaması hesapları, rozet kuralları, Akıllı Rehber çekirdeği (`QuizIntent`, `IntentValidator`, `IntentResolver`, `RuleBasedIntentParser`), arayüzler (`QuestionRepository`, `ProfileRepository`, `RoundRepository`, `MistakeRepository`, `FeatureModule`, `OutboxReader`, `ContentPackSource`, `IntentParser`, `Clock`) |
+| `ilim_offline_data` | `ilim_core`, drift, sqlite3 | `content.db` (salt okunur paket), `user.db` (yazılabilir), depo uygulamaları, göçler |
+| `ilim_ui` | `ilim_core`, Flutter, flutter_svg | Tokenlar, 3 tema (`ThemeExtension`), bileşenler, zeminler, animasyon yardımcıları |
+| `ilim_audio` | `ilim_core`, flutter_soloud | `AudioService`, `HapticService` |
+| `ilim_features` | yukarıdakiler, Riverpod, go_router | Ekranlar, yönlendirme, sağlayıcılar |
+| `tools/icerik_cli` | `ilim_core`, yaml, sqlite3 | İçerik doğrulama ve paketleme |
+| Dal 2 paketleri | Dal 1'in yalnızca `ilim_core` arayüzleri | Bkz. `plan/dal-2-cevrimici` |
+
+## Veri
+
+- **content.db** (salt okunur): `topics(id, group_id, parent_id, name, order, min_level)`, `topic_aliases(topic_id, alias)` (konu ağacındaki grup ve alt konu anahtar kelimeleri; Akıllı Rehber için), `questions(id, topic_id, levels, difficulty, text, choices_json, answer_index, explanation, status, version)`, `sources(id, title, author, publisher, year, url, license)`, `question_sources(question_id, source_id, locator)`, `hadith_refs(question_id, collection, number, numbering, grade, grader, translation_source)`, FTS5 tablosu `questions_fts(text, topic_name)`. Paket `manifest.json` ile gelir.
+- **user.db**: `profiles(id, name, age, level, theme_mode, avatar_id, created_at, last_used_at)`, `profile_settings(profile_id, mixed, topic_ids_json, difficulty /* easy|medium|hard|mixed */, count, mode /* classic|relaxed|untimed */, penalty, remember)`, `rounds(run_id, profile_id, config_json, source /* standard|review */, mode, pack_version, started_at, finished_at, paused, raw_score, streak_bonus, score, bar_capacity, right, wrong, late, best_streak, median_correct_ms)`, `round_answers(run_id, idx, question_id, choice, correct, reading_ms, answer_ms, points, bonus)`, `outbox(id, kind, payload_json, created_at, sent_at)`, `badges(profile_id, badge_id, earned_at)`, `app_meta(key, value)`.
+
+## Durum yönetimi ve akış
+
+- Riverpod 3: ekran başına `Notifier`/`AsyncNotifier`; `RoundEngine` saf Dart sınıfıdır, sağlayıcı onu sarar ve `Clock` ile `AudioService` enjekte edilir.
+- go_router: `/profil-olustur`, `/` (ana), `/ayarlar`, `/tur`, `/sonuc/:runId`, `/siralama`, `/profil`, `/gecmis`, `/kunye`. `FeatureModule.routes` ek rotalar ekler. Akıllı Rehber ve "Yarışman Hazır!" kartı ana ekran üzerinde alt sayfa olarak açılır; [Değiştir] `/ayarlar`'ı "bu tur için" kipinde açar.
+- Tema: `themeModeProvider` (otomatik/oyun/cam/modern) + `visualQualityProvider` + platform erişilebilirlik bayrakları.
+
+## Genişleme noktaları (Dal 2 için)
+
+```dart
+abstract interface class FeatureModule {
+  String get id;
+  List<RouteBase> get routes;                 // go_router rotaları
+  List<HomeCardBuilder> get homeCards;        // ana ekrana ek kartlar
+  List<SettingsSectionBuilder> get settingsSections;
+  List<LeaderboardSource> get leaderboardSources; // "Herkes" sekmesi
+  IntentParser? get intentParser;             // yapay zekâ ayrıştırıcısı (yoksa kural tabanlı)
+  Future<void> init(ModuleContext context);   // OutboxReader, ContentPackSource erişimi
+}
+```
+
+`ilim_core` Flutter'a bağımlı olmadığı için `RouteBase` gibi Flutter türleri `ilim_features` içindeki ince bir sarmalayıcıda tanımlanabilir; arayüzün çekirdeği (`id`, `init`, `leaderboardSources`, `intentParser`) `ilim_core`'dadır. Bu ayrım A0'da netleştirilip ADR'ye yazılır.
+
+## Akıllı Rehber (niyet ayrıştırma)
+
+```dart
+abstract interface class IntentParser {
+  String get id;                                         // 'rules' | 'llm'
+  Future<IntentParseResult> parse(String text, IntentContext context);
+}
+
+final class IntentContext {        // yalnızca cihazda kullanılır; hiçbir alanı sağlayıcıya gönderilmez
+  final AgeLevel level;
+  final QuizSettings savedSettings;
+  final TopicCatalog catalog;      // content.db: konu kimlikleri, adları, takma adları, min_level
+}
+
+sealed class IntentParseResult {}
+final class Parsed extends IntentParseResult {
+  final QuizIntent intent; final IntentSource source;      // rules | llm
+  final Future<void> Function()? reportMisunderstanding;   // Dal 1'de null, Dal 2'de dolu
+}
+final class Unclear extends IntentParseResult { final List<String> suggestions; }
+final class Refused extends IntentParseResult { final RefusalReason reason; final List<String> suggestedTopicIds; }
+```
+
+Akış: metin → `IntentParser` → `IntentValidator` (şema v2: `content/schema/niyet.schema.json`) → `IntentResolver` (kayıtlı ayarlar, seviye filtresi, bankadaki soru sayısı, `MistakeRepository`) → `RoundConfig` → "Yarışman Hazır!" kartı → [Başla] → `RoundEngine`. Dal 1'de `RuleBasedIntentParser` kullanılır. Dal 2'de `OnlineModule.intentParser` bir `LlmIntentParser` verir; bu sınıf kural tabanlı ayrıştırıcıyı yedek olarak içinde taşır. Yapay zekâ çıktısı hiçbir zaman ekranda metin olarak gösterilmez. Ayrıntı: `docs/08-yapay-zeka.md`.
+
+## Test katmanları
+
+Bkz. `docs/10-test-stratejisi.md`: birim (ilim_core), depo (bellek içi drift), widget + golden (üç tema), entegrasyon (çevrimdışı tam tur), sunucu (Dal 2, Docker'lı PostgreSQL).

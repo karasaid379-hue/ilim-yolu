@@ -1,0 +1,388 @@
+# ÖRNEK TASLAK SORULAR
+# Bu dosyadaki kayıtların HEPSİ "taslak"tır: Claude tarafından tasarım prototipi ve geliştirme için yazıldı.
+# Yayın paketine girmeden önce editör ve hoca/uzman kontrolünden geçmeli (content/README.md).
+# Hadis metinleri ezberden yazıldı: Türkçe metin, onaylı tercümeden (ör. Diyanet, Hadislerle İslam) birebir alınıp değiştirilmeli.
+# Geliştirme paketi: dart run tools/icerik_cli/bin/icerik_cli.dart build --include-drafts
+
+# --- Tasarım prototiplerindeki 10 soru (düzeltilmiş hâlleri) ---
+
+- id: namaz-0001
+  konu: ilmihal.namaz
+  seviye: [fidan, filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Günde kaç vakit namaz kılınır?"
+  siklar: ["3", "4", "5", "6"]
+  dogru: 2
+  aciklama: "Günde beş vakit namaz farzdır: sabah, öğle, ikindi, akşam ve yatsı."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", not: "Editör bölüm ve sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: dua-0001
+  konu: kuran_hadis.dualar
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Bir işe başlarken hangisini söyleriz?"
+  siklar: ["Elhamdülillâh", "Sübhânallah", "Allâhu ekber", "Bismillâhirrahmânirrahîm"]
+  dogru: 3
+  aciklama: "Güzel bir işe besmele ile, yani Allah'ın adını anarak başlarız."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", not: "Besmele bahsi; editör sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: kuran-0001
+  konu: kuran_hadis.kuran
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Kur'an-ı Kerim kaç sureden oluşur?"
+  siklar: ["114", "99", "120", "144"]
+  dogru: 0
+  aciklama: "Kur'an-ı Kerim 114 sureden oluşur; ilki Fâtiha, sonuncusu Nâs suresidir."
+  kaynak: [{ eser: "Kur'an-ı Kerim (Mushaf)" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: abdest-0001
+  konu: ilmihal.abdest
+  seviye: [filiz, genc, yetiskin]
+  zorluk: orta
+  soru: "Hanefî mezhebine göre hangisi abdestin farzlarındandır?"
+  siklar: ["Ağza su vermek", "Kulakları meshetmek", "Yüzü yıkamak", "Burna su vermek"]
+  dogru: 2
+  aciklama: "Hanefîlere göre abdestin farzları dörttür: yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın dörtte birini meshetmek ve ayakları topuklarla birlikte yıkamak. Ağza ve burna su vermek, kulakları meshetmek sünnettir."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "Abdest", not: "Editör sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Prototipte mezhep belirtilmemişti; diğer mezheplerde ağza ve burna su vermek farklı hükümdedir, bu yüzden soru Hanefî'ye göre soruldu."
+  surum: 1
+
+- id: siyer-0001
+  konu: siyer_ahlak.siyer
+  seviye: [fidan, filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Peygamber Efendimiz hangi şehirde doğdu?"
+  siklar: ["Medine", "Taif", "Kudüs", "Mekke"]
+  dogru: 3
+  aciklama: "Peygamber Efendimiz Mekke'de doğdu; hicretten sonra Medine'de yaşadı."
+  kaynak: [{ eser: "TDV İslâm Ansiklopedisi", bolum: "Muhammed maddesi", url: "https://islamansiklopedisi.org.tr/muhammed" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: oruc-0001
+  konu: ilmihal.oruc
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Oruç hangi vakitte başlar?"
+  siklar: ["İmsak vaktinde", "Güneş doğunca", "Öğle vaktinde", "İkindi vaktinde"]
+  dogru: 0
+  aciklama: "Oruç imsak vaktinde, yani tan yeri ağarınca başlar ve güneş batınca (akşam vakti) sona erer."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "Oruç", not: "Editör sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: sart-0001
+  konu: ilmihal.islamin_sartlari
+  seviye: [filiz, genc, yetiskin]
+  zorluk: orta
+  soru: "Hangisi İslam'ın beş şartından biri değildir?"
+  siklar: ["Namaz kılmak", "Kurban kesmek", "Oruç tutmak", "Zekât vermek"]
+  dogru: 1
+  aciklama: "İslam'ın şartları kelime-i şehâdet, namaz, oruç, zekât ve hacdır. Kurban kesmek önemli bir ibadettir ama bu beş şart arasında sayılmaz."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", not: "Editör sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: bediuzzaman-0001
+  konu: risale.hayat
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Risale-i Nur Külliyatı'nın müellifi kimdir?"
+  siklar: ["Yunus Emre", "Mevlânâ", "Bediüzzaman Said Nursî", "İmam Gazâlî"]
+  dogru: 2
+  aciklama: "Risale-i Nur Külliyatı'nı Bediüzzaman Said Nursî yazmıştır."
+  kaynak: [{ eser: "TDV İslâm Ansiklopedisi", bolum: "Said Nursî maddesi", url: "https://islamansiklopedisi.org.tr/said-nursi" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: hadis-0001
+  konu: kuran_hadis.hadis
+  seviye: [filiz, genc, yetiskin]
+  zorluk: orta
+  soru: "Peygamberimiz \"Kolaylaştırınız, …\" buyurdu. Devamı nedir?"
+  siklar: ["zorlaştırmayınız", "acele etmeyiniz", "çok konuşmayınız", "geç kalmayınız"]
+  dogru: 0
+  aciklama: "Hadisin devamında müjdelemek ve nefret ettirmemek de tavsiye edilir: kolaylaştırmak ve sevdirmek esastır."
+  kaynak: [{ eser: "Sahîh-i Buhârî", bolum: "İlim" }]
+  hadis:
+    eser: "Sahîh-i Buhârî"
+    numara: "69"
+    numaralandirma: "sunnah.com"
+    derece: sahih
+    degerlendiren: "Buhârî (Sahîh'ine almıştır)"
+    tercume_kaynagi: "DOĞRULANACAK: Diyanet, Hadislerle İslam"
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Türkçe metin onaylı tercümeden alınacak."
+  surum: 1
+
+- id: sure-0001
+  konu: kuran_hadis.sureler
+  seviye: [fidan, filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Kur'an-ı Kerim'de ilk sırada hangi sure vardır?"
+  siklar: ["Bakara", "İhlâs", "Nâs", "Fâtiha"]
+  dogru: 3
+  aciklama: "Mushafta ilk sure Fâtiha'dır. İlk inen âyetler ise Alak suresinin ilk âyetleridir."
+  kaynak: [{ eser: "Kur'an-ı Kerim (Mushaf)" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Prototipteki 'ilk suresi' ifadesi 'ilk inen sure' ile karışmasın diye değiştirildi."
+  surum: 1
+
+# --- Hadis örnekleri (künyeler docs/05-hadis-rehberi.md tablosundan) ---
+
+- id: hadis-0002
+  konu: kuran_hadis.hadis
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Peygamberimiz \"Temizlik … yarısıdır\" buyurmuştur. Boşluğa ne gelir?"
+  siklar: ["imanın", "sağlığın", "ibadetin", "ahlakın"]
+  dogru: 0
+  aciklama: "Temizlik imanın yarısıdır; Müslüman bedenini, elbisesini ve çevresini temiz tutar."
+  kaynak: [{ eser: "Sahîh-i Müslim", bolum: "Tahâret" }]
+  hadis:
+    eser: "Sahîh-i Müslim"
+    numara: "223"
+    numaralandirma: "sunnah.com"
+    derece: sahih
+    degerlendiren: "Müslim (Sahîh'ine almıştır)"
+    tercume_kaynagi: "DOĞRULANACAK: Diyanet, Hadislerle İslam"
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Hadis metni ezberden; onaylı tercümeyle karşılaştır."
+  surum: 1
+
+- id: hadis-0003
+  konu: kuran_hadis.hadis
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Peygamberimiz \"Kardeşine tebessüm etmen …\" buyurmuştur. Devamı nedir?"
+  siklar: ["sadakadır", "farzdır", "vaciptir", "yeterlidir"]
+  dogru: 0
+  aciklama: "Güler yüz göstermek de bir sadaka, yani karşılığında sevap umulan bir iyiliktir."
+  kaynak: [{ eser: "Sünen-i Tirmizî", bolum: "Birr" }]
+  hadis:
+    eser: "Sünen-i Tirmizî"
+    numara: "1956"
+    numaralandirma: "sunnah.com"
+    derece: hasen
+    degerlendiren: "Tirmizî (hasen garîb)"
+    tercume_kaynagi: "DOĞRULANACAK: Diyanet, Hadislerle İslam"
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Hadis metni ezberden; derece ifadesini kaynaktan doğrula."
+  surum: 1
+
+- id: hadis-0004
+  konu: kuran_hadis.hadis
+  seviye: [genc, yetiskin]
+  zorluk: orta
+  soru: "Peygamberimiz \"Ameller … göredir\" buyurmuştur. Boşluğa ne gelir?"
+  siklar: ["niyetlere", "sonuçlarına", "sayılarına", "zamanlarına"]
+  dogru: 0
+  aciklama: "Bir işin değeri, onu hangi niyetle yaptığımıza bağlıdır; bu hadis İslam'ın temel ilkelerinden birini anlatır."
+  kaynak: [{ eser: "Sahîh-i Buhârî", bolum: "Bed'ü'l-vahy" }]
+  hadis:
+    eser: "Sahîh-i Buhârî"
+    numara: "1"
+    numaralandirma: "sunnah.com"
+    derece: sahih
+    degerlendiren: "Buhârî ve Müslim (Müslim 1907)"
+    tercume_kaynagi: "DOĞRULANACAK: Diyanet, Hadislerle İslam"
+    diger_kaynaklar: ["Sahîh-i Müslim 1907 (sunnah.com)"]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Hadis metni ezberden; onaylı tercümeyle karşılaştır."
+  surum: 1
+
+- id: hadis-0005
+  konu: kuran_hadis.hadis
+  seviye: [genc, yetiskin]
+  zorluk: orta
+  soru: "Hadise göre Müslüman, diğer Müslümanların elinden ve neyinden emin olduğu kimsedir?"
+  siklar: ["dilinden", "malından", "evinden", "işinden"]
+  dogru: 0
+  aciklama: "Gerçek Müslüman, sözüyle ve davranışıyla kimseye zarar vermeyen kişidir."
+  kaynak: [{ eser: "Sahîh-i Buhârî", bolum: "Îmân" }]
+  hadis:
+    eser: "Sahîh-i Buhârî"
+    numara: "10"
+    numaralandirma: "sunnah.com"
+    derece: sahih
+    degerlendiren: "Buhârî (Sahîh'ine almıştır)"
+    tercume_kaynagi: "DOĞRULANACAK: Diyanet, Hadislerle İslam"
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Hadis metni ezberden; onaylı tercümeyle karşılaştır."
+  surum: 1
+
+- id: hadis-0006
+  konu: kuran_hadis.hadis
+  seviye: [genc, yetiskin]
+  zorluk: zor
+  soru: "Halk arasında hadis sanılan hangi söz hadis olarak sabit değildir?"
+  siklar: ["Vatan sevgisi imandandır", "Temizlik imanın yarısıdır", "Ameller niyetlere göredir", "Kolaylaştırınız, zorlaştırmayınız"]
+  dogru: 0
+  aciklama: "\"Vatan sevgisi imandandır\" sözü hadis kitaplarında sahih bir senedle yer almaz; âlimler bu sözün hadis olmadığını belirtmiştir. Diğer üçü sahih hadislerdir."
+  kaynak: [{ eser: "Aclûnî, Keşfü'l-hafâ", not: "no. 1102; editör sayfa ve baskıyı ekleyecek." }]
+  hadis:
+    eser: "Aclûnî, Keşfü'l-hafâ"
+    numara: "1102"
+    numaralandirma: "Keşfü'l-hafâ (baskı editörce yazılacak)"
+    derece: mevzu
+    degerlendiren: "Hadis âlimleri (zayıf/mevzû değerlendirmeleri; ayrıntı için docs/05-hadis-rehberi.md)"
+    tercume_kaynagi: "Yok (söz halk arasındaki Türkçe biçimiyle verildi)"
+  etiketler: [uydurma-egitimi]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  inceleme_notu: "Eğitici uydurma sorusu: yalnızca Genç ve Yetişkin seviyesinde. Hoca onayı şart."
+  surum: 1
+
+# --- Fidan (4–6 yaş) için kısa sorular: 3 şık, en çok 12 kelime ---
+
+- id: dua-0002
+  konu: kuran_hadis.dualar
+  seviye: [fidan]
+  zorluk: kolay
+  soru: "Yemeğe başlarken ne deriz?"
+  siklar: ["Bismillâh", "Günaydın", "Hoşça kal"]
+  dogru: 0
+  aciklama: "Yemeğe \"Bismillâh\" diyerek başlarız, bitirince de \"Elhamdülillâh\" deriz."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", not: "Yeme-içme adabı; editör sayfa ekleyecek." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: oruc-0002
+  konu: ilmihal.oruc
+  seviye: [fidan]
+  zorluk: kolay
+  soru: "Ramazan ayında ne tutarız?"
+  siklar: ["Oruç", "Kurban", "Hac"]
+  dogru: 0
+  aciklama: "Ramazan ayında oruç tutarız."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "Oruç" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: nebi-0001
+  konu: iman.peygamberler
+  seviye: [fidan, filiz]
+  zorluk: kolay
+  soru: "Son peygamber kimdir?"
+  siklar: ["Hz. Muhammed (s.a.v.)", "Hz. Nûh (a.s.)", "Hz. Mûsâ (a.s.)"]
+  dogru: 0
+  aciklama: "Peygamberimiz Hz. Muhammed (s.a.v.) son peygamberdir; ondan sonra peygamber gelmeyecektir."
+  kaynak: [{ eser: "Kur'an-ı Kerim" }]
+  ayet: { sure: "Ahzâb", ayet: "40", meal_kaynagi: "Diyanet İşleri Başkanlığı Kur'an-ı Kerim Meali" }
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+# --- Diğer gruplardan örnekler ---
+
+- id: esaslar-0001
+  konu: iman.esaslar
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Hangisi iman esaslarından biridir?"
+  siklar: ["Meleklere inanmak", "Oruç tutmak", "Zekât vermek", "Hacca gitmek"]
+  dogru: 0
+  aciklama: "İman esasları Allah'a, meleklere, kitaplara, peygamberlere, ahirete ve kadere inanmaktır. Oruç, zekât ve hac ise İslam'ın şartlarındandır."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "İman esasları" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: melek-0001
+  konu: iman.melekler
+  seviye: [filiz, genc, yetiskin]
+  zorluk: kolay
+  soru: "Peygamberlere vahiy getiren melek hangisidir?"
+  siklar: ["Cebrâil (a.s.)", "Mîkâil (a.s.)", "İsrâfil (a.s.)", "Azrâil (a.s.)"]
+  dogru: 0
+  aciklama: "Cebrâil (a.s.), Allah'ın emirlerini peygamberlere getiren vahiy meleğidir."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "Meleklere iman" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: gun-0001
+  konu: siyer_ahlak.dini_gunler
+  seviye: [filiz, genc, yetiskin]
+  zorluk: orta
+  soru: "Kurban Bayramı hangi ayda kutlanır?"
+  siklar: ["Zilhicce", "Ramazan", "Muharrem", "Recep"]
+  dogru: 0
+  aciklama: "Kurban Bayramı, hicrî takvimin son ayı olan Zilhicce'nin onuncu günü başlar."
+  kaynak: [{ eser: "İlmihal I", yayinevi: "TDV", bolum: "Kurban" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: soz-0001
+  konu: risale.sozler
+  seviye: [genc, yetiskin]
+  zorluk: orta
+  soru: "Sözler'deki Birinci Söz hangi kelimenin açıklamasıyla başlar?"
+  siklar: ["Bismillah", "Elhamdülillah", "Sübhanallah", "Allahu ekber"]
+  dogru: 0
+  aciklama: "Birinci Söz, \"Bismillah her hayrın başıdır\" cümlesiyle başlar ve besmelenin anlamını bir temsille anlatır."
+  kaynak: [{ eser: "Sözler", bolum: "Birinci Söz", not: "Baskı ve yayınevi editörce yazılacak." }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1
+
+- id: bediuzzaman-0002
+  konu: risale.hayat
+  seviye: [genc, yetiskin]
+  zorluk: orta
+  soru: "Bediüzzaman Said Nursî bugün hangi ilimize bağlı bir köyde doğmuştur?"
+  siklar: ["Bitlis", "Van", "Isparta", "Erzurum"]
+  dogru: 0
+  aciklama: "Bediüzzaman, Bitlis'in Hizan ilçesine bağlı Nurs köyünde doğmuştur; \"Nursî\" lakabı buradan gelir."
+  kaynak: [{ eser: "TDV İslâm Ansiklopedisi", bolum: "Said Nursî maddesi", url: "https://islamansiklopedisi.org.tr/said-nursi" }]
+  durum: taslak
+  yazar: claude-taslak
+  onaylayan: null
+  surum: 1

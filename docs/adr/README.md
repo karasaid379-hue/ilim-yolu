@@ -1,0 +1,38 @@
+# Mimari karar kayıtları (ADR)
+
+Önemli bir teknik karar verildiğinde buraya kısa bir kayıt eklenir. Dosya adı: `NNNN-kisa-baslik.md`. Bir karar değişirse eski kayıt silinmez; durumu "Yerini aldı: NNNN" yapılır.
+
+| No | Karar | Durum |
+|---|---|---|
+| [0001](0001-monorepo-pub-workspace.md) | Tek depo, Dart pub workspace | Kabul |
+| [0002](0002-riverpod-ve-go-router.md) | Riverpod 3 ve go_router | Kabul |
+| [0003](0003-yerel-veritabani-drift.md) | drift + sqlite3; ayrı içerik ve kullanıcı veritabanları | Kabul |
+| [0004](0004-sunucu-serverpod-postgresql.md) | Dal 2 sunucusu: Serverpod + PostgreSQL | Önerildi (B0'da kesinleşir) |
+| [0005](0005-ses-flutter-soloud.md) | Ses motoru: flutter_soloud | Kabul |
+| [0006](0006-dal-siniri-ve-genisleme-noktalari.md) | İki dalın ayrılması ve genişleme noktaları | Kabul |
+| [0007](0007-akilli-rehber.md) | Akıllı Rehber: niyet sözleşmesi ve değiştirilebilir yapay zekâ sağlayıcısı | Kabul |
+| [0008](0008-erken-yz-hatti.md) | Erken YZ hattı: B0, B5 ve isteğe bağlı B6, A3'ten sonra | Kabul |
+
+Sonraki kayıtlar (aşamalarda yazılacak): JSON Schema doğrulayıcı seçimi (A1), `FeatureModule` Flutter sarmalayıcısı (A0), barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
+
+## Şablon
+
+```markdown
+# NNNN · Başlık
+
+- **Durum:** Önerildi | Kabul | Reddedildi | Yerini aldı: NNNN
+- **Tarih:** YYYY-AA-GG
+- **Aşama:** A0 … B7
+
+## Bağlam
+Hangi sorun, hangi kısıtlar?
+
+## Seçenekler
+| Seçenek | Artı | Eksi |
+
+## Karar
+Ne seçildi ve neden?
+
+## Sonuçlar
+Kolaylaşanlar, zorlaşanlar, geri dönüş yolu.
+```

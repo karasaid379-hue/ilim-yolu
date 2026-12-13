@@ -1,0 +1,36 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+*.iml
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/
+
+# Üretilen içerik paketleri (kaynak YAML depoda, çıktı değil)
+apps/ilim_yolu/assets/content/*.db
+tools/icerik_cli/out/
+
+# Gizli bilgiler
+.env
+.env.*
+secrets/
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# Claude Code kişisel ayarları
+.claude/settings.local.json
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

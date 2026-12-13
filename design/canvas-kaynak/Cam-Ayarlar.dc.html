@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Cam · Yarışma ayarları</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gt{background:linear-gradient(160deg,rgba(94,234,212,.5),rgba(31,181,176,.2));border:1px solid rgba(178,255,244,.65);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 12px 34px rgba(31,181,176,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.sheen{position:relative;overflow:hidden}.sheen::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:sheen 5.5s ease-in-out infinite}
+@keyframes sheen{0%,62%{left:-60%}100%{left:130%}}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.sheen::after{display:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 22px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 46px">
+      <a href="Cam-Ana.dc.html" aria-label="Geri" class="gs" style="width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <h1 style="margin: 0; flex: 1; font-family: Sora, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.3px">Yarışma ayarları</h1>
+      <button onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #bfeaff; font: 700 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; padding: 0 4px">Sıfırla</button>
+    </div>
+
+    <section class="g" style="border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; color: rgba(226,244,255,.8)">KONULAR</h2>
+      <div style="display: flex; gap: 8px">
+        <button onClick="{{ pickMixed }}" style="{{ mixedStyle }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+          Karışık (tüm konular)
+        </button>
+        <button aria-label="Konu ara" class="gs" style="width: 48px; height: 48px; border-radius: 16px; color: #f2fbff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        </button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Konu grupları" style="display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,.14)">
+        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{ tab.sel }}" onClick="{{ tab.pick }}" style="{{ tab.style }}">
+            {{ tab.name }}
+            <sc-if value="{{ tab.has }}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; border-radius: 9px; background: #7fe7dc; color: #04201c; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; box-sizing: border-box">{{ tab.n }}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <button aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">
+            <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            {{ c.t }}
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #9ff2e8">{{ summary }}</p>
+    </section>
+
+    <section class="g" style="border-radius: 24px; padding: 4px 16px; display: flex; flex-direction: column">
+      <div style="display: flex; flex-direction: column; gap: 7px; padding: 9px 0 11px; border-bottom: 1px solid rgba(255,255,255,.12)">
+        <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 15px; font-weight: 700">Zorluk</span><span style="font-size: 12px; color: rgba(226,244,255,.75)">Her soru en fazla 100 puan</span></span>
+        <div class="gs" style="display: flex; gap: 3px; padding: 3px; border-radius: 14px">
+          <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="4"><button aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.t }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; border-bottom: 1px solid rgba(255,255,255,.12)">
+        <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 700">Soru sayısı</span><span style="font-size: 12px; color: rgba(226,244,255,.75)">5'er artar, en çok 50</span></span>
+        <div style="display: flex; align-items: center; gap: 6px">
+          <button onClick="{{ less }}" aria-label="Soru sayısını azalt" class="gs" style="width: 44px; height: 44px; border-radius: 50%; color: #ffffff; font-size: 22px; cursor: pointer">−</button>
+          <span style="width: 42px; text-align: center; font-family: Sora, sans-serif; font-size: 22px; font-weight: 600">{{ count }}</span>
+          <button onClick="{{ more }}" aria-label="Soru sayısını artır" class="gs" style="width: 44px; height: 44px; border-radius: 50%; color: #ffffff; font-size: 22px; cursor: pointer">+</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; border-bottom: 1px solid rgba(255,255,255,.12)">
+        <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 700">Süre</span><sc-if value="{{ untimed }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: rgba(226,244,255,.75)">Sıralamaya girmez</span></sc-if></span>
+        <div class="gs" style="display: flex; gap: 3px; padding: 3px; border-radius: 14px">
+          <sc-for list="{{ times }}" as="d" hint-placeholder-count="3"><button aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.t }}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; border-bottom: 1px solid rgba(255,255,255,.12)">
+        <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 15px; font-weight: 700">Yanlışa eksi puan</span><span style="font-size: 12px; color: rgba(226,244,255,.75)">4 şıklı soruda yanlış −33 puan</span></span>
+        <button role="switch" aria-checked="{{ minus }}" aria-label="Yanlışa eksi puan" onClick="{{ flipMinus }}" style="{{ minusTrack }}"><span style="{{ minusKnob }}"></span></button>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px">
+        <span style="font-size: 15px; font-weight: 700">Bu ayarları hatırla</span>
+        <button role="switch" aria-checked="{{ keep }}" aria-label="Bu ayarları hatırla" onClick="{{ flipKeep }}" style="{{ keepTrack }}"><span style="{{ keepKnob }}"></span></button>
+      </div>
+    </section>
+
+    <a href="Cam-Ana.dc.html" class="gt sheen" style="margin-top: auto; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-family: Sora, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .3px; text-decoration: none">Kaydet</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.G = [
+      { name: 'İlmihal', items: ['Namaz', 'Oruç', 'Abdest', 'Zekât', 'Hac'] },
+      { name: 'İman', items: ['İman esasları', 'Esmâ-ül Hüsnâ', 'Melekler', 'Ahiret'] },
+      { name: 'Risale-i Nur', items: ['Sözler', 'Mektubat', 'Lem’alar', 'Şuâlar'] },
+      { name: 'Kur’an-Hadis', items: ['Kur’an bilgisi', 'Sureler', 'Hadis', 'Dualar'] },
+      { name: 'Siyer-Ahlak', items: ['Peygamberimiz', 'Peygamberler', 'Ahlak', 'Dini günler'] }
+    ];
+    this.start = { g: 0, picked: [], diff: 1, count: 10, time: 0, minus: false, keep: true };
+    this.state = Object.assign({}, this.start);
+  }
+  sw(on) {
+    return {
+      track: 'width: 54px; height: 32px; border-radius: 16px; padding: 0; position: relative; cursor: pointer; flex: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); ' + (on ? 'background: rgba(94,234,212,.55); border: 1px solid rgba(178,255,244,.8); box-shadow: 0 0 16px rgba(43,212,199,.45)' : 'background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26)'),
+      knob: 'position: absolute; top: 3px; left: ' + (on ? '25px' : '3px') + '; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(180deg, #ffffff, #d9f3ff); box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: left .2s'
+    };
+  }
+  seg(list, cur, key, fill) {
+    return list.map((t, j) => ({
+      t: t, on: j === cur,
+      pick: () => this.setState({ [key]: j }),
+      style: (fill ? 'flex: 1; padding: 0 6px; ' : 'padding: 0 10px; ') + 'height: 38px; min-width: 52px; border-radius: 11px; border: 0; cursor: pointer; font: 700 13.5px Plus Jakarta Sans, sans-serif; ' + (j === cur ? 'background: rgba(255,255,255,.88); color: #05324a; box-shadow: 0 2px 10px rgba(0,0,0,.18)' : 'background: transparent; color: rgba(226,244,255,.88)')
+    }));
+  }
+  renderVals() {
+    const s = this.state;
+    const mixed = s.picked.length === 0;
+    const glassOn = 'border: 1px solid rgba(178,255,244,.75); background: linear-gradient(160deg, rgba(94,234,212,.42), rgba(31,181,176,.16)); color: #ffffff; box-shadow: 0 0 18px rgba(43,212,199,.35), inset 0 1px 0 rgba(255,255,255,.45)';
+    const glassOff = 'border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #eaf7ff; box-shadow: inset 0 1px 0 rgba(255,255,255,.18)';
+    const chipBase = 'min-height: 44px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: 600 14px Plus Jakarta Sans, sans-serif; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); ';
+    const m = this.sw(s.minus), k = this.sw(s.keep);
+    return {
+      reset: () => this.setState(Object.assign({}, this.start)),
+      pickMixed: () => this.setState({ picked: [] }),
+      mixedStyle: 'flex: 1; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font: 700 14.5px Plus Jakarta Sans, sans-serif; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); ' + (mixed ? glassOn : glassOff),
+      tabs: this.G.map((g, j) => {
+        const n = g.items.filter((t) => s.picked.indexOf(t) >= 0).length;
+        return {
+          name: g.name, sel: j === s.g, has: n > 0, n: n,
+          pick: () => this.setState({ g: j }),
+          style: 'flex: none; height: 44px; padding: 0 10px; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 700 14px Plus Jakarta Sans, sans-serif; ' + (j === s.g ? 'color: #ffffff; box-shadow: inset 0 -2px 0 #7fe7dc' : 'color: rgba(226,244,255,.74)')
+        };
+      }),
+      chips: this.G[s.g].items.map((t) => {
+        const on = s.picked.indexOf(t) >= 0;
+        return {
+          t: t, on: on,
+          pick: () => this.setState({ picked: on ? s.picked.filter((x) => x !== t) : s.picked.concat([t]) }),
+          style: chipBase + (on ? glassOn : glassOff)
+        };
+      }),
+      summary: mixed ? 'Tüm konulardan karışık sorular gelir.' : 'Seçili: ' + s.picked.join(', '),
+      diffs: this.seg(['Kolay', 'Orta', 'Zor', 'Karışık'], s.diff, 'diff', true),
+      untimed: s.time === 2,
+      count: s.count,
+      less: () => this.setState({ count: Math.max(10, s.count - 5) }),
+      more: () => this.setState({ count: Math.min(50, s.count + 5) }),
+      times: this.seg(['10 sn', '20 sn', 'Süresiz'], s.time, 'time'),
+      minus: s.minus, minusTrack: m.track, minusKnob: m.knob,
+      flipMinus: () => this.setState({ minus: !s.minus }),
+      keep: s.keep, keepTrack: k.track, keepKnob: k.knob,
+      flipKeep: () => this.setState({ keep: !s.keep })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# İlerleme
+
+Her aşama bitince bu dosyayı güncelle: durum, tarih, kısa özet, kapı sonucu. Durumlar: `bekliyor`, `sürüyor`, `tamam`, `ertelendi`.
+
+## Dal 1 – Çevrimdışı
+
+| Aşama | Başlık | Durum | Tarih | Kapı | Not |
+|---|---|---|---|---|---|
+| A0 | İskelet, araçlar ve kurallar | bekliyor | | | |
+| A1 | İçerik şeması ve soru paketi hattı | bekliyor | | | |
+| A2 | Tasarım sistemi ve üç tema | bekliyor | | | |
+| A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | bekliyor | | | |
+| A4 | Yarışma motoru | bekliyor | | | |
+| A5 | Sonuç, geçmiş ve cihaz sıralaması | bekliyor | | | |
+| A6 | Ses ve erişilebilirlik | bekliyor | | | |
+| A7 | Test, performans ve mağaza hazırlığı | bekliyor | | | |
+
+Dal 1 tamam mı? **Hayır** (A0–A7 "tamam" ve son kapı yeşil olunca "Evet" yap).
+
+## Dal 2 – Çevrimiçi
+
+Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve üstü), A3 "tamam" olunca başlayabilir (ADR 0008). Sunum rehberi: `docs/13-yapay-zeka-sunumu.md`.
+
+| Aşama | Başlık | Durum | Tarih | Kapı | Not |
+|---|---|---|---|---|---|
+| B0 | Sunucu ve veritabanı | bekliyor | | | |
+| B1 | Anonim hesap ve ebeveyn onayı | bekliyor | | | |
+| B2 | Tur yükleme ve sunucuda puanlama | bekliyor | | | |
+| B3 | Küresel sıralamalar | bekliyor | | | |
+| B4 | Soru paketi güncelleme | bekliyor | | | |
+| B5 | Akıllı Rehber (çevrimiçi) ve açıklamalar | bekliyor | | | |
+| B6 | Yapay zekâ avatarı | bekliyor | | | |
+| B7 | İzleme, yük testi ve yayın | bekliyor | | | |
+
+## Sonraya kalanlar
+
+- (Aşama dışı fark edilen işler buraya yazılır.)
+
+## Kararlar günlüğü
+
+- 2026-12-12: Üç tema (Cam, Oyun, Modern) yapılacak; varsayılan tema yaşa göre: 0–14 Oyun, 15–29 Cam, 30+ Modern.
+- 2026-12-12: 10 yaş ve altında soru okuma süresi (2,5 sn) 10 sn'lik süreden önce gelir.
+- 2026-12-12: Puanlama: garanti payı 10 yaş ve altında 0,8, üstünde 0,6; seri adımı %10, tavan 3/5; eksi puan varsayılan kapalı. *(2026-12-13'te v2 ile değişti.)*
+- 2026-12-13: **Puanlama v2:** her soru en fazla 100 puan (zorluktan bağımsız); seri bonusu 3 × min(k − 1, 5), rozet x2–x6, yüzde gösterilmez; garanti payları aynı (0,8 / 0,6); hız ölçeği her modda 10 sn.
+- 2026-12-13: Ekranda tur sırasında yalnızca ham puan; seri bonusu bara damla olarak iner; bar kapasitesi soru sayısı × 100, aşılırsa taşma efekti; toplam sonuç ekranında; en yüksek puan ve yüzde hiçbir yerde yok.
+- 2026-12-13: Zorluğa "Karışık" eklendi. Çevrimiçi "tümü" puan tablosu kaldırıldı (zorluklar ayrı). Süresiz turlar ve yanlış tekrarı turları sıralamaya girmez.
+- 2026-12-13: **Akıllı Rehber:** doğal Türkçe komut → niyet JSON'u (şema v2, İngilizce anahtarlar) → doğrulama → "Yarışman Hazır!" kartı → onayla başlar. Dal 1: cihazda kural tabanlı; Dal 2: Serverpod üzerinden değiştirilebilir yapay zekâ sağlayıcısı, yoksa kural tabanlı yedek. Yapay zekâ soru/cevap üretmez, ekranda model metni gösterilmez.
+- 2026-12-13: Akıllı Rehber'de ebeveyn izni yok (ürün sahibinin kararı); ilk kullanımda bilgilendirme ve ayarlarda açma/kapama. Ad, yaş ve seviye sağlayıcıya gönderilmez. Mikrofon kararı aynı gün değişti (aşağıya bakın). Rehber her temada "Akıllı Rehber"; Oyun temasında yüzü maskot Nur.
+- 2026-12-13: Cam zemini: zerreler yerine süzülen hilal ve beş köşeli yıldızlar. (Aynı gün iptal edildi.)
+- 2026-12-13: Cam zemini v3: Nur Örgüsü kafesi, kafeste yayılan ışıklar (dört yayılma biçimi), 16 köşeli faset Nur yıldızları; gece ve gündüz paleti.
+- 2026-12-13: Akıllı Rehber'e sesli komut eklendi (platform tanıyıcısı; ses saklanmaz ve gönderilmez; 13 yaş altında yalnızca cihaz üstü tanıma).
+- 2026-12-13: Aşama başına model ve efor otomatik: `/asama-yurut` planı `planlayici-*`, uygulamayı `uygulayici-*` alt ajanlarına yaptırır (`.claude/asama-ayarlari.json`); ultracode denetimleri aşama sonunda seçmeli.
+- 2026-12-13: Erken YZ hattı: hoca sunumu için B0, B5 ve isteğe bağlı B6, A3'ten sonra A4–A7 ile paralel (ADR 0008).
+- 2026-12-13: Puan barı kapasitede uçtan uca dolar; tur sürer ve fazlası aynı barda taşma katmanında birikir. Bar ve seri rozeti görünümü v3 (soru dilimleri, Nur yıldızlı eşikler, seri madalyonu).

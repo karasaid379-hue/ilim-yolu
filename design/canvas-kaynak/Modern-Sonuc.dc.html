@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Modern · Sonuç</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0e7c86}a:hover{color:#0a5c63}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 24px 24px; display: flex; flex-direction: column; gap: 18px; font-family: Manrope, sans-serif; color: #0f2430; background: #f6fafb; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+    <h1 style="margin: 0; font-size: 21px; font-weight: 800">Tur sonucu</h1>
+    <a href="Modern-Ana.dc.html" aria-label="Ana sayfaya dön" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #d5e1e6; background: #ffffff; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2430" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </a>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 1.4px; color: #0e7c86">KARIŞIK · ORTA · 10 SORU</span>
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <span style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums">{{ shownTotal }}</span>
+      <span style="font-size: 18px; font-weight: 700; color: #546b77">puan</span>
+    </div>
+    <span style="font-size: 14px; color: #546b77">Ham puan {{ shownRaw }} · Seri bonusu +{{ shownBonus }}</span>
+    <span style="font-size: 14px; color: #546b77">Maşallah Ayşe Hanım, güzel bir tur!</span>
+    <div style="position: relative; height: 6px; margin-top: 6px">
+      <div style="position: absolute; inset: 0; border-radius: 999px; background: #e3ecef; overflow: hidden">
+        <div style="{{ rawBar }}"></div>
+        <div style="{{ bonusBar }}"></div>
+      </div>
+      <span style="position: absolute; top: -5px; left: 298.2px; width: 2px; height: 16px; border-radius: 1px; background: rgba(15,36,48,.35)"></span>
+    </div>
+  </div>
+
+  <div style="background: #ffffff; border: 1px solid #e3ecef; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 14px; font-weight: 700">Soru soru cevap süresi</span>
+      <span style="font-size: 12px; color: #546b77">saniye</span>
+    </div>
+    <div style="display: flex; align-items: flex-end; gap: 8px; height: 96px; border-bottom: 1px solid #e3ecef">
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="10"><div style="{{ b.style }}" title="{{ b.tip }}"></div></sc-for>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: -6px">
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="10"><span style="flex: 1; text-align: center; font-size: 11.5px; color: #546b77">{{ b.n }}</span></sc-for>
+    </div>
+    <div style="display: flex; gap: 14px; font-size: 12.5px; color: #546b77">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #1b7f53"></span>Doğru</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #c0392b"></span>Yanlış</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #e0a100"></span>Süre doldu</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #e3ecef; border: 1px solid #e3ecef; border-radius: 20px; overflow: hidden">
+    <sc-for list="{{ stats }}" as="t" hint-placeholder-count="6">
+      <div style="background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums">{{ t.v }}</span>
+        <span style="font-size: 12.5px; color: #546b77">{{ t.l }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 2px">
+    <span style="font-size: 14px; color: #546b77">Genel puan</span>
+    <span style="font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums">9.870 → {{ total }}</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <a href="Modern-Soru.dc.html" style="height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #0e7c86; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none">Tekrar oyna</a>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button style="height: 50px; border-radius: 16px; border: 1px solid #d5e1e6; background: #ffffff; color: #0f2430; font: 700 14px Manrope, sans-serif; cursor: pointer">Yanlışları incele</button>
+      <a href="Modern-Siralama.dc.html" style="height: 50px; border-radius: 16px; border: 1px solid #d5e1e6; background: #ffffff; display: flex; align-items: center; justify-content: center; color: #0f2430; font-weight: 700; font-size: 14px; text-decoration: none; box-sizing: border-box">Sıralamaya bak</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Puanlama v2 örneği: ham puan 715 + seri bonusu 48 = 763; bar kapasitesi 1.000 çizginin %87,5'inde işaretli.
+    this.raw = 715; this.bonus = 48; this.cap = 1000; this.before = 9870; this.w = 342; this.capAt = 0.875;
+    this.R = [['ok', 2.4], ['ok', 3.6], ['late', 10], ['ok', 1.9], ['ok', 5.1], ['ok', 2.8], ['ok', 4.2], ['ok', 3.3], ['ok', 3.9], ['bad', 5.6]];
+    this.state = { p: 0, b: 0, moved: 0 };
+  }
+  componentDidMount() {
+    const t0 = Date.now();
+    this.tick = setInterval(() => {
+      const e = (Date.now() - t0) / 1000;
+      const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+      this.setState({ p: ease(e / 1.2), b: Math.min(1, Math.max(0, (e - 1.3) / 0.8)), moved: ease((e - 2.3) / 1.2) });
+      if (e > 3.6) clearInterval(this.tick);
+    }, 40);
+  }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const s = this.state, f = (x) => Math.round(x).toLocaleString('tr-TR');
+    const col = { ok: '#1b7f53', bad: '#c0392b', late: '#e0a100' };
+    const word = { ok: 'doğru', bad: 'yanlış', late: 'süre doldu' };
+    const raw = this.raw * s.p, bonus = Math.round(this.bonus * s.b), score = this.raw + this.bonus;
+    const pos = (x) => this.w * this.capAt * Math.min(1 / this.capAt, x / this.cap);
+    return {
+      shownTotal: f(raw + bonus), shownRaw: f(raw), shownBonus: String(bonus),
+      rawBar: 'position: absolute; top: 0; bottom: 0; left: 0; background: #0e7c86; width: ' + pos(raw).toFixed(1) + 'px',
+      bonusBar: 'position: absolute; top: 0; bottom: 0; background: #e0a100; left: ' + pos(raw).toFixed(1) + 'px; width: ' + (pos(raw + bonus) - pos(raw)).toFixed(1) + 'px',
+      total: f(this.before + score * s.moved),
+      bars: this.R.map((r, k) => ({
+        n: k + 1,
+        tip: (k + 1) + '. soru: ' + String(r[1]).replace('.', ',') + ' sn, ' + word[r[0]],
+        style: 'flex: 1; border-radius: 4px 4px 0 0; background: ' + col[r[0]] + '; height: ' + Math.round((r[1] / 10) * 90 * s.p + 2) + 'px'
+      })),
+      stats: [
+        { v: '8', l: 'Doğru' }, { v: '1', l: 'Yanlış' }, { v: '1', l: 'Süre doldu' },
+        { v: 'x6', l: 'En uzun seri' }, { v: '3,4 sn', l: 'Ortalama' }, { v: '%80', l: 'Doğruluk' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

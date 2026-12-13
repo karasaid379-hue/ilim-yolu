@@ -1,0 +1,369 @@
+{
+  "$description": "İlim Yolu tasarım tokenları. Değerler tasarım tuvalindeki (design/canvas-kaynak) ekranlardan alınmıştır. Renkler sRGB hex; rgba değerleri 0–1 alfa ile.",
+  "version": "1.0.0",
+  "shared": {
+    "brand": {
+      "inci": "#FFF4D6",
+      "acikMavi": "#8FD8FF",
+      "turkuaz": "#1FB5B0",
+      "zumrut": "#1F9D6B",
+      "kobalt": "#1E5AA8"
+    },
+    "spacing": {
+      "xxs": 4,
+      "xs": 6,
+      "s": 8,
+      "m": 12,
+      "l": 16,
+      "xl": 20,
+      "xxl": 24,
+      "xxxl": 32
+    },
+    "touch": {
+      "minTarget": 44,
+      "answerMinHeight": 56
+    },
+    "motion": {
+      "micro": 150,
+      "feedbackIn": 250,
+      "pop": 500,
+      "flash": 900,
+      "feedbackHold": 1300,
+      "countdownStep": 1000,
+      "readingPhase": 2500,
+      "countUp": 1200,
+      "transfer": 1400,
+      "streakPop": 450,
+      "streakFade": 250,
+      "bonusDropFall": 700,
+      "bonusDropSplash": 300,
+      "overflowPulse": 1200,
+      "easeStandard": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "easeSpring": [
+        0.2,
+        0.9,
+        0.3,
+        1.2
+      ],
+      "easeDrop": [
+        0.55,
+        0.0,
+        1.0,
+        0.45
+      ]
+    },
+    "score": {
+      "barCapacityPerQuestion": 100,
+      "starThresholds": [
+        0.3,
+        0.6,
+        0.8
+      ],
+      "streakBadges": [
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6"
+      ],
+      "showMaxScore": false,
+      "showPercent": false,
+      "fullAtCapacity": true,
+      "overflowLayer": "same-bar-second-layer",
+      "segmentTicks": true,
+      "thresholdIcon": "nur-yildizi-16"
+    },
+    "ageTheme": [
+      {
+        "maxAge": 14,
+        "theme": "oyun"
+      },
+      {
+        "maxAge": 29,
+        "theme": "cam"
+      },
+      {
+        "maxAge": 999,
+        "theme": "modern"
+      }
+    ]
+  },
+  "themes": {
+    "cam": {
+      "name": "Nur camı",
+      "fonts": {
+        "display": "Sora",
+        "body": "Plus Jakarta Sans",
+        "arabic": "Amiri"
+      },
+      "color": {
+        "bgTop": "#07304D",
+        "bgMid": "#05223B",
+        "bgBottom": "#03131F",
+        "aurora": [
+          "#1FB5B0",
+          "#2F7FD0",
+          "#1F9D6B",
+          "#8FD8FF"
+        ],
+        "lamp": "#FFF4D6",
+        "text": "#F2FBFF",
+        "textMuted": "rgba(226,244,255,0.78)",
+        "accent": "#7FE7DC",
+        "accentStrong": "#2BD4C7",
+        "gold": "#F6D27E",
+        "scoreLiquid": "#2BD4C7",
+        "scoreBonus": "#F6D27E",
+        "overflowGlow": "#FFE7A3",
+        "motifStar": "rgba(220,245,255,0.60)",
+        "success": "rgba(74,222,128,0.55)",
+        "successBorder": "rgba(190,255,215,0.85)",
+        "error": "rgba(248,113,113,0.60)",
+        "errorBorder": "rgba(255,200,205,0.85)",
+        "warning": "rgba(250,204,21,0.55)",
+        "latticeLine": "rgba(143,216,255,0.10)",
+        "lightWave": "rgba(220,250,255,0.55)",
+        "nurStarLight": "#F3DA6E",
+        "nurStarMid": "#C9A332",
+        "nurStarDark": "#8E6C14",
+        "scoreOverflowLayer": "#FFE7A3"
+      },
+      "glass": {
+        "surface": {
+          "fillTop": "rgba(255,255,255,0.18)",
+          "fillBottom": "rgba(255,255,255,0.05)",
+          "border": "rgba(255,255,255,0.22)",
+          "blur": 22,
+          "saturate": 1.6,
+          "highlight": "rgba(255,255,255,0.38)",
+          "shadow": "0 12 32 rgba(0,8,20,0.38)"
+        },
+        "subtle": {
+          "fill": "rgba(255,255,255,0.08)",
+          "border": "rgba(255,255,255,0.18)",
+          "blur": 16,
+          "saturate": 1.5,
+          "highlight": "rgba(255,255,255,0.22)"
+        },
+        "tinted": {
+          "fillTop": "rgba(94,234,212,0.50)",
+          "fillBottom": "rgba(31,181,176,0.20)",
+          "border": "rgba(178,255,244,0.65)",
+          "blur": 22,
+          "saturate": 1.7,
+          "glow": "0 12 34 rgba(31,181,176,0.38)"
+        },
+        "orb": {
+          "stops": [
+            "rgba(255,255,255,0.50)",
+            "rgba(170,255,246,0.34)",
+            "rgba(43,212,199,0.28)",
+            "rgba(18,104,140,0.26)",
+            "rgba(8,52,84,0.34)"
+          ],
+          "border": "rgba(200,255,250,0.75)",
+          "glow": "0 0 54 rgba(43,212,199,0.45)"
+        }
+      },
+      "radius": {
+        "chip": 999,
+        "button": 18,
+        "card": 24,
+        "cardLarge": 26,
+        "field": 15
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "weight": 600,
+          "tracking": -1.0
+        },
+        "title": {
+          "size": 22,
+          "weight": 600
+        },
+        "question": {
+          "size": 22,
+          "weight": 600,
+          "lineHeight": 1.34
+        },
+        "body": {
+          "size": 15,
+          "weight": 500
+        },
+        "label": {
+          "size": 13,
+          "weight": 600
+        },
+        "caption": {
+          "size": 12,
+          "weight": 600
+        }
+      },
+      "gunduz": {
+        "bgTop": "#EAF6FB",
+        "bgMid": "#D6EEF6",
+        "bgBottom": "#C3E3EE",
+        "latticeLine": "rgba(11,60,93,0.10)",
+        "lightWave": "rgba(255,226,150,0.45)",
+        "text": "#0B2545",
+        "textMuted": "rgba(11,37,69,0.72)",
+        "glassFillTop": "rgba(255,255,255,0.62)",
+        "glassFillBottom": "rgba(255,255,255,0.38)",
+        "glassBorder": "rgba(11,60,93,0.14)",
+        "nurStarOutline": "rgba(110,80,10,0.35)"
+      }
+    },
+    "oyun": {
+      "name": "Çini macerası",
+      "fonts": {
+        "display": "Baloo 2",
+        "body": "Nunito"
+      },
+      "color": {
+        "bg": "#1673C9",
+        "surface": "#FFFFFF",
+        "surfaceShadow": "#C9DEF0",
+        "surfaceSoft": "#EEF6FD",
+        "surfaceSoftShadow": "#D5E6F3",
+        "text": "#0B2545",
+        "textMuted": "#4A6584",
+        "onBg": "#FFFFFF",
+        "green": "#3CCF6E",
+        "greenShadow": "#24A052",
+        "yellow": "#FFCF3D",
+        "yellowShadow": "#D9A514",
+        "turquoise": "#2FD3C9",
+        "turquoiseShadow": "#1A9F97",
+        "pink": "#FF8FB1",
+        "pinkShadow": "#E0628A",
+        "blue": "#5AA9F5",
+        "orange": "#FF8A1F",
+        "purple": "#9B7BF0",
+        "correct": "#178543",
+        "correctShadow": "#0F5F2F",
+        "wrong": "#C8303D",
+        "wrongShadow": "#94202B",
+        "goldTop": "#FFF7C9",
+        "goldMid": "#FFD23F",
+        "goldBottom": "#F08A00",
+        "timerLow": "#FF6B57",
+        "scoreLiquid": "#3CCF6E",
+        "scoreBonus": "#FFD23F",
+        "overflowGlow": "#FF8A1F",
+        "streakLadder": [
+          "#FFCF3D",
+          "#FF8A1F",
+          "#FF8FB1",
+          "#9B7BF0",
+          "#FFD23F"
+        ]
+      },
+      "depth": {
+        "button": 5,
+        "buttonLarge": 7,
+        "card": 6,
+        "startButton": 10
+      },
+      "radius": {
+        "chip": 999,
+        "button": 20,
+        "card": 28,
+        "tile": 20
+      },
+      "type": {
+        "display": {
+          "size": 56,
+          "weight": 800
+        },
+        "title": {
+          "size": 34,
+          "weight": 800
+        },
+        "question": {
+          "size": 25,
+          "weight": 800,
+          "lineHeight": 1.2
+        },
+        "body": {
+          "size": 15,
+          "weight": 800
+        },
+        "label": {
+          "size": 14,
+          "weight": 800
+        },
+        "caption": {
+          "size": 12.5,
+          "weight": 800
+        }
+      }
+    },
+    "modern": {
+      "name": "Sade ışık",
+      "fonts": {
+        "display": "Instrument Serif",
+        "body": "Manrope"
+      },
+      "color": {
+        "bg": "#F5F8F8",
+        "surface": "#FFFFFF",
+        "border": "#D5E1E6",
+        "hairline": "#E3ECEF",
+        "text": "#0F2430",
+        "textMuted": "#546B77",
+        "accent": "#0E7C86",
+        "accentDark": "#0A5A61",
+        "accentSoft": "#E6F4F5",
+        "success": "#1B7F53",
+        "successSoft": "#E3F3EA",
+        "error": "#C0392B",
+        "errorSoft": "#FBE9E7",
+        "warning": "#E0A100",
+        "warningSoft": "#FDF2D3",
+        "scoreLiquid": "#0E7C86",
+        "scoreBonus": "#E0A100",
+        "overflowGlow": "#E0A100"
+      },
+      "radius": {
+        "chip": 999,
+        "button": 16,
+        "card": 20,
+        "field": 14
+      },
+      "type": {
+        "display": {
+          "size": 62,
+          "weight": 400,
+          "tracking": -1.0
+        },
+        "title": {
+          "size": 22,
+          "weight": 800
+        },
+        "question": {
+          "size": 26,
+          "weight": 700,
+          "lineHeight": 1.28
+        },
+        "body": {
+          "size": 15,
+          "weight": 500
+        },
+        "label": {
+          "size": 13,
+          "weight": 700
+        },
+        "caption": {
+          "size": 12,
+          "weight": 600
+        }
+      }
+    }
+  }
+}
