@@ -1,6 +1,7 @@
 /// Kullanıcı verisi açılamadığında gösterilen ekran.
 library;
 
+import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// Veri ortamı kurulamadığında uygulamanın yerine açılır.
 ///
 /// Yalnızca bilgi verir: kullanıcı verisini silen veya sıfırlayan bir işlem
-/// sunmaz.
+/// sunmaz. Tema Modern'dir (sade, yüksek kontrast).
 class DataErrorApp extends StatelessWidget {
   /// Hata ekranını oluşturur.
   const DataErrorApp({super.key});
@@ -16,46 +17,49 @@ class DataErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: buildPlaceholderTheme(),
+      theme: buildIyTheme(AppTheme.modern),
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: const Locale('tr'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const _DataErrorScreen(),
+      home: const DataErrorScreen(),
     );
   }
 }
 
-class _DataErrorScreen extends StatelessWidget {
-  const _DataErrorScreen();
+/// [DataErrorApp] içindeki ekran; bir [buildIyTheme] teması altında çizilir.
+class DataErrorScreen extends StatelessWidget {
+  /// Ekranı oluşturur.
+  const DataErrorScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
+    final iy = IyTheme.of(context);
     return Scaffold(
       body: SafeArea(
         // Büyük metin ölçeğinde ve kısa ekranda kaydırılır.
         child: Center(
           child: SingleChildScrollView(
-            // Geçici boşluklar: A2'de tasarım tokenlarına bağlanacak.
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(iy.spacing.xxl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: 16,
+              spacing: iy.spacing.l,
               children: [
                 Semantics(
                   header: true,
                   child: Text(
                     l10n.dataErrorTitle,
                     textAlign: TextAlign.center,
-                    style: text.headlineSmall,
+                    style: iy.type.title.copyWith(
+                      color: iy.colors.onBackground,
+                    ),
                   ),
                 ),
                 Text(
                   l10n.dataErrorBody,
                   textAlign: TextAlign.center,
-                  style: text.bodyLarge,
+                  style: iy.type.body.copyWith(color: iy.colors.onBackground),
                 ),
               ],
             ),

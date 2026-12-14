@@ -1,0 +1,149 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../theme/iy_theme.dart';
+import '../tokens/iy_detail.dart';
+
+/// [IyPressable] oluşturucusuna verilen etkileşim durumu.
+@immutable
+class IyPressState {
+  /// Durum.
+  const IyPressState({
+    required this.pressed,
+    required this.focused,
+    required this.enabled,
+  });
+
+  /// Parmak ya da işaretçi basılı.
+  final bool pressed;
+
+  /// Klavye ya da ekran okuyucu odağı bu öğede.
+  final bool focused;
+
+  /// Etkin mi.
+  final bool enabled;
+}
+
+/// Bütün dokunulabilir bileşenlerin ortak tabanı: basma durumu, klavye
+/// etkinleştirme, odak halkası, en az 44 × 44 dp hedef ve anlamsal etiket.
+class IyPressable extends StatefulWidget {
+  /// Dokunulabilir alan kurar.
+  const IyPressable({
+    required this.builder,
+    required this.onPressed,
+    this.semanticLabel,
+    this.selected,
+    this.toggled,
+    this.isButton = true,
+    this.minSize,
+    this.focusRadius = const BorderRadius.all(
+      Radius.circular(IyDetail.focusRadius),
+    ),
+    super.key,
+  });
+
+  /// İçeriği çizer.
+  final Widget Function(BuildContext context, IyPressState state) builder;
+
+  /// Dokunulunca; `null` ise öğe devre dışıdır.
+  final VoidCallback? onPressed;
+
+  /// Ekran okuyucu etiketi; verilmezse içerikteki metin okunur.
+  final String? semanticLabel;
+
+  /// Seçili durumu (hap, sekme).
+  final bool? selected;
+
+  /// Açık/kapalı durumu (anahtar).
+  final bool? toggled;
+
+  /// Düğme olarak duyurulsun mu.
+  final bool isButton;
+
+  /// En küçük hedef boyutu; verilmezse temanın `minTarget` değeri.
+  final double? minSize;
+
+  /// Odak halkasının köşesi.
+  final BorderRadius focusRadius;
+
+  @override
+  State<IyPressable> createState() => _IyPressableState();
+}
+
+class _IyPressableState extends State<IyPressable> {
+  bool _pressed = false;
+  bool _focused = false;
+
+  bool get _enabled => widget.onPressed != null;
+
+  void _setPressed(bool value) {
+    if (_pressed != value && mounted) setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final iy = IyTheme.of(context);
+    final min = widget.minSize ?? iy.spacing.minTarget;
+    final state = IyPressState(
+      pressed: _pressed && _enabled,
+      focused: _focused,
+      enabled: _enabled,
+    );
+    final ringColor = iy.palette.isCam && iy.palette.isDark
+        ? iy.colors.accent
+        : iy.colors.accentStrong;
+
+    Widget content = widget.builder(context, state);
+    if (_focused) {
+      content = DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: widget.focusRadius,
+          border: Border.all(color: ringColor, width: IyDetail.focusRingWidth),
+        ),
+        child: content,
+      );
+    }
+
+    return MergeSemantics(
+      child: Semantics(
+        button: widget.isButton,
+        enabled: _enabled,
+        selected: widget.selected,
+        toggled: widget.toggled,
+        label: widget.semanticLabel,
+        onTap: widget.onPressed,
+        child: ExcludeSemantics(
+          excluding: widget.semanticLabel != null,
+          child: FocusableActionDetector(
+            enabled: _enabled,
+            onShowFocusHighlight: (v) {
+              if (_focused != v && mounted) setState(() => _focused = v);
+            },
+            mouseCursor: _enabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic,
+            actions: <Type, Action<Intent>>{
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (_) {
+                  widget.onPressed?.call();
+                  return null;
+                },
+              ),
+            },
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTapDown: _enabled ? (_) => _setPressed(true) : null,
+              onTapUp: _enabled ? (_) => _setPressed(false) : null,
+              onTapCancel: _enabled ? () => _setPressed(false) : null,
+              onTap: widget.onPressed,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: min, minHeight: min),
+                child: content,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

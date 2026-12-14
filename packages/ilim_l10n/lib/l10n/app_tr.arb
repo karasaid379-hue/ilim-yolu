@@ -15,5 +15,870 @@
   "dataErrorBody": "Hiçbir kayıt silinmedi. Uygulamayı kapatıp yeniden açın. Sorun sürerse uygulamayı güncelleyin.",
   "@dataErrorBody": {
     "description": "Kullanıcı verisi açılamadığında ne yapılacağını anlatan metin."
+  },
+  "answerOptionLabel": "{letter} şıkkı: {text}",
+  "@answerOptionLabel": {
+    "description": "Şık kutusunun ekran okuyucu etiketi. Örnek: A şıkkı: 5.",
+    "placeholders": {
+      "letter": {"type": "String"},
+      "text": {"type": "String"}
+    }
+  },
+  "answerOptionLabelCorrect": "{letter} şıkkı: {text}, doğru cevap",
+  "@answerOptionLabelCorrect": {
+    "description": "Seçilen şık doğru olduğunda ekran okuyucu etiketi.",
+    "placeholders": {
+      "letter": {"type": "String"},
+      "text": {"type": "String"}
+    }
+  },
+  "answerOptionLabelWrong": "{letter} şıkkı: {text}, yanlış cevap",
+  "@answerOptionLabelWrong": {
+    "description": "Seçilen şık yanlış olduğunda ekran okuyucu etiketi.",
+    "placeholders": {
+      "letter": {"type": "String"},
+      "text": {"type": "String"}
+    }
+  },
+  "answerOptionLabelReveal": "{letter} şıkkı: {text}, doğru şık",
+  "@answerOptionLabelReveal": {
+    "description": "Yanlış cevaptan sonra doğru şıkkın gösterildiği durumda ekran okuyucu etiketi.",
+    "placeholders": {
+      "letter": {"type": "String"},
+      "text": {"type": "String"}
+    }
+  },
+  "timerRemainingLabel": "Kalan süre",
+  "@timerRemainingLabel": {
+    "description": "Süre çubuğunun ekran okuyucu etiketi."
+  },
+  "timerRemainingValue": "{seconds} saniye",
+  "@timerRemainingValue": {
+    "description": "Süre çubuğunun ekran okuyucu değeri.",
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "timerAnnouncement": "{seconds} saniye kaldı",
+  "@timerAnnouncement": {
+    "description": "Süre azaldığında (5. ve 3. saniyede) ekran okuyucuya duyurulan metin.",
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "timerSecondsShort": "{seconds} sn",
+  "@timerSecondsShort": {
+    "description": "Süre çubuğunun yanındaki kısa kalan saniye metni.",
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "countdownReady": "Hazır ol",
+  "@countdownReady": {
+    "description": "Tur başlamadan önceki geri sayımın altındaki metin."
+  },
+  "countdownReadyOyun": "Hazır ol!",
+  "@countdownReadyOyun": {
+    "description": "Oyun temasında geri sayımın altındaki metin (büyük harfle çizilir)."
+  },
+  "countdownStep": "{number}",
+  "@countdownStep": {
+    "description": "Geri sayımın ekran okuyucuya duyurulan her adımı.",
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "feedbackCorrect": "Doğru!",
+  "@feedbackCorrect": {
+    "description": "Doğru cevap geri bildirimi."
+  },
+  "feedbackCorrectWithPoints": "Doğru! +{points}",
+  "@feedbackCorrectWithPoints": {
+    "description": "Doğru cevap geri bildirimi, kazanılan puanla (Oyun ve Cam).",
+    "placeholders": {
+      "points": {"type": "int"}
+    }
+  },
+  "feedbackCorrectWithPointsModern": "Doğru · {points} puan",
+  "@feedbackCorrectWithPointsModern": {
+    "description": "Doğru cevap geri bildirimi, kazanılan puanla (Modern).",
+    "placeholders": {
+      "points": {"type": "int"}
+    }
+  },
+  "feedbackWrong": "Yanlış",
+  "@feedbackWrong": {
+    "description": "Yanlış cevap geri bildirimi."
+  },
+  "feedbackTimeUp": "Süre doldu",
+  "@feedbackTimeUp": {
+    "description": "Süre bittiğinde geri bildirim."
+  },
+  "stepperDecrease": "Azalt",
+  "@stepperDecrease": {
+    "description": "Sayı ayarlayıcının eksilt düğmesinin varsayılan ekran okuyucu etiketi."
+  },
+  "stepperIncrease": "Artır",
+  "@stepperIncrease": {
+    "description": "Sayı ayarlayıcının artır düğmesinin varsayılan ekran okuyucu etiketi."
+  },
+  "scoreLabel": "Puan",
+  "@scoreLabel": {
+    "description": "Puan barının başındaki kısa etiket ve ekran okuyucu etiketi. Tur sırasında yalnızca ham puan gösterilir."
+  },
+  "scoreValue": "{points}",
+  "@scoreValue": {
+    "description": "Tur sırasında gösterilen ham puan (binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.",
+    "placeholders": {
+      "points": {"type": "int", "format": "decimalPattern"}
+    }
+  },
+  "scoreValueOverflowing": "{points}, taştı",
+  "@scoreValueOverflowing": {
+    "description": "Puan barı kapasiteyi aştığında ekran okuyucunun okuduğu değer: ham puan (binlik ayraçlı) ve taşma durumu. Yüzde ve kapasite okunmaz.",
+    "placeholders": {
+      "points": {"type": "int", "format": "decimalPattern"}
+    }
+  },
+  "scoreOverflow": "Taştı!",
+  "@scoreOverflow": {
+    "description": "Puan barı kapasiteyi aştığında barın yanında görünen etiket (Oyun ve Cam). Oyun temasında büyük harfle yazılır."
+  },
+  "scoreOverflowModern": "Taştı",
+  "@scoreOverflowModern": {
+    "description": "Puan barı kapasiteyi aştığında görünen etiket (Modern; ünlemsiz, sakin dil)."
+  },
+  "streakBadgeText": "x{level}",
+  "@streakBadgeText": {
+    "description": "Seri rozetinde görünen kısa metin (x2…x6). Yüzde yazılmaz.",
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "streakBadgeLabel": "Seri {level}",
+  "@streakBadgeLabel": {
+    "description": "Seri rozetinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "navLabel": "Ana gezinme",
+  "@navLabel": {
+    "description": "Alt gezinme çubuğunun ekran okuyucu etiketi."
+  },
+  "navHome": "Ana sayfa",
+  "@navHome": {
+    "description": "Alt gezinme: ana sayfa."
+  },
+  "navLeaderboard": "Sıralama",
+  "@navLeaderboard": {
+    "description": "Alt gezinme: sıralama."
+  },
+  "navProfile": "Profil",
+  "@navProfile": {
+    "description": "Alt gezinme: profil."
+  },
+  "avatarTabCharacter": "Karakter",
+  "@avatarTabCharacter": {
+    "description": "Avatar seçicide karakter sekmesi."
+  },
+  "avatarTabEmblem": "Amblem",
+  "@avatarTabEmblem": {
+    "description": "Avatar seçicide amblem sekmesi."
+  },
+  "avatarPickerTitleOyun": "Avatarını seç",
+  "@avatarPickerTitleOyun": {
+    "description": "Oyun temasında avatar seçicinin başlığı."
+  },
+  "avatarPickerTitleCam": "Avatarın",
+  "@avatarPickerTitleCam": {
+    "description": "Cam temasında avatar seçicinin başlığı."
+  },
+  "avatarPickerTitleModern": "Avatarınız",
+  "@avatarPickerTitleModern": {
+    "description": "Modern temasında avatar seçicinin başlığı (siz dili)."
+  },
+  "avatarPickerLabel": "Avatar seç",
+  "@avatarPickerLabel": {
+    "description": "Avatar seçicinin ekran okuyucu etiketi."
+  },
+  "avatarDede": "Dede",
+  "@avatarDede": {
+    "description": "Avatar adı."
+  },
+  "avatarNine": "Nine",
+  "@avatarNine": {
+    "description": "Avatar adı."
+  },
+  "avatarErkekCocuk": "Erkek çocuk",
+  "@avatarErkekCocuk": {
+    "description": "Avatar adı."
+  },
+  "avatarErkekKivircik": "Kıvırcık saçlı erkek",
+  "@avatarErkekKivircik": {
+    "description": "Avatar adı."
+  },
+  "avatarErkekSakalli": "Sakallı erkek",
+  "@avatarErkekSakalli": {
+    "description": "Avatar adı."
+  },
+  "avatarGencErkek": "Genç erkek",
+  "@avatarGencErkek": {
+    "description": "Avatar adı."
+  },
+  "avatarGencKiz": "Genç kız",
+  "@avatarGencKiz": {
+    "description": "Avatar adı."
+  },
+  "avatarKadinBasortulu": "Başörtülü kadın",
+  "@avatarKadinBasortulu": {
+    "description": "Avatar adı."
+  },
+  "avatarKizBasortulu": "Başörtülü kız",
+  "@avatarKizBasortulu": {
+    "description": "Avatar adı."
+  },
+  "avatarKizSacli": "Saçlı kız",
+  "@avatarKizSacli": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemHatem": "Hatem amblemi",
+  "@avatarAmblemHatem": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemHilal": "Hilal amblemi",
+  "@avatarAmblemHilal": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemKandil": "Kandil amblemi",
+  "@avatarAmblemKandil": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemKitap": "Kitap amblemi",
+  "@avatarAmblemKitap": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemKubbe": "Kubbe amblemi",
+  "@avatarAmblemKubbe": {
+    "description": "Avatar adı."
+  },
+  "avatarAmblemLale": "Lale amblemi",
+  "@avatarAmblemLale": {
+    "description": "Avatar adı."
+  },
+  "avatarImage": "Profil resmi",
+  "@avatarImage": {
+    "description": "Yerleşik olmayan (görüntü) avatarın ekran okuyucu etiketi."
+  },
+  "leaderMeSuffix": "(sen)",
+  "@leaderMeSuffix": {
+    "description": "Sıralamada kullanıcının kendi satırındaki ek (Oyun ve Cam)."
+  },
+  "leaderMeSuffixFormal": "(siz)",
+  "@leaderMeSuffixFormal": {
+    "description": "Sıralamada kullanıcının kendi satırındaki ek (Modern, saygılı dil)."
+  },
+  "leaderMeRank": "#{rank}",
+  "@leaderMeRank": {
+    "description": "Kullanıcının kendi sıra numarası.",
+    "placeholders": {"rank":{"type":"int"}}
+  },
+  "leaderRowLabel": "{rank}. sıra, {name}, {value}",
+  "@leaderRowLabel": {
+    "description": "Sıralama satırının ekran okuyucu etiketi.",
+    "placeholders": {"rank":{"type":"int"},"name":{"type":"String"},"value":{"type":"String"}}
+  },
+  "assistantTitle": "Akıllı Rehber",
+  "@assistantTitle": {
+    "description": "Akıllı Rehber alt sayfasının başlığı."
+  },
+  "assistantTitleNur": "Akıllı Rehber Nur",
+  "@assistantTitleNur": {
+    "description": "Akıllı Rehber başlığı (Oyun, maskot Nur ile)."
+  },
+  "assistantOnDevice": "Cihazda çalışır",
+  "@assistantOnDevice": {
+    "description": "Anlama kaynağı etiketi: cihazda."
+  },
+  "assistantOnline": "Çevrimiçi",
+  "@assistantOnline": {
+    "description": "Anlama kaynağı etiketi: çevrimiçi."
+  },
+  "assistantClose": "Kapat",
+  "@assistantClose": {
+    "description": "Akıllı Rehber kapatma düğmesinin etiketi."
+  },
+  "assistantSend": "Gönder",
+  "@assistantSend": {
+    "description": "Komutu gönderme düğmesinin etiketi."
+  },
+  "assistantMic": "Sesle söyle",
+  "@assistantMic": {
+    "description": "Mikrofon düğmesinin etiketi."
+  },
+  "assistantListening": "Dinliyorum…",
+  "@assistantListening": {
+    "description": "Mikrofon dinlerken metin alanında görünen ve duyurulan metin."
+  },
+  "assistantExamples": "Örnek istekler",
+  "@assistantExamples": {
+    "description": "Örnek çiplerin listesinin ekran okuyucu etiketi."
+  },
+  "assistantFieldLabelNur": "Nur’a yaz",
+  "@assistantFieldLabelNur": {
+    "description": "Metin alanının ekran okuyucu etiketi (Oyun)."
+  },
+  "assistantFieldLabel": "Akıllı Rehber’e yaz",
+  "@assistantFieldLabel": {
+    "description": "Metin alanının ekran okuyucu etiketi (Cam)."
+  },
+  "assistantFieldLabelFormal": "Akıllı Rehber’e yazın",
+  "@assistantFieldLabelFormal": {
+    "description": "Metin alanının ekran okuyucu etiketi (Modern)."
+  },
+  "assistantHintNur": "Nur’a yaz…",
+  "@assistantHintNur": {
+    "description": "Metin alanı ipucu (Oyun)."
+  },
+  "assistantHint": "Başka bir yarışma iste…",
+  "@assistantHint": {
+    "description": "Metin alanı ipucu (Cam)."
+  },
+  "assistantHintFormal": "Başka bir yarışma isteyin…",
+  "@assistantHintFormal": {
+    "description": "Metin alanı ipucu (Modern)."
+  },
+  "nurSaysEmpty": "Ne yarışması istersin? Yaz, hemen hazırlayayım!",
+  "@nurSaysEmpty": {
+    "description": "Nur konuşma balonu: boş durum."
+  },
+  "nurSaysReady": "Hazırladım! Bir bak, beğenirsen başla.",
+  "@nurSaysReady": {
+    "description": "Nur konuşma balonu: yarışma hazır."
+  },
+  "nurSaysReview": "Yanlışlarını birlikte tekrar edelim!",
+  "@nurSaysReview": {
+    "description": "Nur konuşma balonu: tekrar turu."
+  },
+  "nurSaysUnclear": "Hmm, bunu tam anlayamadım.",
+  "@nurSaysUnclear": {
+    "description": "Nur konuşma balonu: anlaşılamadı."
+  },
+  "nurSaysOff": "Ben sadece yarışma kurabilirim.",
+  "@nurSaysOff": {
+    "description": "Nur konuşma balonu: kapsam dışı."
+  },
+  "nurSaysRuling": "Bunu bir büyüğüne sormalısın.",
+  "@nurSaysRuling": {
+    "description": "Nur konuşma balonu: dinî hüküm sorusu."
+  },
+  "nurSaysKnowledge": "Cevabı yarışmada öğrenelim mi?",
+  "@nurSaysKnowledge": {
+    "description": "Nur konuşma balonu: bilgi sorusu."
+  },
+  "readyTitle": "Yarışman Hazır!",
+  "@readyTitle": {
+    "description": "Hazır kartının başlığı (Oyun büyük harfle yazar)."
+  },
+  "readyTitleFormal": "Yarışmanız hazır",
+  "@readyTitleFormal": {
+    "description": "Hazır kartının başlığı (Modern)."
+  },
+  "reviewTitle": "Tekrar turun hazır!",
+  "@reviewTitle": {
+    "description": "Tekrar turu kartının başlığı."
+  },
+  "reviewTitleFormal": "Tekrar turunuz hazır",
+  "@reviewTitleFormal": {
+    "description": "Tekrar turu kartının başlığı (Modern)."
+  },
+  "emptyTitle": "Ne yarışması istersin?",
+  "@emptyTitle": {
+    "description": "Boş durum başlığı (Cam)."
+  },
+  "emptyTitleFormal": "Nasıl bir yarışma istersiniz?",
+  "@emptyTitleFormal": {
+    "description": "Boş durum başlığı (Modern)."
+  },
+  "emptyBodyChild": "Konu, soru sayısı ya da zorluk yaz. Soruları onaylı soru bankasından seçerim; sen “Başla” demeden başlamaz.",
+  "@emptyBodyChild": {
+    "description": "Boş durum açıklaması (Oyun)."
+  },
+  "emptyBody": "Konu, soru sayısı, zorluk ya da süre yaz. Yarışmanı onaylı soru bankasından hazırlarım; sen onaylamadan başlamaz.",
+  "@emptyBody": {
+    "description": "Boş durum açıklaması (Cam)."
+  },
+  "emptyBodyFormal": "Konu, soru sayısı, zorluk ya da süre yazın. Yarışmanızı onaylı soru bankasından hazırlarım; siz onaylamadan başlamaz.",
+  "@emptyBodyFormal": {
+    "description": "Boş durum açıklaması (Modern)."
+  },
+  "commandQuote": "Sen: “{text}”",
+  "@commandQuote": {
+    "description": "Kullanıcının komutunun alıntısı.",
+    "placeholders": {"text":{"type":"String"}}
+  },
+  "commandQuoteFormal": "Siz: “{text}”",
+  "@commandQuoteFormal": {
+    "description": "Kullanıcının komutunun alıntısı (Modern).",
+    "placeholders": {"text":{"type":"String"}}
+  },
+  "readyRowTopics": "Konular",
+  "@readyRowTopics": {
+    "description": "Hazır kartı satırı: konular."
+  },
+  "readyRowCount": "Soru sayısı",
+  "@readyRowCount": {
+    "description": "Hazır kartı satırı: soru sayısı."
+  },
+  "readyRowDifficulty": "Zorluk",
+  "@readyRowDifficulty": {
+    "description": "Hazır kartı satırı: zorluk."
+  },
+  "readyRowMode": "Mod",
+  "@readyRowMode": {
+    "description": "Hazır kartı satırı: mod."
+  },
+  "savedSetting": "kayıtlı ayar",
+  "@savedSetting": {
+    "description": "Değerin kullanıcının kayıtlı ayarından geldiğini gösteren küçük etiket."
+  },
+  "readyStart": "Başla",
+  "@readyStart": {
+    "description": "Hazır kartının başlat düğmesi (varsayılan etiket; Oyun büyük harfle yazar)."
+  },
+  "readyChange": "Değiştir",
+  "@readyChange": {
+    "description": "Hazır kartının ayarları değiştir düğmesi."
+  },
+  "aiUnderstoodLine": "Yapay zekâ ile anlaşıldı · {report}",
+  "@aiUnderstoodLine": {
+    "description": "Çevrimiçi anlamayı bildiren satır. {report}, Yanlış anladı bağlantısının yerini tutar; arayüz metni bu yerden ikiye bölüp bağlantıyı araya koyar.",
+    "placeholders": {
+      "report": {"type": "String"}
+    }
+  },
+  "aiMisunderstood": "Yanlış anladı",
+  "@aiMisunderstood": {
+    "description": "Yanlış anlamayı bildirme bağlantısı."
+  },
+  "reportThanks": "Teşekkürler, bildirimin alındı.",
+  "@reportThanks": {
+    "description": "Bildirim sonrası teşekkür."
+  },
+  "reportThanksFormal": "Teşekkürler, bildiriminiz alındı.",
+  "@reportThanksFormal": {
+    "description": "Bildirim sonrası teşekkür (Modern)."
+  },
+  "unclearTitle": "Tam anlayamadım",
+  "@unclearTitle": {
+    "description": "Anlaşılamadı kartının başlığı."
+  },
+  "tryHeader": "Şöyle deneyebilirsin:",
+  "@tryHeader": {
+    "description": "Örnek isteklerin üstündeki satır."
+  },
+  "tryHeaderFormal": "Şöyle deneyebilirsiniz:",
+  "@tryHeaderFormal": {
+    "description": "Örnek isteklerin üstündeki satır (Modern)."
+  },
+  "tryExample": "“{text}”",
+  "@tryExample": {
+    "description": "Örnek istek düğmesinin metni.",
+    "placeholders": {"text":{"type":"String"}}
+  },
+  "offTitle": "Bunda yardımcı olamam",
+  "@offTitle": {
+    "description": "Kapsam dışı kartının başlığı."
+  },
+  "offTitleFormal": "Bu konuda yardımcı olamam",
+  "@offTitleFormal": {
+    "description": "Kapsam dışı kartının başlığı (Modern)."
+  },
+  "offBodyChild": "Ben yalnızca soru bankasından yarışma kurarım.",
+  "@offBodyChild": {
+    "description": "Kapsam dışı açıklaması (Oyun)."
+  },
+  "offBody": "Ben yalnızca onaylı soru bankasından yarışma kurarım.",
+  "@offBody": {
+    "description": "Kapsam dışı açıklaması (Cam)."
+  },
+  "offBodyFormal": "Yalnızca onaylı soru bankasından yarışma kurarım.",
+  "@offBodyFormal": {
+    "description": "Kapsam dışı açıklaması (Modern)."
+  },
+  "rulingTitle": "Bu bir dinî hüküm sorusu",
+  "@rulingTitle": {
+    "description": "Dinî hüküm sorusu reddi kartının başlığı."
+  },
+  "rulingBodyChild": "Ben fetva vermem. Bunu bir hocamıza ya da anne babana sorabilirsin.",
+  "@rulingBodyChild": {
+    "description": "Dinî hüküm reddi açıklaması (Oyun)."
+  },
+  "rulingBody": "Akıllı Rehber fetva vermez ve dinî hüküm bildirmez. Bu soruyu bir hocaya ya da Diyanet İşleri Başkanlığı’nın resmî kanallarına sorabilirsin.",
+  "@rulingBody": {
+    "description": "Dinî hüküm reddi açıklaması (Cam)."
+  },
+  "rulingBodyFormal": "Akıllı Rehber fetva vermez ve dinî hüküm bildirmez. Bu soruyu bir hocaya ya da Diyanet İşleri Başkanlığı’nın resmî kanallarına sorabilirsiniz.",
+  "@rulingBodyFormal": {
+    "description": "Dinî hüküm reddi açıklaması (Modern)."
+  },
+  "rulingOkChild": "Tamam",
+  "@rulingOkChild": {
+    "description": "Dinî hüküm reddi kartının kapatma düğmesi (Oyun)."
+  },
+  "rulingOk": "Anladım",
+  "@rulingOk": {
+    "description": "Dinî hüküm reddi kartının kapatma düğmesi (Cam ve Modern)."
+  },
+  "knowledgeTitleChild": "Soruları ben cevaplamıyorum",
+  "@knowledgeTitleChild": {
+    "description": "Bilgi sorusu reddi başlığı (Oyun)."
+  },
+  "knowledgeTitle": "Sorulara cevap vermiyorum",
+  "@knowledgeTitle": {
+    "description": "Bilgi sorusu reddi başlığı (Cam ve Modern)."
+  },
+  "knowledgeBodyChild": "Ama bu konuda sana bir yarışma kurabilirim!",
+  "@knowledgeBodyChild": {
+    "description": "Bilgi sorusu reddi açıklaması (Oyun)."
+  },
+  "knowledgeBody": "Ama bu konuda sana bir yarışma kurabilirim:",
+  "@knowledgeBody": {
+    "description": "Bilgi sorusu reddi açıklaması (Cam)."
+  },
+  "knowledgeBodyFormal": "Ama bu konuda size bir yarışma kurabilirim:",
+  "@knowledgeBodyFormal": {
+    "description": "Bilgi sorusu reddi açıklaması (Modern)."
+  },
+  "galleryTitle": "Bileşen galerisi",
+  "@galleryTitle": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Sayfa başlığı."
+  },
+  "galleryPaletteLabel": "Tema",
+  "@galleryPaletteLabel": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Palet seçici etiketi."
+  },
+  "galleryPaletteOyun": "Oyun",
+  "@galleryPaletteOyun": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Palet adı."
+  },
+  "galleryPaletteCamNight": "Cam gece",
+  "@galleryPaletteCamNight": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Palet adı."
+  },
+  "galleryPaletteCamDay": "Cam gündüz",
+  "@galleryPaletteCamDay": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Palet adı."
+  },
+  "galleryPaletteModern": "Modern",
+  "@galleryPaletteModern": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Palet adı."
+  },
+  "galleryQualityLabel": "Görsel kalite",
+  "@galleryQualityLabel": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Kalite seçici etiketi."
+  },
+  "galleryQualityHigh": "Yüksek",
+  "@galleryQualityHigh": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Kalite adı."
+  },
+  "galleryQualityBalanced": "Dengeli",
+  "@galleryQualityBalanced": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Kalite adı."
+  },
+  "galleryQualityBatterySaver": "Pil dostu",
+  "@galleryQualityBatterySaver": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Kalite adı."
+  },
+  "galleryReduceMotion": "Hareketi azalt",
+  "@galleryReduceMotion": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Anahtar etiketi."
+  },
+  "galleryReduceTransparency": "Şeffaflığı azalt",
+  "@galleryReduceTransparency": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Anahtar etiketi."
+  },
+  "galleryBackground": "Zemin",
+  "@galleryBackground": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Zemin anahtarı etiketi."
+  },
+  "gallerySectionBackgrounds": "Zeminler",
+  "@gallerySectionBackgrounds": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionButtons": "Düğmeler",
+  "@gallerySectionButtons": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionControls": "Seçim denetimleri",
+  "@gallerySectionControls": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionAnswers": "Şıklar ve geri bildirim",
+  "@gallerySectionAnswers": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionTimer": "Süre ve geri sayım",
+  "@gallerySectionTimer": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionScore": "Puan ve seri",
+  "@gallerySectionScore": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionPeople": "Avatar ve sıralama",
+  "@gallerySectionPeople": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionAssistant": "Akıllı Rehber",
+  "@gallerySectionAssistant": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySectionNav": "Gezinme ve yüzeyler",
+  "@gallerySectionNav": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Bölüm başlığı."
+  },
+  "gallerySampleButton": "Devam et",
+  "@gallerySampleButton": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek birincil düğme metni."
+  },
+  "gallerySampleSecondary": "Vazgeç",
+  "@gallerySampleSecondary": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek ikincil düğme metni."
+  },
+  "gallerySampleText": "Daha fazla",
+  "@gallerySampleText": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek metin düğmesi."
+  },
+  "gallerySampleDisabled": "Devre dışı",
+  "@gallerySampleDisabled": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek devre dışı düğme."
+  },
+  "gallerySampleTopicA": "Namaz",
+  "@gallerySampleTopicA": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek konu hapı."
+  },
+  "gallerySampleTopicB": "İman",
+  "@gallerySampleTopicB": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek konu hapı."
+  },
+  "gallerySampleTopicC": "Siyer",
+  "@gallerySampleTopicC": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek konu hapı."
+  },
+  "gallerySampleEasy": "Kolay",
+  "@gallerySampleEasy": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek zorluk seçeneği."
+  },
+  "gallerySampleMedium": "Orta",
+  "@gallerySampleMedium": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek zorluk seçeneği."
+  },
+  "gallerySampleHard": "Zor",
+  "@gallerySampleHard": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek zorluk seçeneği."
+  },
+  "gallerySampleMixed": "Karışık",
+  "@gallerySampleMixed": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek zorluk seçeneği."
+  },
+  "gallerySampleSwitch": "Bu ayarları hatırla",
+  "@gallerySampleSwitch": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek anahtar etiketi."
+  },
+  "gallerySampleQuestionCount": "Soru sayısı",
+  "@gallerySampleQuestionCount": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek sayı ayarlayıcı etiketi."
+  },
+  "gallerySampleFieldLabel": "Takma ad",
+  "@gallerySampleFieldLabel": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek metin alanı etiketi."
+  },
+  "gallerySampleFieldHint": "Bir takma ad yaz",
+  "@gallerySampleFieldHint": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek metin alanı ipucu."
+  },
+  "gallerySampleAgeLabel": "Yaş",
+  "@gallerySampleAgeLabel": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek sayı alanı etiketi."
+  },
+  "gallerySampleStartLabel": "Başlat",
+  "@gallerySampleStartLabel": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek başlat düğmesi."
+  },
+  "gallerySampleStartSubtitle": "10 soru · yaklaşık 2 dk",
+  "@gallerySampleStartSubtitle": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek başlat altyazısı."
+  },
+  "gallerySampleCountdownSubtitle": "Karışık · Orta · 10 soru",
+  "@gallerySampleCountdownSubtitle": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek geri sayım altyazısı."
+  },
+  "gallerySampleSurface": "Yüzey",
+  "@gallerySampleSurface": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek yüzey metni."
+  },
+  "gallerySampleNameA": "Sabırlı Arı",
+  "@gallerySampleNameA": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek takma ad (gerçek isim değil)."
+  },
+  "gallerySampleNameB": "Çevik Ceylan",
+  "@gallerySampleNameB": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek takma ad (gerçek isim değil)."
+  },
+  "gallerySampleNameC": "Neşeli Bulut",
+  "@gallerySampleNameC": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek takma ad (gerçek isim değil)."
+  },
+  "gallerySampleNameMe": "Meraklı Baykuş",
+  "@gallerySampleNameMe": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek takma ad: kullanıcının kendi satırı."
+  },
+  "gallerySampleDetail": "Filiz · 52 tur",
+  "@gallerySampleDetail": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek sıralama ikinci satırı."
+  },
+  "gallerySampleCommand": "Namazdan 10 kolay soru",
+  "@gallerySampleCommand": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek Akıllı Rehber komutu."
+  },
+  "gallerySampleExample": "Zor 20 soru",
+  "@gallerySampleExample": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Örnek istek çipi."
+  },
+  "galleryTextScale": "Metin ölçeği: {scale}",
+  "@galleryTextScale": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Metin ölçeği kaydırıcısının etiketi.",
+    "placeholders": {
+      "scale": {"type": "String"}
+    }
+  },
+  "galleryStateNormal": "Normal",
+  "@galleryStateNormal": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Normal."
+  },
+  "galleryStateBonus": "Bonuslu",
+  "@galleryStateBonus": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Bonuslu."
+  },
+  "galleryStateFull": "Dolu",
+  "@galleryStateFull": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Dolu."
+  },
+  "galleryStateOverflow": "Taşma",
+  "@galleryStateOverflow": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Taşma."
+  },
+  "galleryStateOverflowBig": "Büyük taşma",
+  "@galleryStateOverflowBig": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: kapasiteyi çok aşan puan barı."
+  },
+  "galleryStateOverflowLive": "Canlı taşma",
+  "@galleryStateOverflowLive": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: düğmeyle puan eklenerek dolup taşan puan barı."
+  },
+  "galleryStateAddPoints": "Puan ekle",
+  "@galleryStateAddPoints": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Canlı taşma örneğine puan ekleyen düğme."
+  },
+  "galleryStateDrop": "Damla",
+  "@galleryStateDrop": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Damla."
+  },
+  "galleryStateSelected": "Seçili",
+  "@galleryStateSelected": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Seçili."
+  },
+  "galleryStateUnselected": "Seçili değil",
+  "@galleryStateUnselected": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Seçili değil."
+  },
+  "galleryStateOn": "Açık",
+  "@galleryStateOn": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Açık."
+  },
+  "galleryStateOff": "Kapalı",
+  "@galleryStateOff": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Kapalı."
+  },
+  "galleryStateReading": "Okuma süresi",
+  "@galleryStateReading": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Okuma süresi."
+  },
+  "galleryStateAnswerIdle": "Bekliyor",
+  "@galleryStateAnswerIdle": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Bekliyor."
+  },
+  "galleryStateAnswerCorrect": "Doğru",
+  "@galleryStateAnswerCorrect": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Doğru."
+  },
+  "galleryStateAnswerWrong": "Yanlış",
+  "@galleryStateAnswerWrong": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Yanlış."
+  },
+  "galleryStateAnswerReveal": "Doğru şık gösterildi",
+  "@galleryStateAnswerReveal": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Doğru şık gösterildi."
+  },
+  "galleryStateAnswerDim": "Sönük",
+  "@galleryStateAnswerDim": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Sönük."
+  },
+  "galleryStateTimerLow": "Süre azaldı",
+  "@galleryStateTimerLow": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Süre azaldı."
+  },
+  "galleryStateReplay": "Yeniden oynat",
+  "@galleryStateReplay": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Yeniden oynat."
+  },
+  "galleryStateListening": "Dinliyor",
+  "@galleryStateListening": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Dinliyor."
+  },
+  "galleryStateMe": "Kendi satırı",
+  "@galleryStateMe": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Kendi satırı."
+  },
+  "galleryStateMin": "En az",
+  "@galleryStateMin": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: En az."
+  },
+  "galleryStateMax": "En çok",
+  "@galleryStateMax": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: En çok."
+  },
+  "galleryStateVariantEmpty": "Açılış",
+  "@galleryStateVariantEmpty": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Açılış."
+  },
+  "galleryStateVariantReady": "Hazır",
+  "@galleryStateVariantReady": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Hazır."
+  },
+  "galleryStateVariantReview": "Tekrar turu",
+  "@galleryStateVariantReview": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Tekrar turu."
+  },
+  "galleryStateVariantUnclear": "Anlaşılamadı",
+  "@galleryStateVariantUnclear": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Anlaşılamadı."
+  },
+  "galleryStateVariantRuling": "Hüküm reddi",
+  "@galleryStateVariantRuling": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Hüküm reddi."
+  },
+  "galleryStateVariantKnowledge": "Bilgi reddi",
+  "@galleryStateVariantKnowledge": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Bilgi reddi."
+  },
+  "galleryStateVariantOutOfScope": "Kapsam dışı",
+  "@galleryStateVariantOutOfScope": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Kapsam dışı."
+  },
+  "galleryStateNumeric": "Sayı alanı",
+  "@galleryStateNumeric": {
+    "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Sayı alanı."
   }
 }

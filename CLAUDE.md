@@ -33,7 +33,7 @@ Dart pub workspace ile monorepo. Ayrıntı ve diyagram: `docs/01-mimari.md`.
 | `packages/ilim_online_features` | 2 | Küresel sıralama, hesap/ebeveyn onayı, Akıllı Rehber'in çevrimiçi anlaması (`LlmIntentParser`) |
 | `backend/ilim_server` | 2 | Serverpod sunucusu + PostgreSQL |
 
-Teknoloji: Flutter (güncel kararlı), Riverpod 3, go_router, drift, flutter_soloud, flutter_svg; Dal 2'de Serverpod 4.x ve PostgreSQL. Sürüm eklemeden önce `pub.dev` üzerindeki güncel sürümü ve Flutter sürüm notlarını kontrol et; tahmin etme.
+Teknoloji: Flutter (güncel kararlı), Riverpod 3, go_router, drift, flutter_soloud, `tools/svg_kod` ile üretilen çiziciler (SVG için çalışma zamanı paketi yok, ADR 0014); Dal 2'de Serverpod 4.x ve PostgreSQL. Sürüm eklemeden önce `pub.dev` üzerindeki güncel sürümü ve Flutter sürüm notlarını kontrol et; tahmin etme.
 
 ## Çalışma biçimi
 

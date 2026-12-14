@@ -24,3 +24,23 @@ jobs:
           cache: true
       - run: dart pub get
       - run: bash tool/kapi.sh
+
+  # Golden görselleri Windows'ta üretildi; ubuntu işi golden'ları atlar
+  # (tool/kapi.sh). Burada yalnızca golden testleri koşar.
+  golden-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: dart pub get
+      - name: Golden testleri (ilim_ui)
+        working-directory: packages/ilim_ui
+        run: flutter test --tags golden
+      - name: Golden testleri (ilim_yolu)
+        working-directory: apps/ilim_yolu
+        run: flutter test --tags golden

@@ -37,6 +37,29 @@ void main() {
     expect(find.text('deneme-ekran'), findsOneWidget);
   });
 
+  testWidgets('initialLocation verilirse açılışta o rota gösterilir', (
+    tester,
+  ) async {
+    final router = buildAppRouter(
+      modules: [FakeModule()],
+      baseRoutes: _baseRoutes(),
+      initialLocation: '/deneme',
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp.router(
+        routerConfig: router,
+        locale: const Locale('tr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('deneme-ekran'), findsOneWidget);
+    expect(find.text('İlim Yolu'), findsNothing);
+  });
+
   test('aynı yolu iki modül tanımlarsa StateError', () {
     expect(
       () => buildAppRouter(

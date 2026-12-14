@@ -12,6 +12,7 @@ workspace:
   - packages/ilim_l10n
   - packages/ilim_features
   - tools/icerik_cli
+  - tools/svg_kod
   - apps/ilim_yolu
 
 dev_dependencies:

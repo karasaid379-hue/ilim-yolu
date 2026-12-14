@@ -4,17 +4,17 @@ Uygulamaya giren her yazı tipi, görsel, ses ve içerik kaynağı buraya yazıl
 
 ## Yazı tipleri (uygulama paketine gömülür)
 
-| Yazı tipi | Kullanıldığı tema | Lisans | Kaynak |
-|---|---|---|---|
-| Sora | Cam (başlık) | SIL Open Font License 1.1 | Google Fonts |
-| Plus Jakarta Sans | Cam (gövde) | SIL Open Font License 1.1 | Google Fonts |
-| Amiri | Cam (Arapça ifadeler) | SIL Open Font License 1.1 | Google Fonts |
-| Baloo 2 | Oyun (başlık) | SIL Open Font License 1.1 | Google Fonts |
-| Nunito | Oyun (gövde) | SIL Open Font License 1.1 | Google Fonts |
-| Instrument Serif | Modern (başlık) | SIL Open Font License 1.1 | Google Fonts |
-| Manrope | Modern (gövde) | SIL Open Font License 1.1 | Google Fonts |
+| Yazı tipi | Kullanıldığı tema | Lisans | Kaynak | Yol (`packages/ilim_ui/assets/fonts/`) |
+|---|---|---|---|---|
+| Sora | Cam (başlık) | SIL Open Font License 1.1 | Google Fonts | `Sora/` |
+| Plus Jakarta Sans | Cam (gövde) | SIL Open Font License 1.1 | Google Fonts | `PlusJakartaSans/` |
+| Amiri | Cam (Arapça ifadeler) | SIL Open Font License 1.1 | Google Fonts | `Amiri/` |
+| Baloo 2 | Oyun (başlık) | SIL Open Font License 1.1 | Google Fonts | `Baloo2/` |
+| Nunito | Oyun (gövde) | SIL Open Font License 1.1 | Google Fonts | `Nunito/` |
+| Instrument Serif | Modern (başlık) | SIL Open Font License 1.1 | Google Fonts | `InstrumentSerif/` |
+| Manrope | Modern (gövde) | SIL Open Font License 1.1 | Google Fonts | `Manrope/` |
 
-OFL metni her yazı tipiyle birlikte `apps/ilim_yolu/assets/fonts/<ad>/OFL.txt` olarak pakete konur ve `LicenseRegistry`'ye eklenir (A2). Lisansları A2'de yazı tipinin kendi deposundan yeniden doğrulayın.
+OFL metni her yazı tipiyle birlikte `packages/ilim_ui/assets/fonts/<Aile>/OFL.txt` olarak pakete konur (statik TTF, Latin alt kümesi; Amiri Arapça dahil; üretim: `tool/yazi_tipi_uret.py`) ve `registerIlimUiLicenses()` ile `LicenseRegistry`ye eklenir (uygulama açılışında, `bootstrap.dart`). Lisanslar A2'de yazı tipinin kendi deposundan (google/fonts) doğrulandı; hiçbirinde "Reserved Font Name" yok, bu yüzden alt küme alınabildi.
 
 ## Görseller
 

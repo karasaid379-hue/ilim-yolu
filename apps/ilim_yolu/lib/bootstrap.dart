@@ -7,24 +7,19 @@ import 'package:ilim_offline_data/ilim_offline_data.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_router.dart';
 import 'data/device_data.dart';
 import 'data_error_app.dart';
 import 'dev_pack_banner.dart';
 
-/// Uygulamanın teması. A2'de profil ve ayarlara göre değişir.
-final themeDataProvider = Provider<ThemeData>((ref) => buildPlaceholderTheme());
+/// Uygulamanın teması. Varsayılan Cam gece; profil ve ayarlara bağlama A2/P8'de yapılır.
+final themeDataProvider = Provider<ThemeData>(
+  (ref) => buildIyTheme(AppTheme.cam),
+);
 
 /// Temel rotalar ile modül rotalarını birleştiren yönlendirici.
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final router = buildAppRouter(
-    modules: ref.watch(featureModulesProvider),
-    baseRoutes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const PlaceholderHomeScreen(),
-      ),
-    ],
-  );
+  final router = buildIlimRouter(modules: ref.watch(featureModulesProvider));
   ref.onDispose(router.dispose);
   return router;
 });
@@ -41,6 +36,7 @@ Future<void> bootstrap({
   OfflineDataFactory? data,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerIlimUiLicenses();
   final OfflineDataEnvironment environment;
   try {
     environment = await (data ?? openDeviceData)();
@@ -106,7 +102,10 @@ class IlimYoluApp extends ConsumerWidget {
       locale: const Locale('tr'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      builder: (context, child) => DevPackBanner(child: child!),
+      // Görsel ayarlar (kalite, hareketi/şeffaflığı azalt) kökte bir kez
+      // sarılır; kullanıcı ayarlarına bağlama A6'dadır.
+      builder: (context, child) =>
+          IyVisualSettings(child: DevPackBanner(child: child!)),
     );
   }
 }

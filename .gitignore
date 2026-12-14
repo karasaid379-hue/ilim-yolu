@@ -19,6 +19,9 @@ apps/ilim_yolu/assets/content/*
 !apps/ilim_yolu/assets/content/README.md
 tools/icerik_cli/out/
 
+# Golden hata görselleri (flutter test üretir)
+**/test/**/failures/
+
 # Gizli bilgiler
 .env
 .env.*

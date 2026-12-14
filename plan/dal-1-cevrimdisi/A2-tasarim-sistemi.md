@@ -16,7 +16,7 @@
 4. Zeminler: `CamZemin` v3 (Nur Örgüsü kafesi, kafeste yayılan ışıklar: halka dalgası, yol ışığı, şerit süpürmesi, yıldız parıltısı; 16 köşeli Nur yıldızları; gece ve gündüz paleti; `CustomPainter` + `Ticker`, isteğe bağlı fragment shader; "Pil dostu" modda statik `nur-gece.jpg` / `nur-gunduz.jpg`; ayrıntı `docs/06-tasarim-sistemi.md` CamZemin v3), `OyunDesen` (tekrarlı SVG), `ModernFiligran`.
 5. Ayarlar: `VisualQuality` (yüksek/dengeli/pil dostu), platform "hareketi azalt" ve "şeffaflığı azalt" algısı; cam bileşenleri bu ayarlara göre gerçek bulanıklık / taklit / opak yüzey seçer.
 6. Geliştirici galerisi: yalnızca debug yapısında açılan "Bileşen galerisi" ekranı (tema seçici + metin ölçeği kaydırıcısı).
-7. Avatar varlıkları: `design/assets/avatars/*.svg` → `apps/ilim_yolu/assets/avatars/`; `flutter_svg` ile çizim; kimlik listesi `ilim_core` içinde (`AvatarId`).
+7. Avatar varlıkları: `design/assets/avatars/*.svg` → `apps/ilim_yolu/assets/avatars/`; `tools/svg_kod` ile üretilen Dart çizicileriyle çizim (ADR 0014); kimlik listesi `ilim_core` içinde (`AvatarId`).
 
 ## Kapsam dışı
 
@@ -29,9 +29,9 @@ Gerçek ekran akışları (A3+), ses (A6).
 - [ ] Cam ekranında aynı anda en fazla 2 gerçek `BackdropFilter`; diğerleri grup veya taklit (widget testi ağacı sayar).
 - [ ] "Hareketi azalt" açıkken `CamZemin` ve döngüsel animasyonlar duruyor; damla ve taşma efektleri anlık duruma geçiyor (test).
 - [ ] `IyScoreBar` golden testleri: normal, bonuslu, damla ortası, taşma × üç tema; hiçbir durumda en yüksek puan veya yüzde yazmıyor.
-\1
+- [ ] `IyStreakBadge` golden testleri: x2…x6 (x6'da tam hâle) × üç tema; yüzde yazmıyor; hareketi azalt açıkken büyüme ve dönme yok, rozet anında görünüyor; ekran okuyucu "Seri 4" okuyor.
 - [ ] `CamZemin` v3 gece ve gündüzde golden testli; dört yayılma biçimi sırayla geliyor, aynı anda en çok ikisi; metin kontrastı iki modda ≥ 4.5:1.
-- [ ] `IyScoreBar` toplam = kapasite olduğunda uçtan uca dolu (test); kapasiteyi aşınca taşma katmanı aynı barın içinde soldan ilerliyor, tur sürüyor.
+- [ ] `IyScoreBar` toplam = kapasite olduğunda uçtan uca dolu (test); kapasiteyi aşınca taşma aynı barın içinde sağ uçtan sola ilerliyor (kullanıcı kararı 2026-12-14), tur sürüyor.
 - [ ] Orta segment bir Android cihazda galeri sayfası profil modunda 60 fps'e yakın (DevTools ölçümü `docs/` altına not).
 
 ## Kapı

@@ -61,6 +61,16 @@ done
 # Uygulamada Dal 2 paket bağımlılığı serbesttir (main_online), yasaklı paketler değildir.
 pubspec_denetle "apps/ilim_yolu" "$YASAK" "yasaklı paket"
 
+# Geliştirme aracı (tools/svg_kod): vector_graphics_compiler ve svg_kod yalnızca
+# araç paketinin kendisinde olabilir; uygulamaya ve paketlere bağımlılık olarak girmez.
+ARAC_ONLY="svg_kod|vector_graphics_compiler|vector_graphics_codec"
+for yol in "$ROOT"/packages/*/ "$ROOT"/apps/*/ "$ROOT"/tools/*/; do
+  [ -d "$yol" ] || continue
+  yol="${yol%/}"
+  [ "${yol##*/}" = "svg_kod" ] && continue
+  pubspec_denetle "${yol#"$ROOT"/}" "$ARAC_ONLY" "yalnızca tools/svg_kod'a ait geliştirme aracı bağımlılığı"
+done
+
 APP="$ROOT/apps/ilim_yolu"
 dizinler=()
 for alt in lib test integration_test; do

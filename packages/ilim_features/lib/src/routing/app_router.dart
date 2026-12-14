@@ -4,11 +4,13 @@ import '../module/ui_feature_module.dart';
 
 /// Temel rotalar ile modül rotalarını birleştiren yönlendiriciyi kurar.
 ///
+/// [initialLocation] uygulama açılınca gösterilen konumdur (varsayılan `/`).
 /// İki modül aynı kimliği taşırsa ya da iki rota aynı yolu tanımlarsa
 /// [StateError] fırlatır.
 GoRouter buildAppRouter({
   required List<UiFeatureModule> modules,
   required List<RouteBase> baseRoutes,
+  String initialLocation = '/',
 }) {
   final ids = <String>{};
   for (final module in modules) {
@@ -22,7 +24,7 @@ GoRouter buildAppRouter({
     for (final module in modules) ...module.routes,
   ];
   _checkPaths(routes, '', <String>{});
-  return GoRouter(routes: routes);
+  return GoRouter(routes: routes, initialLocation: initialLocation);
 }
 
 void _checkPaths(List<RouteBase> routes, String parent, Set<String> seen) {

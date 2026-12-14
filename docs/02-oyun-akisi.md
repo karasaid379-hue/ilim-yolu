@@ -42,7 +42,7 @@ Görsel karşılıklar için tasarım tuvali: https://claude.ai/artifact/A5dmtd7
 Puan gösterimi (ayrıntı: `docs/03-puanlama-ve-siralama.md` §3):
 - Sayı olarak yalnızca **ham puan** görünür. "/ en yüksek puan" ve yüzde yoktur.
 - Bar kapasitesi soru sayısı × 100'dür. Ham puan sıvı gibi dolar, seri bonusu üstte altın katman olur.
-- Toplam kapasiteye ulaşınca bar uçtan uca **tam dolar** ("Doldu!" anı). Tur sürer: sonraki puanlar ve seri bonusları aynı barın üstünde soldan yeniden ilerleyen parlak **taşma katmanında** birikir; bar gerilir ve parlar.
+- Toplam kapasiteye ulaşınca bar uçtan uca **tam dolar** ("Doldu!" anı). Tur sürer: sonraki puanlar ve seri bonusları aynı barda birikir: bar yeniden dolmaz, sol taraf aynı kalır; barın rengi **sağ uçtan sola** doğru taşma tonuna döner ve her ek puanda uçtan yıldızlar saçılır.
 
 Kenar durumları:
 - Uygulama arka plana geçerse süre durur, dönüşte "Devam" katmanı çıkar; tur "ara verildi" işaretlenir (en hızlı tablosuna girmez).

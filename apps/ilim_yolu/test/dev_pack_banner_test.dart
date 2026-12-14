@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_features/ilim_features.dart';
+import 'package:ilim_ui/ilim_ui.dart';
 import 'package:ilim_yolu/bootstrap.dart';
 import 'package:ilim_yolu/dev_pack_banner.dart';
 import 'package:material_ui/material_ui.dart';
@@ -82,6 +83,22 @@ void main() {
     expect(
       (math.max(light, dark) + 0.05) / (math.min(light, dark) + 0.05),
       greaterThanOrEqualTo(4.5),
+    );
+  });
+
+  testWidgets('şerit renkleri tokenlardan gelir', (tester) async {
+    await _open(tester, ContentPackState.ready(dummyManifest(dev: true)));
+
+    final modern = IyColors.forPalette(IyPalette.modern);
+    final material = tester.widget<Material>(
+      find
+          .ancestor(of: find.text(_label), matching: find.byType(Material))
+          .first,
+    );
+    expect(material.color, modern.error);
+    expect(
+      tester.widget<Text>(find.text(_label)).style!.color,
+      modern.onAccent,
     );
   });
 }

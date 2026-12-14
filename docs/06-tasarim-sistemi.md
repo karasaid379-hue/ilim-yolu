@@ -19,7 +19,7 @@ Tema seçimi: `AppTheme { oyun, cam, modern }` + `ThemeMode.auto` (yaşa göre).
 
 Renk, yazı, köşe, boşluk, cam ve hareket değerleri JSON dosyasındadır. Önemli kurallar:
 
-- **Hareket:** mikro 150 ms, geri bildirim girişi 250 ms, "pop" 500 ms, seri rozeti büyümesi 450 ms, bonus damlası düşüşü 700 ms + sıçrama 300 ms, ekran parlaması 900 ms, taşma nabzı 1,2 sn döngü, geri bildirimde bekleme 1,3 sn, geri sayım adımı 1 sn, okuma 2,5 sn, puan sayma 1,2 sn, genel puana aktarma 1,4 sn. Eğri: standart (0.2, 0.8, 0.2, 1), yaylı (0.2, 0.9, 0.3, 1.2), düşüş (0.55, 0, 1, 0.45).
+- **Hareket:** mikro 150 ms, geri bildirim girişi 250 ms, "pop" 500 ms, seri rozeti büyümesi 450 ms, bonus yıldızı düşüşü 700 ms + sıçrama 300 ms, ekran parlaması 900 ms, puan barı dolumu 700 ms, taşma renk kayması 1,2 sn, taşma nefesi 2,4 sn döngü, eşik işareti pop 420 ms ve halka 600 ms, geri bildirimde bekleme 1,3 sn, geri sayım adımı 1 sn, okuma 2,5 sn, puan sayma 1,2 sn, genel puana aktarma 1,4 sn. Eğri: standart (0.2, 0.8, 0.2, 1), yaylı (0.2, 0.9, 0.3, 1.2), düşüş (0.55, 0, 1, 0.45), bar dolumu (0.16, 1, 0.3, 1), taşma kayması (0.37, 0, 0.63, 1).
 - **Yıldız eşikleri:** bar kapasitesinin %30, %60, %80'i.
 - **Puan gösterimi:** tur sırasında yalnızca ham puan; "/ en yüksek puan" ve yüzde hiçbir bileşende yok; seri yalnızca x2…x6.
 - **Dokunma:** en az 44 dp; şık en az 56 dp.
@@ -54,30 +54,44 @@ Yükseklik: Oyun 18, Cam 12, Modern 8 dp. %30'un altında renk değişir (Oyun t
 | `rawScore` | int | Ham puan; sayı olarak yalnızca bu gösterilir |
 | `streakBonus` | int | Seri bonusu; sayıya eklenmez, altın katman olarak çizilir |
 | `capacity` | int | Soru sayısı × 100 |
-| `pendingDrop` | int? | Düşmekte olan bonus damlası (animasyon bitince `streakBonus`'a katılır) |
+| `pendingDrop` | int? | Düşmekte olan bonus yıldızı (animasyon bitince `streakBonus`'a katılır) |
 
 | Durum | Görünüm |
 |---|---|
-| Normal | Ham puan tema renginde sıvı dolgu (Cam: turkuaz ışıklı sıvı, cam tüp; Oyun: çizgili akan dolgu; Modern: ince çizgi); %30/%60/%80'de yıldız işaretleri yanar |
+| Normal | Ham puan tema renginde dolgu (Cam: turkuaz ışıklı, cam tüp; Oyun: 3B alt kenarlı; Modern: ince çizgi), akan şerit yok; ucunda hareket sırasında parlayan ön kenar ışığı; %30/%60/%80'de sekizgen kristal işaretler yanar |
 | Bonuslu | Sıvının üstünde altın katman, ince parlak sınır (menisküs) |
-| Damla | Rozetten bara eğri boyunca düşen damla; değdiği yerde halka/sıçrama ve katmanın yükselmesi |
-| Tam dolum (toplam = kapasite) | Bar uçtan uca dolar; boşluk veya ayrılmış taşma payı bırakılmaz. "Doldu!" anı: bar boyunca ışık süpürmesi, uçtaki Nur yıldızı parlar, kısa titreşim ve ses |
-| Taşma katmanı (toplam > kapasite) | Tur sürer. Kapasiteyi aşan puan ve seri bonusları aynı barın üstünde soldan yeniden ilerleyen parlak altın ikinci katmanda birikir (bar dışına uzamaz). Bar hafifçe gerilir, nabız gibi parlar; "Taştı" etiketi. Cam: kenarlarda ışık çatlakları; Oyun: yıldızlar sallanır; Modern: ikinci katman ince altın çizgi |
-| Hareketi azalt | Damla ve titreme yok; değerler anında; taşma durağan ışıma + "Taştı" etiketi |
+| Düşen yıldız | Rozetten bara eğri boyunca düşen yıldız; değdiği yerde parlama ve halka, katmanın yükselmesi. Taşmada barın sağ ucuna iner |
+| Tam dolum (toplam = kapasite) | Bar uçtan uca dolar; boşluk veya ayrılmış taşma payı bırakılmaz. "Doldu!" anı: bar boyunca ışık süpürmesi, uçtaki sekizgen işaret yanar (bir kez büyüyüp döner, halka açılır), kısa titreşim ve ses |
+| Taşma (toplam > kapasite) | Tur sürer. Bar yeniden dolmaz: sol taraf aynı kalır, dolu barın rengi sağ uçtan sola doğru, aşan puanın kapasiteye oranı kadar, dolgu bara ulaştıktan sonra 1,2 sn içinde yavaşça taşma tonuna dönüşür (sol ucunda yumuşak saydamlaşma; bar dışına uzamaz). Her ek puanda sağ uçtan yıldızlar saçılır, taşma sürerken uçta bir yıldız nefesle parlar; "Taştı" etiketi. Taşma tonu bonus altınından ayrıdır: Oyun mor-pembe, Cam gece aurora mavisi, Cam gündüz ve Modern kobalt |
+| Hareketi azalt | Damla, pop, dönüş, halka ve süpürme yok; değerler anında; taşma durağan ışıma (orta değer) + "Taştı" etiketi |
+| Şeffaflığı azalt | İz opak (`trackSolid`), ışımalar yok, taşma sınırı keskin çizgi (`overflowEdge`), ön kenar düz çizgi |
 
-\1
+Geri çağrılar: `onDropLanded` (seri bonusunun düşen yıldızı bara değdi; çağıran bonusu `streakBonus`'a katar ve `pendingDrop`'u temizler), `onFilled` ("Doldu!" anı; titreşim ve ses için). Bar puan hesaplamaz: verilen sayıları `ilim_core` içindeki `ScoreBarGeometry` ile oranlara çevirir (toplam = kapasite → 1.0; taşma sağ uçtan başlar, 1105/1000 → 0.105; yıldız eşikleri %30/%60/%80, tam sayı karşılaştırmasıyla). Sayı olarak yalnızca ham puan yazılır; "/ en yüksek" ve yüzde hiçbir yerde yoktur. Ekran okuyucu "Puan" etiketini ve ham puanı okur; taşmada "taştı" eki eklenir (yüzde ve kapasite okunmaz). Bütün efektler (dolum, renk kayması, süpürme, düşen yıldız, taşma parıltısı, nefes) tek bir `AnimationController` ile çizilir; saat yalnız geçiş, tek seferlik efekt ya da taşma nefesi varken çalışır; "Taştı" etiketi ARB'den gelir (Oyun "TAŞTI!", Cam "Taştı!", Modern "Taştı"). Pil dostu kalitede yalnızca nefes durur.
 
-Görünüm (v3): bar soru sayısı kadar dilime ince çizgilerle bölünür; ham puan katmanında yavaş akan parıltı (Cam: içten parlayan nur, Oyun: çizgili akış, Modern: düz renk ve parlak kenar); %30/%60/%80 işaretleri küçük Nur yıldızlarıdır, geçilince yanar ve kısa ışık saçar. Tasarım tuvalindeki bar v2 görünümüdür; v3 bu tabloya göre yapılır.
+Görünüm (v4 "Nur akışı", kullanıcı kararı 2026-12-14): bar soru sayısı kadar dilime ince çizgilerle bölünür; akan şerit, gerilme, çatlak ve titreme yoktur. %30/%60/%80 ve uçtaki işaretler düz üstlü sekizgen kristallerdir: sönükken yalnız kontur, ulaşılınca dolu ve iç kristal yüzeyli, radyal ışımalı; yandığı an bir kez büyüyüp 45° döner ve sekizgen halka açılır (sürekli döngü yok). Ön kenar ışığı blur değil gradyandır. Tasarım tuvalindeki bar v2 görünümüdür; v4 bu tabloya ve tokenlara göre yapılır (`shared.score.thresholdIcon` = `sekizgen-kristal`, `overflowLayer` = `same-bar-color-shift`).
 
 ### IyStreakBadge (seri rozeti)
 
-\1
+| Özellik | Tür | Açıklama |
+|---|---|---|
+| `streak` | int | Art arda doğru sayısı (bu cevap dahil). 2'nin altında rozet görünmez; 6'da kalır (`levelFor`: 0 veya 2–6) |
+
+| Durum | Görünüm |
+|---|---|
+| x2 … x5 | Ortada xN, arkada 16 köşeli Nur yıldızı, altta beş basamak noktasından seviye kadarı dolu; seviye arttıkça ışınlar uzar, ışıltı artar |
+| x6 | Tam altın hâle ve yavaş dönen ışınlar |
+| Artış | Rozet büyür (`streakPop`, 450 ms) |
+| Seri bozulması | Rozet söner (`streakFade`, 250 ms) |
+| Hareketi azalt | Büyüme ve dönme yok; rozet anında görünür ve söner; döngüler durur |
+| Pil dostu | Dönen ışınlar ve ışıltı döngüleri durur |
+
+Ekran okuyucu "Seri 4" biçiminde okur (`streakBadgeLabel`); yüzde yazılmaz.
 
 Görünüm (v3): rozet bir **seri madalyonudur**: ortada xN, arkasında 16 köşeli Nur yıldızı, altında beş basamak noktası (x2…x6) dolar. Her seviyede yıldız ışınları uzar ve ışıltı artar; x6'da tam altın hâle ve yavaş dönen ışınlar. Oyun: madalyon üstünde alev ve kıvılcım, seviye renkleri; Cam: cam madalyon, içten nur; Modern: sade hap rozet ve beş nokta. Yüzde yok.
 
-### IyBonusDrop (bonus damlası)
+### IyBonusDrop (düşen bonus yıldızı)
 
-Seri bonusu oluşunca rozetten kopar, 700 ms'de bara iner (düşüş eğrisi), 300 ms sıçrama. Cam: nur/su damlası (yarı saydam, parlak tepe yansıması); Oyun: altın damla; Modern: küçük altın nokta. Damla üstünde sayı yazmaz (bonus tutarı yalnızca sonuç ekranında görünür).
+Seri bonusu oluşunca rozetten kopar, 700 ms'de bara iner (düşüş eğrisi), 300 ms sıçrama. Dönerek ve parıltı izi bırakarak düşer; Cam ve Oyun: sekiz kollu yıldız; Modern: dört köşeli küçük parıltı. Yıldız üstünde sayı yazmaz (bonus tutarı yalnızca sonuç ekranında görünür).
 
 ### IyAssistantSheet ve IyQuizReadyCard (Akıllı Rehber)
 
@@ -87,6 +101,8 @@ Seri bonusu oluşunca rozetten kopar, 700 ms'de bara iner (düşüş eğrisi), 3
 ### IySurface
 
 `variant: card | glass | glassSubtle | glassTinted | flat`. Cam varyantları görsel kaliteye göre: Yüksek = gerçek `BackdropFilter` (gruplu), Dengeli = önceden bulanıklaştırılmış zemin + yarı saydam dolgu, Pil dostu / şeffaflığı azalt = opak yüzey.
+
+**Tek cam reçetesi (kullanıcı kararı 2026-12-14):** Cam gece ve gündüzde yüzey çizen her bileşen (kart, kutu, düğme, hap, segment izi, sayı ayarlayıcı, metin alanı, alt gezinme, şık kutusu, geri bildirim hapı, süre çubuğu izi, geri sayım diski, seri rozeti) dolgusunu `IyGlassPane`, kenarını ve üst iç ışığını `IyGlassRim` / `IyGlassFinish` ile çizer. Çerçeve dört kenarda eşit kalınlıkta (`glassRimWidth` 1 dp; yalnız "doğruyu göster" şıkkı tuvaldeki gibi 2 dp) ve tek renktir. Üst ışık (tuvaldeki `inset 0 1px 0`) çerçevenin üstüne binmez; çerçevenin içinde, köşe yarıçapını izleyerek çizilir, yan kenarlara doğru incelip söner ve `glassSheenSoftness` ile yumuşatılır. Şık ve hapların ışık rengi `component.answer/feedback.*.highlight` tokenındadır. Gündüzde bütün camlar ışık taşır (`cam.gunduz.glassHighlight`, `glassSubtleHighlight`); şıklar ve haplar öteki gündüz camlarıyla aynı degrade dolgu ve kenardadır. Şık ve haplar gerçek bulanıklık almaz (bütçe en çok 2), aynı taklit zemini ve "şeffaflığı azalt"ta opak dolguyu kullanır.
 
 Diğer bileşenler: `IyButton`, `IyChip`, `IySegmented`, `IySwitch`, `IyStepper`, `IyTextField`, `IyFeedbackPill`, `IyCountdown`, `IyAvatar`, `IyAvatarPicker`, `IyPodium`, `IyLeaderRow`, `IyBottomNav`, `CamZemin`, `OyunDesen`, `ModernFiligran`.
 
@@ -105,7 +121,9 @@ Yayılma biçimleri (aynı anda en çok ikisi; 8–12 sn'de bir sırayla değiş
 
 Semboller: 1–2 büyük **Nur yıldızı** (16 köşeli faset altın yıldız, `design/assets/motifs/nur-yildizi-16.svg`; çok yavaş döner, halka dalgalarının kaynağıdır), kafes düğümlerinde küçük faset beş köşeli yıldızlar ve 8 köşeli hatemler.
 
-Gece ve gündüz: sistemin açık/koyu ayarını izler. **Gece:** gece mavisi gradyan, açık renkli kafes, beyaz-turkuaz ışık, altın yıldızlar. **Gündüz:** açık gök mavisi–inci gradyan, koyu turkuaz-lacivert ve çok soluk kafes, yumuşak altın-turkuaz ışık, altın yıldızlarda ince koyu altın kontur; cam yüzeyler beyaz dolgulu, metin koyu (`themes.cam.gunduz`). Metin kontrastı iki modda da en az 4.5:1. Statik yedekler: `nur-gece.jpg`, `nur-gunduz.jpg`.
+Gece ve gündüz: sistemin açık/koyu ayarını izler. **Gece:** gece mavisi gradyan, açık renkli kafes, beyaz-turkuaz ışık, altın yıldızlar. **Gündüz:** açık gök mavisi–inci gradyan, koyu turkuaz-lacivert ve çok soluk kafes, yumuşak altın-turkuaz ışık, altın yıldızlarda ince koyu altın kontur; cam yüzeyler beyaz dolgulu, metin koyu (`themes.cam.gunduz`). Metin kontrastı iki modda da en az 4.5:1: gecede yol ışığı ve şerit süpürmesi kafes düğümlerinde parladığında zemin tek başına ~3,3:1'e iner; bu yüzden cam yüzey olmadan zemine doğrudan konan gövde metni `CamZeminTextScrim` (gecede %25 koyu katman, `themes.cam.zemin.color.textScrim`; gündüz saydam) üstünde durur. Büyük metin katmansız konabilir (her anda ≥ 3:1). Statik yedekler: `nur-gece.jpg`, `nur-gunduz.jpg`.
+
+**Yıldızlar (kullanıcı kararı 2026-12-14, tuvalden bilinçli sapma):** tuvaldeki yıldızlar zeminden kopuk duruyordu; yavaş ve zemine kaynaşık yapıldı. Nur yıldızı 300 sn'de bir döner (tuvalde 120). Halka çıkışındaki ölçek darbesi 1,045 tepeye çıkar (tuvalde 1,09), yükselme 0,8 sn, bitiş 1,8 sn (tuvalde 0,35/1,2) ve doğrusal değil yumuşak eğridir. Faset yıldız parıltısı 1,8 kat yavaştır, saydamlığı .45 ile .8 arasında değişir (tuvalde .3 ile 1). Yıldız yüzey renkleri zemin rengine %35 karışır (gece `bgMid`, gündüz `bgTop`). Genel saydamlık Nur yıldızında 0,82, faset yıldızda 0,72'dir. Gündüz dış çizgisi kafes ailesinden `rgba(11,60,93,0.24)` rengindedir. Tokenlar `themes.cam.nurOrgu` ve `themes.cam.zemin` (`nurStarTurn`, `pulse`, `twinkle`) altındadır. Halka, yol ve süpürme zamanlaması değişmedi. `saveLayer` eklenmedi.
 
 Soru ekranında hız yarıya iner; uygulama arka plandayken durur; hareketi azalt açıkken durağan kare; şeffaflığı azalt açıkken düz gradyan.
 

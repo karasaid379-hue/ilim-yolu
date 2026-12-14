@@ -91,6 +91,15 @@ kur
 yaz tools/yeni_arac/pubspec.yaml "dependencies:" "  http: ^1.0.0"
 bekle "yeni araç Dal 1 sayılır" 1 "tools/yeni_arac pubspec'inde yasaklı paket" sahte
 
+for paket in vector_graphics_compiler svg_kod; do
+  kur
+  yaz apps/ilim_yolu/pubspec.yaml "dependencies:" "  $paket: any"
+  bekle "uygulamada geliştirme aracı bağımlılığı: $paket" 1 "geliştirme aracı bağımlılığı" sahte
+done
+kur
+yaz tools/svg_kod/pubspec.yaml "dependencies:" "  vector_graphics_compiler: ^1.3.8"
+bekle "tools/svg_kod kendi bağımlılığını alabilir" 0 "$temiz" sahte
+
 kur
 yaz packages/ilim_online_data/lib/b.dart "import 'package:ilim_online_contracts/x.dart';"
 yaz packages/ilim_online_data/pubspec.yaml "dependencies:" "  http: ^1.0.0"

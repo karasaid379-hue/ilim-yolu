@@ -66,7 +66,7 @@ Rozet x6'da kalır (seri sürse de bonus artmaz, rozet "en yüksek seri" efektiy
 
 - **Bar kapasitesi = soru sayısı × 100** (tur, bankada yeterli soru olmadığı için daha az soruyla başladıysa gerçek soru sayısı). 10 soruda 1.000.
 - **Doluluk = (ham puan + seri bonusu) / kapasite.** Ham puan tema renginde sıvı gibi dolar; seri bonusu, seri rozetinden kopan bir damla olarak bara düşer ve sıvının üstünde altın bir katman oluşturur.
-- **Tam dolum ve taşma:** Toplam kapasiteye ulaşınca bar uçtan uca dolar (barda boşluk ya da ayrılmış taşma payı bırakılmaz). Tur sürer; kapasiteyi aşan puan ve seri bonusları aynı barın üstünde soldan yeniden ilerleyen taşma katmanında birikir (10 soruda en çok %10,5). Bar gerilir ve parlar; hareketi azalt açıkken durağan ışıma ve "Taştı" etiketi.
+- **Tam dolum ve taşma:** Toplam kapasiteye ulaşınca bar uçtan uca dolar (barda boşluk ya da ayrılmış taşma payı bırakılmaz). Tur sürer; kapasiteyi aşan puan ve seri bonusları aynı barda birikir; bar yeniden dolmaz, dönüşen bölüm aşan puanın kapasiteye oranı kadardır (10 soruda en çok %10,5). Barın rengi sağ uçtan sola orantılı dönüşür (sol taraf aynı kalır), her ek puanda uçtan yıldızlar saçılır ve bar parlar; hareketi azalt açıkken durağan ışıma ve "Taştı" etiketi.
 - **Tur sırasında** sayı olarak yalnızca **ham puan** görünür. "/ en yüksek puan" ve yüzde yoktur; seri bonusu sayıya eklenmez, yalnızca bara iner.
 - **Sonuç ekranında** önce ham puan sayılır, sonra seri bonusu damlaları eklenir ve **toplam** gösterilir (ör. "Ham puan 694 · Seri bonusu +21 · Toplam 715"). Taştıysa "Bar taştı!" kutlaması. Yüzde ve en yüksek puan burada da gösterilmez.
 - **Yıldızlar:** toplamın bar kapasitesine oranı %30, %60, %80'e ulaşınca.

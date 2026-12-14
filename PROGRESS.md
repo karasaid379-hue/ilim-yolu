@@ -8,7 +8,7 @@ Her aşama bitince bu dosyayı güncelle: durum, tarih, kısa özet, kapı sonuc
 |---|---|---|---|---|---|
 | A0 | İskelet, araçlar ve kurallar | tamam | 2026-12-13 | yeşil | Workspace, sınır betiği, l10n, CI ve inceleme düzeltmeleri. Emülatörde açılış kullanıcı tarafından Android Studio'da doğrulandı. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta |
 | A1 | İçerik şeması ve soru paketi hattı | tamam | 2026-12-13 | yeşil (emülatör testi dahil) | validate/stats/build, content.db (FTS5) + user.db, depolar, paket kurucu. Plan: planlayici-opus, uygulama: uygulayici-sonnet; inceleme ve içerik denetimi iş akışıyla |
-| A2 | Tasarım sistemi ve üç tema | bekliyor | | | |
+| A2 | Tasarım sistemi ve üç tema | tamam | 2026-12-14 | yeşil (Windows golden ve emülatörde çevrimdışı gerileme dahil); **açık: 60 fps gerçek cihaz ölçümü (kabul ölçütü 9)** | 7 ThemeExtension, gömülü OFL yazı tipleri, 25 bileşen (rozet v3; puan barı v4: üç sekiz kollu yıldız eşiği, taşma sağdan sola, seri bonusu düşen yıldız), CamZemin v3, OyunDesen, ModernFiligran, VisualQuality, debug galerisi, SVG kod üretici; ekran denetiminde doğrulanan 65 fark düzeltildi. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta + uygulayici-opus (bar, rozet, damla, CamZemin, performans); denetim: tasarim-denetcisi, kod-inceleyici, ultracode ekran+test |
 | A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | bekliyor | | | |
 | A4 | Yarışma motoru | bekliyor | | | |
 | A5 | Sonuç, geçmiş ve cihaz sıralaması | bekliyor | | | |
@@ -34,6 +34,9 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 
 ## Sonraya kalanlar
 
+- A2 incelemesi (2026-12-14): metin ölçeği 1.6'da "Taştı" etiketi alt satıra sarılırsa bar kayabilir; yerini baştan ayır.
+- A2 incelemesi (2026-12-14): sağ uçtaki taşma parıltısı cam kartın kenarında kırpılabilir; cihazda bak.
+- A2 incelemesi (2026-12-14): cam kenarı her boyamada yeniden hesaplanıyor (`iy_glass_rim.dart`, süre barı); 60 fps ölçümüyle birlikte ele al.
 - A7: iOS yedekten hariç tutma kodu (`AppDelegate.swift`) Windows'ta derlenemedi; macOS'ta derle ve cihazda doğrula.
 - A7: birleşik release manifestinde izin denetimi (kaynak manifest taraması eklenti izinlerini görmez); yayın imzası.
 - B1'den önce karar: çevrimdışı ve çevrimiçi yapı flavor ile mi, ayrı uygulama klasörüyle mi ayrılacak (Dal 2 eklentileri çevrimdışı APK'ya girmemeli).
@@ -43,14 +46,26 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 - İçerik (editör): `hadis-0006`'da "DOĞRULANACAK" notu yok, onay koruması bu kayıtta çalışmaz; açıklama ve derecesi docs/05'teki ihtilafı yansıtmıyor.
 - İçerik (editör): `hadis-0001..0005` tercümeleri doğrulanmadı; çoğu kaynakta cilt/sayfa eksik; Fidan için 3 soru 4 şıklı.
 - İçerik (politika): künye alanları en az iki harf / numara en az bir rakam ister (`kunye-eksik`); `kaynak.eser` için `--` gibi yer tutucular hâlâ geçiyor.
-- A2: "Geliştirme paketi" şeridi ve veri hatası ekranı tasarım tokenlarına bağlanacak, golden testleri eklenecek; kırmızı şeritte durum çubuğu simgeleri koyu kalıyor.
-- A2: veri hatası ekranının metni ekipçe gözden geçirilmeli.
+- A3: veri hatası ekranının metni ekipçe gözden geçirilmeli.
+- A2 (cihaz): orta segment Android cihazda galeri profil modunda 60 fps ölçümü; sonuç `docs/arastirma/a2-performans.md` (30 fps zemin sınırı, saveLayer, raster p95). Shader kararı bu ölçüme bağlı.
+- A2: süre çubuğu dolgu/iz kontrastı (3 çift, `_knownGaps`) ve Modern `warning` simge / `border` süs çifti tasarımca değerlendirilmeli.
+- A2: Cam gündüz paletinin bileşen renkleri (accent, success vb.) tuvalde yok, türetildi; tasarım onayı bekliyor.
+- A3: `VisualQuality` ve tema seçiminin `user.db`ye kaydı, Görünüm ayarı; `themeDataProvider` profile bağlanacak. Seri seviyesi kuralı (`IyStreakBadge.levelFor`) puanlamayla `ilim_core`a taşınacak.
+- A6: iOS "şeffaflığı azalt" için platform kanalı (şimdilik uygulama ayarı + highContrast vekil).
+- B6: yapay zekâ avatarı `IyAvatarPicker.extraTabBuilder` yuvasına `UiFeatureModule` üzerinden bağlanacak.
+- CI: golden testler yalnız Windows işinde koşuyor; Linux kapısı `--exclude-tags golden`.
+- Temizlik: `packages/ilim_ui/test/*/failures/` golden hata çıktıları (git yok sayıyor) elle silinebilir.
 - A3: `json_schema_lite` `IntentValidator` için `ilim_core`'a taşınacak; `user.db` için `PRAGMA secure_delete = ON` profil silme ekranıyla değerlendirilecek.
 - A7: yayın derleme betiği (önce paket, `--min-questions 300`), `assets/content` içindeki geliştirme paketi yayına girmemeli, `packVersion` düzeni.
 - B1: `FeatureModule.init` için zaman aşımı (takılan modül açılışı bekletir).
 - B4: imzalı soru paketi.
 
 ## Kararlar günlüğü
+
+- 2026-12-14: A2: SVG çizimi `flutter_svg` yerine `tools/svg_kod` kod üreticisiyle (flutter_svg `http` getiriyor; ADR 0014). Avatar: çevrimdışı elle seçim, çevrimiçi yapay zekâ avatarı için `extraTabBuilder` yuvası (B6). Bar ve seri rozeti v3 biçim, tuval ölçüleri. Okuma ve sönük şıklarda opaklık yalnız dolgu/çerçeveye, metin ≥4.5:1 (tuvalden bilinçli sapma). Varlıklar `packages/ilim_ui/assets`; tuval tokenla çelişirse tuval kazanır; varsayılan tema Cam gece, veri hatası ekranı Modern.
+- 2026-12-14: A2 (ekran geri bildirimi): Cam yüzeyler tek cam reçetesi (dört kenarda eşit çerçeve, köşeyi izleyen üst ışık). Cam gündüz doğru/yanlış şık ve hap metni koyu lacivert. Cam zemini yıldızları yavaşlatıldı ve zemine karıştırıldı.
+- 2026-12-14: A2 puan barı v4: eşik işareti üç tane sekiz kollu yıldız (uçta 4. işaret yok). Taşmada bar yeniden dolmaz; sol taraf aynı kalır, renk sağ uçtan sola aşan puanla orantılı değişir, uçtan yıldızlar saçılır. Seri bonusu damla yerine yıldız olarak düşer (`IyBonusDrop` adı korunur).
+- 2026-12-14: A2: galeri debug yapısında ve profilde yalnız `--dart-define=ILIM_GALERI=true` ile açılır; release yapısında yoktur.
 
 - 2026-12-12: Üç tema (Cam, Oyun, Modern) yapılacak; varsayılan tema yaşa göre: 0–14 Oyun, 15–29 Cam, 30+ Modern.
 - 2026-12-12: 10 yaş ve altında soru okuma süresi (2,5 sn) 10 sn'lik süreden önce gelir.

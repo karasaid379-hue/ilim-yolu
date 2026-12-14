@@ -1,0 +1,6 @@
+tags:
+  # Görüntü karşılaştırma testleri. Golden dosyaları Windows'ta üretilir.
+  # Güncelleme: flutter test --update-goldens --tags golden
+  # Yalnızca golden dışı: flutter test --exclude-tags golden
+  golden:
+    # Her golden testi tek karede biter; yavaş sayılmaz.

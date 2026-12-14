@@ -12,6 +12,20 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 
+# Golden görselleri Windows'ta üretildi (yazı tipi ve rasterleştirme platforma
+# bağlıdır). Windows dışında golden testleri atlanır; CI'daki ayrı bir Windows
+# işi onları koşturur. Windows'ta golden'lar kapıda koşar.
+case "$(uname -s 2>/dev/null)" in
+  MINGW* | MSYS* | CYGWIN*)
+    GOLDEN_ARGS=""
+    GOLDEN_NOT="golden testleri koştu (Windows)"
+    ;;
+  *)
+    GOLDEN_ARGS="--exclude-tags golden"
+    GOLDEN_NOT="golden testleri ATLANDI (Windows dışı; CI'daki Windows işi koşturur)"
+    ;;
+esac
+
 sonuc=0
 OZET=""
 ekle() { OZET="$OZET
@@ -50,7 +64,7 @@ for d in packages/* tools/* apps/* backend/*; do
     continue
   fi
   if grep -qE "sdk:[[:space:]]*flutter" "$d/pubspec.yaml" 2>/dev/null; then
-    adim "Test: $d" sh -c "cd '$d' && flutter test"
+    adim "Test: $d" sh -c "cd '$d' && flutter test $GOLDEN_ARGS"
   else
     adim "Test: $d" sh -c "cd '$d' && dart test"
   fi
@@ -61,12 +75,15 @@ adim "Sınır (geçişli)" bash -c "set -o pipefail; dart pub deps --json | dart
 adim "Sınır öz testi" bash tool/test/sinir_kontrol_test.sh
 
 adim "İçerik" bash tool/icerik_kontrol.sh
+adim "SVG üretimi" bash tool/svg_kontrol.sh
 
 if [ -f apps/ilim_yolu/integration_test/offline_smoke_test.dart ] && [ "${KAPI_ENTEGRASYON:-0}" = "1" ]; then
   adim "Çevrimdışı gerileme" sh -c "cd apps/ilim_yolu && flutter test integration_test/offline_smoke_test.dart"
 else
   atla "Çevrimdışı gerileme" "KAPI_ENTEGRASYON=1 ve bağlı cihaz/emülatör gerekir"
 fi
+
+ekle "ℹ  Flutter testleri: $GOLDEN_NOT"
 
 echo
 echo "== Özet$OZET"

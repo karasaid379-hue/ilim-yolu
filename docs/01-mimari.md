@@ -36,7 +36,7 @@ Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
 |---|---|---|
 | `ilim_core` | yalnızca saf Dart | Modeller (`Question`, `Topic`, `Profile`, `Round`, `AnswerOutcome`), `ScoringPolicy`, `RoundEngine` (durum makinesi), `AgeLevel`/`AppTheme` eşlemesi, cihaz sıralaması hesapları, rozet kuralları, Akıllı Rehber çekirdeği (`QuizIntent`, `IntentValidator`, `IntentResolver`, `RuleBasedIntentParser`), arayüzler (`QuestionRepository`, `ProfileRepository`, `RoundRepository`, `MistakeRepository`, `FeatureModule`, `OutboxReader`, `ContentPackSource`, `IntentParser`, `Clock`) |
 | `ilim_offline_data` | `ilim_core`, drift, sqlite3, crypto (saf Dart) | `content.db` (salt okunur paket) ve kurulumu, `user.db` (yazılabilir), depo uygulamaları, göçler, paket yazıcısı |
-| `ilim_ui` | `ilim_core`, Flutter, flutter_svg | Tokenlar, 3 tema (`ThemeExtension`), bileşenler, zeminler, animasyon yardımcıları |
+| `ilim_ui` | `ilim_core`, `ilim_l10n`, Flutter, `tools/svg_kod` ile üretilen çiziciler | Tokenlar, 3 tema (`ThemeExtension`), bileşenler, zeminler, animasyon yardımcıları |
 | `ilim_audio` | `ilim_core`, flutter_soloud | `AudioService`, `HapticService` |
 | `ilim_l10n` | Flutter, flutter_localizations, intl, material_ui | Türkçe ARB ve üretilen `AppLocalizations` (ADR 0010) |
 | `ilim_features` | yukarıdakiler, Riverpod, go_router | Ekranlar, yönlendirme, sağlayıcılar |

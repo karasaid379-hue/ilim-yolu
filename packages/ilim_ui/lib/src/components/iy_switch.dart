@@ -1,0 +1,122 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../foundation/iy_visual_settings.dart';
+import '../theme/iy_theme.dart';
+import '../tokens/iy_palette.dart';
+import 'iy_pressable.dart';
+
+/// Açma/kapama anahtarı.
+///
+/// Yol 56 × 34 (Oyun), 54 × 32 (Cam) ya da 50 × 30 (Modern) boyutundadır;
+/// dokunma alanı en az 44 dp yüksekliğe tamamlanır. Durum yalnızca renkle
+/// değil, düğmenin konumuyla da anlaşılır ve `toggled` olarak duyurulur.
+class IySwitch extends StatelessWidget {
+  /// Anahtar kurar. [onChanged] `null` ise devre dışıdır.
+  const IySwitch({
+    required this.value,
+    required this.onChanged,
+    required this.semanticLabel,
+    super.key,
+  });
+
+  /// Açık mı.
+  final bool value;
+
+  /// Değişince yeni değer verilir.
+  final ValueChanged<bool>? onChanged;
+
+  /// Ekran okuyucu etiketi (ör. "Bu ayarları hatırla").
+  final String semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final iy = IyTheme.of(context);
+    final comp = iy.components;
+    final palette = iy.palette;
+    final reduce = IyVisualSettings.of(context).reduceMotion;
+    final duration = reduce ? Duration.zero : iy.motion.switchSlide;
+    final w = comp.switchWidth;
+    final h = comp.switchHeight;
+    final knob = comp.switchKnob;
+    final gap = (h - knob) / 2;
+    final hit = math.max(h, iy.spacing.minTarget);
+    final radius = BorderRadius.circular(h / 2);
+
+    return IyPressable(
+      onPressed: onChanged == null ? null : () => onChanged!(!value),
+      toggled: value,
+      semanticLabel: semanticLabel,
+      focusRadius: radius,
+      builder: (context, state) {
+        final track = value ? comp.switchOnTrack : comp.switchOffTrack;
+        final edge = value ? comp.switchOnEdge : comp.switchOffEdge;
+        final Widget trackWidget;
+        if (palette == IyPalette.oyun) {
+          // Alt kenarda 3 dp'lik iç gölge: önce kenar rengi, üstüne yol.
+          // Tuvalde iz renginde geçiş yoktur (yalnızca düğme kayar).
+          trackWidget = DecoratedBox(
+            decoration: BoxDecoration(color: edge, borderRadius: radius),
+            child: Padding(
+              padding: EdgeInsets.only(bottom: comp.segmentedDepth),
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: track, borderRadius: radius),
+              ),
+            ),
+          );
+        } else {
+          final border = palette == IyPalette.modern
+              ? null
+              : Border.all(color: edge);
+          trackWidget = DecoratedBox(
+            decoration: BoxDecoration(
+              color: track,
+              borderRadius: radius,
+              border: border,
+              boxShadow: value ? [comp.switchOnGlow] : null,
+            ),
+          );
+        }
+        return Opacity(
+          opacity: state.enabled ? 1 : 0.5,
+          child: SizedBox(
+            height: hit,
+            width: math.max(w, iy.spacing.minTarget),
+            child: Center(
+              child: SizedBox(
+                width: w,
+                height: h,
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: trackWidget),
+                    AnimatedPositioned(
+                      duration: duration,
+                      // CSS `transition: left .2s` varsayılan `ease` eğrisidir.
+                      curve: Curves.ease,
+                      top: gap,
+                      left: value ? w - knob - gap : gap,
+                      width: knob,
+                      height: knob,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [comp.switchKnobColor, comp.switchKnobEnd],
+                          ),
+                          boxShadow: [comp.switchKnobShadow],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

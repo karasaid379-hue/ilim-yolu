@@ -72,10 +72,11 @@ void main() {
     await _bootstrapFailing(tester);
 
     final theme = Theme.of(tester.element(find.text(_title)));
-    for (final style in [
-      theme.textTheme.headlineSmall!,
-      theme.textTheme.bodyLarge!,
+    for (final finder in [
+      find.text(_title),
+      find.textContaining('Hiçbir kayıt silinmedi'),
     ]) {
+      final style = tester.widget<Text>(finder).style!;
       expect(
         _contrast(style.color!, theme.scaffoldBackgroundColor),
         greaterThanOrEqualTo(4.5),
