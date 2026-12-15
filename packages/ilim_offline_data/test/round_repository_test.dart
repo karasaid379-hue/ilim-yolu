@@ -154,5 +154,16 @@ void main() {
       expect(await rounds.recentQuestionIds(profileId, rounds: 0), isEmpty);
       expect(await rounds.recentQuestionIds(profileId + 1), isEmpty);
     });
+
+    test('finishedTimes yeniden eskiye; since sonrası', () async {
+      expect(await rounds.finishedTimes(profileId), [
+        for (final n in [4, 3, 2, 1]) DateTime.utc(2026, 1, n),
+      ]);
+      expect(
+        await rounds.finishedTimes(profileId, since: DateTime.utc(2026, 1, 2)),
+        [DateTime.utc(2026, 1, 4), DateTime.utc(2026, 1, 3)],
+      );
+      expect(await rounds.finishedTimes(profileId + 1), isEmpty);
+    });
   });
 }

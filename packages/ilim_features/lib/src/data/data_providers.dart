@@ -33,3 +33,8 @@ final roundRepositoryProvider = Provider<RoundRepository>(
 final contentPackStateProvider = Provider<ContentPackState>(
   (ref) => _missing('contentPackStateProvider'),
 );
+
+/// Cihaz ayarları (görsel kalite, ebeveyn kapısı sayacı).
+final deviceSettingsRepositoryProvider = Provider<DeviceSettingsRepository>(
+  (ref) => _missing('deviceSettingsRepositoryProvider'),
+);

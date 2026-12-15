@@ -92,6 +92,30 @@ final class DriftRoundRepository implements RoundRepository {
     return {for (final row in rows) row.read<String>('question_id')};
   }
 
+  @override
+  Future<List<DateTime>> finishedTimes(int profileId, {DateTime? since}) async {
+    final query = _database.selectOnly(_database.rounds)
+      ..addColumns([_database.rounds.finishedAt])
+      ..where(
+        _database.rounds.profileId.equals(profileId) &
+            (since == null
+                ? const Constant(true)
+                : _database.rounds.finishedAt.isBiggerThanValue(
+                    toDbTime(since),
+                  )),
+      )
+      ..orderBy([
+        OrderingTerm(
+          expression: _database.rounds.finishedAt,
+          mode: OrderingMode.desc,
+        ),
+      ]);
+    return [
+      for (final row in await query.get())
+        fromDbTime(row.read(_database.rounds.finishedAt)!),
+    ];
+  }
+
   RoundsCompanion _roundRow(FinishedRound round) => RoundsCompanion.insert(
     runId: round.runId,
     profileId: round.profileId,

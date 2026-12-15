@@ -8,6 +8,7 @@ export 'src/content/drift_question_repository.dart';
 export 'src/offline_data_environment.dart';
 export 'src/pack/content_pack_installer.dart';
 export 'src/pack/installed_content_pack_source.dart';
+export 'src/user/drift_device_settings_repository.dart';
 export 'src/user/drift_outbox_reader.dart';
 export 'src/user/drift_profile_repository.dart';
 export 'src/user/drift_round_repository.dart';

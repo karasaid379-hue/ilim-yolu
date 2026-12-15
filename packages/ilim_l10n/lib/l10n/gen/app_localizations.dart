@@ -1326,6 +1326,1416 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sayı alanı'**
   String get galleryStateNumeric;
+
+  /// Profil oluşturma başlığı (Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldin!'**
+  String get profileWelcome;
+
+  /// Profil oluşturma başlığı (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilini oluştur'**
+  String get profileWelcomeOyun;
+
+  /// Profil oluşturma başlığı (Modern, siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldiniz.'**
+  String get profileWelcomeFormal;
+
+  /// Profil oluşturma açıklaması (Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Seni tanıyalım. Bilgilerin yalnızca bu cihazda saklanır.'**
+  String get profileIntro;
+
+  /// Profil oluşturmada maskot Nur'un konuşma balonu (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Selam! Ben Nur. Seni tanıyalım, sonra yarışalım!'**
+  String get profileIntroOyun;
+
+  /// Profil oluşturma açıklaması (Modern, siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç bilgiyle profilinizi oluşturalım. Hepsi yalnızca bu cihazda kalır.'**
+  String get profileIntroFormal;
+
+  /// Ad alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın'**
+  String get profileNameLabel;
+
+  /// Ad alanının etiketi (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Adınız'**
+  String get profileNameLabelFormal;
+
+  /// Ad boşken alanın altında görünen uyarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adını yaz.'**
+  String get profileNameEmpty;
+
+  /// Ad boşken uyarı (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Adınızı yazın.'**
+  String get profileNameEmptyFormal;
+
+  /// Yaş alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşın'**
+  String get profileAgeLabel;
+
+  /// Yaş alanının etiketi (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşınız'**
+  String get profileAgeLabelFormal;
+
+  /// Yaş henüz yazılmadığında veya geçersizken bant yerinde görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşını rakamla yaz'**
+  String get profileAgeHint;
+
+  /// Yaş yazılmadığında (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşınızı rakamla yazın'**
+  String get profileAgeHintFormal;
+
+  /// Yaş 0 yazıldığında görünen uyarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş 1 ile 99 arasında olmalı.'**
+  String get profileAgeRange;
+
+  /// Yaş bandı adı: 1–3 yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn Eşliğinde (1–3)'**
+  String get ageBandGuided;
+
+  /// Yaş bandı adı: 4–6 yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fidan (4–6)'**
+  String get ageBandFidan;
+
+  /// Yaş bandı adı: 7–10 yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filiz (7–10)'**
+  String get ageBandFiliz;
+
+  /// Yaş bandı adı: 11–14 yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genç (11–14)'**
+  String get ageBandGenc;
+
+  /// Yaş bandı adı: 15 yaş ve üstü.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkin (15+)'**
+  String get ageBandYetiskin;
+
+  /// Yaş yazıldıkça görünen bant bilgisi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{band} · yaşına göre'**
+  String profileBandByAge(String band);
+
+  /// Bant bilgisi (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'{band} · yaşa göre'**
+  String profileBandByAgeFormal(String band);
+
+  /// Tema adı: Oyun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun'**
+  String get themeNameOyun;
+
+  /// Tema adı: Cam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cam'**
+  String get themeNameCam;
+
+  /// Tema adı: Modern.
+  ///
+  /// In tr, this message translates to:
+  /// **'Modern'**
+  String get themeNameModern;
+
+  /// Yaşa göre seçilecek temayı gösteren çip.
+  ///
+  /// In tr, this message translates to:
+  /// **'{theme} teması'**
+  String profileThemeChip(String theme);
+
+  /// Yaş yazılmadığında tema çipi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema yaşına göre'**
+  String get profileThemeUnknown;
+
+  /// 1–3 yaş (Ebeveyn Eşliğinde) bandında görünen not.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir büyükle birlikte kullanılır.'**
+  String get profileGuidedNote;
+
+  /// Yapay zekâ avatarı satırı (Cam). Dal 1'de devre dışı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini anlat, yapay zekâ sana uygun avatarı hazırlasın'**
+  String get profileAiAvatar;
+
+  /// Yapay zekâ avatarı satırı (Oyun). Dal 1'de devre dışı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendini anlat, yapay zekâ avatarını hazırlasın'**
+  String get profileAiAvatarOyun;
+
+  /// Yapay zekâ avatarı satırının başlığı (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapay zekâ ile avatar'**
+  String get profileAiAvatarTitleFormal;
+
+  /// Yapay zekâ avatarı satırının açıklaması (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendinizi anlatın, size uygun avatar hazırlansın'**
+  String get profileAiAvatarFormal;
+
+  /// Henüz açılmamış özelliğin rozeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında'**
+  String get comingSoon;
+
+  /// Devre dışı özelliğin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{feature}, yakında'**
+  String comingSoonLabel(String feature);
+
+  /// Seçili avatarın adı (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilen: {name}'**
+  String profileSelectedAvatar(String name);
+
+  /// Profili kaydedip ana ekrana geçen düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get profileStart;
+
+  /// Profil kaydı başarısız olunca.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil kaydedilemedi. Tekrar dene.'**
+  String get profileSaveError;
+
+  /// Ana ekranda uygulama adının altındaki alt başlık (temaya göre büyük harfle yazılır).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgi yarışması'**
+  String get homeTagline;
+
+  /// Cam ana ekranında uygulama adının Arapça karşılığı (Tarîku'l-ilm, 'İlim yolu'). Ayet değildir.
+  ///
+  /// In tr, this message translates to:
+  /// **'طريق العلم'**
+  String get homeArabicTitle;
+
+  /// Gün serisi rozeti. Veri yoksa 'Seri 0'.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Seri 0} other{{count} gün seri}}'**
+  String homeStreak(int count);
+
+  /// Günlük hedef (Cam ve Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {done}/{goal} tur'**
+  String homeDailyGoal(int done, int goal);
+
+  /// Günlük hedef (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük hedef {done}/{goal}'**
+  String homeDailyGoalOyun(int done, int goal);
+
+  /// Ana ekrandaki ayarlar özet düğmesinin üst satırı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışma ayarları'**
+  String get homeSettingsTitle;
+
+  /// Ayarların özeti. Örnek: Karışık · Orta · 10 soru.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topics} · {difficulty} · {count} soru'**
+  String homeSettingsSummary(String topics, String difficulty, int count);
+
+  /// Modern ana ekranında ayarlar satırının bağlantısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get homeSettingsChange;
+
+  /// Ayarlar düğmesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışma ayarları: {summary}'**
+  String homeSettingsLabel(String summary);
+
+  /// Büyük yuvarlak başlat düğmesi (Oyun ve Cam'da büyük harfle yazılır).
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat'**
+  String get homeStart;
+
+  /// Başlat düğmesinin alt satırı (süreli kipte).
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru · yaklaşık {minutes} dk'**
+  String homeStartSubtitle(int count, int minutes);
+
+  /// Başlat düğmesinin alt satırı (süresiz kipte).
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru · süresiz'**
+  String homeStartSubtitleUntimed(int count);
+
+  /// Seçili ayarlarda hiç soru yokken Başlat yerine görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştir.'**
+  String get homeNoQuestions;
+
+  /// Hiç soru yokken (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştirin.'**
+  String get homeNoQuestionsFormal;
+
+  /// Akıllı Rehber komut çubuğunun örneği (Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. “Namazdan 20 soru sor”'**
+  String get homeAssistantHint;
+
+  /// Akıllı Rehber komut çubuğunun örneği (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'“Namazdan 20 soru sor” de!'**
+  String get homeAssistantHintOyun;
+
+  /// Akıllı Rehber komut çubuğunun örneği (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. “Zekât ve oruçtan 20 zor soru”'**
+  String get homeAssistantHintFormal;
+
+  /// Komut çubuğunun ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı Rehber\'i aç'**
+  String get homeAssistantLabel;
+
+  /// Ana ekrandaki profil düğmesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil: {name}'**
+  String homeProfileLabel(String name);
+
+  /// Kupa düğmesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralama'**
+  String get homeLeaderboardLabel;
+
+  /// Modern ana ekran selamı (05–11).
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayırlı sabahlar,'**
+  String get greetingMorning;
+
+  /// Modern ana ekran selamı (11–17).
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi günler,'**
+  String get greetingDay;
+
+  /// Modern ana ekran selamı (17–05).
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayırlı akşamlar,'**
+  String get greetingEvening;
+
+  /// Konu seçimi: bütün konular karışık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık'**
+  String get topicsMixed;
+
+  /// Birden çok konu seçiliyken özet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} konu'**
+  String topicsCount(int count);
+
+  /// Zorluk: kolay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kolay'**
+  String get difficultyEasy;
+
+  /// Zorluk: orta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get difficultyMedium;
+
+  /// Zorluk: zor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor'**
+  String get difficultyHard;
+
+  /// Zorluk: karışık (her zorluktan).
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık'**
+  String get difficultyMixed;
+
+  /// Süre kipi: klasik (10 saniye).
+  ///
+  /// In tr, this message translates to:
+  /// **'10 sn'**
+  String get modeClassic;
+
+  /// Süre kipi: rahat (20 saniye).
+  ///
+  /// In tr, this message translates to:
+  /// **'20 sn'**
+  String get modeRelaxed;
+
+  /// Süre kipi: süresiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresiz'**
+  String get modeUntimed;
+
+  /// Ayarlar ekranının başlığı (Cam, Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışma ayarları'**
+  String get settingsTitle;
+
+  /// Ayarlar ekranının başlığı (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settingsTitleOyun;
+
+  /// 'Bu tur için' kipinde ayarlar ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tur için'**
+  String get settingsThisRoundTitle;
+
+  /// 'Bu tur için' kipinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarların değişmez.'**
+  String get settingsThisRoundNote;
+
+  /// 'Bu tur için' kipinin açıklaması (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarlarınız değişmez.'**
+  String get settingsThisRoundNoteFormal;
+
+  /// Geri düğmesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get settingsBack;
+
+  /// Ayarları yaşa göre varsayılanlara döndüren bağlantı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get settingsReset;
+
+  /// Konular bölümünün başlığı (Cam ve Modern'de büyük harfle yazılır).
+  ///
+  /// In tr, this message translates to:
+  /// **'Konular'**
+  String get settingsTopics;
+
+  /// Bütün konuları seçen düğme (Cam, Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık (tüm konular)'**
+  String get settingsMixedAll;
+
+  /// Konu arama düğmesinin ve alanının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu ara'**
+  String get settingsSearch;
+
+  /// Konu arama alanının ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn. oruç'**
+  String get settingsSearchHint;
+
+  /// Aramada sonuç yokken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen konu yok.'**
+  String get settingsSearchEmpty;
+
+  /// Karışık seçiliyken konu bölümünün altındaki özet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm konulardan karışık sorular gelir.'**
+  String get settingsMixedSummary;
+
+  /// Seçili konuların özeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçili: {topics}'**
+  String settingsSelectedSummary(String topics);
+
+  /// Konu grubu sekmesinin ekran okuyucu etiketi (seçim varsa).
+  ///
+  /// In tr, this message translates to:
+  /// **'{group}, {count} seçili'**
+  String settingsTopicGroupCount(String group, int count);
+
+  /// Zorluk satırının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorluk'**
+  String get settingsDifficulty;
+
+  /// Zorluk satırının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soru en fazla 100 puan'**
+  String get settingsDifficultyNote;
+
+  /// Soru sayısı satırının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru sayısı'**
+  String get settingsCount;
+
+  /// Soru sayısı satırının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'5\'er artar, en çok 50'**
+  String get settingsCountNote;
+
+  /// Süre satırının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get settingsTime;
+
+  /// Süresiz kip seçiliyken görünen not.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamaya girmez'**
+  String get settingsUntimedNote;
+
+  /// 10 yaş ve altında okuma süresi bilgisi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şıklar, soruyu okuman için kısa bir süre sonra açılır.'**
+  String get settingsReadingNote;
+
+  /// Eksi puan anahtarının başlığı (13 yaş ve üstü).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışa eksi puan'**
+  String get settingsPenalty;
+
+  /// Eksi puan anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış cevap puanını düşürür'**
+  String get settingsPenaltyNote;
+
+  /// Hatırla anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayarları hatırla'**
+  String get settingsRemember;
+
+  /// Ayarları kaydeden düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get settingsSave;
+
+  /// 'Bu tur için' kipinde ayarları yalnızca o tura uygulayan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turda kullan'**
+  String get settingsApplyThisRound;
+
+  /// İstenenden az soru varken.
+  ///
+  /// In tr, this message translates to:
+  /// **'{requested} soru istedin; bu seçimde {available} soru var.'**
+  String fewQuestionsNote(int requested, int available);
+
+  /// İstenenden az soru varken (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'{requested} soru istediniz; bu seçimde {available} soru var.'**
+  String fewQuestionsNoteFormal(int requested, int available);
+
+  /// Az soru varken başlat düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{available} soruyla başla'**
+  String fewQuestionsStart(int available);
+
+  /// Az soru onayının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Az soru var'**
+  String get fewQuestionsTitle;
+
+  /// İletişim kutusunu kapatan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
+  /// Hiç soru yokken kart başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seçimde soru yok'**
+  String get noQuestionsTitle;
+
+  /// Seviyeye uygun olmayan konu çıkarıldığında. Örnek: Sözler 11 yaş ve üstü için.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topics} {age} yaş ve üstü için.'**
+  String levelFilteredNote(String topics, int age);
+
+  /// Aynı gruptan seviyeye uygun konu önerisi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topics} önerilir.'**
+  String levelSuggestion(String topics);
+
+  /// Rehber kartında kayıtlı ayardan gelen alanlar için not.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirtmediğin alanlar kayıtlı ayarından geldi.'**
+  String get fromSavedSettingNote;
+
+  /// Kayıtlı ayar notu (siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirtmediğiniz alanlar kayıtlı ayarınızdan geldi.'**
+  String get fromSavedSettingNoteFormal;
+
+  /// Ayrıştırıcı sayıyı geçerli değere çektiğinde.
+  ///
+  /// In tr, this message translates to:
+  /// **'{requested} soru olmaz; {adjusted} soru hazırlandı (10–50 arası, 5\'er).'**
+  String countAdjustedNote(int requested, int adjusted);
+
+  /// Rehber'e yanlışları tekrar istenince (A5'e kadar).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışlarını tekrar etme özelliği yakında açılacak.'**
+  String get reviewComingSoon;
+
+  /// Yanlış tekrarı istenip geçmiş boşken (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yanlış geçmişin yok.'**
+  String get reviewEmpty;
+
+  /// Rehber alt sayfasındaki sabit kapsam notu. Fetva reddi yalnızca tanınan kalıplar için garanti edilir; bu not bu yüzden her zaman görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.'**
+  String get assistantScopeNote;
+
+  /// A4'e kadar /tur yer tutucusu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışma ekranı hazırlanıyor.'**
+  String get roundPlaceholder;
+
+  /// A5'e kadar /siralama yer tutucusu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralama yakında açılacak.'**
+  String get leaderboardPlaceholder;
+
+  /// Ebeveyn kapısının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir büyüğün onayı gerekiyor'**
+  String get parentGateTitle;
+
+  /// Ebeveyn kapısının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam etmek için aşağıdaki işlemi bir büyüğün çözmesi gerekiyor.'**
+  String get parentGateBody;
+
+  /// Ebeveyn kapısının yazıyla sorulan çarpması. Sayılar yazıyla gelir.
+  ///
+  /// In tr, this message translates to:
+  /// **'{left} çarpı {right} kaç eder?'**
+  String parentGateQuestion(String left, String right);
+
+  /// Ebeveyn kapısı cevap alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap'**
+  String get parentGateAnswerLabel;
+
+  /// Ebeveyn kapısını onaylayan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get parentGateConfirm;
+
+  /// Yanlış cevaptan sonra.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap yanlış. Tekrar deneyin.'**
+  String get parentGateWrong;
+
+  /// 3 yanlıştan sonra bekleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok fazla yanlış deneme. {seconds} saniye bekleyin.'**
+  String parentGateLocked(int seconds);
+
+  /// Kapının nedeni: yeni profil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni profil eklemek için'**
+  String get parentGateReasonNewProfile;
+
+  /// Kapının nedeni: silme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili silmek için'**
+  String get parentGateReasonDelete;
+
+  /// Kapının nedeni: yaş düzenleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşı değiştirmek için'**
+  String get parentGateReasonAge;
+
+  /// Kapının nedeni: başka bir profile geçiş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil değiştirmek için'**
+  String get parentGateReasonSwitch;
+
+  /// Profil > Görünüm başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get appearanceTitle;
+
+  /// Tema seçimi başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema'**
+  String get appearanceTheme;
+
+  /// Tema seçeneği: yaşa göre.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik (yaşa göre)'**
+  String get themeAuto;
+
+  /// Görsel kalite seçimi başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel kalite'**
+  String get appearanceQuality;
+
+  /// Görsel kalite: cihazın performansına göre.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik'**
+  String get qualityAuto;
+
+  /// Otomatik görsel kalitenin açıklaması; o an seçilmiş kademe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazın performansına göre seçilir. Şu an: {quality}.'**
+  String qualityAutoNote(String quality);
+
+  /// Profil sekmesindeki Görünüm özetinde Otomatik kalite ve o anki kademe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik ({quality})'**
+  String qualityAutoSummary(String quality);
+
+  /// Görsel kalite: Yüksek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get qualityHigh;
+
+  /// Yüksek kalitenin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seç.'**
+  String get qualityHighNote;
+
+  /// Yüksek kalitenin açıklaması (Modern, siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seçin.'**
+  String get qualityHighNoteFormal;
+
+  /// Görsel kalite: Dengeli.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dengeli'**
+  String get qualityBalanced;
+
+  /// Dengeli kalitenin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cam temasında bulanıklık yok, yarı saydam cam; hareketli zemin.'**
+  String get qualityBalancedNote;
+
+  /// Görsel kalite: Pil dostu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pil dostu'**
+  String get qualityBatterySaver;
+
+  /// Pil dostu kalitenin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bulanıklık yok, sabit zemin; döngüsel hareketler durur.'**
+  String get qualityBatterySaverNote;
+
+  /// Modern ana ekran istatistiği: seri sayısının altındaki birim.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün seri'**
+  String get homeStatStreakUnit;
+
+  /// Modern ana ekran istatistiği: bugün tamamlanan tur / hedef.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{goal}'**
+  String homeStatToday(int done, int goal);
+
+  /// Modern ana ekran istatistiği: günlük hedefin altındaki birim.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün tur'**
+  String get homeStatTodayUnit;
+
+  /// Ebeveyn kapısı: sayının onlar basamağı yazıyla (1–9 → on…doksan). Değer rakam olarak metindir.
+  ///
+  /// In tr, this message translates to:
+  /// **'{tens, select, 1{on} 2{yirmi} 3{otuz} 4{kırk} 5{elli} 6{altmış} 7{yetmiş} 8{seksen} 9{doksan} other{}}'**
+  String parentGateNumberTens(String tens);
+
+  /// Ebeveyn kapısı: sayının birler basamağı yazıyla (1–9).
+  ///
+  /// In tr, this message translates to:
+  /// **'{ones, select, 1{bir} 2{iki} 3{üç} 4{dört} 5{beş} 6{altı} 7{yedi} 8{sekiz} 9{dokuz} other{}}'**
+  String parentGateNumberOnes(String ones);
+
+  /// Ebeveyn kapısı cevap alanının altındaki ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabı rakamla yazın.'**
+  String get parentGateAnswerHint;
+
+  /// Yanlış cevaptan sonra kalan deneme.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =1{Bir deneme hakkı kaldı.} other{{count} deneme hakkı kaldı.}}'**
+  String parentGateAttemptsLeft(int count);
+
+  /// Bekleme sırasında açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleme bitince yeni bir soru gelir.'**
+  String get parentGateLockedNote;
+
+  /// Profil sekmesinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil'**
+  String get profileTabTitle;
+
+  /// Profil listesinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki profiller'**
+  String get profileListTitle;
+
+  /// Etkin profili gösteren etiket.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an açık'**
+  String get profileCurrent;
+
+  /// Profil satırındaki yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'{age} yaş'**
+  String profileAgeYears(int age);
+
+  /// Profil kartında yaş bandı ve yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'{band} · {age} yaş'**
+  String profileBandAndAge(String band, int age);
+
+  /// Profil satırının ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} profiline geç'**
+  String profileSwitchLabel(String name);
+
+  /// Yeni profil düğmesi (ebeveyn kapısından geçer).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni profil ekle'**
+  String get profileAdd;
+
+  /// Yeni profil düğmesinin altındaki not.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil eklemek ve değiştirmek için bir büyüğün onayı gerekir.'**
+  String get profileAddNote;
+
+  /// Profili düzenle düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get profileEdit;
+
+  /// Düzenle düğmesinin ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} profilini düzenle'**
+  String profileEditLabel(String name);
+
+  /// Profil düzenleme ekranının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili düzenle'**
+  String get profileEditTitle;
+
+  /// Profil düzenlemesini kaydeder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get profileEditSave;
+
+  /// Düzenleme ekranında kilitli yaşın notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşı değiştirmek için bir büyüğün onayı gerekir.'**
+  String get profileAgeLockedNote;
+
+  /// Yaşı düzenlemeyi açan düğme (kapılı).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşı değiştir'**
+  String get profileAgeChange;
+
+  /// Düzenleme ekranında kilitli yaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş: {age}'**
+  String profileAgeValue(int age);
+
+  /// Profil silme düğmesi (kapılı).
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili sil'**
+  String get profileDelete;
+
+  /// Silme onayı başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil silinsin mi?'**
+  String get profileDeleteTitle;
+
+  /// Silme onayı metni. "Kalıcı/kesin" denmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} profili ve bu profile ait tur kayıtları bu cihazdaki veritabanından kaldırılır.'**
+  String profileDeleteBody(String name);
+
+  /// Silmeyi onaylayan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get profileDeleteConfirm;
+
+  /// Profil ekranlarında geri düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get profileBack;
+
+  /// Kapıdan sonra açılan profil oluşturmadan dönme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get profileNewBack;
+
+  /// Profil sekmesindeki Görünüm satırının özeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'{theme} · {quality}'**
+  String appearanceSummary(String theme, String quality);
+
+  /// Görünüm: tema bölümünün notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca bu profil için.'**
+  String get appearanceThemeNote;
+
+  /// Otomatik temada yaşa göre seçilen tema.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an: {theme}'**
+  String appearanceAutoNow(String theme);
+
+  /// Görünüm: görsel kalite bölümünün notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki bütün profiller için.'**
+  String get appearanceQualityNote;
+
+  /// Tema seçeneği açıklaması: Oyun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renkli, oyunlu görünüm.'**
+  String get appearanceThemeOyunNote;
+
+  /// Tema seçeneği açıklaması: Cam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Buzlu cam görünümü; gece veya gündüz.'**
+  String get appearanceThemeCamNote;
+
+  /// Tema seçeneği açıklaması: Modern.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sade, okunaklı görünüm.'**
+  String get appearanceThemeModernNote;
+
+  /// Rehber kartı: karışık konular satırı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık (tüm konular)'**
+  String get readyTopicsMixed;
+
+  /// Rehber kartı mod satırı: klasik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik · 10 sn'**
+  String get readyModeClassic;
+
+  /// Rehber kartı mod satırı: rahat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rahat · 20 sn'**
+  String get readyModeRelaxed;
+
+  /// Rehber kartı mod satırı: süresiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresiz'**
+  String get readyModeUntimed;
+
+  /// Rehber kartı: süresiz kip notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresiz turlar sıralamaya girmez.'**
+  String get readyUntimedNote;
+
+  /// Rehber örnek çipi (tuvaldeki gibi).
+  ///
+  /// In tr, this message translates to:
+  /// **'Namazdan 20 soru'**
+  String get assistantChipNamaz;
+
+  /// Çipe dokununca gönderilen komut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bana namazdan 20 soru sor.'**
+  String get assistantChipNamazCommand;
+
+  /// Rehber örnek çipi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur’an ve hadis'**
+  String get assistantChipKuranHadis;
+
+  /// Çipe dokununca gönderilen komut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur’an ve hadis karışık bir yarışma başlat.'**
+  String get assistantChipKuranHadisCommand;
+
+  /// Rehber örnek çipi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor · 30 soru'**
+  String get assistantChipHard;
+
+  /// Çipe dokununca gönderilen komut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor seviyede 30 soruluk yarışma oluştur.'**
+  String get assistantChipHardCommand;
+
+  /// Rehber örnek çipi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oruç · kolay'**
+  String get assistantChipOruc;
+
+  /// Çipe dokununca gönderilen komut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oruçtan kolay 10 soru sor.'**
+  String get assistantChipOrucCommand;
+
+  /// Anlaşılamadı kartındaki örnek istek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bana namazdan 20 soru sor.'**
+  String get assistantTryNamaz;
+
+  /// Anlaşılamadı kartındaki örnek istek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor seviyede 30 soru.'**
+  String get assistantTryHard;
+
+  /// Anlaşılamadı kartındaki örnek istek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık 10 soru sor.'**
+  String get assistantTryMixed;
+
+  /// Önerilen konu için gönderilen komut.
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} konusundan {count} soru sor.'**
+  String assistantTopicCommand(String topic, int count);
+
+  /// Konu önerisi düğmesi (bilgi sorusu reddi, soru yok kartı).
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} · {count} soru'**
+  String assistantSuggestTopic(String topic, int count);
+
+  /// Konu belirsizken öneri düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık · {count} soru'**
+  String assistantSuggestMixed(int count);
+
+  /// Yanlış tekrarı bilgisinin başlığı (kart değildir).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışlarını tekrar'**
+  String get assistantReviewTitle;
+
+  /// Alt sayfanın ekran okuyucu adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı Rehber'**
+  String get assistantSheetLabel;
+
+  /// assistantScopeNote'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini sorularınız için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsiniz.'**
+  String get assistantScopeNoteFormal;
+
+  /// reviewComingSoon'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışlarınızı tekrar etme özelliği yakında açılacak.'**
+  String get reviewComingSoonFormal;
+
+  /// reviewEmpty'nin "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yanlış geçmişiniz yok.'**
+  String get reviewEmptyFormal;
+
+  /// assistantReviewTitle'ın "siz" dili (Modern; tuvaldeki başlık).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışlarınızı tekrar'**
+  String get assistantReviewTitleFormal;
+
+  /// Rehber komutu beklenmeyen bir hatayla çözemediğinde başlık. Hata ayrıntısı gösterilmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir sorun oldu'**
+  String get assistantErrorTitle;
+
+  /// Rehber hata metni.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden dene.'**
+  String get assistantErrorBody;
+
+  /// Rehber hata metninin "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden deneyin.'**
+  String get assistantErrorBodyFormal;
+
+  /// Rehber hata bilgisindeki düğme: aynı komutu yeniden çözer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden dene'**
+  String get assistantErrorRetry;
+
+  /// Soru sayısı adımlayıcısının azalt düğmesinin ekran okuyucu adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru sayısını azalt'**
+  String get settingsCountDecrease;
+
+  /// Soru sayısı adımlayıcısının artır düğmesinin ekran okuyucu adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru sayısını artır'**
+  String get settingsCountIncrease;
+
+  /// ageBandGuided'ın ekran okuyucu biçimi (parantez ve tire okunmaz).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn Eşliğinde, 1 ile 3 yaş'**
+  String get ageBandGuidedSpoken;
+
+  /// ageBandFidan'ın ekran okuyucu biçimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fidan, 4 ile 6 yaş'**
+  String get ageBandFidanSpoken;
+
+  /// ageBandFiliz'in ekran okuyucu biçimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filiz, 7 ile 10 yaş'**
+  String get ageBandFilizSpoken;
+
+  /// ageBandGenc'in ekran okuyucu biçimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genç, 11 ile 14 yaş'**
+  String get ageBandGencSpoken;
+
+  /// ageBandYetiskin'in ekran okuyucu biçimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetişkin, 15 yaş ve üstü'**
+  String get ageBandYetiskinSpoken;
+
+  /// Profil seçme, silme, görünüm ayarı gibi bir işlem beklenmeyen hatayla bitince kısa bildirim. Hata ayrıntısı gösterilmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Tekrar dene.'**
+  String get actionError;
+
+  /// actionError'ın "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Tekrar deneyin.'**
+  String get actionErrorFormal;
+
+  /// Görünüm bölümü başlığı: Cam temasının gece/gündüz seçimi. Yalnızca tema Cam iken görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cam görünümü'**
+  String get appearanceCam;
+
+  /// Cam görünümü seçeneği: cihazın açık/koyu ayarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaza uy'**
+  String get camAppearanceSystem;
+
+  /// Cihaza uy seçeneğinde cihazın şu anki ayarı (Gece ya da Gündüz).
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an: {mode}'**
+  String camAppearanceSystemNote(String mode);
+
+  /// Cam görünümü seçeneği: koyu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get camAppearanceNight;
+
+  /// Cam görünümü seçeneği: açık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gündüz'**
+  String get camAppearanceDay;
+
+  /// Görünüm bölümü başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazı boyutu'**
+  String get appearanceTextSize;
+
+  /// Yazı boyutu bölümünün açıklaması: tercih cihaz ayarını küçültemez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazının yazı boyutu daha büyükse o kullanılır.'**
+  String get appearanceTextSizeNote;
+
+  /// appearanceTextSizeNote'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazınızın yazı boyutu daha büyükse o kullanılır.'**
+  String get appearanceTextSizeNoteFormal;
+
+  /// Yazı boyutu önizlemesinin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek metin'**
+  String get appearanceTextPreviewTitle;
+
+  /// Yazı boyutu önizleme cümlesi; seçilen boyutta çizilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışman bu boyutta görünür.'**
+  String get appearanceTextPreview;
+
+  /// appearanceTextPreview'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmanız bu boyutta görünür.'**
+  String get appearanceTextPreviewFormal;
+
+  /// Görünüm bölümü başlığı: hareketi ve şeffaflığı azalt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erişilebilirlik'**
+  String get appearanceAccessibility;
+
+  /// Erişilebilirlik bölümünün açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazda açık olan ayar burada kapatılamaz.'**
+  String get appearanceAccessibilityNote;
+
+  /// Anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareketi azalt'**
+  String get reduceMotionTitle;
+
+  /// Hareketi azalt anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zemin ve döngüler durur, geçişler anlık olur.'**
+  String get reduceMotionNote;
+
+  /// Anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şeffaflığı azalt'**
+  String get reduceTransparencyTitle;
+
+  /// Şeffaflığı azalt anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cam yüzeyler opak olur.'**
+  String get reduceTransparencyNote;
+
+  /// Platformda açık olduğu için uygulamada kapatılamayan anahtarın notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz ayarı açık'**
+  String get appearanceDeviceSettingOn;
+
+  /// Platformda açık olan anahtarın ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{setting}. Cihaz ayarı açık olduğu için burada kapatılamaz.'**
+  String appearanceLockedSemantic(String setting);
+
+  /// Görünüm ekranındaki segmentli tema seçiminde 'Otomatik (yaşa göre)' seçeneğinin kısa adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik'**
+  String get themeChoiceAutoShort;
+
+  /// Yazı boyutu kaydırıcısının görünen değeri (ör. %130).
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent}'**
+  String appearanceTextScaleValue(int percent);
+
+  /// Yazı boyutu kaydırıcısının ekran okuyucuda okunan değeri.
+  ///
+  /// In tr, this message translates to:
+  /// **'yüzde {percent}'**
+  String appearanceTextScaleSpoken(int percent);
+
+  /// Platformun yazı ölçeği seçilenden büyükse etkin değer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz ayarı daha büyük: %{percent} kullanılıyor.'**
+  String appearanceTextScaleDevice(int percent);
+
+  /// appearanceTextScaleDevice'ın ekran okuyucuda okunan biçimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihaz ayarı daha büyük: yüzde {percent} kullanılıyor.'**
+  String appearanceTextScaleDeviceSpoken(int percent);
 }
 
 class _AppLocalizationsDelegate

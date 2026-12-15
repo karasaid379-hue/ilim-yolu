@@ -23,6 +23,7 @@ class IyTextField extends StatefulWidget {
     this.maxLength,
     this.textInputAction,
     this.autofocus = false,
+    this.enableIMEPersonalizedLearning = true,
     super.key,
   }) : numeric = false;
 
@@ -37,6 +38,7 @@ class IyTextField extends StatefulWidget {
     this.maxLength = 2,
     this.textInputAction,
     this.autofocus = false,
+    this.enableIMEPersonalizedLearning = true,
     super.key,
   }) : numeric = true;
 
@@ -66,6 +68,10 @@ class IyTextField extends StatefulWidget {
 
   /// Açılışta odaklan.
   final bool autofocus;
+
+  /// Klavye yazılanı öğrenebilir mi. Ad gibi kişisel alanlarda `false`
+  /// verilir: klavye uygulaması girilen metni sözlüğüne almaz.
+  final bool enableIMEPersonalizedLearning;
 
   /// Sayı alanı mı.
   final bool numeric;
@@ -161,6 +167,7 @@ class _IyTextFieldState extends State<IyTextField> {
           controller: widget.controller,
           focusNode: _node,
           autofocus: widget.autofocus,
+          enableIMEPersonalizedLearning: widget.enableIMEPersonalizedLearning,
           onChanged: widget.onChanged,
           onSubmitted: widget.onSubmitted,
           maxLength: widget.maxLength,

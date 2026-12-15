@@ -880,5 +880,1102 @@
   "galleryStateNumeric": "Sayı alanı",
   "@galleryStateNumeric": {
     "description": "Geliştirme galerisi (yalnızca debug yapıda). Durum başlığı: Sayı alanı."
+  },
+  "profileWelcome": "Hoş geldin!",
+  "@profileWelcome": {
+    "description": "Profil oluşturma başlığı (Cam)."
+  },
+  "profileWelcomeOyun": "Profilini oluştur",
+  "@profileWelcomeOyun": {
+    "description": "Profil oluşturma başlığı (Oyun)."
+  },
+  "profileWelcomeFormal": "Hoş geldiniz.",
+  "@profileWelcomeFormal": {
+    "description": "Profil oluşturma başlığı (Modern, siz dili)."
+  },
+  "profileIntro": "Seni tanıyalım. Bilgilerin yalnızca bu cihazda saklanır.",
+  "@profileIntro": {
+    "description": "Profil oluşturma açıklaması (Cam)."
+  },
+  "profileIntroOyun": "Selam! Ben Nur. Seni tanıyalım, sonra yarışalım!",
+  "@profileIntroOyun": {
+    "description": "Profil oluşturmada maskot Nur'un konuşma balonu (Oyun)."
+  },
+  "profileIntroFormal": "Birkaç bilgiyle profilinizi oluşturalım. Hepsi yalnızca bu cihazda kalır.",
+  "@profileIntroFormal": {
+    "description": "Profil oluşturma açıklaması (Modern, siz dili)."
+  },
+  "profileNameLabel": "Adın",
+  "@profileNameLabel": {
+    "description": "Ad alanının etiketi."
+  },
+  "profileNameLabelFormal": "Adınız",
+  "@profileNameLabelFormal": {
+    "description": "Ad alanının etiketi (siz dili)."
+  },
+  "profileNameEmpty": "Adını yaz.",
+  "@profileNameEmpty": {
+    "description": "Ad boşken alanın altında görünen uyarı."
+  },
+  "profileNameEmptyFormal": "Adınızı yazın.",
+  "@profileNameEmptyFormal": {
+    "description": "Ad boşken uyarı (siz dili)."
+  },
+  "profileAgeLabel": "Yaşın",
+  "@profileAgeLabel": {
+    "description": "Yaş alanının etiketi."
+  },
+  "profileAgeLabelFormal": "Yaşınız",
+  "@profileAgeLabelFormal": {
+    "description": "Yaş alanının etiketi (siz dili)."
+  },
+  "profileAgeHint": "Yaşını rakamla yaz",
+  "@profileAgeHint": {
+    "description": "Yaş henüz yazılmadığında veya geçersizken bant yerinde görünür."
+  },
+  "profileAgeHintFormal": "Yaşınızı rakamla yazın",
+  "@profileAgeHintFormal": {
+    "description": "Yaş yazılmadığında (siz dili)."
+  },
+  "profileAgeRange": "Yaş 1 ile 99 arasında olmalı.",
+  "@profileAgeRange": {
+    "description": "Yaş 0 yazıldığında görünen uyarı."
+  },
+  "ageBandGuided": "Ebeveyn Eşliğinde (1–3)",
+  "@ageBandGuided": {
+    "description": "Yaş bandı adı: 1–3 yaş."
+  },
+  "ageBandFidan": "Fidan (4–6)",
+  "@ageBandFidan": {
+    "description": "Yaş bandı adı: 4–6 yaş."
+  },
+  "ageBandFiliz": "Filiz (7–10)",
+  "@ageBandFiliz": {
+    "description": "Yaş bandı adı: 7–10 yaş."
+  },
+  "ageBandGenc": "Genç (11–14)",
+  "@ageBandGenc": {
+    "description": "Yaş bandı adı: 11–14 yaş."
+  },
+  "ageBandYetiskin": "Yetişkin (15+)",
+  "@ageBandYetiskin": {
+    "description": "Yaş bandı adı: 15 yaş ve üstü."
+  },
+  "profileBandByAge": "{band} · yaşına göre",
+  "@profileBandByAge": {
+    "description": "Yaş yazıldıkça görünen bant bilgisi.",
+    "placeholders": {
+      "band": {"type": "String"}
+    }
+  },
+  "profileBandByAgeFormal": "{band} · yaşa göre",
+  "@profileBandByAgeFormal": {
+    "description": "Bant bilgisi (siz dili).",
+    "placeholders": {
+      "band": {"type": "String"}
+    }
+  },
+  "themeNameOyun": "Oyun",
+  "@themeNameOyun": {
+    "description": "Tema adı: Oyun."
+  },
+  "themeNameCam": "Cam",
+  "@themeNameCam": {
+    "description": "Tema adı: Cam."
+  },
+  "themeNameModern": "Modern",
+  "@themeNameModern": {
+    "description": "Tema adı: Modern."
+  },
+  "profileThemeChip": "{theme} teması",
+  "@profileThemeChip": {
+    "description": "Yaşa göre seçilecek temayı gösteren çip.",
+    "placeholders": {
+      "theme": {"type": "String"}
+    }
+  },
+  "profileThemeUnknown": "Tema yaşına göre",
+  "@profileThemeUnknown": {
+    "description": "Yaş yazılmadığında tema çipi."
+  },
+  "profileGuidedNote": "Bir büyükle birlikte kullanılır.",
+  "@profileGuidedNote": {
+    "description": "1–3 yaş (Ebeveyn Eşliğinde) bandında görünen not."
+  },
+  "profileAiAvatar": "Kendini anlat, yapay zekâ sana uygun avatarı hazırlasın",
+  "@profileAiAvatar": {
+    "description": "Yapay zekâ avatarı satırı (Cam). Dal 1'de devre dışı."
+  },
+  "profileAiAvatarOyun": "Kendini anlat, yapay zekâ avatarını hazırlasın",
+  "@profileAiAvatarOyun": {
+    "description": "Yapay zekâ avatarı satırı (Oyun). Dal 1'de devre dışı."
+  },
+  "profileAiAvatarTitleFormal": "Yapay zekâ ile avatar",
+  "@profileAiAvatarTitleFormal": {
+    "description": "Yapay zekâ avatarı satırının başlığı (Modern)."
+  },
+  "profileAiAvatarFormal": "Kendinizi anlatın, size uygun avatar hazırlansın",
+  "@profileAiAvatarFormal": {
+    "description": "Yapay zekâ avatarı satırının açıklaması (Modern)."
+  },
+  "comingSoon": "Yakında",
+  "@comingSoon": {
+    "description": "Henüz açılmamış özelliğin rozeti."
+  },
+  "comingSoonLabel": "{feature}, yakında",
+  "@comingSoonLabel": {
+    "description": "Devre dışı özelliğin ekran okuyucu etiketi.",
+    "placeholders": {
+      "feature": {"type": "String"}
+    }
+  },
+  "profileSelectedAvatar": "Seçilen: {name}",
+  "@profileSelectedAvatar": {
+    "description": "Seçili avatarın adı (Modern).",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profileStart": "Başla",
+  "@profileStart": {
+    "description": "Profili kaydedip ana ekrana geçen düğme."
+  },
+  "profileSaveError": "Profil kaydedilemedi. Tekrar dene.",
+  "@profileSaveError": {
+    "description": "Profil kaydı başarısız olunca."
+  },
+  "homeTagline": "Bilgi yarışması",
+  "@homeTagline": {
+    "description": "Ana ekranda uygulama adının altındaki alt başlık (temaya göre büyük harfle yazılır)."
+  },
+  "homeArabicTitle": "طريق العلم",
+  "@homeArabicTitle": {
+    "description": "Cam ana ekranında uygulama adının Arapça karşılığı (Tarîku'l-ilm, 'İlim yolu'). Ayet değildir."
+  },
+  "homeStreak": "{count, plural, =0{Seri 0} other{{count} gün seri}}",
+  "@homeStreak": {
+    "description": "Gün serisi rozeti. Veri yoksa 'Seri 0'.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "homeDailyGoal": "Bugün {done}/{goal} tur",
+  "@homeDailyGoal": {
+    "description": "Günlük hedef (Cam ve Modern).",
+    "placeholders": {
+      "done": {"type": "int"},
+      "goal": {"type": "int"}
+    }
+  },
+  "homeDailyGoalOyun": "Günlük hedef {done}/{goal}",
+  "@homeDailyGoalOyun": {
+    "description": "Günlük hedef (Oyun).",
+    "placeholders": {
+      "done": {"type": "int"},
+      "goal": {"type": "int"}
+    }
+  },
+  "homeSettingsTitle": "Yarışma ayarları",
+  "@homeSettingsTitle": {
+    "description": "Ana ekrandaki ayarlar özet düğmesinin üst satırı."
+  },
+  "homeSettingsSummary": "{topics} · {difficulty} · {count} soru",
+  "@homeSettingsSummary": {
+    "description": "Ayarların özeti. Örnek: Karışık · Orta · 10 soru.",
+    "placeholders": {
+      "topics": {"type": "String"},
+      "difficulty": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "homeSettingsChange": "Değiştir",
+  "@homeSettingsChange": {
+    "description": "Modern ana ekranında ayarlar satırının bağlantısı."
+  },
+  "homeSettingsLabel": "Yarışma ayarları: {summary}",
+  "@homeSettingsLabel": {
+    "description": "Ayarlar düğmesinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "summary": {"type": "String"}
+    }
+  },
+  "homeStart": "Başlat",
+  "@homeStart": {
+    "description": "Büyük yuvarlak başlat düğmesi (Oyun ve Cam'da büyük harfle yazılır)."
+  },
+  "homeStartSubtitle": "{count} soru · yaklaşık {minutes} dk",
+  "@homeStartSubtitle": {
+    "description": "Başlat düğmesinin alt satırı (süreli kipte).",
+    "placeholders": {
+      "count": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "homeStartSubtitleUntimed": "{count} soru · süresiz",
+  "@homeStartSubtitleUntimed": {
+    "description": "Başlat düğmesinin alt satırı (süresiz kipte).",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "homeNoQuestions": "Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştir.",
+  "@homeNoQuestions": {
+    "description": "Seçili ayarlarda hiç soru yokken Başlat yerine görünür."
+  },
+  "homeNoQuestionsFormal": "Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştirin.",
+  "@homeNoQuestionsFormal": {
+    "description": "Hiç soru yokken (siz dili)."
+  },
+  "homeAssistantHint": "Örn. “Namazdan 20 soru sor”",
+  "@homeAssistantHint": {
+    "description": "Akıllı Rehber komut çubuğunun örneği (Cam)."
+  },
+  "homeAssistantHintOyun": "“Namazdan 20 soru sor” de!",
+  "@homeAssistantHintOyun": {
+    "description": "Akıllı Rehber komut çubuğunun örneği (Oyun)."
+  },
+  "homeAssistantHintFormal": "Örn. “Zekât ve oruçtan 20 zor soru”",
+  "@homeAssistantHintFormal": {
+    "description": "Akıllı Rehber komut çubuğunun örneği (Modern)."
+  },
+  "homeAssistantLabel": "Akıllı Rehber'i aç",
+  "@homeAssistantLabel": {
+    "description": "Komut çubuğunun ekran okuyucu etiketi."
+  },
+  "homeProfileLabel": "Profil: {name}",
+  "@homeProfileLabel": {
+    "description": "Ana ekrandaki profil düğmesinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeLeaderboardLabel": "Sıralama",
+  "@homeLeaderboardLabel": {
+    "description": "Kupa düğmesinin ekran okuyucu etiketi."
+  },
+  "greetingMorning": "Hayırlı sabahlar,",
+  "@greetingMorning": {
+    "description": "Modern ana ekran selamı (05–11)."
+  },
+  "greetingDay": "İyi günler,",
+  "@greetingDay": {
+    "description": "Modern ana ekran selamı (11–17)."
+  },
+  "greetingEvening": "Hayırlı akşamlar,",
+  "@greetingEvening": {
+    "description": "Modern ana ekran selamı (17–05)."
+  },
+  "topicsMixed": "Karışık",
+  "@topicsMixed": {
+    "description": "Konu seçimi: bütün konular karışık."
+  },
+  "topicsCount": "{count} konu",
+  "@topicsCount": {
+    "description": "Birden çok konu seçiliyken özet.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "difficultyEasy": "Kolay",
+  "@difficultyEasy": {
+    "description": "Zorluk: kolay."
+  },
+  "difficultyMedium": "Orta",
+  "@difficultyMedium": {
+    "description": "Zorluk: orta."
+  },
+  "difficultyHard": "Zor",
+  "@difficultyHard": {
+    "description": "Zorluk: zor."
+  },
+  "difficultyMixed": "Karışık",
+  "@difficultyMixed": {
+    "description": "Zorluk: karışık (her zorluktan)."
+  },
+  "modeClassic": "10 sn",
+  "@modeClassic": {
+    "description": "Süre kipi: klasik (10 saniye)."
+  },
+  "modeRelaxed": "20 sn",
+  "@modeRelaxed": {
+    "description": "Süre kipi: rahat (20 saniye)."
+  },
+  "modeUntimed": "Süresiz",
+  "@modeUntimed": {
+    "description": "Süre kipi: süresiz."
+  },
+  "settingsTitle": "Yarışma ayarları",
+  "@settingsTitle": {
+    "description": "Ayarlar ekranının başlığı (Cam, Modern)."
+  },
+  "settingsTitleOyun": "Ayarlar",
+  "@settingsTitleOyun": {
+    "description": "Ayarlar ekranının başlığı (Oyun)."
+  },
+  "settingsThisRoundTitle": "Bu tur için",
+  "@settingsThisRoundTitle": {
+    "description": "'Bu tur için' kipinde ayarlar ekranının başlığı."
+  },
+  "settingsThisRoundNote": "Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarların değişmez.",
+  "@settingsThisRoundNote": {
+    "description": "'Bu tur için' kipinin açıklaması."
+  },
+  "settingsThisRoundNoteFormal": "Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarlarınız değişmez.",
+  "@settingsThisRoundNoteFormal": {
+    "description": "'Bu tur için' kipinin açıklaması (siz dili)."
+  },
+  "settingsBack": "Geri",
+  "@settingsBack": {
+    "description": "Geri düğmesinin ekran okuyucu etiketi."
+  },
+  "settingsReset": "Sıfırla",
+  "@settingsReset": {
+    "description": "Ayarları yaşa göre varsayılanlara döndüren bağlantı."
+  },
+  "settingsTopics": "Konular",
+  "@settingsTopics": {
+    "description": "Konular bölümünün başlığı (Cam ve Modern'de büyük harfle yazılır)."
+  },
+  "settingsMixedAll": "Karışık (tüm konular)",
+  "@settingsMixedAll": {
+    "description": "Bütün konuları seçen düğme (Cam, Modern)."
+  },
+  "settingsSearch": "Konu ara",
+  "@settingsSearch": {
+    "description": "Konu arama düğmesinin ve alanının etiketi."
+  },
+  "settingsSearchHint": "Örn. oruç",
+  "@settingsSearchHint": {
+    "description": "Konu arama alanının ipucu."
+  },
+  "settingsSearchEmpty": "Eşleşen konu yok.",
+  "@settingsSearchEmpty": {
+    "description": "Aramada sonuç yokken."
+  },
+  "settingsMixedSummary": "Tüm konulardan karışık sorular gelir.",
+  "@settingsMixedSummary": {
+    "description": "Karışık seçiliyken konu bölümünün altındaki özet."
+  },
+  "settingsSelectedSummary": "Seçili: {topics}",
+  "@settingsSelectedSummary": {
+    "description": "Seçili konuların özeti.",
+    "placeholders": {
+      "topics": {"type": "String"}
+    }
+  },
+  "settingsTopicGroupCount": "{group}, {count} seçili",
+  "@settingsTopicGroupCount": {
+    "description": "Konu grubu sekmesinin ekran okuyucu etiketi (seçim varsa).",
+    "placeholders": {
+      "group": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "settingsDifficulty": "Zorluk",
+  "@settingsDifficulty": {
+    "description": "Zorluk satırının başlığı."
+  },
+  "settingsDifficultyNote": "Her soru en fazla 100 puan",
+  "@settingsDifficultyNote": {
+    "description": "Zorluk satırının açıklaması."
+  },
+  "settingsCount": "Soru sayısı",
+  "@settingsCount": {
+    "description": "Soru sayısı satırının başlığı."
+  },
+  "settingsCountNote": "5'er artar, en çok 50",
+  "@settingsCountNote": {
+    "description": "Soru sayısı satırının açıklaması."
+  },
+  "settingsTime": "Süre",
+  "@settingsTime": {
+    "description": "Süre satırının başlığı."
+  },
+  "settingsUntimedNote": "Sıralamaya girmez",
+  "@settingsUntimedNote": {
+    "description": "Süresiz kip seçiliyken görünen not."
+  },
+  "settingsReadingNote": "Şıklar, soruyu okuman için kısa bir süre sonra açılır.",
+  "@settingsReadingNote": {
+    "description": "10 yaş ve altında okuma süresi bilgisi."
+  },
+  "settingsPenalty": "Yanlışa eksi puan",
+  "@settingsPenalty": {
+    "description": "Eksi puan anahtarının başlığı (13 yaş ve üstü)."
+  },
+  "settingsPenaltyNote": "Yanlış cevap puanını düşürür",
+  "@settingsPenaltyNote": {
+    "description": "Eksi puan anahtarının açıklaması."
+  },
+  "settingsRemember": "Bu ayarları hatırla",
+  "@settingsRemember": {
+    "description": "Hatırla anahtarının başlığı."
+  },
+  "settingsSave": "Kaydet",
+  "@settingsSave": {
+    "description": "Ayarları kaydeden düğme."
+  },
+  "settingsApplyThisRound": "Bu turda kullan",
+  "@settingsApplyThisRound": {
+    "description": "'Bu tur için' kipinde ayarları yalnızca o tura uygulayan düğme."
+  },
+  "fewQuestionsNote": "{requested} soru istedin; bu seçimde {available} soru var.",
+  "@fewQuestionsNote": {
+    "description": "İstenenden az soru varken.",
+    "placeholders": {
+      "requested": {"type": "int"},
+      "available": {"type": "int"}
+    }
+  },
+  "fewQuestionsNoteFormal": "{requested} soru istediniz; bu seçimde {available} soru var.",
+  "@fewQuestionsNoteFormal": {
+    "description": "İstenenden az soru varken (siz dili).",
+    "placeholders": {
+      "requested": {"type": "int"},
+      "available": {"type": "int"}
+    }
+  },
+  "fewQuestionsStart": "{available} soruyla başla",
+  "@fewQuestionsStart": {
+    "description": "Az soru varken başlat düğmesi.",
+    "placeholders": {
+      "available": {"type": "int"}
+    }
+  },
+  "fewQuestionsTitle": "Az soru var",
+  "@fewQuestionsTitle": {
+    "description": "Az soru onayının başlığı."
+  },
+  "cancel": "Vazgeç",
+  "@cancel": {
+    "description": "İletişim kutusunu kapatan düğme."
+  },
+  "noQuestionsTitle": "Bu seçimde soru yok",
+  "@noQuestionsTitle": {
+    "description": "Hiç soru yokken kart başlığı."
+  },
+  "levelFilteredNote": "{topics} {age} yaş ve üstü için.",
+  "@levelFilteredNote": {
+    "description": "Seviyeye uygun olmayan konu çıkarıldığında. Örnek: Sözler 11 yaş ve üstü için.",
+    "placeholders": {
+      "topics": {"type": "String"},
+      "age": {"type": "int"}
+    }
+  },
+  "levelSuggestion": "{topics} önerilir.",
+  "@levelSuggestion": {
+    "description": "Aynı gruptan seviyeye uygun konu önerisi.",
+    "placeholders": {
+      "topics": {"type": "String"}
+    }
+  },
+  "fromSavedSettingNote": "Belirtmediğin alanlar kayıtlı ayarından geldi.",
+  "@fromSavedSettingNote": {
+    "description": "Rehber kartında kayıtlı ayardan gelen alanlar için not."
+  },
+  "fromSavedSettingNoteFormal": "Belirtmediğiniz alanlar kayıtlı ayarınızdan geldi.",
+  "@fromSavedSettingNoteFormal": {
+    "description": "Kayıtlı ayar notu (siz dili)."
+  },
+  "countAdjustedNote": "{requested} soru olmaz; {adjusted} soru hazırlandı (10–50 arası, 5'er).",
+  "@countAdjustedNote": {
+    "description": "Ayrıştırıcı sayıyı geçerli değere çektiğinde.",
+    "placeholders": {
+      "requested": {"type": "int"},
+      "adjusted": {"type": "int"}
+    }
+  },
+  "reviewComingSoon": "Yanlışlarını tekrar etme özelliği yakında açılacak.",
+  "@reviewComingSoon": {
+    "description": "Rehber'e yanlışları tekrar istenince (A5'e kadar)."
+  },
+  "reviewEmpty": "Henüz yanlış geçmişin yok.",
+  "@reviewEmpty": {
+    "description": "Yanlış tekrarı istenip geçmiş boşken (A5)."
+  },
+  "assistantScopeNote": "Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı'nın resmî kanallarına danışabilirsin.",
+  "@assistantScopeNote": {
+    "description": "Rehber alt sayfasındaki sabit kapsam notu. Fetva reddi yalnızca tanınan kalıplar için garanti edilir; bu not bu yüzden her zaman görünür."
+  },
+  "roundPlaceholder": "Yarışma ekranı hazırlanıyor.",
+  "@roundPlaceholder": {
+    "description": "A4'e kadar /tur yer tutucusu."
+  },
+  "leaderboardPlaceholder": "Sıralama yakında açılacak.",
+  "@leaderboardPlaceholder": {
+    "description": "A5'e kadar /siralama yer tutucusu."
+  },
+  "parentGateTitle": "Bir büyüğün onayı gerekiyor",
+  "@parentGateTitle": {
+    "description": "Ebeveyn kapısının başlığı."
+  },
+  "parentGateBody": "Devam etmek için aşağıdaki işlemi bir büyüğün çözmesi gerekiyor.",
+  "@parentGateBody": {
+    "description": "Ebeveyn kapısının açıklaması."
+  },
+  "parentGateQuestion": "{left} çarpı {right} kaç eder?",
+  "@parentGateQuestion": {
+    "description": "Ebeveyn kapısının yazıyla sorulan çarpması. Sayılar yazıyla gelir.",
+    "placeholders": {
+      "left": {"type": "String"},
+      "right": {"type": "String"}
+    }
+  },
+  "parentGateAnswerLabel": "Cevap",
+  "@parentGateAnswerLabel": {
+    "description": "Ebeveyn kapısı cevap alanı."
+  },
+  "parentGateConfirm": "Onayla",
+  "@parentGateConfirm": {
+    "description": "Ebeveyn kapısını onaylayan düğme."
+  },
+  "parentGateWrong": "Cevap yanlış. Tekrar deneyin.",
+  "@parentGateWrong": {
+    "description": "Yanlış cevaptan sonra."
+  },
+  "parentGateLocked": "Çok fazla yanlış deneme. {seconds} saniye bekleyin.",
+  "@parentGateLocked": {
+    "description": "3 yanlıştan sonra bekleme.",
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "parentGateReasonNewProfile": "Yeni profil eklemek için",
+  "@parentGateReasonNewProfile": {
+    "description": "Kapının nedeni: yeni profil."
+  },
+  "parentGateReasonDelete": "Profili silmek için",
+  "@parentGateReasonDelete": {
+    "description": "Kapının nedeni: silme."
+  },
+  "parentGateReasonAge": "Yaşı değiştirmek için",
+  "@parentGateReasonAge": {
+    "description": "Kapının nedeni: yaş düzenleme."
+  },
+  "parentGateReasonSwitch": "Profil değiştirmek için",
+  "@parentGateReasonSwitch": {
+    "description": "Kapının nedeni: başka bir profile geçiş."
+  },
+  "appearanceTitle": "Görünüm",
+  "@appearanceTitle": {
+    "description": "Profil > Görünüm başlığı."
+  },
+  "appearanceTheme": "Tema",
+  "@appearanceTheme": {
+    "description": "Tema seçimi başlığı."
+  },
+  "themeAuto": "Otomatik (yaşa göre)",
+  "@themeAuto": {
+    "description": "Tema seçeneği: yaşa göre."
+  },
+  "appearanceQuality": "Görsel kalite",
+  "@appearanceQuality": {
+    "description": "Görsel kalite seçimi başlığı."
+  },
+  "qualityAuto": "Otomatik",
+  "@qualityAuto": {
+    "description": "Görsel kalite: cihazın performansına göre."
+  },
+  "qualityAutoNote": "Bu cihazın performansına göre seçilir. Şu an: {quality}.",
+  "@qualityAutoNote": {
+    "description": "Otomatik görsel kalitenin açıklaması; o an seçilmiş kademe.",
+    "placeholders": {
+      "quality": {"type": "String"}
+    }
+  },
+  "qualityAutoSummary": "Otomatik ({quality})",
+  "@qualityAutoSummary": {
+    "description": "Profil sekmesindeki Görünüm özetinde Otomatik kalite ve o anki kademe.",
+    "placeholders": {
+      "quality": {"type": "String"}
+    }
+  },
+  "qualityHigh": "Yüksek",
+  "@qualityHigh": {
+    "description": "Görsel kalite: Yüksek."
+  },
+  "qualityHighNote": "En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seç.",
+  "@qualityHighNote": {
+    "description": "Yüksek kalitenin açıklaması."
+  },
+  "qualityHighNoteFormal": "En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seçin.",
+  "@qualityHighNoteFormal": {
+    "description": "Yüksek kalitenin açıklaması (Modern, siz dili)."
+  },
+  "qualityBalanced": "Dengeli",
+  "@qualityBalanced": {
+    "description": "Görsel kalite: Dengeli."
+  },
+  "qualityBalancedNote": "Cam temasında bulanıklık yok, yarı saydam cam; hareketli zemin.",
+  "@qualityBalancedNote": {
+    "description": "Dengeli kalitenin açıklaması."
+  },
+  "qualityBatterySaver": "Pil dostu",
+  "@qualityBatterySaver": {
+    "description": "Görsel kalite: Pil dostu."
+  },
+  "qualityBatterySaverNote": "Bulanıklık yok, sabit zemin; döngüsel hareketler durur.",
+  "@qualityBatterySaverNote": {
+    "description": "Pil dostu kalitenin açıklaması."
+  },
+  "homeStatStreakUnit": "gün seri",
+  "@homeStatStreakUnit": {
+    "description": "Modern ana ekran istatistiği: seri sayısının altındaki birim."
+  },
+  "homeStatToday": "{done}/{goal}",
+  "@homeStatToday": {
+    "description": "Modern ana ekran istatistiği: bugün tamamlanan tur / hedef.",
+    "placeholders": {
+      "done": {"type": "int"},
+      "goal": {"type": "int"}
+    }
+  },
+  "homeStatTodayUnit": "bugün tur",
+  "@homeStatTodayUnit": {
+    "description": "Modern ana ekran istatistiği: günlük hedefin altındaki birim."
+  },
+  "parentGateNumberTens": "{tens, select, 1{on} 2{yirmi} 3{otuz} 4{kırk} 5{elli} 6{altmış} 7{yetmiş} 8{seksen} 9{doksan} other{}}",
+  "@parentGateNumberTens": {
+    "description": "Ebeveyn kapısı: sayının onlar basamağı yazıyla (1–9 → on…doksan). Değer rakam olarak metindir.",
+    "placeholders": {
+      "tens": {"type": "String"}
+    }
+  },
+  "parentGateNumberOnes": "{ones, select, 1{bir} 2{iki} 3{üç} 4{dört} 5{beş} 6{altı} 7{yedi} 8{sekiz} 9{dokuz} other{}}",
+  "@parentGateNumberOnes": {
+    "description": "Ebeveyn kapısı: sayının birler basamağı yazıyla (1–9).",
+    "placeholders": {
+      "ones": {"type": "String"}
+    }
+  },
+  "parentGateAnswerHint": "Cevabı rakamla yazın.",
+  "@parentGateAnswerHint": {
+    "description": "Ebeveyn kapısı cevap alanının altındaki ipucu."
+  },
+  "parentGateAttemptsLeft": "{count, plural, =1{Bir deneme hakkı kaldı.} other{{count} deneme hakkı kaldı.}}",
+  "@parentGateAttemptsLeft": {
+    "description": "Yanlış cevaptan sonra kalan deneme.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "parentGateLockedNote": "Bekleme bitince yeni bir soru gelir.",
+  "@parentGateLockedNote": {
+    "description": "Bekleme sırasında açıklama."
+  },
+  "profileTabTitle": "Profil",
+  "@profileTabTitle": {
+    "description": "Profil sekmesinin başlığı."
+  },
+  "profileListTitle": "Bu cihazdaki profiller",
+  "@profileListTitle": {
+    "description": "Profil listesinin başlığı."
+  },
+  "profileCurrent": "Şu an açık",
+  "@profileCurrent": {
+    "description": "Etkin profili gösteren etiket."
+  },
+  "profileAgeYears": "{age} yaş",
+  "@profileAgeYears": {
+    "description": "Profil satırındaki yaş.",
+    "placeholders": {
+      "age": {"type": "int"}
+    }
+  },
+  "profileBandAndAge": "{band} · {age} yaş",
+  "@profileBandAndAge": {
+    "description": "Profil kartında yaş bandı ve yaş.",
+    "placeholders": {
+      "band": {"type": "String"},
+      "age": {"type": "int"}
+    }
+  },
+  "profileSwitchLabel": "{name} profiline geç",
+  "@profileSwitchLabel": {
+    "description": "Profil satırının ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profileAdd": "Yeni profil ekle",
+  "@profileAdd": {
+    "description": "Yeni profil düğmesi (ebeveyn kapısından geçer)."
+  },
+  "profileAddNote": "Profil eklemek ve değiştirmek için bir büyüğün onayı gerekir.",
+  "@profileAddNote": {
+    "description": "Yeni profil düğmesinin altındaki not."
+  },
+  "profileEdit": "Düzenle",
+  "@profileEdit": {
+    "description": "Profili düzenle düğmesi."
+  },
+  "profileEditLabel": "{name} profilini düzenle",
+  "@profileEditLabel": {
+    "description": "Düzenle düğmesinin ekran okuyucu etiketi.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profileEditTitle": "Profili düzenle",
+  "@profileEditTitle": {
+    "description": "Profil düzenleme ekranının başlığı."
+  },
+  "profileEditSave": "Kaydet",
+  "@profileEditSave": {
+    "description": "Profil düzenlemesini kaydeder."
+  },
+  "profileAgeLockedNote": "Yaşı değiştirmek için bir büyüğün onayı gerekir.",
+  "@profileAgeLockedNote": {
+    "description": "Düzenleme ekranında kilitli yaşın notu."
+  },
+  "profileAgeChange": "Yaşı değiştir",
+  "@profileAgeChange": {
+    "description": "Yaşı düzenlemeyi açan düğme (kapılı)."
+  },
+  "profileAgeValue": "Yaş: {age}",
+  "@profileAgeValue": {
+    "description": "Düzenleme ekranında kilitli yaş.",
+    "placeholders": {
+      "age": {"type": "int"}
+    }
+  },
+  "profileDelete": "Profili sil",
+  "@profileDelete": {
+    "description": "Profil silme düğmesi (kapılı)."
+  },
+  "profileDeleteTitle": "Profil silinsin mi?",
+  "@profileDeleteTitle": {
+    "description": "Silme onayı başlığı."
+  },
+  "profileDeleteBody": "{name} profili ve bu profile ait tur kayıtları bu cihazdaki veritabanından kaldırılır.",
+  "@profileDeleteBody": {
+    "description": "Silme onayı metni. \"Kalıcı/kesin\" denmez.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profileDeleteConfirm": "Sil",
+  "@profileDeleteConfirm": {
+    "description": "Silmeyi onaylayan düğme."
+  },
+  "profileBack": "Geri",
+  "@profileBack": {
+    "description": "Profil ekranlarında geri düğmesi."
+  },
+  "profileNewBack": "Vazgeç",
+  "@profileNewBack": {
+    "description": "Kapıdan sonra açılan profil oluşturmadan dönme."
+  },
+  "appearanceSummary": "{theme} · {quality}",
+  "@appearanceSummary": {
+    "description": "Profil sekmesindeki Görünüm satırının özeti.",
+    "placeholders": {
+      "theme": {"type": "String"},
+      "quality": {"type": "String"}
+    }
+  },
+  "appearanceThemeNote": "Yalnızca bu profil için.",
+  "@appearanceThemeNote": {
+    "description": "Görünüm: tema bölümünün notu."
+  },
+  "appearanceAutoNow": "Şu an: {theme}",
+  "@appearanceAutoNow": {
+    "description": "Otomatik temada yaşa göre seçilen tema.",
+    "placeholders": {
+      "theme": {"type": "String"}
+    }
+  },
+  "appearanceQualityNote": "Bu cihazdaki bütün profiller için.",
+  "@appearanceQualityNote": {
+    "description": "Görünüm: görsel kalite bölümünün notu."
+  },
+  "appearanceThemeOyunNote": "Renkli, oyunlu görünüm.",
+  "@appearanceThemeOyunNote": {
+    "description": "Tema seçeneği açıklaması: Oyun."
+  },
+  "appearanceThemeCamNote": "Buzlu cam görünümü; gece veya gündüz.",
+  "@appearanceThemeCamNote": {
+    "description": "Tema seçeneği açıklaması: Cam."
+  },
+  "appearanceThemeModernNote": "Sade, okunaklı görünüm.",
+  "@appearanceThemeModernNote": {
+    "description": "Tema seçeneği açıklaması: Modern."
+  },
+  "readyTopicsMixed": "Karışık (tüm konular)",
+  "@readyTopicsMixed": {
+    "description": "Rehber kartı: karışık konular satırı."
+  },
+  "readyModeClassic": "Klasik · 10 sn",
+  "@readyModeClassic": {
+    "description": "Rehber kartı mod satırı: klasik."
+  },
+  "readyModeRelaxed": "Rahat · 20 sn",
+  "@readyModeRelaxed": {
+    "description": "Rehber kartı mod satırı: rahat."
+  },
+  "readyModeUntimed": "Süresiz",
+  "@readyModeUntimed": {
+    "description": "Rehber kartı mod satırı: süresiz."
+  },
+  "readyUntimedNote": "Süresiz turlar sıralamaya girmez.",
+  "@readyUntimedNote": {
+    "description": "Rehber kartı: süresiz kip notu."
+  },
+  "assistantChipNamaz": "Namazdan 20 soru",
+  "@assistantChipNamaz": {
+    "description": "Rehber örnek çipi (tuvaldeki gibi)."
+  },
+  "assistantChipNamazCommand": "Bana namazdan 20 soru sor.",
+  "@assistantChipNamazCommand": {
+    "description": "Çipe dokununca gönderilen komut."
+  },
+  "assistantChipKuranHadis": "Kur’an ve hadis",
+  "@assistantChipKuranHadis": {
+    "description": "Rehber örnek çipi."
+  },
+  "assistantChipKuranHadisCommand": "Kur’an ve hadis karışık bir yarışma başlat.",
+  "@assistantChipKuranHadisCommand": {
+    "description": "Çipe dokununca gönderilen komut."
+  },
+  "assistantChipHard": "Zor · 30 soru",
+  "@assistantChipHard": {
+    "description": "Rehber örnek çipi."
+  },
+  "assistantChipHardCommand": "Zor seviyede 30 soruluk yarışma oluştur.",
+  "@assistantChipHardCommand": {
+    "description": "Çipe dokununca gönderilen komut."
+  },
+  "assistantChipOruc": "Oruç · kolay",
+  "@assistantChipOruc": {
+    "description": "Rehber örnek çipi."
+  },
+  "assistantChipOrucCommand": "Oruçtan kolay 10 soru sor.",
+  "@assistantChipOrucCommand": {
+    "description": "Çipe dokununca gönderilen komut."
+  },
+  "assistantTryNamaz": "Bana namazdan 20 soru sor.",
+  "@assistantTryNamaz": {
+    "description": "Anlaşılamadı kartındaki örnek istek."
+  },
+  "assistantTryHard": "Zor seviyede 30 soru.",
+  "@assistantTryHard": {
+    "description": "Anlaşılamadı kartındaki örnek istek."
+  },
+  "assistantTryMixed": "Karışık 10 soru sor.",
+  "@assistantTryMixed": {
+    "description": "Anlaşılamadı kartındaki örnek istek."
+  },
+  "assistantTopicCommand": "{topic} konusundan {count} soru sor.",
+  "@assistantTopicCommand": {
+    "description": "Önerilen konu için gönderilen komut.",
+    "placeholders": {
+      "topic": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "assistantSuggestTopic": "{topic} · {count} soru",
+  "@assistantSuggestTopic": {
+    "description": "Konu önerisi düğmesi (bilgi sorusu reddi, soru yok kartı).",
+    "placeholders": {
+      "topic": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "assistantSuggestMixed": "Karışık · {count} soru",
+  "@assistantSuggestMixed": {
+    "description": "Konu belirsizken öneri düğmesi.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "assistantReviewTitle": "Yanlışlarını tekrar",
+  "@assistantReviewTitle": {
+    "description": "Yanlış tekrarı bilgisinin başlığı (kart değildir)."
+  },
+  "assistantSheetLabel": "Akıllı Rehber",
+  "@assistantSheetLabel": {
+    "description": "Alt sayfanın ekran okuyucu adı."
+  },
+  "assistantScopeNoteFormal": "Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini sorularınız için bir hocaya veya Diyanet İşleri Başkanlığı'nın resmî kanallarına danışabilirsiniz.",
+  "@assistantScopeNoteFormal": {
+    "description": "assistantScopeNote'un \"siz\" dili (Modern)."
+  },
+  "reviewComingSoonFormal": "Yanlışlarınızı tekrar etme özelliği yakında açılacak.",
+  "@reviewComingSoonFormal": {
+    "description": "reviewComingSoon'un \"siz\" dili (Modern)."
+  },
+  "reviewEmptyFormal": "Henüz yanlış geçmişiniz yok.",
+  "@reviewEmptyFormal": {
+    "description": "reviewEmpty'nin \"siz\" dili (Modern)."
+  },
+  "assistantReviewTitleFormal": "Yanlışlarınızı tekrar",
+  "@assistantReviewTitleFormal": {
+    "description": "assistantReviewTitle'ın \"siz\" dili (Modern; tuvaldeki başlık)."
+  },
+  "assistantErrorTitle": "Bir sorun oldu",
+  "@assistantErrorTitle": {
+    "description": "Rehber komutu beklenmeyen bir hatayla çözemediğinde başlık. Hata ayrıntısı gösterilmez."
+  },
+  "assistantErrorBody": "Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden dene.",
+  "@assistantErrorBody": {
+    "description": "Rehber hata metni."
+  },
+  "assistantErrorBodyFormal": "Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden deneyin.",
+  "@assistantErrorBodyFormal": {
+    "description": "Rehber hata metninin \"siz\" dili (Modern)."
+  },
+  "assistantErrorRetry": "Yeniden dene",
+  "@assistantErrorRetry": {
+    "description": "Rehber hata bilgisindeki düğme: aynı komutu yeniden çözer."
+  },
+  "settingsCountDecrease": "Soru sayısını azalt",
+  "@settingsCountDecrease": {
+    "description": "Soru sayısı adımlayıcısının azalt düğmesinin ekran okuyucu adı."
+  },
+  "settingsCountIncrease": "Soru sayısını artır",
+  "@settingsCountIncrease": {
+    "description": "Soru sayısı adımlayıcısının artır düğmesinin ekran okuyucu adı."
+  },
+  "ageBandGuidedSpoken": "Ebeveyn Eşliğinde, 1 ile 3 yaş",
+  "@ageBandGuidedSpoken": {
+    "description": "ageBandGuided'ın ekran okuyucu biçimi (parantez ve tire okunmaz)."
+  },
+  "ageBandFidanSpoken": "Fidan, 4 ile 6 yaş",
+  "@ageBandFidanSpoken": {
+    "description": "ageBandFidan'ın ekran okuyucu biçimi."
+  },
+  "ageBandFilizSpoken": "Filiz, 7 ile 10 yaş",
+  "@ageBandFilizSpoken": {
+    "description": "ageBandFiliz'in ekran okuyucu biçimi."
+  },
+  "ageBandGencSpoken": "Genç, 11 ile 14 yaş",
+  "@ageBandGencSpoken": {
+    "description": "ageBandGenc'in ekran okuyucu biçimi."
+  },
+  "ageBandYetiskinSpoken": "Yetişkin, 15 yaş ve üstü",
+  "@ageBandYetiskinSpoken": {
+    "description": "ageBandYetiskin'in ekran okuyucu biçimi."
+  },
+  "actionError": "İşlem tamamlanamadı. Tekrar dene.",
+  "@actionError": {
+    "description": "Profil seçme, silme, görünüm ayarı gibi bir işlem beklenmeyen hatayla bitince kısa bildirim. Hata ayrıntısı gösterilmez."
+  },
+  "actionErrorFormal": "İşlem tamamlanamadı. Tekrar deneyin.",
+  "@actionErrorFormal": {
+    "description": "actionError'ın \"siz\" dili (Modern)."
+  },
+  "appearanceCam": "Cam görünümü",
+  "@appearanceCam": {
+    "description": "Görünüm bölümü başlığı: Cam temasının gece/gündüz seçimi. Yalnızca tema Cam iken görünür."
+  },
+  "camAppearanceSystem": "Cihaza uy",
+  "@camAppearanceSystem": {
+    "description": "Cam görünümü seçeneği: cihazın açık/koyu ayarı."
+  },
+  "camAppearanceSystemNote": "Şu an: {mode}",
+  "@camAppearanceSystemNote": {
+    "description": "Cihaza uy seçeneğinde cihazın şu anki ayarı (Gece ya da Gündüz).",
+    "placeholders": {
+      "mode": {"type": "String"}
+    }
+  },
+  "camAppearanceNight": "Gece",
+  "@camAppearanceNight": {
+    "description": "Cam görünümü seçeneği: koyu."
+  },
+  "camAppearanceDay": "Gündüz",
+  "@camAppearanceDay": {
+    "description": "Cam görünümü seçeneği: açık."
+  },
+  "appearanceTextSize": "Yazı boyutu",
+  "@appearanceTextSize": {
+    "description": "Görünüm bölümü başlığı."
+  },
+  "appearanceTextSizeNote": "Cihazının yazı boyutu daha büyükse o kullanılır.",
+  "@appearanceTextSizeNote": {
+    "description": "Yazı boyutu bölümünün açıklaması: tercih cihaz ayarını küçültemez."
+  },
+  "appearanceTextSizeNoteFormal": "Cihazınızın yazı boyutu daha büyükse o kullanılır.",
+  "@appearanceTextSizeNoteFormal": {
+    "description": "appearanceTextSizeNote'un \"siz\" dili (Modern)."
+  },
+  "appearanceTextPreviewTitle": "Örnek metin",
+  "@appearanceTextPreviewTitle": {
+    "description": "Yazı boyutu önizlemesinin başlığı."
+  },
+  "appearanceTextPreview": "Yarışman bu boyutta görünür.",
+  "@appearanceTextPreview": {
+    "description": "Yazı boyutu önizleme cümlesi; seçilen boyutta çizilir."
+  },
+  "appearanceTextPreviewFormal": "Yarışmanız bu boyutta görünür.",
+  "@appearanceTextPreviewFormal": {
+    "description": "appearanceTextPreview'un \"siz\" dili (Modern)."
+  },
+  "appearanceAccessibility": "Erişilebilirlik",
+  "@appearanceAccessibility": {
+    "description": "Görünüm bölümü başlığı: hareketi ve şeffaflığı azalt."
+  },
+  "appearanceAccessibilityNote": "Cihazda açık olan ayar burada kapatılamaz.",
+  "@appearanceAccessibilityNote": {
+    "description": "Erişilebilirlik bölümünün açıklaması."
+  },
+  "reduceMotionTitle": "Hareketi azalt",
+  "@reduceMotionTitle": {
+    "description": "Anahtar başlığı."
+  },
+  "reduceMotionNote": "Zemin ve döngüler durur, geçişler anlık olur.",
+  "@reduceMotionNote": {
+    "description": "Hareketi azalt anahtarının açıklaması."
+  },
+  "reduceTransparencyTitle": "Şeffaflığı azalt",
+  "@reduceTransparencyTitle": {
+    "description": "Anahtar başlığı."
+  },
+  "reduceTransparencyNote": "Cam yüzeyler opak olur.",
+  "@reduceTransparencyNote": {
+    "description": "Şeffaflığı azalt anahtarının açıklaması."
+  },
+  "appearanceDeviceSettingOn": "Cihaz ayarı açık",
+  "@appearanceDeviceSettingOn": {
+    "description": "Platformda açık olduğu için uygulamada kapatılamayan anahtarın notu."
+  },
+  "appearanceLockedSemantic": "{setting}. Cihaz ayarı açık olduğu için burada kapatılamaz.",
+  "@appearanceLockedSemantic": {
+    "description": "Platformda açık olan anahtarın ekran okuyucu etiketi.",
+    "placeholders": {
+      "setting": {"type": "String"}
+    }
+  },
+  "themeChoiceAutoShort": "Otomatik",
+  "@themeChoiceAutoShort": {
+    "description": "Görünüm ekranındaki segmentli tema seçiminde 'Otomatik (yaşa göre)' seçeneğinin kısa adı."
+  },
+  "appearanceTextScaleValue": "%{percent}",
+  "@appearanceTextScaleValue": {
+    "description": "Yazı boyutu kaydırıcısının görünen değeri (ör. %130).",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "appearanceTextScaleSpoken": "yüzde {percent}",
+  "@appearanceTextScaleSpoken": {
+    "description": "Yazı boyutu kaydırıcısının ekran okuyucuda okunan değeri.",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "appearanceTextScaleDevice": "Cihaz ayarı daha büyük: %{percent} kullanılıyor.",
+  "@appearanceTextScaleDevice": {
+    "description": "Platformun yazı ölçeği seçilenden büyükse etkin değer.",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "appearanceTextScaleDeviceSpoken": "Cihaz ayarı daha büyük: yüzde {percent} kullanılıyor.",
+  "@appearanceTextScaleDeviceSpoken": {
+    "description": "appearanceTextScaleDevice'ın ekran okuyucuda okunan biçimi.",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
   }
 }

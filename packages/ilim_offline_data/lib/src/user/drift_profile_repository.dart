@@ -72,7 +72,8 @@ final class DriftProfileRepository implements ProfileRepository {
   Future<void> update(Profile profile) async {
     final query = _database.update(_database.profiles)
       ..where((p) => p.id.equals(profile.id));
-    // Oluşturulma anı değişmez.
+    // Oluşturulma ve son kullanım anı değişmez: son kullanım yalnızca
+    // [markUsed] ile yazılır (düzenleme ekranındaki eski kopya onu ezmez).
     await query.write(
       ProfilesCompanion(
         name: Value(profile.name),
@@ -80,7 +81,12 @@ final class DriftProfileRepository implements ProfileRepository {
         level: Value(profile.level.name),
         themeMode: Value(profile.themeChoice.name),
         avatarId: Value(profile.avatarId),
-        lastUsedAt: Value(toDbTime(profile.lastUsedAt)),
+        camAppearance: Value(profile.appearance.camAppearance.name),
+        textScale: Value(
+          AppearanceRules.normalizeTextScale(profile.appearance.textScale),
+        ),
+        reduceMotion: Value(profile.appearance.reduceMotion),
+        reduceTransparency: Value(profile.appearance.reduceTransparency),
       ),
     );
   }
@@ -97,20 +103,30 @@ final class DriftProfileRepository implements ProfileRepository {
   @override
   Future<void> delete(int id) async {
     // Ayar, tur, cevap, rozet ve giden kutusu satırları zincirleme silinir.
+    // Bağlantıda `secure_delete` açıktır (UserDatabase): silinen baytların
+    // üstüne sıfır yazılır. Ardından WAL dosyası ana dosyaya aktarılıp
+    // kırpılır; böylece ad, WAL kipinde de eski sayfalarda kalmaz. Bu,
+    // flash bellek ve işletim sistemi kopyaları için kesin garanti değildir
+    // (docs/09-gizlilik-ve-magaza.md §1).
     final query = _database.delete(_database.profiles)
       ..where((p) => p.id.equals(id));
     await query.go();
+    await _database.customSelect('PRAGMA wal_checkpoint(TRUNCATE)').get();
   }
 
   @override
-  Future<ProfileSettings> settingsFor(int profileId) async {
+  Future<ProfileSettings?> settingsFor(int profileId) async {
     final query = _database.select(_database.profileSettings)
       ..where((s) => s.profileId.equals(profileId));
     final row = await query.getSingleOrNull();
-    if (row == null) return ProfileSettings();
+    if (row == null) return null;
+    final topicIds = (jsonDecode(row.topicIdsJson) as List<Object?>)
+        .cast<String>();
     return ProfileSettings(
-      mixed: row.mixed,
-      topicIds: (jsonDecode(row.topicIdsJson) as List<Object?>).cast<String>(),
+      // Seçili kipte boş liste olamaz; bozuk satır Karışık sayılır.
+      topics: row.mixed || topicIds.isEmpty
+          ? TopicSelection.mixed
+          : SelectedTopics(topicIds),
       difficulty: Difficulty.values.byName(row.difficulty),
       count: row.count,
       mode: QuizMode.values.byName(row.mode),
@@ -126,8 +142,8 @@ final class DriftProfileRepository implements ProfileRepository {
         .insertOnConflictUpdate(
           ProfileSettingsCompanion.insert(
             profileId: Value(profileId),
-            mixed: settings.mixed,
-            topicIdsJson: jsonEncode(settings.topicIds.toList()..sort()),
+            mixed: settings.topics is MixedTopics,
+            topicIdsJson: jsonEncode(settings.topics.ids.toList()..sort()),
             difficulty: settings.difficulty.name,
             count: settings.count,
             mode: settings.mode.name,
@@ -145,5 +161,14 @@ final class DriftProfileRepository implements ProfileRepository {
     createdAt: fromDbTime(row.createdAt),
     lastUsedAt: fromDbTime(row.lastUsedAt),
     themeChoice: ThemeChoice.values.byName(row.themeMode),
+    appearance: AppearancePrefs(
+      // Bilinmeyen değer (ileri sürümden kalma) varsayılana düşer.
+      camAppearance:
+          CamAppearance.values.asNameMap()[row.camAppearance] ??
+          CamAppearance.system,
+      textScale: AppearanceRules.normalizeTextScale(row.textScale),
+      reduceMotion: row.reduceMotion,
+      reduceTransparency: row.reduceTransparency,
+    ),
   );
 }

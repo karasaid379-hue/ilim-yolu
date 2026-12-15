@@ -7,6 +7,7 @@ import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_components.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_depth.dart';
 import 'iy_glass_rim.dart';
@@ -175,8 +176,8 @@ class _IyFeedbackPillState extends State<IyFeedbackPill>
       );
     } else if (palette.isCam) {
       // Cam (gece ve gündüz): öteki cam yüzeylerle aynı reçete ([IyGlassPane],
-      // [IyGlassRim]) ve durum rengiyle ışıma. Bulanıklık bütçesi nedeniyle
-      // gerçek bulanıklık yok; yüzey taklit çizilir.
+      // [IyGlassRim]) ve durum rengiyle ışıma. Yüksek'te tuvaldeki kendi
+      // bulanıklığıyla ([IyGlassBackdrop.feedback]), değilse taklit.
       final glow = switch (widget.kind) {
         IyFeedbackKind.correct => IyDetail.pillGlowCorrectCam,
         IyFeedbackKind.wrong => IyDetail.pillGlowWrongCam,
@@ -192,6 +193,7 @@ class _IyFeedbackPillState extends State<IyFeedbackPill>
         ),
         radius: radius,
         shadows: [?glow],
+        backdrop: IyGlassBackdrop.feedback,
         child: content,
       );
     } else {

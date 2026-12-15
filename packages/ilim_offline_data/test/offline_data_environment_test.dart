@@ -58,11 +58,23 @@ void main() {
       avatarId: 'a',
     );
     await first.rounds.saveFinished(sampleRound(profileId: profile.id));
+    await first.deviceSettings.saveVisualQualityPreference(
+      VisualQualityPreference.high,
+    );
+    await first.deviceSettings.saveAutoVisualQuality(VisualQuality.balanced);
     await first.close();
 
     final second = await open(device, assets);
 
     expect(await second.profiles.all(), [profile]);
+    expect(
+      await second.deviceSettings.visualQualityPreference(),
+      VisualQualityPreference.high,
+    );
+    expect(
+      await second.deviceSettings.autoVisualQuality(),
+      VisualQuality.balanced,
+    );
     expect(await second.rounds.history(profile.id), hasLength(1));
     expect(await second.outbox.pending(), hasLength(1));
   });

@@ -89,6 +89,53 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _camAppearanceMeta = const VerificationMeta(
+    'camAppearance',
+  );
+  late final GeneratedColumn<String> camAppearance = GeneratedColumn<String>(
+    'cam_appearance',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'system\'',
+    defaultValue: const CustomExpression('\'system\''),
+  );
+  static const VerificationMeta _reduceMotionMeta = const VerificationMeta(
+    'reduceMotion',
+  );
+  late final GeneratedColumn<bool> reduceMotion = GeneratedColumn<bool>(
+    'reduce_motion',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _reduceTransparencyMeta =
+      const VerificationMeta('reduceTransparency');
+  late final GeneratedColumn<bool> reduceTransparency = GeneratedColumn<bool>(
+    'reduce_transparency',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _textScaleMeta = const VerificationMeta(
+    'textScale',
+  );
+  late final GeneratedColumn<double> textScale = GeneratedColumn<double>(
+    'text_scale',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1.0',
+    defaultValue: const CustomExpression('1.0'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -99,6 +146,10 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
     avatarId,
     createdAt,
     lastUsedAt,
+    camAppearance,
+    reduceMotion,
+    reduceTransparency,
+    textScale,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -174,6 +225,39 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
     } else if (isInserting) {
       context.missing(_lastUsedAtMeta);
     }
+    if (data.containsKey('cam_appearance')) {
+      context.handle(
+        _camAppearanceMeta,
+        camAppearance.isAcceptableOrUnknown(
+          data['cam_appearance']!,
+          _camAppearanceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reduce_motion')) {
+      context.handle(
+        _reduceMotionMeta,
+        reduceMotion.isAcceptableOrUnknown(
+          data['reduce_motion']!,
+          _reduceMotionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reduce_transparency')) {
+      context.handle(
+        _reduceTransparencyMeta,
+        reduceTransparency.isAcceptableOrUnknown(
+          data['reduce_transparency']!,
+          _reduceTransparencyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('text_scale')) {
+      context.handle(
+        _textScaleMeta,
+        textScale.isAcceptableOrUnknown(data['text_scale']!, _textScaleMeta),
+      );
+    }
     return context;
   }
 
@@ -215,6 +299,22 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
         DriftSqlType.int,
         data['${effectivePrefix}last_used_at'],
       )!,
+      camAppearance: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cam_appearance'],
+      )!,
+      reduceMotion: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}reduce_motion'],
+      )!,
+      reduceTransparency: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}reduce_transparency'],
+      )!,
+      textScale: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}text_scale'],
+      )!,
     );
   }
 
@@ -240,6 +340,16 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
   final String avatarId;
   final int createdAt;
   final int lastUsedAt;
+
+  /// Görünüm tercihleri (şema v2). CamAppearance adı; anahtarlar uygulama
+  /// tercihidir, platform ayarıyla VEYA'lanır.
+  final String camAppearance;
+  final bool reduceMotion;
+  final bool reduceTransparency;
+
+  /// Yazı boyutu çarpanı 1.0–2.0, 0.1 adım (şema v3; v2'deki text_size
+  /// adının yerine).
+  final double textScale;
   const ProfileRow({
     required this.id,
     required this.name,
@@ -249,6 +359,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     required this.avatarId,
     required this.createdAt,
     required this.lastUsedAt,
+    required this.camAppearance,
+    required this.reduceMotion,
+    required this.reduceTransparency,
+    required this.textScale,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -261,6 +375,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     map['avatar_id'] = Variable<String>(avatarId);
     map['created_at'] = Variable<int>(createdAt);
     map['last_used_at'] = Variable<int>(lastUsedAt);
+    map['cam_appearance'] = Variable<String>(camAppearance);
+    map['reduce_motion'] = Variable<bool>(reduceMotion);
+    map['reduce_transparency'] = Variable<bool>(reduceTransparency);
+    map['text_scale'] = Variable<double>(textScale);
     return map;
   }
 
@@ -274,6 +392,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       avatarId: Value(avatarId),
       createdAt: Value(createdAt),
       lastUsedAt: Value(lastUsedAt),
+      camAppearance: Value(camAppearance),
+      reduceMotion: Value(reduceMotion),
+      reduceTransparency: Value(reduceTransparency),
+      textScale: Value(textScale),
     );
   }
 
@@ -291,6 +413,12 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       avatarId: serializer.fromJson<String>(json['avatar_id']),
       createdAt: serializer.fromJson<int>(json['created_at']),
       lastUsedAt: serializer.fromJson<int>(json['last_used_at']),
+      camAppearance: serializer.fromJson<String>(json['cam_appearance']),
+      reduceMotion: serializer.fromJson<bool>(json['reduce_motion']),
+      reduceTransparency: serializer.fromJson<bool>(
+        json['reduce_transparency'],
+      ),
+      textScale: serializer.fromJson<double>(json['text_scale']),
     );
   }
   @override
@@ -305,6 +433,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       'avatar_id': serializer.toJson<String>(avatarId),
       'created_at': serializer.toJson<int>(createdAt),
       'last_used_at': serializer.toJson<int>(lastUsedAt),
+      'cam_appearance': serializer.toJson<String>(camAppearance),
+      'reduce_motion': serializer.toJson<bool>(reduceMotion),
+      'reduce_transparency': serializer.toJson<bool>(reduceTransparency),
+      'text_scale': serializer.toJson<double>(textScale),
     };
   }
 
@@ -317,6 +449,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     String? avatarId,
     int? createdAt,
     int? lastUsedAt,
+    String? camAppearance,
+    bool? reduceMotion,
+    bool? reduceTransparency,
+    double? textScale,
   }) => ProfileRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -326,6 +462,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     avatarId: avatarId ?? this.avatarId,
     createdAt: createdAt ?? this.createdAt,
     lastUsedAt: lastUsedAt ?? this.lastUsedAt,
+    camAppearance: camAppearance ?? this.camAppearance,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+    reduceTransparency: reduceTransparency ?? this.reduceTransparency,
+    textScale: textScale ?? this.textScale,
   );
   ProfileRow copyWithCompanion(ProfilesCompanion data) {
     return ProfileRow(
@@ -339,6 +479,16 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       lastUsedAt: data.lastUsedAt.present
           ? data.lastUsedAt.value
           : this.lastUsedAt,
+      camAppearance: data.camAppearance.present
+          ? data.camAppearance.value
+          : this.camAppearance,
+      reduceMotion: data.reduceMotion.present
+          ? data.reduceMotion.value
+          : this.reduceMotion,
+      reduceTransparency: data.reduceTransparency.present
+          ? data.reduceTransparency.value
+          : this.reduceTransparency,
+      textScale: data.textScale.present ? data.textScale.value : this.textScale,
     );
   }
 
@@ -352,7 +502,11 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           ..write('themeMode: $themeMode, ')
           ..write('avatarId: $avatarId, ')
           ..write('createdAt: $createdAt, ')
-          ..write('lastUsedAt: $lastUsedAt')
+          ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('camAppearance: $camAppearance, ')
+          ..write('reduceMotion: $reduceMotion, ')
+          ..write('reduceTransparency: $reduceTransparency, ')
+          ..write('textScale: $textScale')
           ..write(')'))
         .toString();
   }
@@ -367,6 +521,10 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     avatarId,
     createdAt,
     lastUsedAt,
+    camAppearance,
+    reduceMotion,
+    reduceTransparency,
+    textScale,
   );
   @override
   bool operator ==(Object other) =>
@@ -379,7 +537,11 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           other.themeMode == this.themeMode &&
           other.avatarId == this.avatarId &&
           other.createdAt == this.createdAt &&
-          other.lastUsedAt == this.lastUsedAt);
+          other.lastUsedAt == this.lastUsedAt &&
+          other.camAppearance == this.camAppearance &&
+          other.reduceMotion == this.reduceMotion &&
+          other.reduceTransparency == this.reduceTransparency &&
+          other.textScale == this.textScale);
 }
 
 class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
@@ -391,6 +553,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
   final Value<String> avatarId;
   final Value<int> createdAt;
   final Value<int> lastUsedAt;
+  final Value<String> camAppearance;
+  final Value<bool> reduceMotion;
+  final Value<bool> reduceTransparency;
+  final Value<double> textScale;
   const ProfilesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -400,6 +566,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     this.avatarId = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.lastUsedAt = const Value.absent(),
+    this.camAppearance = const Value.absent(),
+    this.reduceMotion = const Value.absent(),
+    this.reduceTransparency = const Value.absent(),
+    this.textScale = const Value.absent(),
   });
   ProfilesCompanion.insert({
     this.id = const Value.absent(),
@@ -410,6 +580,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     required String avatarId,
     required int createdAt,
     required int lastUsedAt,
+    this.camAppearance = const Value.absent(),
+    this.reduceMotion = const Value.absent(),
+    this.reduceTransparency = const Value.absent(),
+    this.textScale = const Value.absent(),
   }) : name = Value(name),
        age = Value(age),
        level = Value(level),
@@ -426,6 +600,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Expression<String>? avatarId,
     Expression<int>? createdAt,
     Expression<int>? lastUsedAt,
+    Expression<String>? camAppearance,
+    Expression<bool>? reduceMotion,
+    Expression<bool>? reduceTransparency,
+    Expression<double>? textScale,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -436,6 +614,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
       if (avatarId != null) 'avatar_id': avatarId,
       if (createdAt != null) 'created_at': createdAt,
       if (lastUsedAt != null) 'last_used_at': lastUsedAt,
+      if (camAppearance != null) 'cam_appearance': camAppearance,
+      if (reduceMotion != null) 'reduce_motion': reduceMotion,
+      if (reduceTransparency != null) 'reduce_transparency': reduceTransparency,
+      if (textScale != null) 'text_scale': textScale,
     });
   }
 
@@ -448,6 +630,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Value<String>? avatarId,
     Value<int>? createdAt,
     Value<int>? lastUsedAt,
+    Value<String>? camAppearance,
+    Value<bool>? reduceMotion,
+    Value<bool>? reduceTransparency,
+    Value<double>? textScale,
   }) {
     return ProfilesCompanion(
       id: id ?? this.id,
@@ -458,6 +644,10 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
       avatarId: avatarId ?? this.avatarId,
       createdAt: createdAt ?? this.createdAt,
       lastUsedAt: lastUsedAt ?? this.lastUsedAt,
+      camAppearance: camAppearance ?? this.camAppearance,
+      reduceMotion: reduceMotion ?? this.reduceMotion,
+      reduceTransparency: reduceTransparency ?? this.reduceTransparency,
+      textScale: textScale ?? this.textScale,
     );
   }
 
@@ -488,6 +678,18 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     if (lastUsedAt.present) {
       map['last_used_at'] = Variable<int>(lastUsedAt.value);
     }
+    if (camAppearance.present) {
+      map['cam_appearance'] = Variable<String>(camAppearance.value);
+    }
+    if (reduceMotion.present) {
+      map['reduce_motion'] = Variable<bool>(reduceMotion.value);
+    }
+    if (reduceTransparency.present) {
+      map['reduce_transparency'] = Variable<bool>(reduceTransparency.value);
+    }
+    if (textScale.present) {
+      map['text_scale'] = Variable<double>(textScale.value);
+    }
     return map;
   }
 
@@ -501,7 +703,11 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
           ..write('themeMode: $themeMode, ')
           ..write('avatarId: $avatarId, ')
           ..write('createdAt: $createdAt, ')
-          ..write('lastUsedAt: $lastUsedAt')
+          ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('camAppearance: $camAppearance, ')
+          ..write('reduceMotion: $reduceMotion, ')
+          ..write('reduceTransparency: $reduceTransparency, ')
+          ..write('textScale: $textScale')
           ..write(')'))
         .toString();
   }
@@ -3573,6 +3779,10 @@ typedef $ProfilesCreateCompanionBuilder = ProfilesCompanion Function({
   required String avatarId,
   required int createdAt,
   required int lastUsedAt,
+  Value<String> camAppearance,
+  Value<bool> reduceMotion,
+  Value<bool> reduceTransparency,
+  Value<double> textScale,
 });
 typedef $ProfilesUpdateCompanionBuilder = ProfilesCompanion Function({
   Value<int> id,
@@ -3583,6 +3793,10 @@ typedef $ProfilesUpdateCompanionBuilder = ProfilesCompanion Function({
   Value<String> avatarId,
   Value<int> createdAt,
   Value<int> lastUsedAt,
+  Value<String> camAppearance,
+  Value<bool> reduceMotion,
+  Value<bool> reduceTransparency,
+  Value<double> textScale,
 });
 
 final class $ProfilesReferences
@@ -3712,6 +3926,26 @@ class $ProfilesFilterComposer extends Composer<_$UserDatabase, Profiles> {
 
   ColumnFilters<int> get lastUsedAt => $composableBuilder(
     column: $table.lastUsedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get camAppearance => $composableBuilder(
+    column: $table.camAppearance,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get reduceMotion => $composableBuilder(
+    column: $table.reduceMotion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get reduceTransparency => $composableBuilder(
+    column: $table.reduceTransparency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get textScale => $composableBuilder(
+    column: $table.textScale,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3863,6 +4097,26 @@ class $ProfilesOrderingComposer extends Composer<_$UserDatabase, Profiles> {
     column: $table.lastUsedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get camAppearance => $composableBuilder(
+    column: $table.camAppearance,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get reduceMotion => $composableBuilder(
+    column: $table.reduceMotion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get reduceTransparency => $composableBuilder(
+    column: $table.reduceTransparency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get textScale => $composableBuilder(
+    column: $table.textScale,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $ProfilesAnnotationComposer extends Composer<_$UserDatabase, Profiles> {
@@ -3898,6 +4152,24 @@ class $ProfilesAnnotationComposer extends Composer<_$UserDatabase, Profiles> {
     column: $table.lastUsedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get camAppearance => $composableBuilder(
+    column: $table.camAppearance,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get reduceMotion => $composableBuilder(
+    column: $table.reduceMotion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get reduceTransparency => $composableBuilder(
+    column: $table.reduceTransparency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get textScale =>
+      $composableBuilder(column: $table.textScale, builder: (column) => column);
 
   Expression<T> profileSettingsRefs<T extends Object>(
     Expression<T> Function($ProfileSettingsAnnotationComposer a) f,
@@ -4041,6 +4313,10 @@ class $ProfilesTableManager
                 Value<String> avatarId = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> lastUsedAt = const Value.absent(),
+                Value<String> camAppearance = const Value.absent(),
+                Value<bool> reduceMotion = const Value.absent(),
+                Value<bool> reduceTransparency = const Value.absent(),
+                Value<double> textScale = const Value.absent(),
               }) => ProfilesCompanion(
                 id: id,
                 name: name,
@@ -4050,6 +4326,10 @@ class $ProfilesTableManager
                 avatarId: avatarId,
                 createdAt: createdAt,
                 lastUsedAt: lastUsedAt,
+                camAppearance: camAppearance,
+                reduceMotion: reduceMotion,
+                reduceTransparency: reduceTransparency,
+                textScale: textScale,
               ),
           createCompanionCallback:
               ({
@@ -4061,6 +4341,10 @@ class $ProfilesTableManager
                 required String avatarId,
                 required int createdAt,
                 required int lastUsedAt,
+                Value<String> camAppearance = const Value.absent(),
+                Value<bool> reduceMotion = const Value.absent(),
+                Value<bool> reduceTransparency = const Value.absent(),
+                Value<double> textScale = const Value.absent(),
               }) => ProfilesCompanion.insert(
                 id: id,
                 name: name,
@@ -4070,6 +4354,10 @@ class $ProfilesTableManager
                 avatarId: avatarId,
                 createdAt: createdAt,
                 lastUsedAt: lastUsedAt,
+                camAppearance: camAppearance,
+                reduceMotion: reduceMotion,
+                reduceTransparency: reduceTransparency,
+                textScale: textScale,
               ),
           withReferenceMapper: (p0) => p0
               .map(

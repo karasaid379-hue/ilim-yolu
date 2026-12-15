@@ -5,6 +5,9 @@ import 'package:collection/collection.dart';
 import 'package:meta/meta.dart';
 
 import '../content/levels.dart';
+import '../content/topic_selection.dart';
+import 'appearance.dart';
+import 'settings_policy.dart';
 
 /// Yarışma modu (cevap süresi).
 enum QuizMode {
@@ -59,6 +62,7 @@ final class Profile {
     required this.createdAt,
     required this.lastUsedAt,
     this.themeChoice = ThemeChoice.auto,
+    this.appearance = const AppearancePrefs(),
   });
 
   /// Yerel kimlik.
@@ -82,6 +86,9 @@ final class Profile {
   /// Tema tercihi.
   final ThemeChoice themeChoice;
 
+  /// Görünüm ve erişilebilirlik tercihleri (profil başına).
+  final AppearancePrefs appearance;
+
   /// Yaşa karşılık gelen seviye.
   AgeLevel get level => AgeLevel.fromAge(age);
 
@@ -92,6 +99,7 @@ final class Profile {
     String? avatarId,
     DateTime? lastUsedAt,
     ThemeChoice? themeChoice,
+    AppearancePrefs? appearance,
   }) => Profile(
     id: id,
     name: name ?? this.name,
@@ -100,6 +108,7 @@ final class Profile {
     createdAt: createdAt,
     lastUsedAt: lastUsedAt ?? this.lastUsedAt,
     themeChoice: themeChoice ?? this.themeChoice,
+    appearance: appearance ?? this.appearance,
   );
 
   @override
@@ -112,38 +121,48 @@ final class Profile {
           other.avatarId == avatarId &&
           other.createdAt == createdAt &&
           other.lastUsedAt == lastUsedAt &&
-          other.themeChoice == themeChoice;
+          other.themeChoice == themeChoice &&
+          other.appearance == appearance;
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, age, avatarId, createdAt, lastUsedAt, themeChoice);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    age,
+    avatarId,
+    createdAt,
+    lastUsedAt,
+    themeChoice,
+    appearance,
+  );
 
   // Ad ve yaş bilerek yazılmaz: loglara kişisel veri düşmesin.
   @override
   String toString() => 'Profile($id)';
 }
 
-/// Bir profilin kayıtlı yarışma ayarları.
+/// Bir profilin yarışma ayarları ve "hatırla" tercihi.
+///
+/// Oturumda hangi ayarın geleceği ve neyin kaydedileceği [SettingsPolicy]
+/// kurallarıyla belirlenir.
 @immutable
 final class ProfileSettings {
   /// Ayar oluşturur; varsayılanlar `docs/02-oyun-akisi.md` §3'tür.
   ///
   /// [count] 10–50 arasında ve 5'in katı olmalıdır.
   factory ProfileSettings({
-    bool mixed = true,
-    Iterable<String> topicIds = const [],
+    TopicSelection topics = TopicSelection.mixed,
     Difficulty difficulty = Difficulty.medium,
     int count = 10,
     QuizMode mode = QuizMode.classic,
     bool penalty = false,
     bool remember = true,
   }) {
-    if (count < minCount || count > maxCount || count % countStep != 0) {
+    if (!isValidCount(count)) {
       throw ArgumentError.value(count, 'count', '10–50 arası, 5 adımlı');
     }
     return ProfileSettings._(
-      mixed: mixed,
-      topicIds: Set.unmodifiable(topicIds),
+      topics: topics,
       difficulty: difficulty,
       count: count,
       mode: mode,
@@ -153,8 +172,7 @@ final class ProfileSettings {
   }
 
   const ProfileSettings._({
-    required this.mixed,
-    required this.topicIds,
+    required this.topics,
     required this.difficulty,
     required this.count,
     required this.mode,
@@ -171,11 +189,12 @@ final class ProfileSettings {
   /// Soru sayısı adımı.
   static const int countStep = 5;
 
-  /// Karışık konu mu.
-  final bool mixed;
+  /// [count] geçerli bir soru sayısı mı (10–50, 5'in katı).
+  static bool isValidCount(int count) =>
+      count >= minCount && count <= maxCount && count % countStep == 0;
 
-  /// Seçili alt konular.
-  final Set<String> topicIds;
+  /// Konu seçimi.
+  final TopicSelection topics;
 
   /// Zorluk.
   final Difficulty difficulty;
@@ -183,23 +202,38 @@ final class ProfileSettings {
   /// Soru sayısı.
   final int count;
 
-  /// Mod.
+  /// Mod (cevap süresi).
   final QuizMode mode;
 
   /// Yanlışa eksi puan.
   final bool penalty;
 
-  /// Ayarlar hatırlansın mı.
+  /// Ayarlar hatırlansın mı. Bu bayrak her zaman kaydedilir; öteki alanlar
+  /// yalnızca açıkken ([SettingsPolicy.toPersist]).
   final bool remember;
 
-  static const SetEquality<String> _equality = SetEquality<String>();
+  /// Verilen alanları değiştirilmiş kopya.
+  ProfileSettings copyWith({
+    TopicSelection? topics,
+    Difficulty? difficulty,
+    int? count,
+    QuizMode? mode,
+    bool? penalty,
+    bool? remember,
+  }) => ProfileSettings(
+    topics: topics ?? this.topics,
+    difficulty: difficulty ?? this.difficulty,
+    count: count ?? this.count,
+    mode: mode ?? this.mode,
+    penalty: penalty ?? this.penalty,
+    remember: remember ?? this.remember,
+  );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ProfileSettings &&
-          other.mixed == mixed &&
-          _equality.equals(other.topicIds, topicIds) &&
+          other.topics == topics &&
           other.difficulty == difficulty &&
           other.count == count &&
           other.mode == mode &&
@@ -207,15 +241,13 @@ final class ProfileSettings {
           other.remember == remember;
 
   @override
-  int get hashCode => Object.hash(
-    mixed,
-    _equality.hash(topicIds),
-    difficulty,
-    count,
-    mode,
-    penalty,
-    remember,
-  );
+  int get hashCode =>
+      Object.hash(topics, difficulty, count, mode, penalty, remember);
+
+  @override
+  String toString() =>
+      'ProfileSettings($topics, ${difficulty.name}, $count, ${mode.name}, '
+      'penalty: $penalty, remember: $remember)';
 }
 
 /// Turdaki tek cevabın kaydı.

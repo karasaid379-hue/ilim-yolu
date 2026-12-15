@@ -4,9 +4,9 @@ library;
 import 'dart:convert';
 
 import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_core/json_schema_lite.dart';
 
 import '../diagnostic.dart';
-import '../schema/json_schema_lite.dart';
 
 const Set<String> _lineKeys = {'istek', 'beklenen', 'etiket'};
 

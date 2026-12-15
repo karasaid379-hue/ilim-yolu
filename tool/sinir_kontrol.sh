@@ -6,8 +6,12 @@
 #    (liste: tool/yasak_paketler.txt).
 #  - Uygulamada Dal 2 ve çevrimiçi kod importu yalnızca lib/main_online.dart ve
 #    lib/online/ altında olabilir.
-#  - Yayın Android manifestleri (main, release, offline) INTERNET izni isteyemez;
-#    ana manifest android:allowBackup="false" içermek zorundadır.
+#  - Dal 2 kodu ilim_features'tan yalnızca package:ilim_features/module_api.dart
+#    import edebilir (uygulamanın test/ klasörü muaf).
+#  - Yayın Android manifestleri (main, release, offline) yalnızca izin beyaz
+#    listesindeki izinleri isteyebilir (tool/izinli_android_izinleri.txt);
+#    INTERNET ve RECORD_AUDIO listede olsa da yasaktır (ADR 0016). Ana manifest
+#    android:allowBackup="false" içermek zorundadır.
 # Geçişli bağımlılık grafiği ayrıca tool/sinir_gecisli.dart ile denetlenir.
 # macOS, Linux ve Windows (Git Bash) üzerinde çalışır.
 # Öz testi: bash tool/test/sinir_kontrol_test.sh (SINIR_KOK ile taranan kök değiştirilir).
@@ -27,6 +31,16 @@ fi
 DAL2_IMPORT="['\"](package:|[^'\":]*/)?($DAL2)/[^'\"]*\\.dart['\"]"
 # Uygulamanın çevrimiçi koduna (online/ klasörü veya main_online.dart) ulaşan yol.
 CEVRIMICI_IMPORT="['\"](package:ilim_yolu/([^'\"]*/)?|([^'\":]*/)?)(online/[^'\"]*|main_online)\\.dart['\"]"
+
+# Yayın manifestlerinde izin verilen Android izinleri (öz test SINIR_IZIN_LISTESI ile değiştirir).
+IZIN_LISTESI="${SINIR_IZIN_LISTESI:-$BETIK_DIZINI/izinli_android_izinleri.txt}"
+if [ ! -f "$IZIN_LISTESI" ]; then
+  echo "HATA: izin beyaz listesi okunamadı"
+  exit 1
+fi
+IZINLI="$(tr -d '\r' < "$IZIN_LISTESI" | grep -vE '^[[:space:]]*(#|$)' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')"
+# Beyaz listeye yazılsa da Dal 1'de yasak izinler.
+YASAK_IZINLER="android.permission.INTERNET android.permission.RECORD_AUDIO"
 
 hata=0
 
@@ -95,6 +109,37 @@ SATIRLAR
   fi
 fi
 
+# Dal 2 kodu (ilim_online_*, ilim_server*, backend/, uygulamanın lib/main_online.dart
+# ve lib/online/ klasörü) ilim_features'tan yalnızca module_api.dart'ı import
+# edebilir (ADR 0009). Uygulamanın test/ klasörü muaftır (çevrimiçi testler).
+OZELLIK_IMPORT="['\"](package:ilim_features/|[^'\":]*/ilim_features/lib/)[^'\"]*['\"]"
+dal2_dosyalari=()
+for yol in "$ROOT"/packages/ilim_online_*/ "$ROOT"/packages/ilim_server*/ "$ROOT"/backend/; do
+  [ -d "$yol" ] && dal2_dosyalari+=("${yol%/}")
+done
+[ -f "$APP/lib/main_online.dart" ] && dal2_dosyalari+=("$APP/lib/main_online.dart")
+[ -d "$APP/lib/online" ] && dal2_dosyalari+=("$APP/lib/online")
+if [ "${#dal2_dosyalari[@]}" -gt 0 ]; then
+  ihlal=""
+  while IFS= read -r satir; do
+    [ -n "$satir" ] || continue
+    # Satırdaki her ilim_features importu module_api.dart olmalıdır.
+    icerik="${satir#*:}"; icerik="${icerik#*:}"
+    if printf '%s\n' "$icerik" \
+      | grep -oE "$OZELLIK_IMPORT" \
+      | grep -qvE "(package:ilim_features/|/ilim_features/lib/)module_api\.dart['\"]\$"; then
+      ihlal="$ihlal$satir
+"
+    fi
+  done <<SATIRLAR
+$(grep -rnHE --include='*.dart' -e "$OZELLIK_IMPORT" "${dal2_dosyalari[@]}")
+SATIRLAR
+  if [ -n "$ihlal" ]; then
+    printf '%s' "$ihlal"
+    echo "HATA: Dal 2 kodu ilim_features'tan module_api.dart dışında bir dosya import ediyor (ADR 0009)"; hata=1
+  fi
+fi
+
 # XML'i tek satıra indirir ve yorumları atar (öğeler birden çok satıra bölünebilir).
 xml_duz() {
   tr '\r\n' '  ' < "$1" | awk '{
@@ -114,12 +159,25 @@ for tur in main release offline; do
   manifest="$APP/android/app/src/$tur/AndroidManifest.xml"
   [ -f "$manifest" ] || continue
   duz="$(xml_duz "$manifest")"
-  # tools:node="remove" izni birleşik manifestten siler; ihlal değildir.
-  if printf '%s\n' "$duz" \
-    | grep -oE "<uses-permission[^>]*android\.permission\.INTERNET[^>]*>" \
-    | grep -qvE "tools:node=[\"']remove[\"']"; then
-    echo "HATA: $tur AndroidManifest.xml INTERNET izni istiyor (Dal 1 yayın yapısında yasak)"; hata=1
-  fi
+  # İstenen izinler (uses-permission ve uses-permission-sdk-23). tools:node="remove"
+  # izni birleşik manifestten siler; ihlal değildir.
+  istenen="$(printf '%s\n' "$duz" \
+    | grep -oE "<uses-permission[^>]*>" \
+    | grep -vE "tools:node[[:space:]]*=[[:space:]]*[\"']remove[\"']" \
+    | grep -oE "android:name[[:space:]]*=[[:space:]]*[\"'][^\"']*[\"']" \
+    | sed -E "s/^android:name[[:space:]]*=[[:space:]]*[\"']([^\"']*)[\"']$/\1/" \
+    | sort -u)"
+  for izin in $istenen; do
+    yasak=0
+    for y in $YASAK_IZINLER; do
+      [ "$izin" = "$y" ] && yasak=1
+    done
+    if [ "$yasak" = "1" ]; then
+      echo "HATA: $tur AndroidManifest.xml ${izin#android.permission.} izni istiyor (Dal 1 yayın yapısında yasak)"; hata=1
+    elif ! printf '%s\n' "$IZINLI" | grep -qxF -- "$izin"; then
+      echo "HATA: $tur AndroidManifest.xml beyaz listede olmayan izin istiyor: $izin (tool/izinli_android_izinleri.txt)"; hata=1
+    fi
+  done
   if printf '%s\n' "$duz" | grep -qE "android:allowBackup=[\"']true[\"']"; then
     echo "HATA: $tur AndroidManifest.xml yedeklemeyi açıyor (allowBackup=\"true\")"; hata=1
   fi

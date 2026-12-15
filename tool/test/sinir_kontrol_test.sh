@@ -111,6 +111,43 @@ for paket in ilim_online_contracts ilim_server_client '"ilim_online_data"'; do
   bekle "Dal 1 pubspec'inde Dal 2 bağımlılığı: $paket" 1 "Dal 2 bağımlılığı" sahte
 done
 
+# --- Dal 2 → ilim_features: yalnızca module_api.dart (ADR 0009) ---
+api="import 'package:ilim_features/module_api.dart';"
+modul_api="module_api.dart dışında"
+for yer in packages/ilim_online_features/lib/a.dart \
+  packages/ilim_server_client/lib/a.dart backend/ilim_server/lib/a.dart \
+  apps/ilim_yolu/lib/main_online.dart apps/ilim_yolu/lib/online/a.dart; do
+  kur
+  yaz "$yer" "$api"
+  bekle "Dal 2 module_api.dart import edebilir: $yer" 0 "$temiz" sahte
+  for yasak in "import 'package:ilim_features/ilim_features.dart';" \
+    "import \"package:ilim_features/src/assistant/assistant_sheet.dart\";" \
+    "export 'package:ilim_features/src/x.dart';"; do
+    kur
+    yaz "$yer" "$api" "$yasak"
+    bekle "Dal 2 ilim_features içini import edemez: $yer" 1 "$modul_api" sahte
+  done
+done
+
+kur
+yaz packages/ilim_online_features/lib/a.dart \
+  "import '../../ilim_features/lib/src/home/home_screen.dart';"
+bekle "Dal 2 göreli yolla ilim_features içine giremez" 1 "$modul_api" sahte
+
+kur
+yaz packages/ilim_online_features/lib/a.dart \
+  "import 'package:ilim_features/module_api.dart'; import 'package:ilim_features/ilim_features.dart';"
+bekle "aynı satırdaki ikinci import da denetlenir" 1 "$modul_api" sahte
+
+kur
+yaz apps/ilim_yolu/test/online_test.dart \
+  "import 'package:ilim_features/ilim_features.dart';"
+bekle "uygulamanın test/ klasörü module_api kuralından muaf" 0 "$temiz" sahte
+
+kur
+yaz apps/ilim_yolu/lib/app.dart "import 'package:ilim_features/ilim_features.dart';"
+bekle "uygulamanın çevrimdışı kodu ilim_features'ı serbestçe import eder" 0 "$temiz" sahte
+
 # --- Yasaklı paketler ---
 for paket in http dio firebase_messaging google_fonts cloud_firestore webview_flutter \
   cached_network_image posthog_flutter onesignal_flutter grpc graphql_flutter \
@@ -123,6 +160,26 @@ done
 kur
 yaz packages/ilim_ui/pubspec.yaml "dependencies:" "  http_parser: ^4.0.0"
 bekle "http_parser yasaklı değil" 0 "$temiz" sahte
+
+# Konuşma tanıma (ADR 0016): Dal 1'de ve uygulama pubspec'inde yasak,
+# Dal 2 paketinde serbest.
+for paket in speech_to_text speech_to_text_platform_interface \
+  flutter_speech_recognition google_speech vosk_flutter sherpa_onnx \
+  whisper_flutter_new; do
+  kur
+  yaz packages/ilim_features/pubspec.yaml "dependencies:" "  $paket: ^1.0.0"
+  bekle "konuşma tanıma paketi Dal 1'de yasak: $paket" 1 \
+    "packages/ilim_features pubspec'inde yasaklı paket" sahte
+done
+kur
+yaz apps/ilim_yolu/pubspec.yaml "dependencies:" "  speech_to_text: ^7.0.0"
+bekle "uygulama pubspec'inde konuşma tanıma yasak" 1 \
+  "apps/ilim_yolu pubspec'inde yasaklı paket" sahte
+for paket in sherpa_onnx vosk_flutter; do
+  kur
+  yaz packages/ilim_online_features/pubspec.yaml "dependencies:" "  $paket: ^1.0.0"
+  bekle "gömülü motor Dal 2 paketinde serbest: $paket" 0 "$temiz" sahte
+done
 
 kur
 yaz apps/ilim_yolu/pubspec.yaml "dependencies:" "  dio: ^5.0.0"
@@ -197,6 +254,57 @@ manifest main "$yedeksiz"
 manifest debug "$izin"
 manifest profile "$izin"
 bekle "yalnızca debug ve profile manifestlerinde INTERNET" 0 "$temiz" sahte
+
+# --- İzin beyaz listesi (ADR 0016) ---
+ses='<uses-permission android:name="android.permission.RECORD_AUDIO"/>'
+titresim='<uses-permission android:name="android.permission.VIBRATE"/>'
+liste="$kok/izinler.txt"
+# listeli: sahte ağacı $liste beyaz listesiyle tarar.
+listeli() { SINIR_IZIN_LISTESI="$liste" SINIR_KOK="$tmp" bash "$BETIK"; }
+
+kur
+manifest main "$ses" "$yedeksiz"
+bekle "ana manifestte RECORD_AUDIO" 1 "main AndroidManifest.xml RECORD_AUDIO izni istiyor" sahte
+
+kur
+manifest main '<uses-permission-sdk-23' '    android:name = "android.permission.RECORD_AUDIO" />' "$yedeksiz"
+bekle "uses-permission-sdk-23 ile çok satırlı RECORD_AUDIO" 1 "RECORD_AUDIO izni istiyor" sahte
+
+for tur in release offline; do
+  kur
+  manifest main "$yedeksiz"
+  manifest "$tur" "$ses"
+  bekle "$tur manifestinde RECORD_AUDIO" 1 "$tur AndroidManifest.xml RECORD_AUDIO" sahte
+done
+
+kur
+manifest main '<uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>' "$yedeksiz"
+bekle "RECORD_AUDIO tools:node=remove ihlal değil" 0 "$temiz" sahte
+
+kur
+manifest main "$yedeksiz"
+manifest debug "$ses"
+bekle "yalnızca debug manifestinde RECORD_AUDIO" 0 "$temiz" sahte
+
+kur
+manifest main "$titresim" "$yedeksiz"
+bekle "beyaz listede olmayan izin" 1 "beyaz listede olmayan izin istiyor: android.permission.VIBRATE" sahte
+
+kur
+manifest main "$titresim" "$yedeksiz"
+printf '%s\n' "# yorum" "android.permission.VIBRATE" > "$liste"
+bekle "beyaz listedeki izin serbest" 0 "$temiz" listeli
+
+kur
+manifest main "$izin" "$ses" "$yedeksiz"
+printf '%s\n' "android.permission.INTERNET" "android.permission.RECORD_AUDIO" > "$liste"
+bekle "listeye yazılan INTERNET yine yasak" 1 "INTERNET izni istiyor" listeli
+bekle "listeye yazılan RECORD_AUDIO yine yasak" 1 "RECORD_AUDIO izni istiyor" listeli
+
+kur
+manifest main "$yedeksiz"
+bekle "beyaz liste yoksa hata" 1 "izin beyaz listesi okunamadı" \
+  env SINIR_IZIN_LISTESI="$kok/olmayan.txt" SINIR_KOK="$tmp" bash "$BETIK"
 
 kur
 manifest main "<application/>"

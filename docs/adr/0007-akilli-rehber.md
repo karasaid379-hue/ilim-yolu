@@ -3,6 +3,7 @@
 - **Durum:** Kabul
 - **Tarih:** 2026-12-13
 - **Aşama:** A3 (çevrimdışı), B5 (çevrimiçi)
+- **Güncelleme:** Niyet şeması v2'nin yerini v3 aldı (`intent: create_round`, `topics: null | "mixed" | dizi`, `time_mode`); bkz. [0015](0015-niyet-semasi-v3.md). Sesli komut kararı: [0016](0016-sesli-komut.md).
 
 ## Bağlam
 

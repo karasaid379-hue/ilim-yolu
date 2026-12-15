@@ -790,6 +790,19 @@ abstract final class IyDetail {
   /// Cam ve Modern sıralamada "ben" satırı avatar çapı (dp).
   static const double leaderMeAvatarSize = 38.0;
 
+  /// Profil sekmesindeki etkin profil kartının avatar çapı (dp).
+  static const double profileCardAvatarSize = 64.0;
+
+  /// Profil sekmesindeki profil satırının avatar çapı (dp).
+  static const double profileRowAvatarSize = 40.0;
+
+  /// Profil sekmesindeki satırın baştaki simgesi (Görünüm) (dp).
+  static const double profileRowGlyphSize = 22.0;
+
+  /// Profil sekmesindeki küçük simgeler: satır oku, "Yeni profil ekle" artısı
+  /// (dp).
+  static const double profileSmallGlyphSize = 20.0;
+
   /// Modern "ben" satırı avatarının çerçeve rengi (diğer avatarlar #D5E1E6).
   static final Color leaderMeAvatarBorderModern = parseCssColor('#B9DFE2');
 
@@ -835,4 +848,72 @@ abstract final class IyDetail {
 
   /// Modern dinî hüküm kartı simgesi çizgi kalınlığı (tuvalde 2.2).
   static const double rulingGlyphStrokeModern = 2.6;
+
+  // ---- A3 ekranları (ana ekran, profil, ayarlar, diyalog) ----
+
+  /// Cam konu çipindeki onay işareti (tuval Cam-Ayarlar: 16 px, çizgi 2.6).
+  static const double chipCheckSizeCam = 16.0;
+
+  /// Bkz. [chipCheckSizeCam].
+  static const double chipCheckStrokeCam = 2.6;
+
+  /// Başlat düğmesindeki ▶ simgesi (tuval *-Ana: Oyun 46, Cam 38, Modern 30).
+  static const double startPlayIconOyun = 46.0;
+
+  /// Bkz. [startPlayIconOyun].
+  static const double startPlayIconCam = 38.0;
+
+  /// Bkz. [startPlayIconOyun].
+  static const double startPlayIconModern = 30.0;
+
+  /// Ana ekran alt sloganının harf aralığı (tuval *-Ana).
+  static const double homeTaglineTracking = 2.4;
+
+  /// Modern ana ekran istatistik değeri yazı boyutu (dp).
+  static const double homeStatValueSizeModern = 30.0;
+
+  /// Profil oluşturma karşılama başlığı: Oyun (dp).
+  static const double welcomeTitleSizeOyun = 38.0;
+
+  /// Profil oluşturma karşılama başlığı: Cam (dp).
+  static const double welcomeTitleSizeCam = 34.0;
+
+  /// Profil oluşturma karşılama başlığı: Modern (dp).
+  static const double welcomeTitleSizeModern = 44.0;
+
+  /// Profil oluşturmadaki uygulama adı etiketi (dp).
+  static const double brandLabelSize = 16.0;
+
+  /// Seçili avatarın vurgu dolgusu saydamlığı.
+  static const double selectedTintAlpha = 0.16;
+
+  /// Yaş grubu rozetinin vurgu dolgusu saydamlığı.
+  static const double ageBandTintAlpha = 0.14;
+
+  /// Yaş alanının genişliği (dp).
+  static const double ageFieldWidth = 104.0;
+
+  /// Ebeveyn kapısı cevap alanının genişliği (dp).
+  static const double parentGateAnswerWidth = 140.0;
+
+  /// Oyun ayar bölümü başlığı yazı boyutu (dp).
+  static const double settingsHeadingSizeOyun = 20.0;
+
+  /// Cam ve Modern ayar bölümü başlığının harf aralığı.
+  static const double settingsHeadingTracking = 1.2;
+
+  /// Diyalog kutusunun en büyük genişliği (dp).
+  static const double dialogMaxWidth = 440.0;
+
+  /// Kaydırıcı izinin kalınlığı: Cam ve Modern (dp; anahtar iziyle aynı renkler).
+  static const double sliderTrackHeight = 6.0;
+
+  /// Kaydırıcı izinin kalınlığı: Oyun (dp).
+  static const double sliderTrackHeightOyun = 10.0;
+
+  /// Kaydırıcı düğmesinin çapı: Cam ve Modern (dp; anahtar düğmesine yakın).
+  static const double sliderThumb = 24.0;
+
+  /// Kaydırıcı düğmesinin çapı: Oyun (dp).
+  static const double sliderThumbOyun = 28.0;
 }

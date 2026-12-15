@@ -95,16 +95,58 @@ Seri bonusu oluşunca rozetten kopar, 700 ms'de bara iner (düşüş eğrisi), 3
 
 ### IyAssistantSheet ve IyQuizReadyCard (Akıllı Rehber)
 
-- **IyAssistantSheet:** ana ekrandaki komut çubuğundan açılan alt sayfa; başlık "Akıllı Rehber" (Oyun: "Akıllı Rehber Nur"), yanında "Cihazda çalışır" veya "Çevrimiçi" etiketi; kart, altta metin alanı (200 karakter) ve yatay kayan örnek çipler. Kart uzarsa yalnızca kart kayar; metin alanı ve çipler yerinde kalır. **Mikrofon düğmesi** (sesli komut): dokununca dinler ("Dinliyorum…" ve ses dalgası); tanınan metin alana yazılır, kullanıcı görür ve gönderir. Tanıyıcı yoksa veya izin verilmediyse düğme görünmez.
+- **IyAssistantSheet:** ana ekrandaki komut çubuğundan açılan alt sayfa; başlık "Akıllı Rehber" (Oyun: "Akıllı Rehber Nur"), yanında "Cihazda çalışır" veya "Çevrimiçi" etiketi; kart, altta metin alanı (200 karakter) ve yatay kayan örnek çipler. Kart uzarsa yalnızca kart kayar; metin alanı ve çipler yerinde kalır. **Mikrofon düğmesi** (sesli komut): dokununca dinler ("Dinliyorum…" ve ses dalgası); tanınan metin alana yazılır, kendiliğinden gönderilmez; kullanıcı görür ve gönderir. Tanıyıcı yoksa veya izin verilmediyse düğme görünmez. **Dal 1 yayınında tanıyıcı yoktur (`NoSpeechRecognizer`), bu yüzden mikrofon gizlidir** (ADR 0016); düğme ve dinleme görünümü sahte tanıyıcıyla test edilir. Kartın altında sabit kapsam notu: "Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez…".
 - **IyQuizReadyCard ("Yarışman Hazır!"):** başlık, kullanıcının komutu (alıntı), satırlar: Konular · Soru sayısı · Zorluk · Mod (tekrar turunda "Yanlışlarını tekrar"), uyarı satırı (az soru, seviye), birincil [Başla], ikincil [Değiştir], yapay zekâ kaynaklı kartlarda "Yanlış anladı" bağlantısı. Varyantlar: hazır, tekrar turu, anlaşılamadı (örnek çipler), reddedildi (dinî hüküm: sabit metin ve yönlendirme; bilgi sorusu: konu önerisi düğmesi), kapsam dışı. Kayıtlı ayardan gelen satırlarda küçük "kayıtlı ayar" etiketi. Oyun temasında maskot Nur kartın üstünde konuşma balonuyla; Modern temada "siz" dili ("Yarışmanız hazır"). Tuvaldeki karşılıkları: `Cam-Hazir`, `Oyun-Hazir`, `Modern-Hazir`.
 
 ### IySurface
 
-`variant: card | glass | glassSubtle | glassTinted | flat`. Cam varyantları görsel kaliteye göre: Yüksek = gerçek `BackdropFilter` (gruplu), Dengeli = önceden bulanıklaştırılmış zemin + yarı saydam dolgu, Pil dostu / şeffaflığı azalt = opak yüzey.
+`variant: card | glass | glassSubtle | glassTinted | flat`. Cam varyantları görsel kaliteye göre aşağıdaki tabloya uyar.
+
+**Görsel kalite** (Profil > Görünüm). Kullanıcının seçimi `VisualQualityPreference`'tır: `auto` (Otomatik, varsayılan), `high`, `balanced`, `batterySaver`. Çizimde kullanılan çözülmüş kademe her zaman üç değerden biridir (`VisualQuality`: `high`, `balanced`, `batterySaver`); Otomatik'te kademe cihazın kare sürelerinden seçilir.
+
+| Ayar | Cam yüzeyleri | Cam zemini (`CamZemin`) | Döngüsel animasyonlar |
+|---|---|---|---|
+| Otomatik (varsayılan) | Aşağıdaki üç kademeden biri; ölçüme göre | | |
+| Yüksek | Azami kalite: her üst düzey cam gerçek bulanıklık (`BackdropFilter.grouped`), tuvaldeki kendi blur + saturate değeriyle; bütçe yok | Hareketli, tam katman | Açık |
+| Dengeli | Taklit cam: yarı saydam dolgu + koyu alt katman (ya da önceden bulanıklaştırılmış zemin) | Hareketli | Açık |
+| Pil dostu | Taklit cam | Sabit | Kapalı (puan barı ve seri rozeti döngüleri, Nur, dinleme dalgası durur) |
+
+**Yüksek (kullanıcı kararı 2026-12-15: "olabildiğince en iyi"; zayıf cihazları Otomatik korur).** Yapılanlar:
+
+- Bulanıklık bütçesi kalktı (`kMaxRealBlurs = null`; `IyGlassScope.maxRealBlurs` yalnız açıkça verilirse sınırlar). Bir `IyGlassScope` içindeki her üst düzey cam gerçek bulanıklık alır: kartlar ve düğmeler (`glass.surface/subtle/tinted/selected`), çip ve ikincil düğme (14), şık (18, saturate 1.6), geri bildirim hapı (16), seri rozeti (12), başlat küresi (14, saturate 1.8), geri sayım diski (`.g`: 22, 1.6), anahtar yolu (12), Akıllı Rehber alt sayfası (26, 1.6; Yüksek'te tuvaldeki yarı saydam dolguyla, öteki kalitelerde opak). Değerler `themes.cam.glass.backdrop` tokenlarındadır (`IyGlassBackdrop`), tuvalden okunmuştur.
+- İç içe cam: gerçek bulanıklıklı bir camın içindeki cam ikinci bulanıklık çizmez. Gerekçe: tuvalde `backdrop-filter` taşıyan öğe bir *backdrop root*'tur; içindeki camın arkası sayfa zemini değil, üst camın dolgusudur. Bulanıklık üstüne bulanıklık tuvalden daha bulanık ve (saturate çarpımı yüzünden) daha doygun görünürdü. İç cam üst camın canlı bulanıklığı üstüne dolgu, kenar ve ışıkla çizilir; önceden bulanıklaştırılmış durağan zemin görüntüsü kullanılmaz (canlı zeminle kayma yapardı). Koyu alt katman (`imitationUnderlay`) kalır: üst camın dolgusu üstüne binen renkli/soluk dolgu aksi hâlde metni 3,76:1'e düşürüyordu. Aynı kural kendi tarifini taşıyan `IyGlassPane`'e de uygulanır (kartın içindeki şık kutusu ve geri bildirim hapı).
+- Kontrast: gerçek bulanıklık zemin çizgilerini yumuşatır ama aydınlık bölgeleri (yol ışığı, şerit, aurora, nur yıldızının yayılan ışığı) karartmaz. Gece camında dolgunun altına `realUnderlay` (rgba(3,19,31,.62)) serilir; katmansız kartta gövde metni döngü boyunca 3,45:1'e iniyordu, katmanla bütün türlerde, iç içe camda, şıkta ve hapta her anda ≥ 4.5:1 (`iy_surface_contrast_test`, "Yüksek"). Gündüz katmanı saydamdır.
+- İletişim kutuları her kalitede opak kalır (okunurluk kararı, `IlimDialog`); şeffaflığı azalt her kalitede opak; hareketi azalt her kalitede durağan.
+- Bilerek yapılmayanlar: kırılma/"sıvı cam" (Flutter 3.50 kararlı sürümünde hazır bir API yok; `ImageFilter.shader` özel gölgelendirici ve Impeller ister, Skia/test ortamında geri dönüşü yok); ek gren/dither (Flutter degradeleri zaten dither'lı çizer; bulanık zeminde bantlaşma görülmedi); `FilterQuality.high` (Cam yolunda raster görüntü yok, zemin ve avatarlar vektördür); zemin animasyonları Dengeli'de de tam katman ve tam akıcılıkta olduğundan Yüksek'e ek bir şey gerekmedi.
+
+**Otomatik.** Ölçüm Flutter'ın kare süreleriyledir (`SchedulerBinding.addTimingsCallback`, `FrameTiming.buildDuration` / `rasterDuration`; motor bunları yaklaşık saniyede bir toplu verir, ek kare ya da zamanlayıcı kurulmaz). Kare bütçesi ekranın tazeleme hızıdır (`View.display.refreshRate`; geçersizse 60 Hz, 30–240 Hz arasına sınırlanır). Karar saf Dart'tadır (`ilim_core` `AutoQualityPolicy`, `AutoQualityTracker`; uygulamada `AutoQualityMonitor`, `autoVisualQualityProvider`). Eşikler:
+
+| Kural | Değer |
+|---|---|
+| Açılışta sayılmayan süre (gölgelendirici derleme) | 3 sn |
+| Kademe değişince sayılmayan süre | 2 sn |
+| Halka tampon / karar için en az örnek / karar sıklığı | 240 / 180 / 120 karede bir |
+| Kare maliyeti | build ile raster'ın büyüğü (iki iş parçacığı koşut çalışır) |
+| Yukarı (Pil dostu → Dengeli → Yüksek) | takılma ≤ %1 ve maliyet p90 ≤ bütçe × 0,5 ve raster p90 ≤ bütçe × 0,4 |
+| Aşağı (Yüksek → Dengeli) | takılma > %5 ya da raster p90 > bütçe × 0,85 |
+| Aşağı (Dengeli → Pil dostu) | aynı eşikler, bütçe en az 60 Hz'inki: 120 Hz ekranda 60 kare/sn tutan cihaz hareketini kaybetmez |
+| Histerezis (kalıcı tavan) | Bir kademeden inilince o kademe ve üstü tavanın üstünde kalır; tavan `app_meta`'ya anıyla yazılır (`device.visual_quality_ceiling`, `device.visual_quality_ceiling_at`, UTC) ve sonraki açılışlarda da geçerlidir |
+| Tavanın bekleme süresi | 7 gün (`AutoQualityPolicy.ceilingRetry`); dolunca üst kademe bir kez daha denenir, yine takılırsa yeniden iner ve süre baştan başlar. Kayıt gelecekteyse (cihaz saati geri alındı) tavan düşer |
+| Ölçüm koşulu | Tercih Otomatik, tema Cam ve cam opak değil (`glassMode != opaque`). Oyun/Modern'de ve şeffaflığı azalt açıkken cam çizilmez; oradaki kare süreleri Yüksek'in maliyetini göstermez, Yüksek öğrenilmez |
+| Kare anı | Her kare kendi raster bitiş anıyla sayılır (`FramePhase.rasterFinish`, motorun monotonik saati); toplu gelen bildirimde ısınmaya düşen kareler tek tek atılır |
+| Yeniden başlama | Ölçüm durup yeniden başlayınca (el ile seçimden Otomatik'e dönüş, Cam'a geçiş, şeffaflığı azaltın kapanması) tampon boşaltılır, ilk 2 sn (yerleşme) sayılmaz |
+
+İlk açılışta öğrenilmiş kademe yoksa Dengeli'den başlanır; değişen kademe `app_meta` `device.visual_quality_auto` anahtarına yazılır ve sonraki açılış oradan başlar. Kapanırken daha yüksek bir kademe kaydedilmiş olsa da geçerli tavan aşılmaz (tavandan başlanır). Ölçüm yalnız yukarıdaki koşulda çalışır; el ile bir kademe seçilince durur. Kalite değişince (Otomatik'in oturum içindeki kendiliğinden geçişi dahil) cam bileşenlerin ağacı aynı kalır: yalnızca arka katman (bulanıklık, taklit zemin görüntüsü ya da hiçbiri) değişir, metin alanının odağı ve bileşen durumu korunur (`quality_tree_stability_test`). Tercih `device.visual_quality` anahtarındadır (`auto`, `high`, `balanced`, `batterySaver`); önceki sürümlerin kayıtlı `high`, `balanced`, `batterySaver` değerleri aynen okunur, kayıt yoksa Otomatik.
+
+Ekrandaki açıklamalar: Otomatik "Bu cihazın performansına göre seçilir. Şu an: {kademe}."; Yüksek "En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seç." (Modern: "seçin"); Dengeli "Cam temasında bulanıklık yok, yarı saydam cam; hareketli zemin."; Pil dostu "Bulanıklık yok, sabit zemin; döngüsel hareketler durur." Profil sekmesindeki özet Otomatik'te "Otomatik (Dengeli)" gibi o anki kademeyi de söyler.
+
+- "Şeffaflığı azalt" açıkken her ayarda opak yüzey kullanılır; "hareketi azalt" açıkken her ayarda döngüler ve giriş animasyonları durur. `IyStartButton`, `IyCountdown`, `IyBonusDrop` yalnızca "hareketi azalt"a bakar.
+- Görsel kalite cihaz ayarıdır (profil başına değil); `user.db` `app_meta` tablosunda saklanır ve uygulama yeniden açılınca korunur.
+- Cam görünümü (Cihaza uy / Gece / Gündüz), yazı boyutu, "hareketi azalt" ve "şeffaflığı azalt" ise **profil başınadır** (§5).
 
 **Tek cam reçetesi (kullanıcı kararı 2026-12-14):** Cam gece ve gündüzde yüzey çizen her bileşen (kart, kutu, düğme, hap, segment izi, sayı ayarlayıcı, metin alanı, alt gezinme, şık kutusu, geri bildirim hapı, süre çubuğu izi, geri sayım diski, seri rozeti) dolgusunu `IyGlassPane`, kenarını ve üst iç ışığını `IyGlassRim` / `IyGlassFinish` ile çizer. Çerçeve dört kenarda eşit kalınlıkta (`glassRimWidth` 1 dp; yalnız "doğruyu göster" şıkkı tuvaldeki gibi 2 dp) ve tek renktir. Üst ışık (tuvaldeki `inset 0 1px 0`) çerçevenin üstüne binmez; çerçevenin içinde, köşe yarıçapını izleyerek çizilir, yan kenarlara doğru incelip söner ve `glassSheenSoftness` ile yumuşatılır. Şık ve hapların ışık rengi `component.answer/feedback.*.highlight` tokenındadır. Gündüzde bütün camlar ışık taşır (`cam.gunduz.glassHighlight`, `glassSubtleHighlight`); şıklar ve haplar öteki gündüz camlarıyla aynı degrade dolgu ve kenardadır. Şık ve haplar gerçek bulanıklık almaz (bütçe en çok 2), aynı taklit zemini ve "şeffaflığı azalt"ta opak dolguyu kullanır.
 
-Diğer bileşenler: `IyButton`, `IyChip`, `IySegmented`, `IySwitch`, `IyStepper`, `IyTextField`, `IyFeedbackPill`, `IyCountdown`, `IyAvatar`, `IyAvatarPicker`, `IyPodium`, `IyLeaderRow`, `IyBottomNav`, `CamZemin`, `OyunDesen`, `ModernFiligran`.
+Diğer bileşenler: `IyButton`, `IyChip`, `IySegmented`, `IySwitch`, `IySlider` (tema varyantlı kaydırıcı: 44 dp dokunma alanı, anlamsal değer ve artır/azalt, klavye okları, animasyonsuz; `sliderTrackHeight`, `sliderThumb` tokenları), `IyStepper`, `IyTextField`, `IyFeedbackPill`, `IyCountdown`, `IyAvatar`, `IyAvatarPicker`, `IyPodium`, `IyLeaderRow`, `IyBottomNav`, `CamZemin`, `OyunDesen`, `ModernFiligran`.
 
 ### CamZemin (v3, Nur Örgüsü)
 
@@ -129,7 +171,7 @@ Soru ekranında hız yarıya iner; uygulama arka plandayken durur; hareketi azal
 
 ## 4. Cam efekti ve performans
 
-- Bir ekranda en fazla 1–2 gerçek bulanıklık katmanı; çoklu cam yüzeylerde `BackdropGroup` + `BackdropFilter.grouped` (paylaşılan arka plan katmanı) kullan.
+- Gerçek bulanıklık yalnız Yüksek kalitededir; çoklu cam yüzeylerde `BackdropGroup` + `BackdropFilter.grouped` (paylaşılan arka plan katmanı) kullanılır. Yüksek'te bütçe yoktur (kullanıcı kararı 2026-12-15): her üst düzey cam bulanır, iç içe cam ikinci bulanıklık çizmez (§IySurface). Zayıf cihazları Otomatik kalite korur.
 - `CamZemin` animasyonu: kafes bir kez `Picture`'a çizilir; ışıklar tek `CustomPainter` + tek `Ticker`, en çok 30 fps; soru ekranında yavaşlar; uygulama arka plandayken durur.
 - Metin her zaman yeterince koyu bir alanın üstünde: cam dolgusunun altına gerekirse %20–30 koyu katman.
 - Düşük donanım: ilk açılışta basit bir kare süresi ölçümüyle "Dengeli" veya "Pil dostu" önerilir.
@@ -140,6 +182,18 @@ Soru ekranında hız yarıya iner; uygulama arka plandayken durur; hareketi azal
 - Doğru/yanlış renk + ikon + metin birlikte.
 - Metin ölçeği 1.6'ya kadar taşmasız; 2.0'da kaydırma.
 - "Hareketi azalt": döngüsel animasyonlar durur, geçişler anlık. "Şeffaflığı azalt": cam opak.
+- **Profil > Görünüm** (profil başına; `user.db` `profiles` tablosu, profil silinince birlikte silinir). Uygulama tercihi platformun erişilebilirlik ayarını hiçbir zaman zayıflatmaz:
+
+  | Ayar | Seçenekler | Etkin değer |
+  |---|---|---|
+  | Cam görünümü | Cihaza uy / Gece / Gündüz (yalnızca etkin tema Cam iken görünür) | Cihaza uy: platformun açık/koyu ayarı |
+  | Yazı boyutu | Kaydırıcı (`IySlider`) 1.0–2.0, 0,1 adım; değer "%130" görünür, "yüzde 130" okunur; sürüklerken önizleme anında değişir, kayıt sürükleme bitince (adım adım ayarda her adımda) | en büyük(platform, seçim), üst sınır 2.0; platform büyükse "Cihaz ayarı daha büyük: %150 kullanılıyor." |
+  | Hareketi azalt | anahtar | platform VEYA uygulama; platformda açıksa anahtar açık ve kilitli, "Cihaz ayarı açık" |
+  | Şeffaflığı azalt | anahtar | platform (yüksek kontrast) VEYA uygulama; aynı kilit kuralı |
+
+  Ekran düzeni (sıkı; 390 × 844 ×1.0'da bütün ayarlar en çok 1,5 ekran, testle denetlenir): her bölüm tek kart; başlık ve kısa not. Tema (Otomatik / Oyun / Cam / Modern), Cam görünümü ve Görsel kalite `IySegmented` (genişleyen) ile seçilir; altında yalnızca seçili seçeneğin tek satır açıklaması (Otomatik'te ve Cihaza uy'da "Şu an: …"). `IySegmented` genişleyen kipte önce eşit paylaşır, en geniş etiket sığmazsa genişlikleri etiketle orantılı yapar, toplam da sığmazsa (dar ekran, ×1.6–2.0) seçenekleri alt alta dizer; metin küçültülmez. Kart aralığı `spacing.m`, kart içi `spacing.l`/`spacing.s`. Kayıtlı alan sürekli değerdir: `profiles.text_scale REAL` (şema v3; v2'deki `text_size` metni göçte normal 1.0, large 1.3, larger 1.6, largest 2.0 olarak eşlenir).
+
+  Kökte `IlimAppearanceRoot` bunları `MediaQuery` (`textScaler`, `disableAnimations`) ve `IyVisualSettings` ile bir kez uygular. Platformun "kalın yazı" ayarı Flutter'ın `Text` bileşeni tarafından zaten uygulanır; ayrı bir uygulama ayarı yoktur. Yüksek kontrast paleti yoktur (A6).
 - Süre: 10 sn / 20 sn / süresiz; okuma süresi; sesli okuma.
 
 ## 6. Görsel dil ve dini hassasiyet

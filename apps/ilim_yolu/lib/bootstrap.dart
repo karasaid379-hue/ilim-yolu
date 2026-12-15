@@ -12,14 +12,13 @@ import 'data/device_data.dart';
 import 'data_error_app.dart';
 import 'dev_pack_banner.dart';
 
-/// Uygulamanın teması. Varsayılan Cam gece; profil ve ayarlara bağlama A2/P8'de yapılır.
-final themeDataProvider = Provider<ThemeData>(
-  (ref) => buildIyTheme(AppTheme.cam),
-);
-
-/// Temel rotalar ile modül rotalarını birleştiren yönlendirici.
+/// Temel rotalar ile modül rotalarını birleştiren yönlendirici. Profil
+/// yoksa profil oluşturma, varsa son kullanılan profille ana ekran açılır.
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final router = buildIlimRouter(modules: ref.watch(featureModulesProvider));
+  final router = buildIlimRouter(
+    ref: ref,
+    modules: ref.watch(featureModulesProvider),
+  );
   ref.onDispose(router.dispose);
   return router;
 });
@@ -38,8 +37,10 @@ Future<void> bootstrap({
   WidgetsFlutterBinding.ensureInitialized();
   registerIlimUiLicenses();
   final OfflineDataEnvironment environment;
+  final Profile? lastProfile;
   try {
     environment = await (data ?? openDeviceData)();
+    lastProfile = await environment.profiles.lastUsed();
   } on Object catch (error) {
     // İleti dosya yolu veya kayıt içeriği taşıyabilir; yalnızca tür yazılır.
     debugPrint('Veri açılamadı (${error.runtimeType})');
@@ -61,6 +62,13 @@ Future<void> bootstrap({
         contentRepositoryProvider.overrideWithValue(environment.content),
         profileRepositoryProvider.overrideWithValue(environment.profiles),
         roundRepositoryProvider.overrideWithValue(environment.rounds),
+        deviceSettingsRepositoryProvider.overrideWithValue(
+          environment.deviceSettings,
+        ),
+        initialProfileProvider.overrideWithValue(lastProfile),
+        // Ebeveyn kapısı: yazıyla sorulan çarpma. Kimlik doğrulaması
+        // değildir; yanlışlıkla değiştirmeyi zorlaştırır.
+        parentGateProvider.overrideWithValue(const DialogParentGate()),
         contentPackStateProvider.overrideWithValue(
           environment.contentPackState,
         ),
@@ -89,12 +97,41 @@ Future<List<UiFeatureModule>> _initModules(
 }
 
 /// İlim Yolu uygulamasının kök bileşeni.
-class IlimYoluApp extends ConsumerWidget {
+///
+/// Tema profilden (tema tercihi ya da yaşa göre) ve Cam için profilin
+/// görünüm tercihinden ya da platform parlaklığından gelir; platform
+/// parlaklığı değişince güncellenir.
+class IlimYoluApp extends ConsumerStatefulWidget {
   /// Kök bileşeni oluşturur.
   const IlimYoluApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<IlimYoluApp> createState() => _IlimYoluAppState();
+}
+
+class _IlimYoluAppState extends ConsumerState<IlimYoluApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    ref
+        .read(platformBrightnessProvider.notifier)
+        .update(WidgetsBinding.instance.platformDispatcher.platformBrightness);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       routerConfig: ref.watch(appRouterProvider),
       theme: ref.watch(themeDataProvider),
@@ -102,10 +139,11 @@ class IlimYoluApp extends ConsumerWidget {
       locale: const Locale('tr'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      // Görsel ayarlar (kalite, hareketi/şeffaflığı azalt) kökte bir kez
-      // sarılır; kullanıcı ayarlarına bağlama A6'dadır.
+      // Görsel ayarlar kökte bir kez sarılır: kalite cihaz ayarından; yazı
+      // boyutu, hareketi/şeffaflığı azalt ve Cam gece/gündüz profilin
+      // görünüm tercihinden, platform ayarıyla birleştirilerek.
       builder: (context, child) =>
-          IyVisualSettings(child: DevPackBanner(child: child!)),
+          IlimAppearanceRoot(child: DevPackBanner(child: child!)),
     );
   }
 }

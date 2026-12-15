@@ -1,0 +1,391 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_features/ilim_features.dart';
+import 'package:ilim_features/src/common/ilim_dialog.dart' show IlimChoiceRow;
+import 'package:ilim_ui/ilim_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../support/fakes.dart';
+import '../support/harness.dart';
+
+/// Profil sekmesi: liste, değiştirme (kapılı), düzenleme (ad/avatar kapısız,
+/// yaş kapılı) ve silme (kapı → onay → zincirleme silme).
+void main() {
+  final kukla = sampleProfile();
+  final nar = Profile(
+    id: 2,
+    name: 'Nar',
+    age: 8,
+    avatarId: AvatarId.erkekCocuk.slug,
+    createdAt: DateTime.utc(2026, 12, 2),
+    lastUsedAt: DateTime.utc(2026, 11, 30),
+  );
+
+  Future<Harness> open(
+    WidgetTester tester, {
+    List<Profile>? profiles,
+    String location = profilePath,
+  }) => pumpApp(
+    tester,
+    profile: kukla,
+    profiles: FakeProfiles(profiles: profiles ?? [kukla, nar]),
+    initialLocation: location,
+    overrides: gateOverrides(),
+  );
+
+  Future<void> tapKey(WidgetTester tester, Key key) async {
+    await tester.ensureVisible(find.byKey(key));
+    await tester.pump();
+    await tester.tap(find.byKey(key));
+    await settle(tester);
+  }
+
+  Future<void> passGate(WidgetTester tester, Harness app) async {
+    expect(find.byType(ParentGateDialog), findsOneWidget);
+    final answer = app.container.read(parentGateLogicProvider).question!.answer;
+    await tester.enterText(find.byKey(parentGateAnswerKey), '$answer');
+    await tester.pump();
+    await tester.tap(find.byKey(parentGateConfirmKey));
+    await settle(tester);
+  }
+
+  testWidgets('ana ekranın alt menüsünden profil sekmesi açılır', (
+    tester,
+  ) async {
+    final app = await open(tester, location: homePath);
+    await tester.tap(find.text('Profil'));
+    await settle(tester);
+    expect(app.location, profilePath);
+    expect(find.byType(ProfileScreen), findsOneWidget);
+  });
+
+  testWidgets('etkin profil ve bu cihazdaki profiller listelenir', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text('Bu cihazdaki profiller'), findsOneWidget);
+    expect(find.text('Kukla'), findsNWidgets(2)); // kart + satır
+    expect(find.text('Nar'), findsOneWidget);
+    expect(find.text('Filiz (7–10) · 8 yaş'), findsOneWidget);
+    expect(
+      tester.widget<IlimChoiceRow>(find.byKey(profileRowKey(1))).selected,
+      isTrue,
+    );
+  });
+
+  group('profil değiştirme ebeveyn kapısından geçer', () {
+    bool selected(WidgetTester tester, int id) =>
+        tester.widget<IlimChoiceRow>(find.byKey(profileRowKey(id))).selected;
+
+    Future<void> answer(WidgetTester tester, String text) async {
+      await tester.enterText(find.byKey(parentGateAnswerKey), text);
+      await tester.pump();
+      await tester.tap(find.byKey(parentGateConfirmKey));
+      await settle(tester);
+    }
+
+    testWidgets('başka profile dokununca kapı açılır; nedeni yazılıdır', (
+      tester,
+    ) async {
+      final app = await open(tester);
+      await tapKey(tester, profileRowKey(2));
+
+      expect(find.byType(ParentGateDialog), findsOneWidget);
+      expect(
+        tester.widget<ParentGateDialog>(find.byType(ParentGateDialog)).action,
+        ParentGateAction.switchProfile,
+      );
+      expect(find.text('Profil değiştirmek için'), findsOneWidget);
+      // Kapı açıkken henüz geçilmedi.
+      expect(app.container.read(activeProfileProvider)?.id, 1);
+    });
+
+    testWidgets('doğru cevapta etkin profil değişir', (tester) async {
+      final app = await open(tester);
+      await tapKey(tester, profileRowKey(2));
+      await passGate(tester, app);
+
+      expect(find.byType(ParentGateDialog), findsNothing);
+      expect(app.container.read(activeProfileProvider)?.id, 2);
+      expect((await app.profiles.lastUsed())?.id, 2);
+      expect(selected(tester, 2), isTrue);
+    });
+
+    testWidgets('yanlış cevapta etkin profil değişmez', (tester) async {
+      final app = await open(tester);
+      final before = (await app.profiles.byId(2))!.lastUsedAt;
+      await tapKey(tester, profileRowKey(2));
+      final logic = app.container.read(parentGateLogicProvider);
+      await answer(tester, '${logic.question!.answer + 1}');
+      expect(find.byType(ParentGateDialog), findsOneWidget);
+      await tester.tap(find.byKey(parentGateCancelKey));
+      await settle(tester);
+
+      expect(app.container.read(activeProfileProvider)?.id, 1);
+      expect((await app.profiles.byId(2))!.lastUsedAt, before);
+      expect(selected(tester, 1), isTrue);
+      // Yanlış sayacı kalıcıdır (öteki kapılı işlemlerle ortak).
+      expect(app.deviceSettings.gate.failures, 1);
+    });
+
+    testWidgets('Vazgeç ile etkin profil değişmez', (tester) async {
+      final app = await open(tester);
+      await tapKey(tester, profileRowKey(2));
+      await tester.tap(find.byKey(parentGateCancelKey));
+      await settle(tester);
+
+      expect(find.byType(ParentGateDialog), findsNothing);
+      expect(app.container.read(activeProfileProvider)?.id, 1);
+      expect(selected(tester, 1), isTrue);
+    });
+
+    testWidgets('beklemedeyken geçiş yapılamaz', (tester) async {
+      final device = FakeDeviceSettings()
+        ..gate = const ParentGateRecord(failures: 3, lockedOut: true);
+      final app = await pumpApp(
+        tester,
+        profile: kukla,
+        profiles: FakeProfiles(profiles: [kukla, nar]),
+        deviceSettings: device,
+        initialLocation: profilePath,
+        overrides: gateOverrides(),
+      );
+      await tapKey(tester, profileRowKey(2));
+
+      expect(find.textContaining('saniye bekleyin'), findsOneWidget);
+      expect(find.byKey(parentGateAnswerKey), findsNothing);
+      expect(
+        tester.widget<IyButton>(find.byKey(parentGateConfirmKey)).onPressed,
+        isNull,
+      );
+      await tester.tap(find.byKey(parentGateCancelKey));
+      await settle(tester);
+      expect(app.container.read(activeProfileProvider)?.id, 1);
+    });
+
+    testWidgets('varsayılan (kurulmamış) kapı geçişi reddeder', (tester) async {
+      final app = await pumpApp(
+        tester,
+        profile: kukla,
+        profiles: FakeProfiles(profiles: [kukla, nar]),
+        initialLocation: profilePath,
+      );
+      await tapKey(tester, profileRowKey(2));
+      expect(find.byType(ParentGateDialog), findsNothing);
+      expect(app.container.read(activeProfileProvider)?.id, 1);
+    });
+
+    testWidgets('etkin profile dokunmak kapı açmaz (geçiş yok)', (
+      tester,
+    ) async {
+      await open(tester);
+      expect(
+        tester.widget<IlimChoiceRow>(find.byKey(profileRowKey(1))).onPressed,
+        isNull,
+      );
+    });
+
+    test('select kapı yükü olarak yalnız switchProfile kabul eder', () async {
+      final container = ProviderContainer(
+        overrides: [
+          profileRepositoryProvider.overrideWithValue(
+            FakeProfiles(profiles: [kukla, nar]),
+          ),
+          initialProfileProvider.overrideWithValue(kukla),
+        ],
+      );
+      addTearDown(container.dispose);
+      final notifier = container.read(activeProfileProvider.notifier);
+      for (final action in ParentGateAction.values) {
+        if (action == ParentGateAction.switchProfile) continue;
+        await expectLater(
+          notifier.select(2, gate: ParentGatePassed.forTesting(action)),
+          throwsArgumentError,
+          reason: action.name,
+        );
+      }
+      expect(container.read(activeProfileProvider)?.id, 1);
+    });
+  });
+
+  testWidgets('ad ve avatar kapısız değişir', (tester) async {
+    final app = await open(tester);
+    await tapKey(tester, profileEditKey);
+    expect(find.byType(ProfileEditScreen), findsOneWidget);
+    expect(app.location, profileEditLocation(1));
+
+    await tester.enterText(find.byKey(profileEditNameKey), '  Kukla Can ');
+    await tester.ensureVisible(find.text('Amblem'));
+    await tester.tap(find.text('Amblem'));
+    await settle(tester);
+    await tester.ensureVisible(find.bySemanticsLabel('Lale amblemi'));
+    await tester.tap(find.bySemanticsLabel('Lale amblemi'));
+    await settle(tester);
+    await tapKey(tester, profileEditSaveKey);
+
+    expect(find.byType(ParentGateDialog), findsNothing);
+    final saved = (await app.profiles.byId(1))!;
+    expect(saved.name, 'Kukla Can');
+    expect(saved.avatarId, AvatarId.amblemLale.slug);
+    expect(saved.age, kukla.age);
+    expect(app.container.read(activeProfileProvider)?.name, 'Kukla Can');
+    expect(app.location, profilePath);
+  });
+
+  testWidgets('yaş kilitlidir; kapıdan geçilmezse değişmez', (tester) async {
+    await open(tester);
+    await tapKey(tester, profileEditKey);
+    expect(find.byKey(profileEditAgeKey), findsNothing);
+    expect(find.text('Yaş: 19'), findsOneWidget);
+
+    await tapKey(tester, profileAgeChangeKey);
+    await tester.tap(find.byKey(parentGateCancelKey));
+    await settle(tester);
+
+    expect(find.byKey(profileEditAgeKey), findsNothing);
+  });
+
+  testWidgets('yaş kapıdan sonra değişir; Otomatik tema yaşa göre yenilenir', (
+    tester,
+  ) async {
+    final app = await open(tester);
+    expect(app.container.read(appThemeProvider), AppTheme.cam);
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileAgeChangeKey);
+    await passGate(tester, app);
+
+    await tester.ensureVisible(find.byKey(profileEditAgeKey));
+    await tester.enterText(find.byKey(profileEditAgeKey), '35');
+    await tester.pump();
+    expect(find.text('Modern teması'), findsOneWidget);
+    await tapKey(tester, profileEditSaveKey);
+
+    final saved = (await app.profiles.byId(1))!;
+    expect(saved.age, 35);
+    expect(saved.level, AgeLevel.yetiskin);
+    expect(app.container.read(activeProfileProvider)?.age, 35);
+    expect(app.container.read(appThemeProvider), AppTheme.modern);
+  });
+
+  testWidgets('elle seçilmiş tema yaş değişince korunur', (tester) async {
+    final oyunlu = kukla.copyWith(themeChoice: ThemeChoice.oyun);
+    final app = await open(tester, profiles: [oyunlu, nar]);
+    await app.container
+        .read(activeProfileProvider.notifier)
+        .select(
+          1,
+          gate: const ParentGatePassed.forTesting(
+            ParentGateAction.switchProfile,
+          ),
+        );
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileAgeChangeKey);
+    await passGate(tester, app);
+    await tester.enterText(find.byKey(profileEditAgeKey), '40');
+    await tester.pump();
+    await tapKey(tester, profileEditSaveKey);
+
+    expect(app.container.read(appThemeProvider), AppTheme.oyun);
+  });
+
+  testWidgets('silme: kapı → onay → silinir, başka profile geçilir', (
+    tester,
+  ) async {
+    final app = await open(tester);
+    app.profiles.settings[1] = ProfileSettings();
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileDeleteKey);
+    await passGate(tester, app);
+
+    const body =
+        'Kukla profili ve bu profile ait tur kayıtları bu cihazdaki '
+        'veritabanından kaldırılır.';
+    expect(find.text('Profil silinsin mi?'), findsOneWidget);
+    expect(find.text(body), findsOneWidget);
+    expect(find.textContaining('kalıcı'), findsNothing);
+    expect(find.textContaining('kesin'), findsNothing);
+    await tapKey(tester, profileDeleteConfirmKey);
+
+    expect(await app.profiles.byId(1), isNull);
+    expect(app.profiles.settings.containsKey(1), isFalse);
+    expect(app.container.read(activeProfileProvider)?.id, 2);
+    expect(app.location, profilePath);
+    expect(find.text('Kukla'), findsNothing);
+  });
+
+  testWidgets('silme onayından vazgeçilirse profil kalır', (tester) async {
+    final app = await open(tester);
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileDeleteKey);
+    await passGate(tester, app);
+    await tester.tap(find.text('Vazgeç'));
+    await settle(tester);
+
+    expect(await app.profiles.byId(1), isNotNull);
+    expect(app.location, profileEditLocation(1));
+  });
+
+  testWidgets('kapıdan geçilmezse silme onayı açılmaz', (tester) async {
+    final app = await open(tester);
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileDeleteKey);
+    await tester.tap(find.byKey(parentGateCancelKey));
+    await settle(tester);
+
+    expect(find.text('Profil silinsin mi?'), findsNothing);
+    expect(await app.profiles.byId(1), isNotNull);
+  });
+
+  testWidgets('son profil silinince kapısız profil oluşturma açılır', (
+    tester,
+  ) async {
+    final app = await open(tester, profiles: [kukla]);
+    await tapKey(tester, profileEditKey);
+    await tapKey(tester, profileDeleteKey);
+    await passGate(tester, app);
+    await tapKey(tester, profileDeleteConfirmKey);
+
+    expect(app.container.read(activeProfileProvider), isNull);
+    expect(app.location, profileCreatePath);
+    // İlk profil kapısızdır; geri düğmesi yok.
+    await tester.enterText(find.byKey(profileNameFieldKey), 'Yeni');
+    await tester.enterText(find.byKey(profileAgeFieldKey), '9');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await settle(tester);
+    await tester.tap(find.byKey(profileStartKey));
+    await settle(tester);
+    expect(find.byType(ParentGateDialog), findsNothing);
+    expect(app.location, homePath);
+    expect(app.container.read(activeProfileProvider)?.name, 'Yeni');
+  });
+
+  testWidgets('Görünüm satırı özet gösterir ve Görünüm sayfasını açar', (
+    tester,
+  ) async {
+    final app = await open(tester);
+    expect(
+      find.text('Otomatik (yaşa göre) · Otomatik (Dengeli)'),
+      findsOneWidget,
+    );
+    await tapKey(tester, profileAppearanceKey);
+    expect(app.location, appearancePath);
+    expect(find.byType(AppearanceScreen), findsOneWidget);
+  });
+
+  testWidgets('alt menüden ana ekrana dönülür', (tester) async {
+    final app = await open(tester);
+    await tester.tap(find.text('Ana sayfa'));
+    await settle(tester);
+    expect(app.location, homePath);
+  });
+
+  testWidgets('dokunma hedefleri en az 44 dp', (tester) async {
+    await open(tester);
+    for (final element in find.byType(IyPressable).hitTestable().evaluate()) {
+      final size = (element.renderObject! as RenderBox).size;
+      expect(size.width, greaterThanOrEqualTo(44), reason: '$element');
+      expect(size.height, greaterThanOrEqualTo(44), reason: '$element');
+    }
+  });
+}

@@ -6,6 +6,7 @@ import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_components.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_depth.dart';
 import 'iy_glass_rim.dart';
@@ -131,8 +132,9 @@ class _IyAnswerTileState extends State<IyAnswerTile>
   }
 
   /// Cam yüzü (gece ve gündüz): öteki cam yüzeylerle aynı reçete
-  /// ([IyGlassPane]: degrade dolgu, taklit zemin ya da opak dolgu, [IyGlassRim]
-  /// kenarı ve üst iç ışığı). Durum farkı dolgu tonu ve saydamlığıyla verilir;
+  /// ([IyGlassPane]: degrade dolgu, Yüksek'te gerçek bulanıklık
+  /// ([IyGlassBackdrop.answer]), değilse taklit zemin ya da opak dolgu,
+  /// [IyGlassRim] kenarı ve üst iç ışığı). Durum farkı dolgu tonu ve saydamlığıyla verilir;
   /// durum rengiyle ışıma eklenir. Renk geçişi 200 ms'dir.
   Widget _glassFace(IyTileLook look, Widget content, BorderRadius radius) {
     final reduce = IyVisualSettings.of(context).reduceMotion;
@@ -158,6 +160,7 @@ class _IyAnswerTileState extends State<IyAnswerTile>
         ),
         radius: radius,
         shadows: [?glow],
+        backdrop: IyGlassBackdrop.answer,
         child: child,
       ),
       child: content,

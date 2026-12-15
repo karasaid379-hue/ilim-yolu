@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../foundation/iy_glyph.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_depth.dart';
 import 'iy_pressable.dart';
@@ -126,6 +127,7 @@ class IyChip extends StatelessWidget {
             body = IySurface(
               kind: selected ? IySurfaceKind.selected : IySurfaceKind.soft,
               radius: radius,
+              backdrop: IyGlassBackdrop.control,
               child: content,
             );
           case IyPalette.modern:

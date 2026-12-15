@@ -46,6 +46,51 @@ enum IyGlyph {
   /// Bilgi: daire içinde işaret.
   info(['M12 11v6', 'M12 7.5v.5'], circles: [(Offset(12, 12), 9)]),
 
+  /// Geri (sola ok ucu).
+  back(['M15 6l-6 6 6 6']),
+
+  /// Sağa ok ucu (ayrıntıya git).
+  chevronRight(['M9 6l6 6-6 6']),
+
+  /// Sağa ok (ilerle).
+  arrowRight(['M5 12h14', 'M13 6l6 6-6 6']),
+
+  // Tuvaldeki yay (`a`) komutları eşdeğer kübik eğrilerle yazıldı (çözümleyici
+  // yay desteklemez).
+
+  /// Alev (gün serisi).
+  flame([
+    'M12 3c1 3 4 4.5 4 8.5c0 2.21-1.79 4-4 4c-2.21 0-4-1.79-4-4'
+        'c0-1.6.7-2.7 1.6-3.6.3 1.4 1 2.1 1.9 2.1 0-3 .5-5 .5-7z',
+  ]),
+
+  /// Saat (günlük hedef).
+  clockSimple(['M12 8v4l3 2'], circles: [(Offset(12, 12), 8)]),
+
+  /// Ayar sürgüleri (yarışma ayarları).
+  sliders(
+    ['M4 7h10', 'M18 7h2', 'M4 17h4', 'M12 17h8'],
+    circles: [(Offset(16, 7), 2), (Offset(10, 17), 2)],
+  ),
+
+  /// Kupa (sıralama).
+  trophy([
+    'M8 21h8',
+    'M12 17v4',
+    'M7 4h10v5c0 2.76-2.24 5-5 5c-2.76 0-5-2.24-5-5z',
+    'M17 5h3v2c0 1.66-1.34 3-3 3',
+    'M7 5H4v2c0 1.66 1.34 3 3 3',
+  ]),
+
+  /// Büyüteç (arama).
+  search(['M16 16l4.5 4.5'], circles: [(Offset(11, 11), 6.5)]),
+
+  /// Karıştır (karışık konular).
+  shuffle(['M16 3h5v5', 'M4 20L21 3', 'M21 16v5h-5', 'M15 15l6 6', 'M4 4l5 5']),
+
+  /// Ekle (yeni profil).
+  plus(['M12 5v14', 'M5 12h14']),
+
   /// Başlat (dolu üçgen).
   play([
     'M8.5 5.6v12.8c0 .7.8 1.2 1.4.8l9.6-6.4c.5-.4.5-1.2 0-1.6L9.9 4.8c-.6-.4-1.4.1-1.4.8z',

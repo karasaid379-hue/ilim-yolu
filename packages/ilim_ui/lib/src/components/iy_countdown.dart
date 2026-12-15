@@ -11,6 +11,7 @@ import '../motifs/motif_geometry.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_colors.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_glass_rim.dart';
 import 'iy_inset_shadow.dart';
@@ -262,18 +263,23 @@ class _IyCountdownState extends State<IyCountdown>
             radius: BorderRadius.circular(size),
             // Disk, öteki cam yüzeylerle aynı kenar ve üst iç ışıkla çizilir
             // ([IyGlassRim]; ışık tuvaldeki `inset 0 1px 0 rgba(255,255,255,.4)`).
-            child: IyGlassFinish(
-              rim: IyGlassRim(
-                border: spec.border,
-                sheen: IyDetail.countdownOrbInset.color,
-              ),
+            // Yüksek'te disk tuvaldeki `.g` bulanıklığıyla çizilir.
+            child: IyBackdropBlur(
+              blur: GlassBlur(blur: spec.blur, saturate: spec.saturate),
               circle: true,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: cssAngleGradient([spec.fillTop, spec.fillBottom]),
+              child: IyGlassFinish(
+                rim: IyGlassRim(
+                  border: spec.border,
+                  sheen: IyDetail.countdownOrbInset.color,
                 ),
-                child: SizedBox.square(dimension: size),
+                circle: true,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: cssAngleGradient([spec.fillTop, spec.fillBottom]),
+                  ),
+                  child: SizedBox.square(dimension: size),
+                ),
               ),
             ),
           );

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../module/ui_feature_module.dart';
@@ -5,12 +6,15 @@ import '../module/ui_feature_module.dart';
 /// Temel rotalar ile modül rotalarını birleştiren yönlendiriciyi kurar.
 ///
 /// [initialLocation] uygulama açılınca gösterilen konumdur (varsayılan `/`).
+/// [redirect] ve [refreshListenable] doğrudan [GoRouter]'a verilir.
 /// İki modül aynı kimliği taşırsa ya da iki rota aynı yolu tanımlarsa
 /// [StateError] fırlatır.
 GoRouter buildAppRouter({
   required List<UiFeatureModule> modules,
   required List<RouteBase> baseRoutes,
   String initialLocation = '/',
+  GoRouterRedirect? redirect,
+  Listenable? refreshListenable,
 }) {
   final ids = <String>{};
   for (final module in modules) {
@@ -24,7 +28,12 @@ GoRouter buildAppRouter({
     for (final module in modules) ...module.routes,
   ];
   _checkPaths(routes, '', <String>{});
-  return GoRouter(routes: routes, initialLocation: initialLocation);
+  return GoRouter(
+    routes: routes,
+    initialLocation: initialLocation,
+    redirect: redirect,
+    refreshListenable: refreshListenable,
+  );
 }
 
 void _checkPaths(List<RouteBase> routes, String parent, Set<String> seen) {

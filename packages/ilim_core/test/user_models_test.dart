@@ -96,6 +96,12 @@ void main() {
       expect(changed.createdAt, _profile().createdAt);
       expect(changed.name, 'Başka');
       expect(changed.themeChoice, ThemeChoice.cam);
+      expect(_profile().appearance, const AppearancePrefs());
+      const big = AppearancePrefs(textScale: 2);
+      final withAppearance = _profile().copyWith(appearance: big);
+      expect(withAppearance, isNot(_profile()));
+      expect(withAppearance.appearance, big);
+      expect(withAppearance.copyWith(name: 'X').appearance, big);
     });
 
     test('toString ad ve yaş sızdırmaz', () {
@@ -106,8 +112,8 @@ void main() {
   group('ProfileSettings', () {
     test('varsayılanlar', () {
       final settings = ProfileSettings();
-      expect(settings.mixed, isTrue);
-      expect(settings.topicIds, isEmpty);
+      expect(settings.topics, const MixedTopics());
+      expect(settings.topics.ids, isEmpty);
       expect(settings.difficulty, Difficulty.medium);
       expect(settings.count, 10);
       expect(settings.mode, QuizMode.classic);
@@ -117,15 +123,51 @@ void main() {
 
     test('değer eşitliği ve değişmezlik', () {
       expect(
-        ProfileSettings(topicIds: ['a', 'b']),
-        ProfileSettings(topicIds: ['b', 'a']),
+        ProfileSettings(topics: SelectedTopics(['a', 'b'])),
+        ProfileSettings(topics: SelectedTopics(['b', 'a'])),
       );
       expect(
-        ProfileSettings(topicIds: ['a']).hashCode,
-        ProfileSettings(topicIds: ['a']).hashCode,
+        ProfileSettings(topics: SelectedTopics(['a'])).hashCode,
+        ProfileSettings(topics: SelectedTopics(['a'])).hashCode,
       );
       expect(ProfileSettings(), isNot(ProfileSettings(count: 15)));
-      expect(() => ProfileSettings().topicIds.add('x'), throwsUnsupportedError);
+      expect(
+        ProfileSettings(),
+        isNot(ProfileSettings(topics: SelectedTopics(['a']))),
+      );
+      expect(
+        () =>
+            ProfileSettings(topics: SelectedTopics(['a'])).topics.ids.add('x'),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('copyWith yalnızca verilen alanı değiştirir', () {
+      final base = ProfileSettings(
+        topics: SelectedTopics(['ilmihal.namaz']),
+        difficulty: Difficulty.hard,
+        count: 20,
+        mode: QuizMode.relaxed,
+        penalty: true,
+        remember: false,
+      );
+      expect(base.copyWith(), base);
+      expect(base.copyWith(count: 30).count, 30);
+      expect(base.copyWith(count: 30).topics, base.topics);
+      expect(
+        base.copyWith(topics: TopicSelection.mixed).topics,
+        isA<MixedTopics>(),
+      );
+      expect(base.copyWith(remember: true).remember, isTrue);
+      expect(() => base.copyWith(count: 12), throwsArgumentError);
+    });
+
+    test('toString yarışma ayarlarını yazar, kişisel veri taşımaz', () {
+      expect(
+        ProfileSettings().toString(),
+        'ProfileSettings(MixedTopics, medium, 10, classic, penalty: false, '
+        'remember: true)',
+      );
     });
 
     test('soru sayısı 10–50 ve 5 adımlı', () {
@@ -134,7 +176,9 @@ void main() {
       }
       for (final count in [0, 5, 12, 55]) {
         expect(() => ProfileSettings(count: count), throwsArgumentError);
+        expect(ProfileSettings.isValidCount(count), isFalse);
       }
+      expect(ProfileSettings.isValidCount(25), isTrue);
     });
   });
 

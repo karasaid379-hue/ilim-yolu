@@ -86,7 +86,7 @@ Windows kullanıcı adında `İ` gibi bir harf varsa sqlite3 build hook'u düşe
 | Zorluk | `Difficulty` | `easy`, `medium`, `hard`, `mixed` (kolay, orta, zor, karışık) |
 | Mod | `QuizMode` | `classic` (10 sn), `relaxed` (20 sn), `untimed` (süresiz) |
 | Akıllı Rehber / Niyet | `Assistant` / `QuizIntent` | Doğal Türkçe komutu yarışma ayarına çeviren özellik; bkz. `docs/08-yapay-zeka.md` |
-| Seviye | `AgeLevel` | fidan (4–6), filiz (7–10), genc (11–14), yetiskin (15+) |
+| Seviye | `AgeLevel` | fidan (4–6), filiz (7–10), genc (11–14), yetiskin (15+); içerik seviyesidir, dört değerli kalır. 1–3 yaş ayrı yaş bandıdır (`AgeBand.guided`, "Ebeveyn Eşliğinde") ve fidan içeriğini kullanır; yaş kuralları `AgeRules.forAge` |
 | Tema | `AppTheme` | oyun (0–14 yaş), cam (15–29), modern (30+); kullanıcı değiştirebilir |
 | Okuma süresi | `readingPhase` | 10 yaş ve altında süre başlamadan önce |
 | Giden kutusu | `Outbox` | Dal 1'de dolar, Dal 2'de gönderilir |

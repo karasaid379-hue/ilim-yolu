@@ -211,6 +211,10 @@ void main() {
     'shared.detail.leaderRankCam': IyDetail.leaderRankCam,
     'shared.detail.leaderMeAvatarSizeOyun': IyDetail.leaderMeAvatarSizeOyun,
     'shared.detail.leaderMeAvatarSize': IyDetail.leaderMeAvatarSize,
+    'shared.detail.profileCardAvatarSize': IyDetail.profileCardAvatarSize,
+    'shared.detail.profileRowAvatarSize': IyDetail.profileRowAvatarSize,
+    'shared.detail.profileRowGlyphSize': IyDetail.profileRowGlyphSize,
+    'shared.detail.profileSmallGlyphSize': IyDetail.profileSmallGlyphSize,
     'shared.detail.leaderMeAvatarBorderModern':
         IyDetail.leaderMeAvatarBorderModern,
     'shared.detail.pickerSelectedScale': IyDetail.pickerSelectedScale,
@@ -376,6 +380,28 @@ void main() {
     'shared.detail.startGapOyun': IyDetail.startGapOyun,
     'shared.detail.startGapCam': IyDetail.startGapCam,
     'shared.detail.startGapModern': IyDetail.startGapModern,
+    'shared.detail.chipCheckSizeCam': IyDetail.chipCheckSizeCam,
+    'shared.detail.chipCheckStrokeCam': IyDetail.chipCheckStrokeCam,
+    'shared.detail.startPlayIconOyun': IyDetail.startPlayIconOyun,
+    'shared.detail.startPlayIconCam': IyDetail.startPlayIconCam,
+    'shared.detail.startPlayIconModern': IyDetail.startPlayIconModern,
+    'shared.detail.homeTaglineTracking': IyDetail.homeTaglineTracking,
+    'shared.detail.homeStatValueSizeModern': IyDetail.homeStatValueSizeModern,
+    'shared.detail.welcomeTitleSizeOyun': IyDetail.welcomeTitleSizeOyun,
+    'shared.detail.welcomeTitleSizeCam': IyDetail.welcomeTitleSizeCam,
+    'shared.detail.welcomeTitleSizeModern': IyDetail.welcomeTitleSizeModern,
+    'shared.detail.brandLabelSize': IyDetail.brandLabelSize,
+    'shared.detail.selectedTintAlpha': IyDetail.selectedTintAlpha,
+    'shared.detail.ageBandTintAlpha': IyDetail.ageBandTintAlpha,
+    'shared.detail.ageFieldWidth': IyDetail.ageFieldWidth,
+    'shared.detail.parentGateAnswerWidth': IyDetail.parentGateAnswerWidth,
+    'shared.detail.settingsHeadingSizeOyun': IyDetail.settingsHeadingSizeOyun,
+    'shared.detail.settingsHeadingTracking': IyDetail.settingsHeadingTracking,
+    'shared.detail.dialogMaxWidth': IyDetail.dialogMaxWidth,
+    'shared.detail.sliderTrackHeight': IyDetail.sliderTrackHeight,
+    'shared.detail.sliderTrackHeightOyun': IyDetail.sliderTrackHeightOyun,
+    'shared.detail.sliderThumb': IyDetail.sliderThumb,
+    'shared.detail.sliderThumbOyun': IyDetail.sliderThumbOyun,
     'shared.detail.startOrbRadiusCam': IyDetail.startOrbRadiusCam,
     'shared.detail.startOrbRadiusModern': IyDetail.startOrbRadiusModern,
     'shared.detail.startRingInsetModern': IyDetail.startRingInsetModern,
@@ -532,7 +558,20 @@ void main() {
       '$p.orb.border': camGlass.orb.border,
       '$p.orb.glow': camShadows.orbGlow.single,
       '$p.imitationUnderlay': camGlass.imitationUnderlay,
+      '$p.realUnderlay': camGlass.realUnderlay,
     });
+    for (final (name, b) in [
+      ('sheet', IyGlassBackdrop.sheet),
+      ('answer', IyGlassBackdrop.answer),
+      ('feedback', IyGlassBackdrop.feedback),
+      ('streak', IyGlassBackdrop.streak),
+      ('control', IyGlassBackdrop.control),
+      ('switchTrack', IyGlassBackdrop.switchTrack),
+      ('orb', IyGlassBackdrop.orb),
+    ]) {
+      mapped['$p.backdrop.$name.blur'] = b.blur;
+      mapped['$p.backdrop.$name.saturate'] = b.saturate;
+    }
     for (var i = 0; i < camGlass.orb.stops.length; i++) {
       mapped['$p.orb.stops.$i'] = camGlass.orb.stops[i];
     }

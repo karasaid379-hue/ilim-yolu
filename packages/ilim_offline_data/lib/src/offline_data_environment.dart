@@ -11,6 +11,7 @@ import 'content/drift_content_repository.dart';
 import 'content/drift_question_repository.dart';
 import 'pack/content_pack_installer.dart';
 import 'pack/installed_content_pack_source.dart';
+import 'user/drift_device_settings_repository.dart';
 import 'user/drift_outbox_reader.dart';
 import 'user/drift_profile_repository.dart';
 import 'user/drift_round_repository.dart';
@@ -34,6 +35,7 @@ final class OfflineDataEnvironment {
       profiles = DriftProfileRepository(_userDatabase, clock: clock),
       rounds = DriftRoundRepository(_userDatabase, clock: clock),
       outbox = DriftOutboxReader(_userDatabase, clock: clock),
+      deviceSettings = DriftDeviceSettingsRepository(_userDatabase),
       contentPacks = InstalledContentPackSource(contentPackState);
 
   /// Testler için bellek içi, boş ortam.
@@ -124,6 +126,9 @@ final class OfflineDataEnvironment {
 
   /// Giden kutusu.
   final OutboxReader outbox;
+
+  /// Cihaz ayarları (görsel kalite, ebeveyn kapısı).
+  final DeviceSettingsRepository deviceSettings;
 
   /// Kurulu paket kaynağı.
   final ContentPackSource contentPacks;

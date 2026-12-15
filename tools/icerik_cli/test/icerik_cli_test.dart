@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:icerik_cli/icerik_cli.dart';
@@ -33,9 +34,27 @@ void main() {
   });
 
   test('gerçek içerik hatasız doğrulanır', () async {
+    // Beklenen niyet satırı sayısı klasördeki bütün *.jsonl dosyalarının
+    // (geliştirme ve kabul setleri) boş olmayan satırlarıdır; hepsi
+    // doğrulanmış ve hiçbiri hatalı olmamalıdır. Satır içeriği yazılmaz.
+    final folder = Directory(
+      p.join(repoRoot.path, 'content', 'yz-degerlendirme'),
+    );
+    var lines = 0;
+    for (final entry in folder.listSync(recursive: true)) {
+      if (entry is! File || p.extension(entry.path).toLowerCase() != '.jsonl') {
+        continue;
+      }
+      lines += const LineSplitter()
+          .convert(entry.readAsStringSync())
+          .where((line) => line.trim().isNotEmpty)
+          .length;
+    }
+    expect(lines, greaterThanOrEqualTo(90), reason: 'geliştirme seti');
+
     final result = await runCli(['--root', repoRoot.path, 'validate']);
-    expect(result.code, exitOk, reason: result.out);
-    expect(result.out, contains('31 niyet satırı: 0 hata'));
+    expect(result.code, exitOk);
+    expect(result.out, contains('$lines niyet satırı: 0 hata'));
   });
 
   test('hatalı içerik 1 döner ve dosya:satır yazar', () async {

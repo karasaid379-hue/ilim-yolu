@@ -5,11 +5,13 @@ import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../components/iy_pressable.dart';
+import '../components/iy_surface.dart';
 import '../foundation/css_values.dart';
 import '../foundation/iy_glyph.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import '../tokens/iy_shell.dart';
 import 'iy_box.dart';
@@ -121,7 +123,6 @@ class _IyAssistantSheetState extends State<IyAssistantSheet> {
     final l10n = AppLocalizations.of(context);
     final palette = iy.palette;
     final oyun = palette == IyPalette.oyun;
-    final visual = IyVisualSettings.of(context);
 
     final title = oyun ? l10n.assistantTitleNur : l10n.assistantTitle;
     final titleStyle = iy.heading.copyWith(
@@ -274,7 +275,13 @@ class _IyAssistantSheetState extends State<IyAssistantSheet> {
     var top = s.sheetFill;
     var bottom = s.sheetFillEnd;
     var topBorder = s.sheetBorderTop;
-    if (visual.reduceTransparency && palette.isCam) {
+    // Cam: tuvalde sayfa 26 px bulanıklıkla arkasını okunmaz kılar. Yüksek
+    // kalitede (kapsam içinde) aynısı yapılır: tuvaldeki yarı saydam dolgu ve
+    // gerçek bulanıklık ([IyGlassBackdrop.sheet]). Öteki kalitelerde
+    // bulanıklık yerine dolgu zemin bgMid üzerine bindirilip opak yapılır;
+    // arkadaki ana ekran görünmez (şeffaflığı azalt açıkken de aynı).
+    final realBlur = palette.isCam && IyBackdropBlur.active(context);
+    if (palette.isCam && !realBlur) {
       top = overlayColor(top, c.bgMid);
       bottom = overlayColor(bottom, c.bgMid);
       topBorder = overlayColor(topBorder, c.bgMid);
@@ -289,27 +296,35 @@ class _IyAssistantSheetState extends State<IyAssistantSheet> {
           borderRadius: radius,
           boxShadow: [s.sheetShadow],
         ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            color: top == bottom ? top : null,
-            gradient: top == bottom
-                ? null
-                : LinearGradient(
-                    begin: const Alignment(-0.17, -1),
-                    end: const Alignment(0.17, 1),
-                    colors: [top, bottom],
-                  ),
-            border: s.sheetBorderTopWidth > 0
-                ? Border(
-                    top: BorderSide(
-                      color: topBorder,
-                      width: s.sheetBorderTopWidth,
+        // Ağaç şekli kaliteden bağımsızdır (sarmalayıcı her zaman var,
+        // bulanıklık yalnızca Yüksek'te ve Cam'da): kalite değişince metin
+        // alanının odağı ve yazılan komut korunur.
+        child: IyBackdropBlur(
+          blur: IyGlassBackdrop.sheet,
+          radius: radius,
+          enabled: palette.isCam,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              color: top == bottom ? top : null,
+              gradient: top == bottom
+                  ? null
+                  : LinearGradient(
+                      begin: const Alignment(-0.17, -1),
+                      end: const Alignment(0.17, 1),
+                      colors: [top, bottom],
                     ),
-                  )
-                : null,
+              border: s.sheetBorderTopWidth > 0
+                  ? Border(
+                      top: BorderSide(
+                        color: topBorder,
+                        width: s.sheetBorderTopWidth,
+                      ),
+                    )
+                  : null,
+            ),
+            child: content,
           ),
-          child: content,
         ),
       ),
     );
@@ -476,6 +491,8 @@ class _InputBar extends StatelessWidget {
               controller: controller,
               onSubmitted: onSubmit,
               textInputAction: TextInputAction.send,
+              // Komut klavyenin sözlüğüne alınmaz (çocuk gizliliği).
+              enableIMEPersonalizedLearning: false,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(IyAssistantSheet.maxLength),
               ],

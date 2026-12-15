@@ -13,6 +13,7 @@ void main() {
       ('profileRepositoryProvider', profileRepositoryProvider),
       ('roundRepositoryProvider', roundRepositoryProvider),
       ('contentPackStateProvider', contentPackStateProvider),
+      ('deviceSettingsRepositoryProvider', deviceSettingsRepositoryProvider),
     ]) {
       expect(
         () => container.read(provider),

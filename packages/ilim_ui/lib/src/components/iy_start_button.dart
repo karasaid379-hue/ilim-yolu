@@ -4,20 +4,24 @@ import 'package:flutter/rendering.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../foundation/iy_glyph.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_components.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_inset_shadow.dart';
 import 'iy_pressable.dart';
+import 'iy_surface.dart';
 
 /// Ana ekrandaki büyük yuvarlak "başlat" düğmesi (184–200 dp).
 ///
 /// Oyun'da zıplar (`bob`, 2,4 sn), Cam'da nefes alır ve iki halka yayar
 /// (4,8 sn), Modern'de hafifçe nefes alır (4 sn). "Hareketi azalt" açıkken bu
-/// döngülerin hiçbiri çalışmaz. Cam'daki küre arka plan bulanıklığı
-/// kullanmaz; saydam degrade ve ışımayla çizilir (bulanıklık bütçesi).
+/// döngülerin hiçbiri çalışmaz. Cam'daki küre saydam degrade ve ışımayla
+/// çizilir; Yüksek kalitede arkası tuvaldeki gibi gerçekten bulanır
+/// ([IyGlassBackdrop.orb]: 14, saturate 1.8).
 class IyStartButton extends StatefulWidget {
   /// Düğme kurar.
   const IyStartButton({
@@ -36,7 +40,7 @@ class IyStartButton extends StatefulWidget {
   /// Etiketin altındaki küçük satır.
   final String? subtitle;
 
-  /// Etiketin üstündeki simge.
+  /// Etiketin üstündeki simge; verilmezse tuvaldeki ▶ (etiket renginde).
   final Widget? icon;
 
   /// Modern'de düğmenin çevresindeki günlük hedef halkası (0–1). Diğer
@@ -150,7 +154,17 @@ class _IyStartButtonState extends State<IyStartButton>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (widget.icon != null) ...[widget.icon!, SizedBox(height: gap)],
+          widget.icon ??
+              IyGlyphIcon(
+                IyGlyph.play,
+                size: switch (palette) {
+                  IyPalette.oyun => IyDetail.startPlayIconOyun,
+                  IyPalette.modern => IyDetail.startPlayIconModern,
+                  _ => IyDetail.startPlayIconCam,
+                },
+                color: color,
+              ),
+          SizedBox(height: gap),
           Text(
             caps ? trUpper(widget.label) : widget.label,
             style: labelStyle,
@@ -314,65 +328,75 @@ class _IyStartButtonState extends State<IyStartButton>
     final orb = iy.glass.orb;
     final size = comp.startSize;
     return RepaintBoundary(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: orb.border,
-            width: IyDetail.startOrbBorderWidth,
-          ),
-          gradient: RadialGradient(
-            center: const Alignment(0, -0.44),
-            radius: IyDetail.startOrbRadiusCam,
-            colors: orb.stops,
-            stops: IyDetail.startOrbStops,
-          ),
-          boxShadow: [
-            ...iy.shadows.orbGlow,
-            BoxShadow(
-              color: comp.startShadow,
-              offset: const Offset(0, IyDetail.startShadowDrop),
-              blurRadius: IyDetail.startShadowBlur,
-            ),
-          ],
+      // Yüksek'te tuvaldeki küre bulanıklığı ([IyGlassBackdrop.orb]).
+      child: IyBackdropBlur(
+        blur: IyGlassBackdrop.orb,
+        circle: true,
+        child: _camOrbBody(iy, orb, size),
+      ),
+    );
+  }
+
+  Widget _camOrbBody(IyTheme iy, OrbSpec orb, double size) {
+    final comp = iy.components;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: orb.border,
+          width: IyDetail.startOrbBorderWidth,
         ),
-        child: IyInsetShadow(
-          shadows: [IyDetail.startInsetBottomCam, IyDetail.startInsetTopCam],
-          circle: true,
-          child: Stack(
-            children: [
-              Positioned(
-                top: IyDetail.startHighlightTop,
-                left: IyDetail.startHighlightSide,
-                right: IyDetail.startHighlightSide,
-                height: IyDetail.startHighlightHeight,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(size),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        comp.startHighlight,
-                        comp.startHighlight.withValues(alpha: 0),
-                      ],
-                    ),
+        gradient: RadialGradient(
+          center: const Alignment(0, -0.44),
+          radius: IyDetail.startOrbRadiusCam,
+          colors: orb.stops,
+          stops: IyDetail.startOrbStops,
+        ),
+        boxShadow: [
+          ...iy.shadows.orbGlow,
+          BoxShadow(
+            color: comp.startShadow,
+            offset: const Offset(0, IyDetail.startShadowDrop),
+            blurRadius: IyDetail.startShadowBlur,
+          ),
+        ],
+      ),
+      child: IyInsetShadow(
+        shadows: [IyDetail.startInsetBottomCam, IyDetail.startInsetTopCam],
+        circle: true,
+        child: Stack(
+          children: [
+            Positioned(
+              top: IyDetail.startHighlightTop,
+              left: IyDetail.startHighlightSide,
+              right: IyDetail.startHighlightSide,
+              height: IyDetail.startHighlightHeight,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(size),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      comp.startHighlight,
+                      comp.startHighlight.withValues(alpha: 0),
+                    ],
                   ),
                 ),
               ),
-              Center(
-                // Beyaz etiket tuvalde gece küresi içindir; gündüz küresi açık
-                // zemin üstünde yarı saydamdır, etiket koyu metin olur.
-                child: iy.palette == IyPalette.camNight
-                    ? _content(
-                        iy,
-                        color: IyDetail.startLabelCam,
-                        sub: IyDetail.startSubtitleCam,
-                      )
-                    : _content(iy, color: iy.colors.text, sub: iy.colors.text),
-              ),
-            ],
-          ),
+            ),
+            Center(
+              // Beyaz etiket tuvalde gece küresi içindir; gündüz küresi açık
+              // zemin üstünde yarı saydamdır, etiket koyu metin olur.
+              child: iy.palette == IyPalette.camNight
+                  ? _content(
+                      iy,
+                      color: IyDetail.startLabelCam,
+                      sub: IyDetail.startSubtitleCam,
+                    )
+                  : _content(iy, color: iy.colors.text, sub: iy.colors.text),
+            ),
+          ],
         ),
       ),
     );

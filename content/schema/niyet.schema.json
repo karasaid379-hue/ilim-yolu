@@ -1,32 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ilimyolu.local/schema/niyet.schema.json",
-  "title": "Akıllı Rehber niyet çıktısı (şema v2)",
-  "description": "Kullanıcının doğal Türkçe komutunun yarışma niyetine çevrilmiş hâli. Cihazdaki RuleBasedIntentParser (Dal 1) ve sunucudaki yapay zekâ ayrıştırıcısı (Dal 2) bu biçimi üretir; sunucu ve uygulama ayrı ayrı doğrular. topics dizisindeki kimliklerin konu-agaci.yaml'da (content.db'de) bulunması ayrıca denetlenir. null alanlar profilin kayıtlı ayarlarıyla doldurulur.",
+  "title": "Akıllı Rehber niyet çıktısı (şema v3)",
+  "description": "Kullanıcının doğal Türkçe komutunun yarışma niyetine çevrilmiş hâli (ADR 0015). Cihazdaki RuleBasedIntentParser (Dal 1) ve sunucudaki yapay zekâ ayrıştırıcısı (Dal 2) bu biçimi üretir; sunucu ve uygulama ilim_core IntentValidator ile ayrı ayrı doğrular. Altı anahtar her zaman yazılır: eksik anahtar hatadır, null 'belirtilmedi' demektir ve profilin kayıtlı ayarıyla doldurulur. topics dizisindeki kimliklerin konu-agaci.yaml'da (content.db'de) bulunması ayrıca denetlenir.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["intent", "topics", "question_count", "difficulty", "mode", "refusal_reason"],
+  "required": ["intent", "topics", "question_count", "difficulty", "time_mode", "refusal_reason"],
   "properties": {
     "intent": {
-      "enum": ["start_quiz", "review_mistakes", "unclear", "refuse"],
-      "description": "start_quiz: yeni yarışma; review_mistakes: cihazdaki geçmiş yanlışlardan tekrar; unclear: anlaşılamadı; refuse: Rehber'in yapmadığı bir istek."
+      "enum": ["create_round", "review_mistakes", "unclear", "refuse"],
+      "description": "create_round: yeni yarışma; review_mistakes: cihazdaki geçmiş yanlışlardan tekrar; unclear: anlaşılamadı; refuse: Rehber'in yapmadığı bir istek. null olamaz."
     },
     "topics": {
-      "type": "array",
-      "uniqueItems": true,
+      "type": ["array", "string", "null"],
+      "minItems": 1,
       "maxItems": 12,
+      "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z_]+(\\.[a-z_]+)?$" },
-      "description": "Boş dizi = Karışık (tüm konular). Grup kimliği (risale) o gruptaki bütün alt konular demektir. review_mistakes'te konuları daraltır."
+      "if": { "type": "string" },
+      "then": { "const": "mixed" },
+      "description": "null = konu belirtilmedi (kayıtlı konu ayarı kullanılır); \"mixed\" = kullanıcı açıkça bütün konuları istedi; dizi = belirtilen konular. Grup kimliği (risale) o gruptaki bütün alt konular demektir; kısa ad (namaz) doğrulayıcıda tam kimliğe çevrilir. review_mistakes'te konuları daraltır; knowledge_question reddinde önerilecek konudur. unclear ve öteki ret türlerinde null."
     },
     "question_count": {
       "type": ["integer", "null"],
       "minimum": 10, "maximum": 50, "multipleOf": 5,
-      "description": "null = profilin kayıtlı soru sayısı. Ayrıştırıcı aralık dışı sayıları en yakın geçerli değere çeker (12 → 10, 100 → 50)."
+      "description": "null = profilin kayıtlı soru sayısı. Aralık dışı sayıları ayrıştırıcı en yakın geçerli değere çeker ve kartta bildirir (12 → 10, 100 → 50); doğrulayıcı sınır dışı sayıyı reddeder."
     },
     "difficulty": { "enum": ["easy", "medium", "hard", "mixed", null] },
-    "mode": {
+    "time_mode": {
       "enum": ["classic", "relaxed", "untimed", null],
-      "description": "classic = 10 sn, relaxed = 20 sn, untimed = süresiz (mevcut Süre ayarının karşılığı)."
+      "description": "classic = 10 sn, relaxed = 20 sn, untimed = süresiz (Süre ayarının karşılığı)."
     },
     "refusal_reason": {
       "enum": ["fetva", "knowledge_question", "off_topic", "personal_data", "inappropriate", null],
@@ -41,7 +44,28 @@
     },
     {
       "if": { "properties": { "intent": { "enum": ["unclear", "refuse"] } } },
-      "then": { "properties": { "question_count": { "const": null }, "difficulty": { "const": null }, "mode": { "const": null } } }
+      "then": {
+        "properties": {
+          "topics": { "not": { "const": "mixed" } },
+          "question_count": { "const": null },
+          "difficulty": { "const": null },
+          "time_mode": { "const": null }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "intent": { "const": "unclear" } } },
+      "then": { "properties": { "topics": { "const": null } } }
+    },
+    {
+      "if": {
+        "required": ["intent"],
+        "properties": {
+          "intent": { "const": "refuse" },
+          "refusal_reason": { "not": { "const": "knowledge_question" } }
+        }
+      },
+      "then": { "properties": { "topics": { "const": null } } }
     }
   ]
 }

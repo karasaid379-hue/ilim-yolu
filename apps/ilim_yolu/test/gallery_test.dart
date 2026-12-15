@@ -1,12 +1,15 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:ilim_yolu/app_router.dart';
 import 'package:ilim_yolu/dev/gallery_screen.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
 
 Widget _app(Widget home) => MaterialApp(
   locale: const Locale('tr'),
@@ -15,15 +18,42 @@ Widget _app(Widget home) => MaterialApp(
   home: home,
 );
 
-int _backdropFilters(WidgetTester tester) {
-  var count = 0;
-  void visit(Element element) {
-    if (element.renderObject is RenderBackdropFilter) count++;
-    element.visitChildren(visit);
+/// Gerçek bulanıklık geçişi (BackdropFilter) sayısı.
+int _backdropFilters(WidgetTester tester) =>
+    find.byType(BackdropFilter).evaluate().length;
+
+/// Bulanıklığın sahibi: en yakın cam bileşeni ([IyGlassPane] ya da
+/// [IyBackdropBlur]); bulanıklık onun arka katmanıdır, içeriğin kardeşidir.
+bool _isGlass(Widget widget) =>
+    widget is IyGlassPane || widget is IyBackdropBlur;
+
+/// Başka bir gerçek bulanıklıklı camın içinde duran gerçek bulanıklık sayısı
+/// (iç içe cam ikinci bulanıklık çizmemeli): sahibinin üstünde, kendisi de
+/// bulanıklık sahibi olan bir cam bileşeni varsa iç içedir.
+int _nestedBackdropFilters(WidgetTester tester) {
+  Element? ownerOf(Element filter) {
+    Element? owner;
+    filter.visitAncestorElements((a) {
+      if (!_isGlass(a.widget)) return true;
+      owner = a;
+      return false;
+    });
+    return owner;
   }
 
-  tester.binding.rootElement!.visitChildren(visit);
-  return count;
+  final filters = find.byType(BackdropFilter).evaluate().toList();
+  final owners = {for (final f in filters) ?ownerOf(f)};
+  var nested = 0;
+  for (final f in filters) {
+    final own = ownerOf(f);
+    var inside = false;
+    f.visitAncestorElements((a) {
+      if (a != own && owners.contains(a)) inside = true;
+      return !inside;
+    });
+    if (inside) nested++;
+  }
+  return nested;
 }
 
 Finder _switchFor(String label) =>
@@ -131,7 +161,7 @@ void main() {
     await _openGallery(tester, IyPalette.camNight, 1);
     await tester.tap(find.text('Yüksek'));
     await tester.pump(const Duration(milliseconds: 200));
-    expect(_backdropFilters(tester), inInclusiveRange(1, 2));
+    expect(_backdropFilters(tester), greaterThan(2));
 
     await _toggle(tester, 'Şeffaflığı azalt');
 
@@ -198,16 +228,18 @@ void main() {
   }
 
   for (final palette in [IyPalette.camNight, IyPalette.camDay]) {
-    testWidgets('${palette.name}: gerçek BackdropFilter en çok 2', (
-      tester,
-    ) async {
+    // Kullanıcı kararı 2026-12-15: Yüksek azami kalitedir, bütçe yoktur;
+    // her üst düzey cam bulanır, iç içe cam ikinci bulanıklık çizmez.
+    testWidgets('${palette.name}: Yüksek\'te her üst düzey cam bulanır, '
+        'bulanıklık içinde bulanıklık yok', (tester) async {
       await _openGallery(tester, palette, 1);
-      // Yüksek kalitede gerçek bulanıklık açılır; bütçe yine 2'yi aşmaz.
+      expect(_backdropFilters(tester), 0, reason: 'Dengeli: taklit');
       await tester.tap(find.text('Yüksek'));
       await tester.pump(const Duration(milliseconds: 200));
 
       expect(tester.takeException(), isNull);
-      expect(_backdropFilters(tester), inInclusiveRange(1, 2));
+      expect(_backdropFilters(tester), greaterThan(2), reason: 'bütçe yok');
+      expect(_nestedBackdropFilters(tester), 0);
     });
   }
 
@@ -231,14 +263,22 @@ void main() {
   });
 
   group('rota', () {
-    GoRouter build({required bool enableGallery}) {
-      final router = buildIlimRouter(
-        modules: const [],
-        enableGallery: enableGallery,
-      );
-      addTearDown(router.dispose);
-      return router;
-    }
+    ({GoRouter router, ProviderContainer container}) build({
+      required bool enableGallery,
+      bool openGallery = false,
+    }) => routerFor(enableGallery: enableGallery, openGallery: openGallery);
+
+    Widget app(({GoRouter router, ProviderContainer container}) built) =>
+        UncontrolledProviderScope(
+          container: built.container,
+          child: MaterialApp.router(
+            routerConfig: built.router,
+            theme: buildIyTheme(AppTheme.cam),
+            locale: const Locale('tr'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        );
 
     bool hasGalleryRoute(GoRouter router) => router.configuration.routes
         .whereType<GoRoute>()
@@ -252,8 +292,7 @@ void main() {
     });
 
     test('varsayılan yapıda yönlendirici / ile açılır', () {
-      final router = buildIlimRouter(modules: const []);
-      addTearDown(router.dispose);
+      final router = build(enableGallery: true).router;
       expect(router.routeInformationProvider.value.uri.path, '/');
       expect(hasGalleryRoute(router), isTrue);
     });
@@ -261,17 +300,10 @@ void main() {
     testWidgets('openGallery: true iken uygulama galeride açılır', (
       tester,
     ) async {
-      final router = buildIlimRouter(modules: const [], openGallery: true);
-      addTearDown(router.dispose);
-      expect(router.routeInformationProvider.value.uri.path, galleryPath);
-      await tester.pumpWidget(
-        MaterialApp.router(
-          routerConfig: router,
-          locale: const Locale('tr'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-        ),
-      );
+      final built = build(enableGallery: true, openGallery: true);
+      expect(built.router.routeInformationProvider.value.uri.path, galleryPath);
+      // Profil yokken de galeri açılır (yönlendirme galeriyi korumaz).
+      await tester.pumpWidget(app(built));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -279,34 +311,24 @@ void main() {
     });
 
     test('enableGallery: false iken openGallery ana sayfayı açar', () {
-      final router = buildIlimRouter(
-        modules: const [],
-        enableGallery: false,
-        openGallery: true,
-      );
-      addTearDown(router.dispose);
+      final router = build(enableGallery: false, openGallery: true).router;
       expect(router.routeInformationProvider.value.uri.path, '/');
       expect(hasGalleryRoute(router), isFalse);
     });
 
     test('enableGallery: false iken /galeri rotası yok', () {
-      expect(hasGalleryRoute(build(enableGallery: false)), isFalse);
+      expect(hasGalleryRoute(build(enableGallery: false).router), isFalse);
     });
 
     test('enableGallery: true iken /galeri rotası var', () {
-      expect(hasGalleryRoute(build(enableGallery: true)), isTrue);
+      expect(hasGalleryRoute(build(enableGallery: true).router), isTrue);
     });
 
     testWidgets('/galeri açılır', (tester) async {
-      final router = build(enableGallery: true);
-      await tester.pumpWidget(
-        MaterialApp.router(
-          routerConfig: router,
-          locale: const Locale('tr'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-        ),
-      );
+      reduceMotion(tester);
+      final built = build(enableGallery: true);
+      final router = built.router;
+      await tester.pumpWidget(app(built));
       await tester.pumpAndSettle();
       router.go(galleryPath);
       await tester.pump();
@@ -318,15 +340,10 @@ void main() {
     testWidgets('enableGallery: false iken /galeri ekranı açılmaz', (
       tester,
     ) async {
-      final router = build(enableGallery: false);
-      await tester.pumpWidget(
-        MaterialApp.router(
-          routerConfig: router,
-          locale: const Locale('tr'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-        ),
-      );
+      reduceMotion(tester);
+      final built = build(enableGallery: false);
+      final router = built.router;
+      await tester.pumpWidget(app(built));
       await tester.pumpAndSettle();
       router.go(galleryPath);
       await tester.pump();

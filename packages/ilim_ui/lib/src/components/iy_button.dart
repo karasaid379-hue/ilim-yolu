@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_detail.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_depth.dart';
 import 'iy_pressable.dart';
@@ -199,6 +200,9 @@ class IyButton extends StatelessWidget {
             child: IySurface(
               kind: primary ? IySurfaceKind.tinted : IySurfaceKind.soft,
               radius: borderRadius,
+              // Birincil düğme tuvalde `.gt` (renkli cam); ikincil düğmenin
+              // kendi bulanıklığı vardır.
+              backdrop: primary ? null : IyGlassBackdrop.control,
               child: primary
                   ? IySheen(radius: borderRadius, child: content)
                   : content,

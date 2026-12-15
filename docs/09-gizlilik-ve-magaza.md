@@ -6,7 +6,7 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 
 | Veri | Dal | Nerede | Amaç | Saklama |
 |---|---|---|---|---|
-| Ad | 1 | Yalnızca cihaz | Selamlama, profil ayrımı | Profil silinene kadar |
+| Ad | 1 | Yalnızca cihaz (`user.db`) | Selamlama, profil ayrımı | Profil silinene kadar |
 | Yaş | 1 | Cihaz (Dal 2'de yalnızca yaş bandı sunucuda) | Seviye, tema, puan ön ayarı, sıralama ligi | Profil silinene kadar |
 | Avatar seçimi | 1 | Cihaz (Dal 2'de hazır avatar kimliği) | Görünüm | Profil silinene kadar |
 | Tur sonuçları ve cevaplar | 1/2 | Cihaz; Dal 2'de onaylıysa sunucu | İstatistik, sıralama | Sunucuda ham cevaplar 90 gün, haftalık toplamlar 8 hafta |
@@ -16,7 +16,13 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 | Akıllı Rehber komut metni | 1/2 | Dal 1: yalnızca cihazda işlenir, saklanmaz. Dal 2: "Çevrimiçi anlama" açıksa, `PiiScrubber`'dan geçmiş metin sunucu üzerinden yapay zekâ sağlayıcısına gider | Yarışma ayarını anlamak | Saklanmaz, loglanmaz; sağlayıcıda saklama/eğitim kapalı ayar seçilir |
 | "Yanlış anladı" bildirimi | 2 | Sunucu | Rehber kalitesi | Niyet JSON'u, istem sürümü, model kimliği; metin yok; 90 gün |
 
-Toplanmayan: e-posta, telefon, konum, fotoğraf, reklam kimliği, kişi listesi. Yapay zekâ sağlayıcısına ad, yaş, seviye, cevap geçmişi ve hesap kimliği gönderilmez.
+Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, kişi listesi. Yapay zekâ sağlayıcısına ad, yaş, seviye, cevap geçmişi ve hesap kimliği gönderilmez.
+
+### Silme
+
+- Profil silinince profilin satırları ve ona bağlı ayar, tur, cevap, rozet ve giden kutusu satırları zincirleme silinir. Silme `PRAGMA secure_delete = ON` ile yapılır, ardından `PRAGMA wal_checkpoint(TRUNCATE)` çalışır; test ana veritabanı dosyasında ve `-wal` dosyasında ad baytlarının kalmadığını denetler.
+- Gizlilik metinleri ve arayüz "veriler bu cihazdaki veritabanından kaldırılır" der; **"kalıcı olarak" veya "kesin olarak silinir" denmez.** Nedeni: flash bellek yıpranma dengelemesi eski blokları bir süre tutabilir; işletim sistemi yedekleri ve dosya sistemi kopyaları uygulamanın denetiminde değildir.
+- Yedekler: Android'de `allowBackup=false`; iOS'ta veritabanının yedekten hariç tutulması A7'de yapılır. Uygulamada veri dışa aktarma özelliği yoktur.
 
 ## 2. Google Play
 
@@ -42,7 +48,16 @@ Toplanmayan: e-posta, telefon, konum, fotoğraf, reklam kimliği, kişi listesi.
 
 ## 5. Ebeveyn kapısı
 
-Çocukların kolayca geçemeyeceği bir işlem (ör. yazıyla verilen iki basamaklı çarpma). Arkasında olanlar: dış bağlantılar, profil silme, küresel sıralamaya katılım (13 yaş altı), hesap silme/veri dışa aktarma. Akıllı Rehber ebeveyn kapısı arkasında değildir (2026-12-13 kararı).
+**Bu kapı kimlik doğrulaması değildir; çocukların ayarları yanlışlıkla değiştirmesini zorlaştırır.** Aynı cümle kodun açıklamasında da yazılıdır.
+
+- Soru: yazıyla sorulan çarpma (iki basamaklı × tek basamaklı, ör. "on dört kere altı"); her açılışta rastgele üretilir.
+- Üç yanlışta 30 sn bekleme. Yanlış sayacı ve bekleme `user.db` `app_meta` tablosunda kalıcı saklanır; uygulama yeniden açılınca bekleme süresi **tam baştan** başlar, böylece yeniden başlatmak kapıyı açmaz.
+- Arkasında olanlar: yeni profil (ilk profil hariç), profil silme, yaş düzenleme, **profil değiştirme** (etkin profilden başka bir profile her geçiş; çocuk ↔ yetişkin dahil), dış bağlantılar, küresel sıralamaya katılım (13 yaş altı), hesap silme/veri dışa aktarma (Dal 2).
+- Kapısız olanlar: ad, avatar, tema, görünüm ve görsel kalite.
+- Kapısız kalan profil geçişleri (kapı ya hiç gerekmez ya da zaten geçilmiştir): uygulama açılışında son profilin kendiliğinden açılması (K2); yeni profil oluşturulunca o profile geçilmesi; silme sonrası kalan profile düşülmesi. Bunlar için bir kez daha soru sorulmaz. Kodda etkin profili değiştiren tek yol `ActiveProfile.select`'tir ve `ParentGateAction.switchProfile` kanıtı (`ParentGatePassed`) ister. Kanıtı yalnızca kapı üretir: `ParentGate.confirm` geçilince kanıtı, geçilmezse `null` döner; kanıtın kurucusu kapının kütüphanesine kapalıdır, test fabrikası (`ParentGatePassed.forTesting`) `lib/` altında yasaktır. Profil oluşturma rotası yalnızca `newProfile` kanıtıyla açılır. Tarama testi (`profile_switch_paths_test`) başka yol açılmasını (değişkene alınmış notifier üzerinden çağrı dahil) engeller.
+- Profil değiştirmenin kapıda olmasının nedeni (kullanıcı kararı 2026-12-15): çocuk kendi profilinden başka bir profile (ör. yetişkinin profiline) istediği gibi geçip o profilin yaş kurallarını ve kayıtlarını kullanamasın. Kalıcı yanlış sayacı ve bekleme öteki kapılı işlemlerle ortaktır.
+- Yeni profilin kapıda olmasının nedeni: çocuk yüksek bir yaşla profil açarak yaş kısıtlarını (eksi puan, seviye, sesli komut kuralı) aşamasın.
+- Akıllı Rehber ebeveyn kapısı arkasında değildir (2026-12-13 kararı).
 
 ## 6. Yayın kontrol listesi
 
@@ -57,6 +72,11 @@ Toplanmayan: e-posta, telefon, konum, fotoğraf, reklam kimliği, kişi listesi.
 
 ### Sesli komut (Akıllı Rehber)
 
-- İzinler: iOS `NSMicrophoneUsageDescription` ve `NSSpeechRecognitionUsageDescription` (Türkçe, amaç açık); Android `RECORD_AUDIO`. İzin yalnızca mikrofon düğmesine ilk basışta istenir.
-- Ses kaydı saklanmaz ve uygulamadan dışarı gönderilmez; 13 yaş altında yalnızca cihaz üstü tanıma (desteklenmiyorsa mikrofon gizli). Gizlilik metninde ve mağaza veri beyanlarında bu yazılır.
-- [ ] Mağaza veri beyanında ses ve konuşma tanıma doğru beyan edildi; çocuk kategorisi şartları B7'de yeniden kontrol edildi.
+Karar kaydı: `docs/adr/0016-sesli-komut.md`.
+
+- **Dal 1:** sesli komut yayında yoktur. Android manifestinde `INTERNET` ve `RECORD_AUDIO` yoktur (`tool/sinir_kontrol.sh` izin beyaz listesiyle denetler); iOS'ta mikrofon ve konuşma tanıma izin metinleri eklenmez. Veri beyanında ses ve konuşma tanıma yoktur.
+- **Dal 2:** gömülü çevrimdışı motor (Sherpa-ONNX veya Vosk) eklenince izinler (iOS `NSMicrophoneUsageDescription`, Android `RECORD_AUDIO`; Türkçe, amaç açık) yalnızca mikrofon düğmesine ilk basışta istenir. Her yaşta yalnızca cihaz üstü tanıma; yoksa mikrofon gizli.
+- Gizlilik metninde iki ayrı madde yazılır:
+  1. "Uygulama sesi kaydetmez, saklamaz, göndermez."
+  2. İşletim sisteminin konuşma tanıyıcısı uygulamanın denetiminde değildir ve sesi cihaz dışına gönderebilir; bu yüzden uygulama onu kullanmaz (Dal 1'de hiç tanıma yok, Dal 2'de gömülü motor).
+- [ ] Dal 2: mağaza veri beyanında ses ve konuşma tanıma doğru beyan edildi; çocuk kategorisi şartları B7'de yeniden kontrol edildi.

@@ -63,7 +63,7 @@ ultracode: testleri çalıştır ve kırmızıları düzelt; testleri zayıflatm
 
 **Akıllı Rehber ayrıştırıcı döngüsü (A3)**
 ```
-ultracode: RuleBasedIntentParser tablo testlerini ve content/yz-degerlendirme/ornek.jsonl karşılaştırmasını çalıştır; tam eşleşme %90'ın altındaysa hataları sınıflandırıp düzelt, fetva reddi %100 olana kadar devam et; iki tur üst üste ilerleme olmazsa dur.
+ultracode: RuleBasedIntentParser tablo testlerini ve geliştirme seti content/yz-degerlendirme/ornek.jsonl karşılaştırmasını çalıştır; tam eşleşme %95'in altındaysa veya fetva_sabit satırlarında ret eksikse hataları sınıflandırıp geliştirme setinde düzelt; kabul setine (kabul-*.jsonl) bakma; iki tur üst üste ilerleme olmazsa dur.
 ```
 
 **Puanlama vektörleri (A4, B2)**

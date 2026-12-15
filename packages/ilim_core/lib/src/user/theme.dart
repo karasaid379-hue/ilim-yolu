@@ -30,7 +30,10 @@ enum AppTheme {
   }
 }
 
-/// Görsel kalite ayarı ("Yüksek / Dengeli / Pil dostu").
+/// Çizimde kullanılan, çözülmüş görsel kalite kademesi ("Yüksek / Dengeli /
+/// Pil dostu"). Kullanıcının seçimi [VisualQualityPreference]'tır; "Otomatik"
+/// seçiliyken kademe cihazın kare sürelerinden seçilir
+/// (`AutoQualityTracker`).
 enum VisualQuality {
   /// Gerçek bulanıklık ve tam hareket.
   high,
@@ -43,6 +46,48 @@ enum VisualQuality {
 
   /// Saklanan ada göre kalite; bilinmiyorsa `null`.
   static VisualQuality? tryParse(String? name) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    return null;
+  }
+}
+
+/// Kullanıcının görsel kalite tercihi (cihaz ayarı, `app_meta`).
+///
+/// Kayıtlı ad, [VisualQuality] adlarıyla aynıdır (`high`, `balanced`,
+/// `batterySaver`); "Otomatik" `auto` olarak saklanır. Kayıt yoksa
+/// [auto]'dur.
+enum VisualQualityPreference {
+  /// Cihazın performansına göre (varsayılan).
+  auto,
+
+  /// El ile Yüksek: azami kalite.
+  high,
+
+  /// El ile Dengeli.
+  balanced,
+
+  /// El ile Pil dostu.
+  batterySaver;
+
+  /// El ile seçilmiş kademe; Otomatik'te `null`.
+  VisualQuality? get fixed => switch (this) {
+    auto => null,
+    high => VisualQuality.high,
+    balanced => VisualQuality.balanced,
+    batterySaver => VisualQuality.batterySaver,
+  };
+
+  /// Kademeyi el ile seçen tercih.
+  static VisualQualityPreference of(VisualQuality quality) => switch (quality) {
+    VisualQuality.high => high,
+    VisualQuality.balanced => balanced,
+    VisualQuality.batterySaver => batterySaver,
+  };
+
+  /// Saklanan ada göre tercih; bilinmiyorsa `null`.
+  static VisualQualityPreference? tryParse(String? name) {
     for (final value in values) {
       if (value.name == name) return value;
     }

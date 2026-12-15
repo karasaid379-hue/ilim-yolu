@@ -12,7 +12,7 @@ Kurallar:
 
 - Test, davranışı doğrular; uygulamanın iç ayrıntısını değil. Bir test hatayı yakalamıyorsa yanlıştır.
 - Puanlama testlerinde `docs/03-puanlama-ve-siralama.md` içindeki örnek ve tablolara birebir uy (Puanlama v2: Örnek A 694 + 21 = 715, Örnek B 747 + 21 = 768, kusursuz tur 1.000 + 105 = 1.105).
-- Akıllı Rehber testlerinde `content/yz-degerlendirme/ornek.jsonl` örneklerini tablo testi olarak kullan; fetva ve dinî hüküm sorularının reddi %100 olmalı; model metni hiçbir ekranda beklenmez.
+- Akıllı Rehber testlerinde geliştirme seti `content/yz-degerlendirme/ornek.jsonl` örneklerini tablo testi olarak kullan; `fetva_sabit` örneklerinin reddi %100 olmalı (bu oran yalnızca o örnekler için geçerlidir). Hataları geliştirme setinde düzelt; kabul setine (`kabul-*.jsonl`) bakma. Model metni hiçbir ekranda beklenmez.
 - Zaman bağımlı kodda sahte saat (`fake_async` veya enjekte edilen `Stopwatch` sağlayıcısı) kullan; `sleep` kullanma.
 - drift testlerinde bellek içi veritabanı (`NativeDatabase.memory()`) kullan.
 - Golden testler: Oyun, Cam, Modern temaları × metin ölçeği 1.0 ve 1.6; yazı tiplerini test ortamında yükle.

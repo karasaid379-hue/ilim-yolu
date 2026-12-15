@@ -18,7 +18,7 @@
    - Google Play: Aileler politikası uyumu, Veri güvenliği formu yanıtları, hedef yaş grubu, içerik derecelendirmesi.
    - Apple: Gizlilik "beslenme etiketi", Kids kategorisi değerlendirmesi (ebeveyn kapısı, üçüncü taraf analitik yok).
    - Uygulama içi "Künye ve lisanslar": yazı tipleri (OFL), avatarlar (Avataaars, Pablo Stanley; DiceBear), sesler (CC0/CC BY), içerik kaynakları.
-   - Mikrofon ve konuşma tanıma: iOS `NSMicrophoneUsageDescription` ve `NSSpeechRecognitionUsageDescription` Türkçe metinleri, Android `RECORD_AUDIO`; mağaza veri beyanında ses ve konuşma tanıma (`docs/09-gizlilik-ve-magaza.md`).
+   - Mikrofon ve konuşma tanıma: Dal 1'de sesli komut yok (ADR 0016). Android manifestinde `INTERNET` ve `RECORD_AUDIO` bulunmaz, iOS'ta mikrofon/konuşma tanıma izin metinleri eklenmez; veri beyanında ses ve konuşma tanıma yoktur. İzin beyaz listesi `tool/sinir_kontrol.sh` ile denetlenir (A3'te eklendi). Yedekler: Android `allowBackup=false` (A3), iOS'ta veritabanının yedekten hariç tutulması burada yapılır (`docs/09-gizlilik-ve-magaza.md`).
 5. **Yayın:** uygulama ikonu ve açılış ekranı; sürümleme; imzalama anahtarı depo dışında; Play iç test kanalı / TestFlight.
 6. **Dal 1 kapanışı:** `PROGRESS.md` → "Dal 1 tamam mı? Evet".
 
@@ -28,7 +28,7 @@
 - [ ] Performans ölçümleri hedefte (rapor).
 - [ ] Uçak modunda yeni kurulumda tam akış çalışıyor (video/not).
 - [ ] Mağaza kontrol listesi (`docs/09-gizlilik-ve-magaza.md`) tamamlandı.
-- [ ] Yayın yapısında ağ izni yok, analitik/reklam paketi yok (`sinir_kontrol.sh` + manifest kontrolü).
+- [ ] Yayın yapısında ağ izni yok, analitik/reklam paketi yok (`sinir_kontrol.sh` + manifest kontrolü). Birleştirilmiş (merged) yayın manifestinde de izin beyaz listesi dışında izin yok; özellikle `INTERNET` ve `RECORD_AUDIO` yok.
 
 ## Kapı
 

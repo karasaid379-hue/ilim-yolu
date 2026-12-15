@@ -106,17 +106,16 @@ void main() {
               .toList();
           expect(sheets, hasLength(1));
           final fills = _fills(sheets.single);
-          final shouldBeOpaque = reduce && palette.isCam;
-          if (shouldBeOpaque) {
+          // Cam alt sayfası tuvaldeki gibi her zaman opaktır: arkadaki
+          // sayfa görünmez (ayar açıkken de kapalıyken de).
+          if (palette.isCam) {
             for (final color in fills) {
-              expect(color.a, 1.0, reason: 'cam opaklaşmalı');
+              expect(color.a, 1.0, reason: 'cam alt sayfası opak');
             }
             final border = sheets.single.border;
             if (border != null) {
               expect((border as Border).top.color.a, 1.0);
             }
-          } else if (palette.isCam) {
-            expect(fills.any((c) => c.a < 1.0), isTrue);
           } else {
             // Oyun ve Modern: ayar sonucu değiştirmez.
             expect(fills, [

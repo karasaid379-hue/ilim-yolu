@@ -51,10 +51,14 @@ void main() {
     expect(row.themeMode, 'cam');
   });
 
-  test('günceller; oluşturulma anı değişmez', () async {
+  test('günceller; oluşturulma ve son kullanım anı değişmez', () async {
     final created = await create('Kukla');
     clock.advance();
+    await profiles.markUsed(created.id);
+    final used = (await profiles.byId(created.id))!.lastUsedAt;
+    clock.advance();
 
+    // Eski kopyayla (oluşturulma anındaki lastUsedAt) güncellenir.
     await profiles.update(
       created.copyWith(
         name: 'Yeni Kukla',
@@ -70,6 +74,8 @@ void main() {
     expect(updated.avatarId, 'baska');
     expect(updated.themeChoice, ThemeChoice.modern);
     expect(updated.createdAt, created.createdAt);
+    expect(updated.lastUsedAt, used);
+    expect(updated.lastUsedAt, isNot(created.lastUsedAt));
     final row = await database.select(database.profiles).getSingle();
     expect(row.level, AgeLevel.yetiskin.name);
   });
@@ -94,24 +100,91 @@ void main() {
     expect((await create('İki')).id, greaterThan(first.id));
   });
 
-  test('ayar yoksa varsayılanlar; kaydedilen ayar geri okunur', () async {
-    final profile = await create('Kukla');
-    expect(await profiles.settingsFor(profile.id), ProfileSettings());
+  test('yaş düzenlenince seviye de güncellenir (1–3 yaş fidan)', () async {
+    final created = await create('Kukla', age: 16);
+    for (final (age, level) in [
+      (2, AgeLevel.fidan),
+      (8, AgeLevel.filiz),
+      (12, AgeLevel.genc),
+      (40, AgeLevel.yetiskin),
+    ]) {
+      await profiles.update(created.copyWith(age: age));
+      expect((await profiles.byId(created.id))!.level, level, reason: '$age');
+      final row = await database.select(database.profiles).getSingle();
+      expect(row.level, level.name, reason: '$age');
+    }
+  });
 
-    final settings = ProfileSettings(
-      mixed: false,
-      topicIds: const ['kukla.ilk', 'ornek.iki'],
-      difficulty: Difficulty.mixed,
-      count: 25,
-      mode: QuizMode.untimed,
-      penalty: true,
-      remember: false,
+  test(
+    'ayar kaydı yoksa null (ilk kullanım); kaydedilen geri okunur',
+    () async {
+      final profile = await create('Kukla');
+      expect(await profiles.settingsFor(profile.id), isNull);
+      expect(await profiles.settingsFor(profile.id + 99), isNull);
+
+      final settings = ProfileSettings(
+        topics: SelectedTopics(const ['kukla.ilk', 'ornek.iki']),
+        difficulty: Difficulty.mixed,
+        count: 25,
+        mode: QuizMode.untimed,
+        penalty: true,
+        remember: false,
+      );
+      await profiles.saveSettings(profile.id, ProfileSettings(count: 15));
+      await profiles.saveSettings(profile.id, settings);
+
+      expect(await profiles.settingsFor(profile.id), settings);
+      expect(await rowCount(database, 'profile_settings'), 1);
+    },
+  );
+
+  test('hatırla tercihi profil başınadır ve kapalıyken de kalır', () async {
+    final rules = AgeRules.forAge(9);
+    final first = await create('Bir');
+    final second = await create('İki');
+
+    // Birinci profil: önce hatırla açık 30 soru, sonra hatırla kapalı.
+    await profiles.saveSettings(
+      first.id,
+      SettingsPolicy.toPersist(
+        current: ProfileSettings(count: 30),
+        rules: rules,
+        stored: await profiles.settingsFor(first.id),
+      ),
     );
-    await profiles.saveSettings(profile.id, ProfileSettings(count: 15));
-    await profiles.saveSettings(profile.id, settings);
+    await profiles.saveSettings(
+      first.id,
+      SettingsPolicy.toPersist(
+        current: ProfileSettings(count: 45, remember: false),
+        rules: rules,
+        stored: await profiles.settingsFor(first.id),
+      ),
+    );
+    // İkinci profil: hatırla açık 20 soru.
+    await profiles.saveSettings(
+      second.id,
+      SettingsPolicy.toPersist(
+        current: ProfileSettings(count: 20),
+        rules: rules,
+        stored: await profiles.settingsFor(second.id),
+      ),
+    );
 
-    expect(await profiles.settingsFor(profile.id), settings);
-    expect(await rowCount(database, 'profile_settings'), 1);
+    final storedFirst = await profiles.settingsFor(first.id);
+    final storedSecond = await profiles.settingsFor(second.id);
+    // Kapalı tercih yazıldı; yarışma ayarı son "açık" kayıttaki gibi kaldı.
+    expect(storedFirst, ProfileSettings(count: 30, remember: false));
+    expect(storedSecond, ProfileSettings(count: 20));
+    // Oturum başı: birinci varsayılanlarla ve hatırla kapalı gelir;
+    // ikinci kendi kaydıyla gelir.
+    expect(
+      SettingsPolicy.initialFor(rules: rules, stored: storedFirst),
+      ProfileSettings(remember: false),
+    );
+    expect(
+      SettingsPolicy.initialFor(rules: rules, stored: storedSecond),
+      ProfileSettings(count: 20),
+    );
   });
 
   test('olmayan profile ayar kaydedilemez', () async {
@@ -159,4 +232,36 @@ void main() {
     expect(await rounds.byRunId('tur-0'), isNull);
     expect(await rounds.byRunId('tur-1'), isNotNull);
   });
+
+  test(
+    'görünüm tercihleri profil başınadır, kalıcıdır ve profille silinir',
+    () async {
+      final first = await create('Bir');
+      final second = await create('İki');
+      expect(first.appearance, const AppearancePrefs());
+
+      const prefs = AppearancePrefs(
+        camAppearance: CamAppearance.day,
+        textScale: 1.7,
+        reduceMotion: true,
+        reduceTransparency: true,
+      );
+      await profiles.update(first.copyWith(appearance: prefs));
+
+      expect((await profiles.byId(first.id))!.appearance, prefs);
+      expect(
+        (await profiles.byId(second.id))!.appearance,
+        const AppearancePrefs(),
+      );
+      // Yeniden açılış: aynı veritabanından yeni depo.
+      final reopened = DriftProfileRepository(database, clock: clock);
+      expect((await reopened.byId(first.id))!.appearance, prefs);
+      expect((await reopened.all()).first.appearance, prefs);
+
+      await profiles.delete(first.id);
+      final left = await database.select(database.profiles).get();
+      expect([for (final row in left) row.id], [second.id]);
+      expect(left.single.textScale, 1.0);
+    },
+  );
 }

@@ -25,7 +25,7 @@
 - [ ] **Kritik:** Yapay zekâ soru, cevap veya dinî hüküm üretmiyor; sorular yalnızca onaylı soru bankasından seçiliyor.
 - [ ] **Kritik:** Sağlayıcıya yalnızca `PiiScrubber`'dan geçmiş komut metni gidiyor; ad, yaş, seviye, geçmiş veya cihaz kimliği gönderilmiyor.
 - [ ] Kullanıcı [Başla]'ya basmadan tur başlamıyor; [Değiştir] kayıtlı ayarları değiştirmiyor.
-- [ ] **Kritik:** Sesli komutta ses kaydı saklanmıyor ve gönderilmiyor; 13 yaş altında yalnızca cihaz üstü tanıma; izin yoksa mikrofon gizli.
+- [ ] **Kritik:** Sesli komutta ses kaydı saklanmıyor ve gönderilmiyor; her yaşta yalnızca cihaz üstü tanıma (sunucu tanıma yolu yok); izin yoksa mikrofon gizli.
 - [ ] Sağlayıcı yokken, zaman aşımında veya internet yokken kural tabanlı ayrıştırıcıya dönülüyor; uygulama çevrimdışı tam çalışıyor.
 - [ ] Sağlayıcı `LlmProvider` arayüzünün arkasında; istem dosyası sürümlü (`backend/ilim_server/prompts/quiz_intent_v1.md`); anahtar yalnızca sunucu ortam değişkeninde.
 
@@ -53,7 +53,7 @@
 ## Performans
 
 - [ ] Liste/ızgara öğelerinde ağır işlem yok; `const` yapıcılar.
-- [ ] Cam ekranında en fazla 1–2 gerçek `BackdropFilter`; gruplama kullanılmış.
+- [ ] Gerçek `BackdropFilter` yalnız Yüksek kalitede ve `IyGlassScope` (gruplu) içinde; iç içe camda ikinci bulanıklık yok; gerçek camın altında `realUnderlay` (kontrast).
 - [ ] Animasyonlar tek `Ticker`/`AnimationController` ile; arka planda duruyor; damla ve taşma efektleri hareketi azalt açıkken anlık duruma geçiyor.
 - [ ] Görseller/SVG'ler önbellekli; büyük varlık eklenmemiş.
 

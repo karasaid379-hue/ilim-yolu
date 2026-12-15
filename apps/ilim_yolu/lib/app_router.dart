@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ilim_features/ilim_features.dart';
 
@@ -29,27 +30,27 @@ const bool kGalleryBuildAllowed =
 /// koddan atılır. Varsayılan yapıda (tanımsız `ILIM_GALERI`) galeri yalnızca
 /// debug'da vardır ve uygulama `/` ile açılır.
 ///
+/// Dal 1 ekranlarının rotaları ve profil yönlendirmesi `ilim_features`'tan
+/// gelir ([buildProfileAwareRouter]); galeri profil olmadan da açılır.
+///
 /// [enableGallery] debug yapıda galeriyi (ör. testte) kapatmak içindir.
 /// [openGallery] `true` ise ve rota kayıtlıysa uygulama `/galeri` ile açılır;
 /// varsayılanı [kGalleryDefine]'dır.
 GoRouter buildIlimRouter({
+  required Ref ref,
   required List<UiFeatureModule> modules,
   bool enableGallery = true,
   bool openGallery = kGalleryDefine,
 }) {
-  const homePath = '/';
-  return buildAppRouter(
+  final gallery = kGalleryBuildAllowed && enableGallery;
+  return buildProfileAwareRouter(
+    ref: ref,
     modules: modules,
     // Yayın yapısında koşul sabit `false` olur; galeri yolu da koda girmez.
-    initialLocation: kGalleryBuildAllowed && enableGallery && openGallery
-        ? galleryPath
-        : homePath,
-    baseRoutes: [
-      GoRoute(
-        path: homePath,
-        builder: (context, state) => const PlaceholderHomeScreen(),
-      ),
-      if (kGalleryBuildAllowed && enableGallery)
+    initialLocation: gallery && openGallery ? galleryPath : homePath,
+    unguarded: {if (gallery) galleryPath},
+    extraRoutes: [
+      if (gallery)
         GoRoute(
           path: galleryPath,
           builder: (context, state) => const GalleryScreen(),

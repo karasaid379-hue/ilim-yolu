@@ -46,6 +46,53 @@ class GlassSpec {
   );
 }
 
+/// Arka plan bulanıklığı tarifi: CSS `backdrop-filter: blur(px)
+/// saturate(x)`. CSS'teki blur yarıçapı Flutter'daki sigma ile aynıdır.
+@immutable
+class GlassBlur {
+  /// Tarif.
+  const GlassBlur({required this.blur, this.saturate = 1});
+
+  /// Bulanıklık (sigma, dp).
+  final double blur;
+
+  /// Doygunluk çarpanı.
+  final double saturate;
+
+  @override
+  bool operator ==(Object other) =>
+      other is GlassBlur && other.blur == blur && other.saturate == saturate;
+
+  @override
+  int get hashCode => Object.hash(blur, saturate);
+}
+
+/// Yüksek kalitede bileşenlerin kendi arka plan bulanıklığı (tuval;
+/// `themes.cam.glass.backdrop`). Gece ve gündüzde aynıdır. Kart, soluk,
+/// renkli ve seçili cam [GlassSpec.blur] ve [GlassSpec.saturate] kullanır.
+abstract final class IyGlassBackdrop {
+  /// Akıllı Rehber alt sayfası (Cam-Hazir `.sheet`).
+  static const GlassBlur sheet = GlassBlur(blur: 26, saturate: 1.6);
+
+  /// Şık (Cam-Soru).
+  static const GlassBlur answer = GlassBlur(blur: 18, saturate: 1.6);
+
+  /// Doğru / yanlış / süre doldu hapı (Cam-Soru).
+  static const GlassBlur feedback = GlassBlur(blur: 16);
+
+  /// Altın seri rozeti (Cam-Soru).
+  static const GlassBlur streak = GlassBlur(blur: 12);
+
+  /// Çip ve ikincil düğme (Cam-Ayarlar).
+  static const GlassBlur control = GlassBlur(blur: 14);
+
+  /// Anahtar yolu (Cam-Ayarlar).
+  static const GlassBlur switchTrack = GlassBlur(blur: 12);
+
+  /// Başlat küresi (Cam-Ana).
+  static const GlassBlur orb = GlassBlur(blur: 14, saturate: 1.8);
+}
+
 /// Cam "küre" tarifi (büyük yuvarlak başlat düğmesi).
 @immutable
 class OrbSpec {
@@ -80,6 +127,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
     required this.selected,
     required this.orb,
     this.imitationUnderlay = const Color(0x00000000),
+    this.realUnderlay = const Color(0x00000000),
   });
 
   /// Palete göre cam tarifleri.
@@ -132,6 +180,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
             border: _c('rgba(200,255,250,0.75)'),
           ),
           imitationUnderlay: _c('rgba(3,19,31,0.62)'),
+          realUnderlay: _c('rgba(3,19,31,0.62)'),
         );
       case IyPalette.camDay:
         // Gündüzde yalnızca `surface` dolgu/çerçeve tokenı vardır
@@ -239,9 +288,22 @@ class IyGlass extends ThemeExtension<IyGlass> {
   /// ışıması yüzeyin arkasında keskin kalır; gece camında gövde metni
   /// (`text`, `textMuted`) en kötü anda 2,5:1'e iner (kart; soluk cam 2,8:1). Bu
   /// katmanla döngünün her anında ≥ 4.5:1 olur (en kötü: kart 4,76, soluk 5,80,
-  /// renkli 4,56, seçili 5,34; `iy_surface_contrast_test`). Gerçek bulanıklıkta
-  /// ve opak kipte kullanılmaz; gündüz, Oyun ve Modern'de saydamdır.
+  /// renkli 4,56, seçili 5,34; `iy_surface_contrast_test`). Gerçek
+  /// bulanıklıklı bir camın içindeki cam da bunu alır. Üst düzey gerçek camda
+  /// [realUnderlay] kullanılır; opak kipte kullanılmaz; gündüz, Oyun ve
+  /// Modern'de saydamdır.
   final Color imitationUnderlay;
+
+  /// Cam yüzey gerçek bulanıklıkla (Yüksek) çizildiğinde dolgunun altına
+  /// serilen koyu katman. Tuvalde yoktur. Bulanıklık zemin çizgilerini
+  /// yumuşatır ama aydınlık bölgeleri (yol ışığı, şerit, aurora, nur
+  /// yıldızının yayılan ışığı) karartmaz: katmansız gece kartında gövde
+  /// metni döngü boyunca 3,45:1'e iniyordu; 0,45 ile 4,36, 0,55 ile renkli
+  /// camın üst kenarında 4,36:1 kaldı. 0,62 ile bütün türlerde her anda
+  /// ≥ 4.5:1 (`iy_surface_contrast_test`, Yüksek). Değer [imitationUnderlay]
+  /// ile aynı çıktı ama ayrı ölçülür ve ayrı ayarlanır. Gündüz, Oyun ve
+  /// Modern'de saydamdır.
+  final Color realUnderlay;
 
   @override
   IyGlass copyWith({
@@ -251,6 +313,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
     GlassSpec? selected,
     OrbSpec? orb,
     Color? imitationUnderlay,
+    Color? realUnderlay,
   }) => IyGlass(
     surface: surface ?? this.surface,
     subtle: subtle ?? this.subtle,
@@ -258,6 +321,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
     selected: selected ?? this.selected,
     orb: orb ?? this.orb,
     imitationUnderlay: imitationUnderlay ?? this.imitationUnderlay,
+    realUnderlay: realUnderlay ?? this.realUnderlay,
   );
 
   @override
@@ -274,6 +338,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
         other.imitationUnderlay,
         t,
       )!,
+      realUnderlay: Color.lerp(realUnderlay, other.realUnderlay, t)!,
     );
   }
 }

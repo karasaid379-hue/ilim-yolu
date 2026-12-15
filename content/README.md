@@ -7,12 +7,12 @@ content/
 ├── schema/
 │   ├── soru.schema.json      # soru kaydının biçimi (JSON Schema 2020-12)
 │   ├── konu-agaci.yaml       # gruplar, alt konular, kimlikler, önekler, anahtar kelimeler
-│   └── niyet.schema.json     # Akıllı Rehber niyet çıktısı, şema v2 (Dal 1 kural tabanlı ve Dal 2 yapay zekâ aynı şemayı kullanır)
+│   └── niyet.schema.json     # Akıllı Rehber niyet çıktısı, şema v3 (Dal 1 kural tabanlı ve Dal 2 yapay zekâ aynı şemayı kullanır)
 ├── sorular/
 │   ├── ornek-taslak.yaml     # 23 örnek TASLAK soru (Claude yazdı, onay bekliyor)
 │   └── <konu>.yaml           # ekibin yazdığı sorular (ör. ilmihal-namaz.yaml)
 ├── takma-ad/                 # Dal 2 küresel sıralama takma adları (taslak listeler)
-└── yz-degerlendirme/         # Akıllı Rehber değerlendirme seti (tohum örnekler; A3 kural testleri ve B5 yapay zekâ ölçümü)
+└── yz-degerlendirme/         # Akıllı Rehber değerlendirme setleri (geliştirme + kabul; A3 kural testleri ve B5 yapay zekâ ölçümü)
 ```
 
 ## Soru yazma adımları

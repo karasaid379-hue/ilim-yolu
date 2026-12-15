@@ -1,8 +1,30 @@
 /// İlim Yolu ekranları ve Riverpod sağlayıcıları.
 library;
 
+export 'src/assistant/assistant_controller.dart';
+export 'src/assistant/assistant_sheet.dart';
+export 'src/assistant/speech_providers.dart';
+export 'src/common/ilim_page.dart' show IlimBackground, IlimPage;
 export 'src/data/data_providers.dart';
-export 'src/home/placeholder_home_screen.dart';
+export 'src/home/home_screen.dart';
 export 'src/module/feature_modules_provider.dart';
 export 'src/module/ui_feature_module.dart';
+export 'src/parent_gate/parent_gate_dialog.dart';
+export 'src/placeholders/placeholder_screens.dart';
+export 'src/profile/appearance_screen.dart';
+export 'src/profile/profile_age_field.dart';
+export 'src/profile/profile_create_screen.dart';
+export 'src/profile/profile_edit_screen.dart';
+export 'src/profile/profile_screen.dart';
 export 'src/routing/app_router.dart';
+export 'src/routing/paths.dart';
+export 'src/routing/routes.dart';
+export 'src/session/appearance_root.dart';
+export 'src/session/auto_quality_monitor.dart';
+export 'src/session/hooks.dart';
+export 'src/session/parent_gate_providers.dart';
+export 'src/session/profile_providers.dart';
+export 'src/session/round_providers.dart';
+export 'src/session/settings_providers.dart';
+export 'src/session/theme_providers.dart';
+export 'src/settings/quiz_settings_screen.dart';

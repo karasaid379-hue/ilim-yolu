@@ -12,7 +12,12 @@ import 'iy_surface.dart';
 @immutable
 class IySegment<T> {
   /// Seçenek.
-  const IySegment({required this.value, required this.label, this.face});
+  const IySegment({
+    required this.value,
+    required this.label,
+    this.face,
+    this.key,
+  });
 
   /// Seçilince verilen değer.
   final T value;
@@ -23,6 +28,9 @@ class IySegment<T> {
   /// Yalnızca Oyun'da seçiliyken kullanılan renk çifti (üst yüz ve 3B alt
   /// kenar). Verilmezse temanın turkuazı kullanılır.
   final ({Color face, Color edge})? face;
+
+  /// Seçeneğin dokunma alanına verilen anahtar (testler).
+  final Key? key;
 }
 
 /// [IySegmented] görünümü. Her palette yalnızca ilgili görünümler etkilidir;
@@ -180,6 +188,7 @@ class IySegmented<T> extends StatelessWidget {
     Widget segment(IySegment<T> seg) {
       final isSel = seg.value == selected;
       return IyPressable(
+        key: seg.key,
         onPressed: onChanged == null ? null : () => onChanged!(seg.value),
         selected: isSel,
         semanticLabel: seg.label,
@@ -304,40 +313,42 @@ class IySegmented<T> extends StatelessWidget {
     final direction = Directionality.of(context);
     // Gerçek `Text` ortamdaki varsayılan stili miras alır; ölçüm de öyle.
     final measureStyle = DefaultTextStyle.of(context).style.merge(baseStyle);
-    double naturalWidth() {
-      var total = 2 * pad + (segments.length - 1) * gap;
-      var widest = 0.0;
-      for (final seg in segments) {
-        final painter = TextPainter(
-          text: TextSpan(text: seg.label, style: measureStyle),
-          textDirection: direction,
-          textScaler: textScaler,
-          maxLines: 1,
-        )..layout();
-        final width = math.max(
-          math.max(
-            painter.width.ceilToDouble() + 2 * padX,
-            underline ? 0.0 : IyDetail.segmentedMinWidth,
-          ),
-          hit,
-        );
-        total += width;
-        widest = math.max(widest, width);
-        painter.dispose();
-      }
-      // Genişleyen kipte seçenekler eşit paylaşır: en geniş etiket belirler.
-      return expand
-          ? 2 * pad + (segments.length - 1) * gap + widest * segments.length
-          : total;
-    }
+    // Her seçeneğin tek satırdaki doğal genişliği.
+    List<double> naturalWidths() => [
+      for (final seg in segments)
+        () {
+          final painter = TextPainter(
+            text: TextSpan(text: seg.label, style: measureStyle),
+            textDirection: direction,
+            textScaler: textScaler,
+            maxLines: 1,
+          )..layout();
+          final width = math.max(
+            math.max(
+              painter.width.ceilToDouble() + 2 * padX,
+              underline ? 0.0 : IyDetail.segmentedMinWidth,
+            ),
+            hit,
+          );
+          painter.dispose();
+          return width;
+        }(),
+    ];
 
     // Sığıyorsa tek sıra; sığmıyorsa metin küçültülmez, seçenekler alt satıra
     // geçer (Genişleyen kipte her seçenek tam genişlikte alt alta dizilir).
+    // Genişleyen kipte seçenekler önce eşit paylaşır; en geniş etiket eşit
+    // payı aşıyorsa ama toplam sığıyorsa genişlikler etiketle orantılıdır.
     final inner = LayoutBuilder(
       builder: (context, constraints) {
-        final fits =
-            !constraints.hasBoundedWidth ||
-            naturalWidth() <= constraints.maxWidth;
+        final widths = naturalWidths();
+        final chrome = 2 * pad + (segments.length - 1) * gap;
+        final total = chrome + widths.fold<double>(0, (a, b) => a + b);
+        final equal = chrome + widths.fold<double>(0, math.max) * widths.length;
+        final bounded = constraints.hasBoundedWidth;
+        final fits = !bounded || total <= constraints.maxWidth;
+        final proportional =
+            expand && bounded && fits && equal > constraints.maxWidth;
         final Widget content = fits
             ? Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
@@ -345,7 +356,10 @@ class IySegmented<T> extends StatelessWidget {
                   for (var i = 0; i < segments.length; i++) ...[
                     if (i > 0) SizedBox(width: gap),
                     if (expand)
-                      Expanded(child: segment(segments[i]))
+                      Expanded(
+                        flex: proportional ? widths[i].round() : 1,
+                        child: segment(segments[i]),
+                      )
                     else
                       segment(segments[i]),
                   ],

@@ -4,11 +4,11 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:ilim_core/json_schema_lite.dart';
 import 'package:path/path.dart' as p;
 
 import 'diagnostic.dart';
 import 'konu_agaci.dart';
-import 'schema/json_schema_lite.dart';
 import 'validate/niyet_jsonl.dart';
 import 'validate/soru_kurallari.dart';
 

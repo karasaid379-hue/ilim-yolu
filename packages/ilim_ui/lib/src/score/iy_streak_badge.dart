@@ -6,8 +6,10 @@ import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../components/iy_glass_rim.dart';
+import '../components/iy_surface.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_score.dart';
 import 'score_clock.dart';
 import 'score_shapes.dart';
@@ -303,7 +305,7 @@ class _IyStreakBadgeState extends State<IyStreakBadge>
         // ([IyGlassRim]): çerçeve dört kenarda eşit, ışık çerçevenin içinde
         // köşeleri izler. Çerçevenin yeri iç boşluğa eklenir (CSS kutusu).
         final bw = look.borderWidth;
-        return IyGlassFinish(
+        final finish = IyGlassFinish(
           rim: IyGlassRim(
             border: isMax ? look.borderMax : look.border,
             width: bw,
@@ -353,6 +355,14 @@ class _IyStreakBadgeState extends State<IyStreakBadge>
             ),
           ),
         );
+        // Cam: Yüksek'te tuvaldeki rozet bulanıklığı.
+        return iy.palette.isCam
+            ? IyBackdropBlur(
+                blur: IyGlassBackdrop.streak,
+                radius: iy.radii.chipRadius,
+                child: finish,
+              )
+            : finish;
       },
     );
 

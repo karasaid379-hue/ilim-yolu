@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
+import '../tokens/iy_glass.dart';
 import '../tokens/iy_palette.dart';
 import 'iy_pressable.dart';
+import 'iy_surface.dart';
 
 /// Açma/kapama anahtarı.
 ///
@@ -69,7 +71,7 @@ class IySwitch extends StatelessWidget {
           final border = palette == IyPalette.modern
               ? null
               : Border.all(color: edge);
-          trackWidget = DecoratedBox(
+          final fill = DecoratedBox(
             decoration: BoxDecoration(
               color: track,
               borderRadius: radius,
@@ -77,6 +79,15 @@ class IySwitch extends StatelessWidget {
               boxShadow: value ? [comp.switchOnGlow] : null,
             ),
           );
+          // Cam: Yüksek'te tuvaldeki yol bulanıklığı (üst düzeydeyse; bir
+          // kartın içinde ikinci bulanıklık çizilmez).
+          trackWidget = palette.isCam
+              ? IyBackdropBlur(
+                  blur: IyGlassBackdrop.switchTrack,
+                  radius: radius,
+                  child: fill,
+                )
+              : fill;
         }
         return Opacity(
           opacity: state.enabled ? 1 : 0.5,

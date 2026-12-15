@@ -15,8 +15,15 @@ import '../tokens/iy_palette.dart';
 import 'iy_glass_rim.dart';
 import 'iy_inset_shadow.dart';
 
-/// Cam yüzeylerde aynı anda çalışabilecek gerçek bulanıklık geçişi sayısı.
-const int kMaxRealBlurs = 2;
+/// Cam yüzeylerde aynı anda çalışabilecek gerçek bulanıklık geçişi sayısı;
+/// `null` sınırsızdır.
+///
+/// Kullanıcı kararı 2026-12-15: Yüksek kalite azami kalitedir, bütçe yoktur.
+/// Bir [IyGlassScope] içindeki her üst düzey cam yüzey kendi tuval
+/// değeriyle gerçek bulanıklık alır; zayıf cihazları "Otomatik" kalite korur
+/// (`docs/06-tasarim-sistemi.md` §5). Sınır yalnızca
+/// [IyGlassScope.maxRealBlurs] açıkça verilirse uygulanır.
+const int? kMaxRealBlurs = null;
 
 /// Yüzey türü.
 enum IySurfaceKind {
@@ -54,11 +61,71 @@ class _GlassScopeData extends InheritedWidget {
       backdrop != oldWidget.backdrop;
 }
 
+/// Gerçek bulanıklıklı bir camın içi ([active]): buradaki cam ikinci
+/// bulanıklık çizmez.
+///
+/// Cam bileşenler bunu kaliteden bağımsız olarak her zaman kurar (ağaç
+/// şekli sabit kalır, alttaki durum korunur); yalnızca [active] değişir.
+class _RealGlassScope extends InheritedWidget {
+  const _RealGlassScope({required this.active, required super.child});
+
+  /// Bu kapsam (ya da üstündeki) gerçek bulanıklık çiziyor mu.
+  final bool active;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_RealGlassScope>()?.active ??
+      false;
+
+  @override
+  bool updateShouldNotify(_RealGlassScope oldWidget) =>
+      active != oldWidget.active;
+}
+
+/// Bulanıklığın, taklit zemin görüntüsünün ya da hiçbirinin çizildiği arka
+/// katman ile önündeki camın sabit ağacı.
+///
+/// Kalite (Dengeli ↔ Yüksek, "Otomatik"in kendiliğinden geçişi dahil) ya da
+/// şeffaflığı azalt değişince yalnızca [layer] değişir; [child] hep aynı
+/// yerde kalır, böylece içindeki durum (metin alanının odağı, denetleyiciler,
+/// animasyonlar) sıfırlanmaz. `StackFit.passthrough`: [child] üst öğenin
+/// kısıtını olduğu gibi alır (katman yokmuş gibi boyutlanır).
+Widget _layered({
+  required Widget? layer,
+  required bool realGlass,
+  required Widget child,
+}) => Stack(
+  fit: StackFit.passthrough,
+  clipBehavior: Clip.none,
+  children: [
+    Positioned.fill(child: layer ?? const SizedBox.shrink()),
+    _RealGlassScope(active: realGlass, child: child),
+  ],
+);
+
+/// [context]'te gerçek bulanıklık çizilebilir mi: Yüksek kalite (şeffaflığı
+/// azalt kapalı), bir [IyGlassScope] içinde ve gerçek bulanıklıklı bir
+/// camın içinde değil.
+bool _canBlur(BuildContext context) =>
+    IyVisualSettings.of(context).glassMode == GlassMode.real &&
+    _GlassScopeData.maybeOf(context) != null &&
+    !_RealGlassScope.of(context);
+
 /// Cam yüzeylerin ortak üst öğesi.
 ///
-/// Bir `BackdropGroup` kurar; gerçek bulanıklık ([GlassMode.real]) yalnızca
-/// ilk [maxRealBlurs] yüzeye verilir, diğerleri taklit moduna düşer. Böylece
-/// bir sahnede ne kadar cam yüzey olursa olsun bulanıklık bütçesi aşılmaz.
+/// Bir `BackdropGroup` kurar. Yüksek kalitede ([GlassMode.real]) kapsamdaki
+/// her **üst düzey** cam yüzey gerçek bulanıklık alır; [maxRealBlurs]
+/// verilirse yalnızca ilk o kadar yüzey alır, diğerleri taklit moduna düşer.
+///
+/// İç içe cam (gerçek bulanıklıklı bir camın içindeki segment izi, seçili
+/// satır, çip, anahtar, şık kutusu…) ikinci bulanıklık çizmez. Tuvalde
+/// `backdrop-filter` taşıyan öğe bir "backdrop root"tur: içindeki camın
+/// arkası yalnızca üst camın dolgusudur, sayfa zemini değil. Bulanıklık
+/// üstüne bulanıklık bu yüzden tuvalden daha bulanık ve doygun görünürdü;
+/// iç cam üst camın canlı bulanıklığı üstüne dolgu, kenar ve ışıkla çizilir.
+/// Taklit zemin görüntüsü çizilmez (canlı zeminle kayardı); dolgunun altına
+/// ise [IyGlass.imitationUnderlay] serilir: üst camın dolgusu üstüne binen
+/// renkli ya da soluk dolgu metni aksi hâlde 4.5:1'in altına düşürür
+/// (`iy_surface_contrast_test`). Kullanıcı kararları 2026-12-15.
 class IyGlassScope extends StatefulWidget {
   /// Kapsam kurar.
   const IyGlassScope({
@@ -71,8 +138,9 @@ class IyGlassScope extends StatefulWidget {
   /// Kapsamın içeriği (zemin ve yüzeyler).
   final Widget child;
 
-  /// Gerçek bulanıklık verilebilecek en çok yüzey.
-  final int maxRealBlurs;
+  /// Gerçek bulanıklık verilebilecek en çok üst düzey yüzey; `null`
+  /// sınırsız ([kMaxRealBlurs]).
+  final int? maxRealBlurs;
 
   /// Taklit modunda yüzeylerin arkasına kırpılarak çizilen, önceden
   /// bulanıklaştırılmış tam ekran statik zemin (ör. `nur-gece.jpg`). Verilmezse
@@ -93,7 +161,8 @@ class _IyGlassScopeState extends State<IyGlassScope> {
 
   bool _acquire(_IySurfaceState holder) {
     if (_holders.contains(holder)) return true;
-    if (_holders.length >= widget.maxRealBlurs) {
+    final max = widget.maxRealBlurs;
+    if (max != null && _holders.length >= max) {
       _waiting.add(holder);
       return false;
     }
@@ -204,6 +273,69 @@ class _RenderScreenAnchoredBackdrop extends RenderProxyBox {
   }
 }
 
+/// Yüksek kalitede [child]'ın arkasını [blur] ile gerçekten bulanıklaştırır
+/// (köşe [radius] ya da [circle]). Gerçek bulanıklık çizilemiyorsa (Dengeli,
+/// Pil dostu, şeffaflığı azalt, [enabled] kapalı, kapsam yok ya da gerçek
+/// bulanıklıklı bir camın içi) arka katman boştur ve [child] aynen çizilir.
+///
+/// Ağaç şekli kaliteden bağımsızdır: [child] hep aynı yerdedir, kalite
+/// değişince durumu korunur. [child] üst öğenin kısıtını olduğu gibi alır
+/// (sarmalayıcı yokmuş gibi boyutlanır) ve kırpılmaz.
+///
+/// [IyGlassPane] kullanmayan cam bileşenler (başlat küresi, seri rozeti,
+/// anahtar yolu, alt sayfa) bununla sarılır.
+class IyBackdropBlur extends StatelessWidget {
+  /// Sarar.
+  const IyBackdropBlur({
+    required this.blur,
+    required this.child,
+    this.radius = BorderRadius.zero,
+    this.circle = false,
+    this.enabled = true,
+    super.key,
+  });
+
+  /// Bulanıklık istenir mi (ör. yalnızca Cam'da). Kapalıyken de ağaç aynıdır.
+  final bool enabled;
+
+  /// Bulanıklık ve doygunluk.
+  final GlassBlur blur;
+
+  /// Köşe.
+  final BorderRadius radius;
+
+  /// Daire kırpma.
+  final bool circle;
+
+  /// İçerik (camın dolgusu ve içi).
+  final Widget child;
+
+  /// [context]'te gerçek bulanıklık çizilir mi.
+  static bool active(BuildContext context) => _canBlur(context);
+
+  @override
+  Widget build(BuildContext context) {
+    final on = enabled && _canBlur(context);
+    Widget? layer;
+    if (on) {
+      // Bulanıklık ayrı, kırpılmış bir katmandır; [child] kırpılmaz (dış
+      // gölge ve ışımalar korunur).
+      final filter = BackdropFilter.grouped(
+        filter: _blurSaturate(blur.blur, blur.saturate),
+        child: const SizedBox.expand(),
+      );
+      layer = circle
+          ? ClipOval(child: filter)
+          : ClipRRect(borderRadius: radius, child: filter);
+    }
+    return _layered(
+      layer: layer,
+      realGlass: on || _RealGlassScope.of(context),
+      child: child,
+    );
+  }
+}
+
 class _OnSurfaceScope extends InheritedWidget {
   const _OnSurfaceScope({required super.child});
 
@@ -260,12 +392,18 @@ class IySurface extends StatefulWidget {
     this.radius,
     this.padding,
     this.depth,
+    this.backdrop,
     this.child,
     super.key,
   });
 
   /// Yüzey türü.
   final IySurfaceKind kind;
+
+  /// Yüksek kalitede gerçek bulanıklık; verilmezse türün tarifi
+  /// ([GlassSpec.blur], [GlassSpec.saturate]). Tuvalde kendi değeri olan
+  /// bileşenler (çip, ikincil düğme) verir ([IyGlassBackdrop]).
+  final GlassBlur? backdrop;
 
   /// Köşe; verilmezse temanın kart ya da kutu köşesi.
   final BorderRadius? radius;
@@ -391,8 +529,13 @@ class _IySurfaceState extends State<IySurface> {
         ? IyComponents.textScrim(iy.palette)
         : Colors.transparent;
 
-    // Gerçek bulanıklık bütçesi: kapsam yoksa ya da bütçe doluysa taklit.
-    if (mode == GlassMode.real && spec.blur > 0) {
+    // Gerçek bulanıklık: kapsam yoksa, yüzey başka bir yüzeyin içindeyse
+    // (iç içe cam) ya da [IyGlassScope.maxRealBlurs] doluysa yok.
+    final nested = IyOnSurface.of(context);
+    // Gerçek bulanıklıklı bir camın içi: ikinci bulanıklık yok, dolgu üst
+    // camın canlı bulanıklığı üstüne çizilir (tuvaldeki backdrop root).
+    final overRealGlass = mode == GlassMode.real && _RealGlassScope.of(context);
+    if (mode == GlassMode.real && spec.blur > 0 && !nested && !overRealGlass) {
       final ok = _scope?._acquire(this) ?? false;
       _holds = ok;
       if (!ok) mode = GlassMode.imitation;
@@ -403,10 +546,17 @@ class _IySurfaceState extends State<IySurface> {
 
     // Bulanıklıksız ve bulanık zemin görüntüsü olmadan çizilen camda zemin
     // ışıkları keskin kalır; dolgunun altına koyu katman serilir
-    // ([IyGlass.imitationUnderlay]).
-    final underlay = mode == GlassMode.imitation && scopeData?.backdrop == null
-        ? iy.glass.imitationUnderlay
-        : Colors.transparent;
+    // ([IyGlass.imitationUnderlay]). Gerçek camın içindeki cam da bu katmanı
+    // alır: üst camın dolgusu üstüne binen renkli ya da soluk dolgu metni
+    // aksi hâlde 4.5:1'in altına düşürür (`iy_surface_contrast_test`).
+    // Gerçek bulanıklıkta aydınlık bölgeler metnin arkasında kalır; daha
+    // açık bir katman serilir ([IyGlass.realUnderlay]).
+    final underlay = switch (mode) {
+      GlassMode.imitation when scopeData?.backdrop == null || overRealGlass =>
+        iy.glass.imitationUnderlay,
+      GlassMode.real => iy.glass.realUnderlay,
+      _ => Colors.transparent,
+    };
     Color fill(Color color) =>
         Color.alphaBlend(scrim, Color.alphaBlend(color, underlay));
 
@@ -423,7 +573,10 @@ class _IySurfaceState extends State<IySurface> {
       radius: radius,
       shadows: shadows,
       filter: mode == GlassMode.real
-          ? _blurSaturate(spec.blur, spec.saturate)
+          ? _blurSaturate(
+              widget.backdrop?.blur ?? spec.blur,
+              widget.backdrop?.saturate ?? spec.saturate,
+            )
           : null,
       child: content,
     );
@@ -435,9 +588,17 @@ class _IySurfaceState extends State<IySurface> {
 /// önceden bulanıklaştırılmış zemin görüntüsü (taklit, [IyGlassScope]) ya da
 /// "şeffaflığı azalt" açıkken opak dolgu.
 ///
-/// [IySurface] bunu bulanıklık bütçesiyle kullanır. Şık kutusu, geri bildirim
-/// hapı ve süre çubuğu izi gerçek bulanıklık almaz ([filter] `null`, bütçe 2'de
-/// kalır) ama aynı dolgu, kenar, ışık ve taklit zeminiyle çizilir.
+/// [IySurface] bunu [filter] ile kullanır. Şık kutusu ve geri bildirim hapı
+/// [backdrop] verir: Yüksek kalitede ve kapsam içinde tuvaldeki kendi
+/// değeriyle gerçek bulanıklık alırlar, değilse taklit çizilirler. Süre
+/// çubuğu izi tuvalde bulanıklık taşımaz.
+///
+/// Gerçek bulanıklıklı bir camın içindeki pane ne bulanıklık ne taklit zemin
+/// görüntüsü çizer: arkası üst camın canlı bulanıklığıdır. Tarifli pane
+/// orada dolgusunun altına [IyGlass.imitationUnderlay] serer (kontrast).
+///
+/// Ağaç şekli kaliteden bağımsızdır: kalite ya da şeffaflığı azalt değişince
+/// yalnızca arka katman değişir, [child]'ın durumu korunur.
 class IyGlassPane extends StatelessWidget {
   /// Cam yüzey çizer.
   const IyGlassPane({
@@ -447,6 +608,7 @@ class IyGlassPane extends StatelessWidget {
     required this.radius,
     this.shadows = const <BoxShadow>[],
     this.filter,
+    this.backdrop,
     this.child,
     super.key,
   });
@@ -463,8 +625,12 @@ class IyGlassPane extends StatelessWidget {
   /// Kenarın dışına düşen gölge ve ışımalar.
   final List<BoxShadow> shadows;
 
-  /// Gerçek arka plan bulanıklığı; yalnızca bütçeden hak almış yüzey verir.
+  /// Gerçek arka plan bulanıklığı; [IySurface] hak almışsa verir.
   final ui.ImageFilter? filter;
+
+  /// [filter] yokken Yüksek kalitede kullanılacak bulanıklık tarifi
+  /// ([IyGlassBackdrop]); gerçek bulanıklık çizilemiyorsa yok sayılır.
+  final GlassBlur? backdrop;
 
   /// İçerik.
   final Widget? child;
@@ -473,9 +639,29 @@ class IyGlassPane extends StatelessWidget {
   Widget build(BuildContext context) {
     final iy = IyTheme.of(context);
     final opaque = IyVisualSettings.of(context).glassMode == GlassMode.opaque;
+    final overRealGlass = !opaque && _RealGlassScope.of(context);
+    final b = backdrop;
+    // [filter] yoksa ve tarif verildiyse bulanıklık burada seçilir; bu
+    // durumda dolgunun altına gerçek camın koyu katmanı serilir
+    // ([IyGlass.realUnderlay]; [IySurface] kendi dolgusuna katar).
+    final own = filter == null && b != null && !opaque && _canBlur(context)
+        ? _blurSaturate(b.blur, b.saturate)
+        : null;
+    final effective = opaque ? null : filter ?? own;
+    // Tarifli pane (şık kutusu, geri bildirim hapı) gerçek bulanıklıklı bir
+    // camın içindeyse ikinci bulanıklık çizmez; arkasındaki üst camın
+    // dolgusu metni 4.5:1'in altına düşürmesin diye [IySurface]'in iç
+    // camı gibi [IyGlass.imitationUnderlay] alır.
+    final underlay = own != null
+        ? iy.glass.realUnderlay
+        : b != null && overRealGlass
+        ? iy.glass.imitationUnderlay
+        : null;
+    Color under(Color c) =>
+        underlay == null ? c : Color.alphaBlend(c, underlay);
     final bg = iy.colors.bgMid;
-    final top = opaque ? overlayColor(fillTop, bg) : fillTop;
-    final bottom = opaque ? overlayColor(fillBottom, bg) : fillBottom;
+    final top = opaque ? overlayColor(fillTop, bg) : under(fillTop);
+    final bottom = opaque ? overlayColor(fillBottom, bg) : under(fillBottom);
     final edge = opaque ? rim.opaqueOver(bg) : rim;
 
     Widget body = IyGlassFinish(
@@ -491,25 +677,28 @@ class IyGlassPane extends StatelessWidget {
       ),
     );
 
-    final image = opaque || filter != null
+    final image = opaque || effective != null || overRealGlass
         ? null
         : _GlassScopeData.maybeOf(context)?.backdrop;
-    if (filter != null && !opaque) {
-      body = BackdropFilter.grouped(filter: filter!, child: body);
-    } else if (image != null) {
-      body = Stack(
-        fit: StackFit.passthrough,
-        children: [
-          Positioned.fill(
-            child: _ScreenAnchoredBackdrop(
-              screenSize: MediaQuery.sizeOf(context),
-              child: Image(image: image, fit: BoxFit.cover),
-            ),
-          ),
-          body,
-        ],
-      );
-    }
+    // Arka katman: gerçek bulanıklık, taklit zemin görüntüsü ya da hiçbiri.
+    // Ağaç şekli sabittir (bkz. [_layered]); kalite değişince içerik
+    // yeniden kurulmaz.
+    final Widget? layer = effective != null
+        ? BackdropFilter.grouped(
+            filter: effective,
+            child: const SizedBox.expand(),
+          )
+        : image != null
+        ? _ScreenAnchoredBackdrop(
+            screenSize: MediaQuery.sizeOf(context),
+            child: Image(image: image, fit: BoxFit.cover),
+          )
+        : null;
+    body = _layered(
+      layer: layer,
+      realGlass: effective != null || overRealGlass,
+      child: body,
+    );
     body = ClipRRect(borderRadius: radius, child: body);
     if (shadows.isEmpty) return body;
     return IyOuterShadow(shadows: shadows, radius: radius, child: body);

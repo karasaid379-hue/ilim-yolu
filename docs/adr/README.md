@@ -10,7 +10,7 @@
 | [0004](0004-sunucu-serverpod-postgresql.md) | Dal 2 sunucusu: Serverpod + PostgreSQL | Önerildi (B0'da kesinleşir) |
 | [0005](0005-ses-flutter-soloud.md) | Ses motoru: flutter_soloud | Kabul |
 | [0006](0006-dal-siniri-ve-genisleme-noktalari.md) | İki dalın ayrılması ve genişleme noktaları | Kabul |
-| [0007](0007-akilli-rehber.md) | Akıllı Rehber: niyet sözleşmesi ve değiştirilebilir yapay zekâ sağlayıcısı | Kabul |
+| [0007](0007-akilli-rehber.md) | Akıllı Rehber: niyet sözleşmesi ve değiştirilebilir yapay zekâ sağlayıcısı | Kabul (şema maddesi: 0015) |
 | [0008](0008-erken-yz-hatti.md) | Erken YZ hattı: B0, B5 ve isteğe bağlı B6, A3'ten sonra | Kabul |
 | [0009](0009-feature-module-sarmalayici.md) | `FeatureModule` çekirdeği ve Flutter sarmalayıcısı | Kabul |
 | [0010](0010-yerellestirme-paketi.md) | Yerelleştirme ayrı pakette: `ilim_l10n` | Kabul |
@@ -18,6 +18,8 @@
 | [0012](0012-yaml-ve-yerlesik-json-schema.md) | YAML soru kaynağı ve yerleşik JSON Schema doğrulayıcı | Kabul |
 | [0013](0013-content-db-sozlesmesi.md) | content.db paket sözleşmesi | Kabul |
 | [0014](0014-svg-kod-uretici.md) | SVG için kod üretici (`tools/svg_kod`); avatar uzantı yuvası | Kabul |
+| [0015](0015-niyet-semasi-v3.md) | Akıllı Rehber niyet şeması v3 | Kabul |
+| [0016](0016-sesli-komut.md) | Sesli komut: Dal 1'de paket yok, Dal 2'de gömülü motor | Kabul |
 
 Sonraki kayıtlar (aşamalarda yazılacak): barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
 

@@ -2,11 +2,11 @@
 library;
 
 import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_core/json_schema_lite.dart';
 import 'package:yaml/yaml.dart';
 
 import '../diagnostic.dart';
 import '../konu_agaci.dart';
-import '../schema/json_schema_lite.dart';
 import '../yaml_source.dart';
 
 /// Hatasız okunmuş bir soru kaydı.

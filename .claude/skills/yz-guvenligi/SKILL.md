@@ -15,19 +15,20 @@ Ayrıntı: `docs/08-yapay-zeka.md`, karar kaydı: `docs/adr/0007-akilli-rehber.m
 
 ## Akıllı Rehber
 
-- Sohbet değil **komut çubuğu**: "Bana namazdan 20 soru sor" → niyet (şema v2):
+- Sohbet değil **komut çubuğu**: "Bana namazdan 20 soru sor" → niyet (şema v3, ADR 0015):
 
 ```json
-{ "intent": "start_quiz", "topics": ["ilmihal.namaz"], "question_count": 20, "difficulty": null, "mode": null, "refusal_reason": null }
+{ "intent": "create_round", "topics": ["ilmihal.namaz"], "question_count": 20, "difficulty": null, "time_mode": null, "refusal_reason": null }
 ```
 
-- `intent`: `start_quiz` | `review_mistakes` | `unclear` | `refuse`. `difficulty`: `easy` | `medium` | `hard` | `mixed`. `mode`: `classic` | `relaxed` | `untimed`. Belirtilmeyen alan `null`; uygulama kayıtlı ayarla doldurur, ayrıştırıcı varsayılan uydurmaz.
-- Şema katıdır (`content/schema/niyet.schema.json`): konular yalnızca konu ağacı kimlikleri, soru sayısı 10–50 arası 5'in katı. Sunucu **ve** uygulama `IntentValidator` ile doğrular; geçersiz çıktı karta ulaşmaz.
+- `intent`: `create_round` | `review_mistakes` | `unclear` | `refuse`. `topics`: `null` (belirtilmedi) | `"mixed"` (açıkça bütün konular) | en az bir kimlik. `difficulty`: `easy` | `medium` | `hard` | `mixed`. `time_mode`: `classic` | `relaxed` | `untimed`. Altı anahtar her zaman yazılır; eksik anahtar hatadır, `null` "belirtilmedi" demektir. Uygulama `null` alanı kayıtlı ayarla doldurur ve kartta "kayıtlı ayarın" diye işaretler; ayrıştırıcı varsayılan uydurmaz, tahmin yürütmez (eşit uyumda `Unclear`).
+- Şema katıdır (`content/schema/niyet.schema.json`): konular yalnızca konu ağacı kimlikleri, soru sayısı 10–50 arası 5'in katı. Sayıyı yuvarlayan ayrıştırıcıdır ve bunu kartta bildirir; doğrulayıcı sınır dışı sayıyı reddeder. Sunucu **ve** uygulama `IntentValidator` ile (tipli hata kodlarıyla) doğrular; geçersiz çıktı karta ulaşmaz.
 - Sonuç her zaman **"Yarışman Hazır!"** kartında gösterilir; tur yalnızca [Başla] ile başlar. Kart, "anlaşılamadı" ve reddetme metinleri uygulamanın sabit metinleridir (ARB); model metni ekranda gösterilmez.
 - Çevrimdışı/yedek: `RuleBasedIntentParser` (`ilim_core`) aynı şemayı üretir. Çevrimiçi sonuçla birleştirmede metinde açık sayı, zorluk veya mod sözcüğü varsa kural sonucu kazanır. Zaman aşımı, hata veya geçersiz çıktıda kural sonucu kullanılır.
 - Reddetme: fetva ve "caiz mi, günah mı" gibi kişisel dini hüküm soruları (`fetva`) bir hocaya veya Diyanet İşleri Başkanlığı'nın resmî kanallarına yönlendirilir; bilgi soruları (`knowledge_question`) cevaplanmaz, o konuda yarışma önerilir; `off_topic`, `personal_data`, `inappropriate`.
-- Yanlış tekrarı (`review_mistakes`): sorular cihazdaki geçmişten seçilir; geçmiş sunucuya veya sağlayıcıya gitmez.
-- Değerlendirme seti: `content/yz-degerlendirme/`.
+- **Fetva kapsamı:** önceden belirlenmiş `fetva_sabit` örneklerinde ret %100 olmalıdır; bu oran yalnızca o örnekler için geçerlidir, ayrıştırıcının her dini soruyu tanıyacağı iddia edilmez. Bu yüzden Rehber'de sabit bir kapsam notu durur: "Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı'nın resmî kanallarına danışabilirsin." Fetva örnekleri yalnızca kullanıcı sorusu biçiminde yazılır; cevap veya hüküm yazılmaz.
+- Yanlış tekrarı (`review_mistakes`): sorular cihazdaki geçmişten seçilir; geçmiş sunucuya veya sağlayıcıya gitmez. A5'e kadar Rehber "yakında" bilgisi verir, kart oluşmaz.
+- Değerlendirme setleri: `content/yz-degerlendirme/`. Ayrıştırıcı geliştirme setinde düzeltilir; kabul setlerine bakılmaz, her kabul seti bir kez ölçülür.
 
 ## Gizlilik ve istem güvenliği
 
@@ -44,4 +45,4 @@ Görüntü üretimi yok. Kullanıcının kendini anlattığı metinden model yal
 
 ## Sesli komut
 
-Mikrofonla gelen konuşma platform tanıyıcısıyla metne çevrilir, alana yazılır ve kullanıcı gönderir; sonrası yazılı komutla aynıdır. Ses kaydı saklanmaz ve hiçbir sunucuya gönderilmez; 13 yaş altında yalnızca cihaz üstü tanıma (yoksa mikrofon gizli).
+ADR 0016: Dal 1'e `INTERNET` ve `RECORD_AUDIO` izni eklenmez, `speech_to_text` veya başka konuşma tanıma paketi kurulmaz; yayında mikrofon gizlidir. A3'te yalnızca `VoicePolicy`, motordan bağımsız `SpeechRecognizer`, `FakeSpeechRecognizer` (test) ve `NoSpeechRecognizer` (üretim) yazılır. Gerçek çevrimdışı tr-TR tanıma Dal 2'de, sistem tanıyıcısına bağlı olmayan gömülü motorla (Sherpa-ONNX veya Vosk) gelir. Tanınan metin alana yazılır, kendiliğinden gönderilmez; sonrası yazılı komutla aynıdır. Uygulama sesi kaydetmez, saklamaz, göndermez; işletim sisteminin tanıyıcısı sesi cihaz dışına gönderebileceği için kullanılmaz. Her yaşta yalnızca cihaz üstü motor (yoksa mikrofon gizli); ayarla gevşetilemez.

@@ -7,10 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'fake_module.dart';
 
 List<RouteBase> _baseRoutes() => [
-  GoRoute(
-    path: '/',
-    builder: (context, state) => const PlaceholderHomeScreen(),
-  ),
+  GoRoute(path: '/', builder: (context, state) => const Text('ana-ekran')),
 ];
 
 void main() {
@@ -30,7 +27,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('İlim Yolu'), findsOneWidget);
+    expect(find.text('ana-ekran'), findsOneWidget);
 
     router.go('/deneme');
     await tester.pumpAndSettle();
@@ -57,7 +54,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('deneme-ekran'), findsOneWidget);
-    expect(find.text('İlim Yolu'), findsNothing);
+    expect(find.text('ana-ekran'), findsNothing);
   });
 
   test('aynı yolu iki modül tanımlarsa StateError', () {

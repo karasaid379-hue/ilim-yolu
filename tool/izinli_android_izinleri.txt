@@ -1,0 +1,5 @@
+# Dal 1 yayın Android manifestlerinde (main, release, offline) istenebilecek
+# izinler; satır başına tam ad (ör. android.permission.VIBRATE).
+# tool/sinir_kontrol.sh bu listede olmayan her izni hata sayar.
+# INTERNET ve RECORD_AUDIO buraya yazılsa da yasaktır (ADR 0016).
+# Şu an Dal 1 hiçbir izin istemez; titreşim (HapticFeedback) izin gerektirmez.

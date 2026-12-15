@@ -48,7 +48,7 @@ Ana fikir: **yapay zekâ isteği anlar, uygulama doğrular, içerik onaylı bank
 ## Hocanın sorabileceği sorular
 
 - **Yapay zekâ yanlış dinî bilgi verirse?** Veremez: yalnızca niyet JSON'u döner; sorular ve açıklamalar editör ve hoca onaylı bankadan gelir; şemaya uymayan çıktı karta ulaşmaz; model metni ekranda gösterilmez.
-- **Çocukların verisi?** Ad, yaş, seviye ve geçmiş sağlayıcıya gitmez; ses kaydı saklanmaz; 13 yaş altında yalnızca cihaz üstü konuşma tanıma kullanılır.
+- **Çocukların verisi?** Ad, yaş, seviye ve geçmiş sağlayıcıya gitmez; ses kaydı saklanmaz; konuşma tanıma her yaşta yalnızca cihaz üstünde yapılır.
 - **İnternet yoksa?** Kural tabanlı ayrıştırıcı aynı akışla çalışır; uygulama çevrimdışı tam çalışır.
 - **Neden sohbet botu değil?** Serbest metin doğrulanamaz ve çocuğa ulaşır; niyet sözleşmesi doğrulanabilir (`docs/adr/0007-akilli-rehber.md`).
 - **Sağlayıcı değişirse?** `LlmProvider` arayüzü sayesinde yapılandırmayla değişir; anahtar yalnızca sunucuda durur.

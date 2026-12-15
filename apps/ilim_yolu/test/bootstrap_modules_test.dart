@@ -9,6 +9,7 @@ import 'support.dart';
 
 void main() {
   testWidgets('modüller cihaz verisiyle başlatılır', (tester) async {
+    reduceMotion(tester);
     final environment = memoryEnvironment();
     final module = FakeModule();
 
@@ -34,6 +35,10 @@ void main() {
     );
     expect(container.read(roundRepositoryProvider), same(environment.rounds));
     expect(
+      container.read(deviceSettingsRepositoryProvider),
+      same(environment.deviceSettings),
+    );
+    expect(
       container.read(contentPackStateProvider),
       environment.contentPackState,
     );
@@ -47,6 +52,7 @@ void main() {
       path: '/bozuk',
       error: StateError('gizli-ayrıntı'),
     );
+    reduceMotion(tester);
     final working = FakeModule();
     final log = <String>[];
     final original = debugPrint;

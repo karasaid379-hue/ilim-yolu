@@ -22,7 +22,9 @@ abstract interface class ProfileRepository {
     ThemeChoice themeChoice = ThemeChoice.auto,
   });
 
-  /// Profili günceller.
+  /// Profili günceller (ad, yaş, seviye, tema tercihi, görünüm tercihleri,
+  /// avatar). Oluşturulma ve son kullanım anı değişmez; son kullanım
+  /// yalnızca [markUsed] ile yazılır.
   Future<void> update(Profile profile);
 
   /// Profili son kullanılan olarak işaretler.
@@ -31,10 +33,14 @@ abstract interface class ProfileRepository {
   /// Profili ve ona bağlı bütün veriyi siler.
   Future<void> delete(int id);
 
-  /// Profilin ayarları; kayıtlı değilse varsayılanlar.
-  Future<ProfileSettings> settingsFor(int profileId);
+  /// Profilin kayıtlı ayar satırı; hiç kaydedilmediyse (ilk kullanım) null.
+  ///
+  /// Oturumda kullanılacak ayar `SettingsPolicy.initialFor` ile bulunur.
+  Future<ProfileSettings?> settingsFor(int profileId);
 
-  /// Profilin ayarlarını kaydeder.
+  /// Profilin ayar satırını yazar. Yazılacak değer
+  /// `SettingsPolicy.toPersist` ile hesaplanır: hatırla tercihi her zaman,
+  /// yarışma ayarları yalnızca hatırla açıkken değişir.
   Future<void> saveSettings(int profileId, ProfileSettings settings);
 }
 
@@ -51,4 +57,9 @@ abstract interface class RoundRepository {
 
   /// Profilin son [rounds] turunda sorulan soru kimlikleri.
   Future<Set<String>> recentQuestionIds(int profileId, {int rounds = 3});
+
+  /// Profilin bitmiş turlarının bitiş anları (UTC), yeniden eskiye.
+  /// [since] verilirse yalnızca o andan sonrakiler. Günlük hedef ve gün
+  /// serisi için (`DailyProgress`).
+  Future<List<DateTime>> finishedTimes(int profileId, {DateTime? since});
 }

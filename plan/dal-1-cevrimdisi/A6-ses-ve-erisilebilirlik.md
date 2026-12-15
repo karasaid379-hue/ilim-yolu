@@ -19,6 +19,7 @@
    - TalkBack ve VoiceOver ile tam tur oynanabiliyor; doğru/yanlış sonucu ekran okuyucuya duyuruluyor.
    - Metin ölçeği 1.6'ya kadar taşma yok; 2.0'da kaydırılabilir.
    - "Hareketi azalt", "şeffaflığı azalt", yüksek kontrast; süre modları (10/20 sn, süresiz) WCAG 2.2.1'e uygun.
+   - **A3'te yapıldı (2026-12-15):** uygulama içi "hareketi azalt" ve "şeffaflığı azalt" anahtarları, yazı boyutu (×1.0–×2.0) ve Cam gece/gündüz seçimi (Profil > Görünüm, profil başına; platform ayarıyla VEYA). A6 bunları denetler (TalkBack/VoiceOver, kontrast, iOS "şeffaflığı azalt" kanalı); yeniden yazmaz. Yüksek kontrast paleti A6'da kalır: ilim_ui'de bugün ayrı bir yüksek kontrast paleti yok, platform yüksek kontrastı yalnızca şeffaflığı azaltır.
    - Renk körlüğü: doğru/yanlış ikon + metinle.
 
 ## Kabul ölçütleri

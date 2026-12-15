@@ -40,8 +40,10 @@ void goldenMatrix(
   Future<void> Function(WidgetTester tester)? beforeCapture,
   bool reduceMotion = true,
   bool reduceTransparency = false,
+  VisualQuality quality = VisualQuality.balanced,
+  List<IyPalette> palettes = IyPalette.values,
 }) {
-  for (final cell in goldenCells()) {
+  for (final cell in goldenCells().where((c) => palettes.contains(c.palette))) {
     final scale = cell.textScale.toStringAsFixed(1);
     testWidgets('$name · ${cell.palette.name} · ×$scale', tags: ['golden'], (
       tester,
@@ -62,6 +64,7 @@ void goldenMatrix(
             child: child!,
           ),
           home: IyVisualSettings(
+            quality: quality,
             reduceMotion: reduceMotion,
             reduceTransparency: reduceTransparency,
             camBrightness: cell.palette == IyPalette.camDay

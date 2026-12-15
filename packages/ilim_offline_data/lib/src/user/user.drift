@@ -16,7 +16,15 @@ CREATE TABLE profiles (
     theme_mode TEXT NOT NULL,
     avatar_id TEXT NOT NULL,
     created_at INTEGER NOT NULL,
-    last_used_at INTEGER NOT NULL
+    last_used_at INTEGER NOT NULL,
+    -- Görünüm tercihleri (şema v2). CamAppearance adı; anahtarlar uygulama
+    -- tercihidir, platform ayarıyla VEYA'lanır.
+    cam_appearance TEXT NOT NULL DEFAULT 'system',
+    reduce_motion BOOLEAN NOT NULL DEFAULT 0,
+    reduce_transparency BOOLEAN NOT NULL DEFAULT 0,
+    -- Yazı boyutu çarpanı 1.0–2.0, 0.1 adım (şema v3; v2'deki text_size
+    -- adının yerine).
+    text_scale REAL NOT NULL DEFAULT 1.0
 ) AS ProfileRow;
 
 CREATE TABLE profile_settings (

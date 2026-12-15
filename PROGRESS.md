@@ -9,7 +9,7 @@ Her aşama bitince bu dosyayı güncelle: durum, tarih, kısa özet, kapı sonuc
 | A0 | İskelet, araçlar ve kurallar | tamam | 2026-12-13 | yeşil | Workspace, sınır betiği, l10n, CI ve inceleme düzeltmeleri. Emülatörde açılış kullanıcı tarafından Android Studio'da doğrulandı. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta |
 | A1 | İçerik şeması ve soru paketi hattı | tamam | 2026-12-13 | yeşil (emülatör testi dahil) | validate/stats/build, content.db (FTS5) + user.db, depolar, paket kurucu. Plan: planlayici-opus, uygulama: uygulayici-sonnet; inceleme ve içerik denetimi iş akışıyla |
 | A2 | Tasarım sistemi ve üç tema | tamam | 2026-12-14 | yeşil (Windows golden ve emülatörde çevrimdışı gerileme dahil); **açık: 60 fps gerçek cihaz ölçümü (kabul ölçütü 9)** | 7 ThemeExtension, gömülü OFL yazı tipleri, 25 bileşen (rozet v3; puan barı v4: üç sekiz kollu yıldız eşiği, taşma sağdan sola, seri bonusu düşen yıldız), CamZemin v3, OyunDesen, ModernFiligran, VisualQuality, debug galerisi, SVG kod üretici; ekran denetiminde doğrulanan 65 fark düzeltildi. Plan: planlayici-opus, uygulama: uygulayici-sonnet-orta + uygulayici-opus (bar, rozet, damla, CamZemin, performans); denetim: tasarim-denetcisi, kod-inceleyici, ultracode ekran+test |
-| A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | bekliyor | | | |
+| A3 | Profil, ana ekran ve Akıllı Rehber (çevrimdışı) | tamam | 2026-12-15 | yeşil (Windows golden dahil); **açık: `offline_smoke_test` cihazda koşulmadı** | Yaş bandı (1–3 Ebeveyn Eşliğinde), profil oluşturma/sekmesi/düzenleme/silme, ebeveyn kapısı (kalıcı bekleme), ana ekran (günlük hedef/seri altyapısı), yarışma ayarları (hatırla tablosu, "bu tur için"), Görünüm; niyet şeması v3 (ADR 0015), IntentValidator/Resolver, RuleBasedIntentParser, RoundConfig sözleşmesi, az soru onayı; Rehber alt sayfası ve kartlar; Görünüm: tema, Cam gece/gündüz, yazı boyutu kaydırıcısı (%100–%200), hareketi/şeffaflığı azalt (profil başına, user.db şema v3, cihaz ayarını zayıflatmaz); sesli komut yalnız soyutlama + sahte tanıyıcı, yayında mikrofon yok (ADR 0016); izin beyaz listesi, STT paket yasağı, Dal 2 → `module_api` sınırı. Ölçüm: geliştirme 126/127, kabul-a 57/64 (kullanılmış), kabul-b 62/64 %96,9 nihai, fetva_sabit %100 (rapor: `docs/arastirma/2026-12-15-a3-rehber-kabul.md`). Plan: planlayici-fable, uygulama: uygulayici-opus; kabul setleri: ayrı general-purpose ajanlar; denetim: kod-inceleyici, tasarim-denetcisi, icerik-denetcisi (ultracode yok) |
 | A4 | Yarışma motoru | bekliyor | | | |
 | A5 | Sonuç, geçmiş ve cihaz sıralaması | bekliyor | | | |
 | A6 | Ses ve erişilebilirlik | bekliyor | | | |
@@ -46,21 +46,43 @@ Erken YZ hattı (hoca sunumu için): B0, B5 ve isteğe bağlı B6 (13 yaş ve ü
 - İçerik (editör): `hadis-0006`'da "DOĞRULANACAK" notu yok, onay koruması bu kayıtta çalışmaz; açıklama ve derecesi docs/05'teki ihtilafı yansıtmıyor.
 - İçerik (editör): `hadis-0001..0005` tercümeleri doğrulanmadı; çoğu kaynakta cilt/sayfa eksik; Fidan için 3 soru 4 şıklı.
 - İçerik (politika): künye alanları en az iki harf / numara en az bir rakam ister (`kunye-eksik`); `kaynak.eser` için `--` gibi yer tutucular hâlâ geçiyor.
-- A3: veri hatası ekranının metni ekipçe gözden geçirilmeli.
 - A2 (cihaz): orta segment Android cihazda galeri profil modunda 60 fps ölçümü; sonuç `docs/arastirma/a2-performans.md` (30 fps zemin sınırı, saveLayer, raster p95). Shader kararı bu ölçüme bağlı.
 - A2: süre çubuğu dolgu/iz kontrastı (3 çift, `_knownGaps`) ve Modern `warning` simge / `border` süs çifti tasarımca değerlendirilmeli.
 - A2: Cam gündüz paletinin bileşen renkleri (accent, success vb.) tuvalde yok, türetildi; tasarım onayı bekliyor.
-- A3: `VisualQuality` ve tema seçiminin `user.db`ye kaydı, Görünüm ayarı; `themeDataProvider` profile bağlanacak. Seri seviyesi kuralı (`IyStreakBadge.levelFor`) puanlamayla `ilim_core`a taşınacak.
 - A6: iOS "şeffaflığı azalt" için platform kanalı (şimdilik uygulama ayarı + highContrast vekil).
 - B6: yapay zekâ avatarı `IyAvatarPicker.extraTabBuilder` yuvasına `UiFeatureModule` üzerinden bağlanacak.
 - CI: golden testler yalnız Windows işinde koşuyor; Linux kapısı `--exclude-tags golden`.
 - Temizlik: `packages/ilim_ui/test/*/failures/` golden hata çıktıları (git yok sayıyor) elle silinebilir.
-- A3: `json_schema_lite` `IntentValidator` için `ilim_core`'a taşınacak; `user.db` için `PRAGMA secure_delete = ON` profil silme ekranıyla değerlendirilecek.
 - A7: yayın derleme betiği (önce paket, `--min-questions 300`), `assets/content` içindeki geliştirme paketi yayına girmemeli, `packVersion` düzeni.
 - B1: `FeatureModule.init` için zaman aşımı (takılan modül açılışı bekletir).
 - B4: imzalı soru paketi.
 
+- Veri hatası ekranının metni ekipçe gözden geçirilmeli (A3'ten devreden).
+- A4: seri seviyesi kuralı (`IyStreakBadge.levelFor`) puanlamayla `ilim_core`'a taşınacak; tur bitince/çıkışta `pendingRoundProvider.clear()`; tur kaydı başlayınca günlük hedef ve seri gerçek veriyle dolacak.
+- A3 (cihaz): `offline_smoke_test` (`KAPI_ENTEGRASYON=1`) uçak modunda gerçek cihazda koşulmadı.
+- A3 (editör): fetva ile bilgi sorusu sınırı (`ornek.jsonl` 38, 39, 41, 48) editör/hoca onayı bekliyor; README'ye ayrım ölçütü yazılmalı.
+- A3: bilinen ayrıştırıcı eksikleri: "fıkra anlat" → unclear (konu dışı yerine); tek başına "iman" → unclear (grup/alt konu çakışması; değişirse `konu-agaci.yaml` kararı).
+- A3: ekranlardaki palete göre stil seçimleri (`palette == modern ? …`) `ilim_ui` bileşenlerine taşınmalı (değerler artık tokendan).
+- A3: `dailyProgressProvider` gece yarısında yenilenmiyor ve tüm geçmişi okuyor (son N gün yeterli); "hatırla kapalı + profil değiştirme" oturum tanımı docs/02'de netleşmeli.
+- A5: `reviewAvailabilityProvider` ve `MistakeRepository` bağlanacak; genel/haftalık puan ve sıra alanları; günün hadisi kartı için onaylı kaynak kararı.
+- A6: yüksek kontrast paleti (uygulama içi anahtar dahil; ilim_ui'de palet yok); A3'te eklenen Görünüm erişilebilirlik ayarlarının denetimi; Oyun zemininde küçük beyaz metin (desen çizgisinde ~3.9:1); Cam gündüz gölge tokenı.
+- A7: iOS `Info.plist` mikrofon/konuşma açıklaması denetimi (sesli komut Dal 2'de gelirse).
+- Dal 2 (B5/B6 sonrası): gömülü çevrimdışı tr-TR ses motoru (Sherpa-ONNX veya Vosk) `SpeechRecognizer` uygulaması olarak; izin, mağaza ve model boyutu etkisi değerlendirilecek. Her yaşta yalnız cihaz üstü.
+- B5: niyet şeması v3 ile çalışılacak; LLM sonuçları `checkParseResult` ile yeniden doğrulanıyor.
+- A7 (cihaz): Otomatik görsel kalite eşiklerini gerçek cihazlarda doğrula (özellikle 120 Hz ekranda motor 60 fps çiziyorsa Yüksek'ten gereksiz iniş); BackdropGroup içinde üst üste binen iki üst düzey camın birbirini görmemesi.
+- A4: tam ekran geri sayım/süre doldu katmanları ve A5 sıralama/kürsü bulanıklıkları Yüksek kalitenin yüzey başına değerlerine bağlanacak.
+
 ## Kararlar günlüğü
+
+- 2026-12-15: A3 (kullanıcı isteği): profil değiştirme de ebeveyn kapısında (`ParentGateAction.switchProfile`; kapı kanıtını yalnız kapı üretir). Kapısız: açılışta son profil, kapıdan geçilmiş oluşturma/silme sonrası geçiş; ad, avatar, tema/görünüm. Görsel kalite tercihi Otomatik/Yüksek/Dengeli/Pil dostu, yeni kurulumda Otomatik: kare süresi ölçümüyle (yalnız Cam ve opak değilken) Dengeli'den başlar, hızlıysa Yüksek'e çıkar, takılırsa iner; inilen kademe 7 gün kalıcı tavan (`app_meta`). Yüksek = azami kalite: bulanıklık bütçesi kalktı, her cam yüzey tuvaldeki kendi blur/saturate değeriyle; iç içe camda ikinci bulanıklık yok; gece kontrastı için `realUnderlay` (.62). Kalite değişince ağaç şekli sabit (odak/durum korunur). Kırılma efekti kararlı API olmadığı için yok. Dengeli/Pil dostu görünümü değişmedi.
+- 2026-12-15: A3 (kullanıcı isteği): Görünüm sıkılaştırıldı (segmentli seçimler, yalnız seçilinin açıklaması); yazı boyutu %100–%200 kaydırıcı (0,1 adım, `IySlider`; user.db şema v3, `text_scale`). Gerçek bulanıklık yalnız üst düzey cam yüzeylere verilir, iç içe cam taklittir (bütçe sonradan Yüksek'te kaldırıldı, üstteki kayda bkz.).
+- 2026-12-15: A3 (kullanıcı isteği): Görünüm ekranına Cam gece/gündüz, yazı boyutu, hareketi azalt ve şeffaflığı azalt eklendi (A6'dan öne alındı; profil başına). Uygulama ayarı cihaz erişilebilirlik ayarını kapatamaz (VEYA mantığı). Yazı ölçeği en çok ×2.0 (WCAG 1.4.4 %200; ekranlar 2.0'a kadar test edildi). Yüksek kontrast paleti A6'da. Sesli komut kararı değişmedi.
+- 2026-12-15: A3: 1–3 yaş "Ebeveyn Eşliğinde" bandı (`AgeBand.guided`; Oyun, Fidan soruları, varsayılan Süresiz, eksi puan gizli); `AgeLevel` dört değerli kalır.
+- 2026-12-15: A3: niyet şeması v3 (ADR 0015): `intent` (create_round/review_mistakes/unclear/refuse), `topics` null/"mixed"/dizi, `time_mode`; altı anahtar zorunlu, eksik anahtar ≠ null; konu belirtilmezse kayıtlı konu ayarı; ret türlerinde konu yalnız bilgi sorusunda.
+- 2026-12-15: A3: sesli komut (ADR 0016): Dal 1'de `speech_to_text` yok, INTERNET/RECORD_AUDIO yok, mikrofon gizli; Dal 2'de gömülü çevrimdışı motor; her yaşta yalnız cihaz üstü, ayarla gevşetilemez.
+- 2026-12-15: A3: hatırla tercihi profil başına ve kalıcı; ilk profil kapısız, yeni profil/silme/yaş düzenleme (sonradan profil değiştirme de) ebeveyn kapısında (kimlik doğrulama değil; bekleme yeniden açılışta tam baştan). Silmede "veritabanından kaldırılır" denir, kesin silme garantisi verilmez (secure_delete + WAL checkpoint).
+- 2026-12-15: A3: az soruda sessiz düşürme yok; kartta gerçek sayı ve "N soruyla başla" onayı. `review_mistakes` A5'e kadar "yakında" bilgisi, kart yok. Günlük hedef 5 tamamlanmış tur, yerel gece yarısı, seri art arda günler.
+- 2026-12-15: A3: Rehber kabul ölçümü geliştirme seti + bağımsız kabul setleri; kullanılmış set yeniden ölçülmez (A kullanıldı, B nihai). Fetva %100 yalnız sabit liste için geçerli.
 
 - 2026-12-14: A2: SVG çizimi `flutter_svg` yerine `tools/svg_kod` kod üreticisiyle (flutter_svg `http` getiriyor; ADR 0014). Avatar: çevrimdışı elle seçim, çevrimiçi yapay zekâ avatarı için `extraTabBuilder` yuvası (B6). Bar ve seri rozeti v3 biçim, tuval ölçüleri. Okuma ve sönük şıklarda opaklık yalnız dolgu/çerçeveye, metin ≥4.5:1 (tuvalden bilinçli sapma). Varlıklar `packages/ilim_ui/assets`; tuval tokenla çelişirse tuval kazanır; varsayılan tema Cam gece, veri hatası ekranı Modern.
 - 2026-12-14: A2 (ekran geri bildirimi): Cam yüzeyler tek cam reçetesi (dört kenarda eşit çerçeve, köşeyi izleyen üst ışık). Cam gündüz doğru/yanlış şık ve hap metni koyu lacivert. Cam zemini yıldızları yavaşlatıldı ve zemine karıştırıldı.

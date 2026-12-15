@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ilim_core/ilim_core.dart' show VisualQuality;
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,8 +12,8 @@ import '../score/score_test_helpers.dart';
 /// Bulanıklıksız (taklit) çizilen cam yüzeyin üstündeki gövde metninin
 /// kontrastı, hareketli zemin döngüsü boyunca çizilen karelerden ölçülür.
 ///
-/// "Dengeli" ve "Pil dostu" kalitede, ya da "Yüksek"te bulanıklık bütçesi
-/// (en çok 2 yüzey) dolunca cam yüzeyler bulanıklıksız çizilir; önceden
+/// "Dengeli" ve "Pil dostu" kalitede, ya da "Yüksek"te gerçek bulanıklıklı
+/// bir camın içinde cam yüzeyler bulanıklıksız çizilir; önceden
 /// bulanıklaştırılmış zemin görüntüsü verilmemişse kafes çizgileri, yol
 /// ışığı ve şerit süpürmesi yüzeyin arkasında keskin kalır. Sözleşme: yüzeyin
 /// üstündeki gövde metni (kart ve soluk camda `text` ve `textMuted`, renkli ve
@@ -42,7 +43,12 @@ bool _onNurStar(Rect window) {
 }
 
 /// Görüntüdeki en kötü kontrast ve yeri ([texts] renklerinin en kötüsü).
-({double ratio, Rect at}) _worst(ByteData data, List<Color> texts) {
+({double ratio, Rect at}) _worst(
+  ByteData data,
+  List<Color> texts, {
+  double inset = 0,
+  Iterable<int>? rows,
+}) {
   final w = _screen.width.round();
   final h = _screen.height.round();
   // Kanal başına toplam alan tabloları (summed-area table).
@@ -67,7 +73,9 @@ bool _onNurStar(Rect window) {
   }
 
   final xs = {for (var x = 0; x + _window <= w; x += _stride) x, w - _window};
-  final ys = {for (var y = 0; y + _window <= h; y += _stride) y, h - _window};
+  final ys =
+      rows?.toSet() ??
+      {for (var y = 0; y + _window <= h; y += _stride) y, h - _window};
   var worst = (ratio: double.infinity, at: Rect.zero);
   for (final y in ys) {
     for (final x in xs) {
@@ -78,6 +86,12 @@ bool _onNurStar(Rect window) {
         _window.toDouble(),
       );
       if (_onNurStar(rect)) continue;
+      if (rect.left < inset ||
+          rect.top < inset ||
+          rect.right > w - inset ||
+          rect.bottom > h - inset) {
+        continue;
+      }
       final bg = Color.fromARGB(
         255,
         mean(0, x, y).round(),
@@ -96,6 +110,251 @@ bool _onNurStar(Rect window) {
 void main() {
   final frames = (IyNurOrguTokens.cycle / _step).round();
   final times = [for (var i = 0; i < frames; i++) i * _step];
+
+  /// [scene] döngünün her anında çizilir; en kötü kontrast ≥ 4.5 olmalıdır.
+  Future<void> expectContrast(
+    WidgetTester tester, {
+    required IyPalette palette,
+    required List<Color> texts,
+    required Widget Function(Duration at) scene,
+    VisualQuality quality = VisualQuality.balanced,
+    double inset = 0,
+    Iterable<int>? rows,
+  }) async {
+    final failures = <String>[];
+    var worst = double.infinity;
+    for (final t in times) {
+      final at = Duration(milliseconds: (t * 1000).round());
+      await pumpIy(
+        tester,
+        scene(at),
+        palette: palette,
+        quality: quality,
+        size: _screen,
+      );
+      final r = _worst(
+        await captureScreen(tester),
+        texts,
+        inset: inset,
+        rows: rows,
+      );
+      worst = math.min(worst, r.ratio);
+      if (r.ratio < kBodyContrast) {
+        failures.add(
+          't=${t.toStringAsFixed(2)} ${r.ratio.toStringAsFixed(2)} ${r.at}',
+        );
+      }
+    }
+    expect(failures, isEmpty, reason: failures.take(10).join('\n'));
+    expect(worst, greaterThanOrEqualTo(kBodyContrast));
+  }
+
+  // Yüksek: kendi bulanıklığını seçen şık ve hap (IyGlassPane.backdrop).
+  // Ekran gerçek boyutlu şık/hap şeritleriyle doldurulur (degrade ve ışık
+  // gerçek kutudaki gibi); metin satırı her şeridin ortasındadır, ölçüm o
+  // satırda ve yatay iç boşluğun (10 dp) içinde yapılır.
+  for (final palette in [IyPalette.camNight, IyPalette.camDay]) {
+    final comp = IyComponents.forPalette(palette);
+    final scrim = IyComponents.textScrim(palette);
+    for (final (name, look, blur, height) in [
+      ('şık boşta', comp.answerIdle, IyGlassBackdrop.answer, comp.answerHeight),
+      (
+        'şık doğru',
+        comp.answerCorrect,
+        IyGlassBackdrop.answer,
+        comp.answerHeight,
+      ),
+      (
+        'şık yanlış',
+        comp.answerWrong,
+        IyGlassBackdrop.answer,
+        comp.answerHeight,
+      ),
+      (
+        'şık gösterilen',
+        comp.answerReveal,
+        IyGlassBackdrop.answer,
+        comp.answerHeight,
+      ),
+      (
+        'hap doğru',
+        comp.feedbackCorrect.scrimmed(scrim),
+        IyGlassBackdrop.feedback,
+        comp.feedbackHeight,
+      ),
+      (
+        'hap yanlış',
+        comp.feedbackWrong.scrimmed(scrim),
+        IyGlassBackdrop.feedback,
+        comp.feedbackHeight,
+      ),
+      (
+        'hap süre doldu',
+        comp.feedbackLate.scrimmed(scrim),
+        IyGlassBackdrop.feedback,
+        comp.feedbackHeight,
+      ),
+    ]) {
+      final h = height.round();
+      final count = (_screen.height / h).floor();
+      final rows = [for (var i = 0; i < count; i++) i * h + (h - _window) ~/ 2];
+      Widget strips(int n) => Column(
+        children: [
+          for (var i = 0; i < n; i++)
+            SizedBox(
+              height: h.toDouble(),
+              child: IyGlassPane(
+                fillTop: look.fill,
+                fillBottom: look.fillEnd,
+                rim: IyGlassRim(
+                  border: look.border,
+                  width: look.borderWidth,
+                  sheen: look.highlight,
+                ),
+                radius: BorderRadius.circular(comp.answerRadius),
+                backdrop: blur,
+              ),
+            ),
+        ],
+      );
+      // Gerçek bulanıklıklı kartın içinde (ör. soru kartındaki şık): pane
+      // ikinci bulanıklık çizmez, dolgusunun altına imitationUnderlay serer.
+      const pad = 16;
+      final inner = ((_screen.height - 2 * pad) / h).floor();
+      testWidgets(
+        'Yüksek: gerçek kartın içinde $name (${palette.name}) metni döngü '
+        'boyunca ≥ 4.5',
+        (tester) => expectContrast(
+          tester,
+          palette: palette,
+          texts: [look.text],
+          quality: VisualQuality.high,
+          inset: pad + 10,
+          rows: [
+            for (var i = 0; i < inner; i++) pad + i * h + (h - _window) ~/ 2,
+          ],
+          scene: (at) => IyGlassScope(
+            child: Stack(
+              children: [
+                Positioned.fill(child: CamZemin.still(at: at)),
+                Positioned.fill(
+                  child: IySurface(
+                    radius: BorderRadius.zero,
+                    padding: const EdgeInsets.all(16),
+                    child: strips(inner),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        timeout: const Timeout(Duration(minutes: 5)),
+      );
+      testWidgets(
+        'Yüksek: $name (${palette.name}) metni döngü boyunca ≥ 4.5',
+        (tester) => expectContrast(
+          tester,
+          palette: palette,
+          texts: [look.text],
+          quality: VisualQuality.high,
+          inset: 10,
+          rows: rows,
+          scene: (at) => IyGlassScope(
+            child: Stack(
+              children: [
+                Positioned.fill(child: CamZemin.still(at: at)),
+                Column(
+                  children: [
+                    for (var i = 0; i < count; i++)
+                      SizedBox(
+                        height: h.toDouble(),
+                        width: _screen.width,
+                        child: IyGlassPane(
+                          fillTop: look.fill,
+                          fillBottom: look.fillEnd,
+                          rim: IyGlassRim(
+                            border: look.border,
+                            width: look.borderWidth,
+                            sheen: look.highlight,
+                          ),
+                          radius: BorderRadius.circular(comp.answerRadius),
+                          backdrop: blur,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        timeout: const Timeout(Duration(minutes: 5)),
+      );
+    }
+  }
+
+  // Yüksek kalite (kullanıcı kararı 2026-12-15): bütçe yok, her üst düzey cam
+  // gerçek bulanıklıkla çizilir; gerçek camın içindeki cam yalnız dolguyla.
+  // Sözleşme taklitteki gibidir: gövde metni döngünün her anında ≥ 4.5:1.
+  for (final palette in [IyPalette.camNight, IyPalette.camDay]) {
+    final colors = IyColors.forPalette(palette);
+    for (final kind in IySurfaceKind.values) {
+      final texts = [
+        colors.text,
+        if (kind == IySurfaceKind.card || kind == IySurfaceKind.soft)
+          colors.textMuted,
+      ];
+      testWidgets(
+        'Yüksek: gerçek bulanıklıklı cam (${palette.name}, ${kind.name}) '
+        'üstündeki gövde metni döngü boyunca ≥ 4.5',
+        (tester) => expectContrast(
+          tester,
+          palette: palette,
+          texts: texts,
+          quality: VisualQuality.high,
+          scene: (at) => IyGlassScope(
+            child: Stack(
+              children: [
+                Positioned.fill(child: CamZemin.still(at: at)),
+                Positioned.fill(
+                  child: IySurface(kind: kind, radius: BorderRadius.zero),
+                ),
+              ],
+            ),
+          ),
+        ),
+        timeout: const Timeout(Duration(minutes: 5)),
+      );
+      if (kind == IySurfaceKind.card) continue;
+      testWidgets(
+        'Yüksek: gerçek kartın içindeki ${kind.name} cam (${palette.name}) '
+        'üstündeki gövde metni döngü boyunca ≥ 4.5',
+        (tester) => expectContrast(
+          tester,
+          palette: palette,
+          texts: texts,
+          quality: VisualQuality.high,
+          scene: (at) => IyGlassScope(
+            child: Stack(
+              children: [
+                Positioned.fill(child: CamZemin.still(at: at)),
+                Positioned.fill(
+                  // İç cam kartın kenarına yaslanmaz (kartlar iç boşluklu);
+                  // iki camın üst ışığı aynı piksellere binmez. Kartın
+                  // kendisi yukarıdaki testte ölçülür.
+                  child: IySurface(
+                    radius: BorderRadius.zero,
+                    padding: const EdgeInsets.all(16),
+                    child: IySurface(kind: kind, radius: BorderRadius.zero),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        timeout: const Timeout(Duration(minutes: 5)),
+      );
+    }
+  }
 
   for (final palette in [IyPalette.camNight, IyPalette.camDay]) {
     final colors = IyColors.forPalette(palette);

@@ -13,6 +13,7 @@ import 'support.dart';
 const _label = 'Geliştirme paketi';
 
 Future<void> _open(WidgetTester tester, ContentPackState state) async {
+  reduceMotion(tester);
   await bootstrap(
     modules: const [],
     data: factoryFor(memoryEnvironment(contentPackState: state)),
@@ -30,9 +31,7 @@ void main() {
     expect(find.text('İlim Yolu'), findsOneWidget);
     expect(
       tester.getBottomLeft(find.text(_label)).dy,
-      lessThanOrEqualTo(
-        tester.getTopLeft(find.byType(PlaceholderHomeScreen)).dy,
-      ),
+      lessThanOrEqualTo(tester.getTopLeft(find.byType(ProfileCreateScreen)).dy),
     );
   });
 
@@ -47,7 +46,7 @@ void main() {
       tester.getTopLeft(find.text(_label)).dy,
       greaterThanOrEqualTo(90 / ratio),
     );
-    final context = tester.element(find.byType(PlaceholderHomeScreen));
+    final context = tester.element(find.byType(ProfileCreateScreen));
     expect(MediaQuery.paddingOf(context).top, 0);
   });
 

@@ -686,4 +686,871 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get galleryStateNumeric => 'Sayı alanı';
+
+  @override
+  String get profileWelcome => 'Hoş geldin!';
+
+  @override
+  String get profileWelcomeOyun => 'Profilini oluştur';
+
+  @override
+  String get profileWelcomeFormal => 'Hoş geldiniz.';
+
+  @override
+  String get profileIntro =>
+      'Seni tanıyalım. Bilgilerin yalnızca bu cihazda saklanır.';
+
+  @override
+  String get profileIntroOyun =>
+      'Selam! Ben Nur. Seni tanıyalım, sonra yarışalım!';
+
+  @override
+  String get profileIntroFormal =>
+      'Birkaç bilgiyle profilinizi oluşturalım. Hepsi yalnızca bu cihazda kalır.';
+
+  @override
+  String get profileNameLabel => 'Adın';
+
+  @override
+  String get profileNameLabelFormal => 'Adınız';
+
+  @override
+  String get profileNameEmpty => 'Adını yaz.';
+
+  @override
+  String get profileNameEmptyFormal => 'Adınızı yazın.';
+
+  @override
+  String get profileAgeLabel => 'Yaşın';
+
+  @override
+  String get profileAgeLabelFormal => 'Yaşınız';
+
+  @override
+  String get profileAgeHint => 'Yaşını rakamla yaz';
+
+  @override
+  String get profileAgeHintFormal => 'Yaşınızı rakamla yazın';
+
+  @override
+  String get profileAgeRange => 'Yaş 1 ile 99 arasında olmalı.';
+
+  @override
+  String get ageBandGuided => 'Ebeveyn Eşliğinde (1–3)';
+
+  @override
+  String get ageBandFidan => 'Fidan (4–6)';
+
+  @override
+  String get ageBandFiliz => 'Filiz (7–10)';
+
+  @override
+  String get ageBandGenc => 'Genç (11–14)';
+
+  @override
+  String get ageBandYetiskin => 'Yetişkin (15+)';
+
+  @override
+  String profileBandByAge(String band) {
+    return '$band · yaşına göre';
+  }
+
+  @override
+  String profileBandByAgeFormal(String band) {
+    return '$band · yaşa göre';
+  }
+
+  @override
+  String get themeNameOyun => 'Oyun';
+
+  @override
+  String get themeNameCam => 'Cam';
+
+  @override
+  String get themeNameModern => 'Modern';
+
+  @override
+  String profileThemeChip(String theme) {
+    return '$theme teması';
+  }
+
+  @override
+  String get profileThemeUnknown => 'Tema yaşına göre';
+
+  @override
+  String get profileGuidedNote => 'Bir büyükle birlikte kullanılır.';
+
+  @override
+  String get profileAiAvatar =>
+      'Kendini anlat, yapay zekâ sana uygun avatarı hazırlasın';
+
+  @override
+  String get profileAiAvatarOyun =>
+      'Kendini anlat, yapay zekâ avatarını hazırlasın';
+
+  @override
+  String get profileAiAvatarTitleFormal => 'Yapay zekâ ile avatar';
+
+  @override
+  String get profileAiAvatarFormal =>
+      'Kendinizi anlatın, size uygun avatar hazırlansın';
+
+  @override
+  String get comingSoon => 'Yakında';
+
+  @override
+  String comingSoonLabel(String feature) {
+    return '$feature, yakında';
+  }
+
+  @override
+  String profileSelectedAvatar(String name) {
+    return 'Seçilen: $name';
+  }
+
+  @override
+  String get profileStart => 'Başla';
+
+  @override
+  String get profileSaveError => 'Profil kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get homeTagline => 'Bilgi yarışması';
+
+  @override
+  String get homeArabicTitle => 'طريق العلم';
+
+  @override
+  String homeStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün seri',
+      zero: 'Seri 0',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeDailyGoal(int done, int goal) {
+    return 'Bugün $done/$goal tur';
+  }
+
+  @override
+  String homeDailyGoalOyun(int done, int goal) {
+    return 'Günlük hedef $done/$goal';
+  }
+
+  @override
+  String get homeSettingsTitle => 'Yarışma ayarları';
+
+  @override
+  String homeSettingsSummary(String topics, String difficulty, int count) {
+    return '$topics · $difficulty · $count soru';
+  }
+
+  @override
+  String get homeSettingsChange => 'Değiştir';
+
+  @override
+  String homeSettingsLabel(String summary) {
+    return 'Yarışma ayarları: $summary';
+  }
+
+  @override
+  String get homeStart => 'Başlat';
+
+  @override
+  String homeStartSubtitle(int count, int minutes) {
+    return '$count soru · yaklaşık $minutes dk';
+  }
+
+  @override
+  String homeStartSubtitleUntimed(int count) {
+    return '$count soru · süresiz';
+  }
+
+  @override
+  String get homeNoQuestions =>
+      'Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştir.';
+
+  @override
+  String get homeNoQuestionsFormal =>
+      'Bu seçimde soru yok. Ayarlardan konuları ya da zorluğu değiştirin.';
+
+  @override
+  String get homeAssistantHint => 'Örn. “Namazdan 20 soru sor”';
+
+  @override
+  String get homeAssistantHintOyun => '“Namazdan 20 soru sor” de!';
+
+  @override
+  String get homeAssistantHintFormal => 'Örn. “Zekât ve oruçtan 20 zor soru”';
+
+  @override
+  String get homeAssistantLabel => 'Akıllı Rehber\'i aç';
+
+  @override
+  String homeProfileLabel(String name) {
+    return 'Profil: $name';
+  }
+
+  @override
+  String get homeLeaderboardLabel => 'Sıralama';
+
+  @override
+  String get greetingMorning => 'Hayırlı sabahlar,';
+
+  @override
+  String get greetingDay => 'İyi günler,';
+
+  @override
+  String get greetingEvening => 'Hayırlı akşamlar,';
+
+  @override
+  String get topicsMixed => 'Karışık';
+
+  @override
+  String topicsCount(int count) {
+    return '$count konu';
+  }
+
+  @override
+  String get difficultyEasy => 'Kolay';
+
+  @override
+  String get difficultyMedium => 'Orta';
+
+  @override
+  String get difficultyHard => 'Zor';
+
+  @override
+  String get difficultyMixed => 'Karışık';
+
+  @override
+  String get modeClassic => '10 sn';
+
+  @override
+  String get modeRelaxed => '20 sn';
+
+  @override
+  String get modeUntimed => 'Süresiz';
+
+  @override
+  String get settingsTitle => 'Yarışma ayarları';
+
+  @override
+  String get settingsTitleOyun => 'Ayarlar';
+
+  @override
+  String get settingsThisRoundTitle => 'Bu tur için';
+
+  @override
+  String get settingsThisRoundNote =>
+      'Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarların değişmez.';
+
+  @override
+  String get settingsThisRoundNoteFormal =>
+      'Değişiklikler yalnızca bu tur için geçerli; kayıtlı ayarlarınız değişmez.';
+
+  @override
+  String get settingsBack => 'Geri';
+
+  @override
+  String get settingsReset => 'Sıfırla';
+
+  @override
+  String get settingsTopics => 'Konular';
+
+  @override
+  String get settingsMixedAll => 'Karışık (tüm konular)';
+
+  @override
+  String get settingsSearch => 'Konu ara';
+
+  @override
+  String get settingsSearchHint => 'Örn. oruç';
+
+  @override
+  String get settingsSearchEmpty => 'Eşleşen konu yok.';
+
+  @override
+  String get settingsMixedSummary => 'Tüm konulardan karışık sorular gelir.';
+
+  @override
+  String settingsSelectedSummary(String topics) {
+    return 'Seçili: $topics';
+  }
+
+  @override
+  String settingsTopicGroupCount(String group, int count) {
+    return '$group, $count seçili';
+  }
+
+  @override
+  String get settingsDifficulty => 'Zorluk';
+
+  @override
+  String get settingsDifficultyNote => 'Her soru en fazla 100 puan';
+
+  @override
+  String get settingsCount => 'Soru sayısı';
+
+  @override
+  String get settingsCountNote => '5\'er artar, en çok 50';
+
+  @override
+  String get settingsTime => 'Süre';
+
+  @override
+  String get settingsUntimedNote => 'Sıralamaya girmez';
+
+  @override
+  String get settingsReadingNote =>
+      'Şıklar, soruyu okuman için kısa bir süre sonra açılır.';
+
+  @override
+  String get settingsPenalty => 'Yanlışa eksi puan';
+
+  @override
+  String get settingsPenaltyNote => 'Yanlış cevap puanını düşürür';
+
+  @override
+  String get settingsRemember => 'Bu ayarları hatırla';
+
+  @override
+  String get settingsSave => 'Kaydet';
+
+  @override
+  String get settingsApplyThisRound => 'Bu turda kullan';
+
+  @override
+  String fewQuestionsNote(int requested, int available) {
+    return '$requested soru istedin; bu seçimde $available soru var.';
+  }
+
+  @override
+  String fewQuestionsNoteFormal(int requested, int available) {
+    return '$requested soru istediniz; bu seçimde $available soru var.';
+  }
+
+  @override
+  String fewQuestionsStart(int available) {
+    return '$available soruyla başla';
+  }
+
+  @override
+  String get fewQuestionsTitle => 'Az soru var';
+
+  @override
+  String get cancel => 'Vazgeç';
+
+  @override
+  String get noQuestionsTitle => 'Bu seçimde soru yok';
+
+  @override
+  String levelFilteredNote(String topics, int age) {
+    return '$topics $age yaş ve üstü için.';
+  }
+
+  @override
+  String levelSuggestion(String topics) {
+    return '$topics önerilir.';
+  }
+
+  @override
+  String get fromSavedSettingNote =>
+      'Belirtmediğin alanlar kayıtlı ayarından geldi.';
+
+  @override
+  String get fromSavedSettingNoteFormal =>
+      'Belirtmediğiniz alanlar kayıtlı ayarınızdan geldi.';
+
+  @override
+  String countAdjustedNote(int requested, int adjusted) {
+    return '$requested soru olmaz; $adjusted soru hazırlandı (10–50 arası, 5\'er).';
+  }
+
+  @override
+  String get reviewComingSoon =>
+      'Yanlışlarını tekrar etme özelliği yakında açılacak.';
+
+  @override
+  String get reviewEmpty => 'Henüz yanlış geçmişin yok.';
+
+  @override
+  String get assistantScopeNote =>
+      'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.';
+
+  @override
+  String get roundPlaceholder => 'Yarışma ekranı hazırlanıyor.';
+
+  @override
+  String get leaderboardPlaceholder => 'Sıralama yakında açılacak.';
+
+  @override
+  String get parentGateTitle => 'Bir büyüğün onayı gerekiyor';
+
+  @override
+  String get parentGateBody =>
+      'Devam etmek için aşağıdaki işlemi bir büyüğün çözmesi gerekiyor.';
+
+  @override
+  String parentGateQuestion(String left, String right) {
+    return '$left çarpı $right kaç eder?';
+  }
+
+  @override
+  String get parentGateAnswerLabel => 'Cevap';
+
+  @override
+  String get parentGateConfirm => 'Onayla';
+
+  @override
+  String get parentGateWrong => 'Cevap yanlış. Tekrar deneyin.';
+
+  @override
+  String parentGateLocked(int seconds) {
+    return 'Çok fazla yanlış deneme. $seconds saniye bekleyin.';
+  }
+
+  @override
+  String get parentGateReasonNewProfile => 'Yeni profil eklemek için';
+
+  @override
+  String get parentGateReasonDelete => 'Profili silmek için';
+
+  @override
+  String get parentGateReasonAge => 'Yaşı değiştirmek için';
+
+  @override
+  String get parentGateReasonSwitch => 'Profil değiştirmek için';
+
+  @override
+  String get appearanceTitle => 'Görünüm';
+
+  @override
+  String get appearanceTheme => 'Tema';
+
+  @override
+  String get themeAuto => 'Otomatik (yaşa göre)';
+
+  @override
+  String get appearanceQuality => 'Görsel kalite';
+
+  @override
+  String get qualityAuto => 'Otomatik';
+
+  @override
+  String qualityAutoNote(String quality) {
+    return 'Bu cihazın performansına göre seçilir. Şu an: $quality.';
+  }
+
+  @override
+  String qualityAutoSummary(String quality) {
+    return 'Otomatik ($quality)';
+  }
+
+  @override
+  String get qualityHigh => 'Yüksek';
+
+  @override
+  String get qualityHighNote =>
+      'En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seç.';
+
+  @override
+  String get qualityHighNoteFormal =>
+      'En iyi görüntü; güçlü cihazlar içindir. Takılma olursa Otomatik’i seçin.';
+
+  @override
+  String get qualityBalanced => 'Dengeli';
+
+  @override
+  String get qualityBalancedNote =>
+      'Cam temasında bulanıklık yok, yarı saydam cam; hareketli zemin.';
+
+  @override
+  String get qualityBatterySaver => 'Pil dostu';
+
+  @override
+  String get qualityBatterySaverNote =>
+      'Bulanıklık yok, sabit zemin; döngüsel hareketler durur.';
+
+  @override
+  String get homeStatStreakUnit => 'gün seri';
+
+  @override
+  String homeStatToday(int done, int goal) {
+    return '$done/$goal';
+  }
+
+  @override
+  String get homeStatTodayUnit => 'bugün tur';
+
+  @override
+  String parentGateNumberTens(String tens) {
+    String _temp0 = intl.Intl.selectLogic(tens, {
+      '1': 'on',
+      '2': 'yirmi',
+      '3': 'otuz',
+      '4': 'kırk',
+      '5': 'elli',
+      '6': 'altmış',
+      '7': 'yetmiş',
+      '8': 'seksen',
+      '9': 'doksan',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String parentGateNumberOnes(String ones) {
+    String _temp0 = intl.Intl.selectLogic(ones, {
+      '1': 'bir',
+      '2': 'iki',
+      '3': 'üç',
+      '4': 'dört',
+      '5': 'beş',
+      '6': 'altı',
+      '7': 'yedi',
+      '8': 'sekiz',
+      '9': 'dokuz',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get parentGateAnswerHint => 'Cevabı rakamla yazın.';
+
+  @override
+  String parentGateAttemptsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deneme hakkı kaldı.',
+      one: 'Bir deneme hakkı kaldı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentGateLockedNote => 'Bekleme bitince yeni bir soru gelir.';
+
+  @override
+  String get profileTabTitle => 'Profil';
+
+  @override
+  String get profileListTitle => 'Bu cihazdaki profiller';
+
+  @override
+  String get profileCurrent => 'Şu an açık';
+
+  @override
+  String profileAgeYears(int age) {
+    return '$age yaş';
+  }
+
+  @override
+  String profileBandAndAge(String band, int age) {
+    return '$band · $age yaş';
+  }
+
+  @override
+  String profileSwitchLabel(String name) {
+    return '$name profiline geç';
+  }
+
+  @override
+  String get profileAdd => 'Yeni profil ekle';
+
+  @override
+  String get profileAddNote =>
+      'Profil eklemek ve değiştirmek için bir büyüğün onayı gerekir.';
+
+  @override
+  String get profileEdit => 'Düzenle';
+
+  @override
+  String profileEditLabel(String name) {
+    return '$name profilini düzenle';
+  }
+
+  @override
+  String get profileEditTitle => 'Profili düzenle';
+
+  @override
+  String get profileEditSave => 'Kaydet';
+
+  @override
+  String get profileAgeLockedNote =>
+      'Yaşı değiştirmek için bir büyüğün onayı gerekir.';
+
+  @override
+  String get profileAgeChange => 'Yaşı değiştir';
+
+  @override
+  String profileAgeValue(int age) {
+    return 'Yaş: $age';
+  }
+
+  @override
+  String get profileDelete => 'Profili sil';
+
+  @override
+  String get profileDeleteTitle => 'Profil silinsin mi?';
+
+  @override
+  String profileDeleteBody(String name) {
+    return '$name profili ve bu profile ait tur kayıtları bu cihazdaki veritabanından kaldırılır.';
+  }
+
+  @override
+  String get profileDeleteConfirm => 'Sil';
+
+  @override
+  String get profileBack => 'Geri';
+
+  @override
+  String get profileNewBack => 'Vazgeç';
+
+  @override
+  String appearanceSummary(String theme, String quality) {
+    return '$theme · $quality';
+  }
+
+  @override
+  String get appearanceThemeNote => 'Yalnızca bu profil için.';
+
+  @override
+  String appearanceAutoNow(String theme) {
+    return 'Şu an: $theme';
+  }
+
+  @override
+  String get appearanceQualityNote => 'Bu cihazdaki bütün profiller için.';
+
+  @override
+  String get appearanceThemeOyunNote => 'Renkli, oyunlu görünüm.';
+
+  @override
+  String get appearanceThemeCamNote => 'Buzlu cam görünümü; gece veya gündüz.';
+
+  @override
+  String get appearanceThemeModernNote => 'Sade, okunaklı görünüm.';
+
+  @override
+  String get readyTopicsMixed => 'Karışık (tüm konular)';
+
+  @override
+  String get readyModeClassic => 'Klasik · 10 sn';
+
+  @override
+  String get readyModeRelaxed => 'Rahat · 20 sn';
+
+  @override
+  String get readyModeUntimed => 'Süresiz';
+
+  @override
+  String get readyUntimedNote => 'Süresiz turlar sıralamaya girmez.';
+
+  @override
+  String get assistantChipNamaz => 'Namazdan 20 soru';
+
+  @override
+  String get assistantChipNamazCommand => 'Bana namazdan 20 soru sor.';
+
+  @override
+  String get assistantChipKuranHadis => 'Kur’an ve hadis';
+
+  @override
+  String get assistantChipKuranHadisCommand =>
+      'Kur’an ve hadis karışık bir yarışma başlat.';
+
+  @override
+  String get assistantChipHard => 'Zor · 30 soru';
+
+  @override
+  String get assistantChipHardCommand =>
+      'Zor seviyede 30 soruluk yarışma oluştur.';
+
+  @override
+  String get assistantChipOruc => 'Oruç · kolay';
+
+  @override
+  String get assistantChipOrucCommand => 'Oruçtan kolay 10 soru sor.';
+
+  @override
+  String get assistantTryNamaz => 'Bana namazdan 20 soru sor.';
+
+  @override
+  String get assistantTryHard => 'Zor seviyede 30 soru.';
+
+  @override
+  String get assistantTryMixed => 'Karışık 10 soru sor.';
+
+  @override
+  String assistantTopicCommand(String topic, int count) {
+    return '$topic konusundan $count soru sor.';
+  }
+
+  @override
+  String assistantSuggestTopic(String topic, int count) {
+    return '$topic · $count soru';
+  }
+
+  @override
+  String assistantSuggestMixed(int count) {
+    return 'Karışık · $count soru';
+  }
+
+  @override
+  String get assistantReviewTitle => 'Yanlışlarını tekrar';
+
+  @override
+  String get assistantSheetLabel => 'Akıllı Rehber';
+
+  @override
+  String get assistantScopeNoteFormal =>
+      'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini sorularınız için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsiniz.';
+
+  @override
+  String get reviewComingSoonFormal =>
+      'Yanlışlarınızı tekrar etme özelliği yakında açılacak.';
+
+  @override
+  String get reviewEmptyFormal => 'Henüz yanlış geçmişiniz yok.';
+
+  @override
+  String get assistantReviewTitleFormal => 'Yanlışlarınızı tekrar';
+
+  @override
+  String get assistantErrorTitle => 'Bir sorun oldu';
+
+  @override
+  String get assistantErrorBody =>
+      'Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden dene.';
+
+  @override
+  String get assistantErrorBodyFormal =>
+      'Yarışmayı şu an hazırlayamadım. Biraz sonra yeniden deneyin.';
+
+  @override
+  String get assistantErrorRetry => 'Yeniden dene';
+
+  @override
+  String get settingsCountDecrease => 'Soru sayısını azalt';
+
+  @override
+  String get settingsCountIncrease => 'Soru sayısını artır';
+
+  @override
+  String get ageBandGuidedSpoken => 'Ebeveyn Eşliğinde, 1 ile 3 yaş';
+
+  @override
+  String get ageBandFidanSpoken => 'Fidan, 4 ile 6 yaş';
+
+  @override
+  String get ageBandFilizSpoken => 'Filiz, 7 ile 10 yaş';
+
+  @override
+  String get ageBandGencSpoken => 'Genç, 11 ile 14 yaş';
+
+  @override
+  String get ageBandYetiskinSpoken => 'Yetişkin, 15 yaş ve üstü';
+
+  @override
+  String get actionError => 'İşlem tamamlanamadı. Tekrar dene.';
+
+  @override
+  String get actionErrorFormal => 'İşlem tamamlanamadı. Tekrar deneyin.';
+
+  @override
+  String get appearanceCam => 'Cam görünümü';
+
+  @override
+  String get camAppearanceSystem => 'Cihaza uy';
+
+  @override
+  String camAppearanceSystemNote(String mode) {
+    return 'Şu an: $mode';
+  }
+
+  @override
+  String get camAppearanceNight => 'Gece';
+
+  @override
+  String get camAppearanceDay => 'Gündüz';
+
+  @override
+  String get appearanceTextSize => 'Yazı boyutu';
+
+  @override
+  String get appearanceTextSizeNote =>
+      'Cihazının yazı boyutu daha büyükse o kullanılır.';
+
+  @override
+  String get appearanceTextSizeNoteFormal =>
+      'Cihazınızın yazı boyutu daha büyükse o kullanılır.';
+
+  @override
+  String get appearanceTextPreviewTitle => 'Örnek metin';
+
+  @override
+  String get appearanceTextPreview => 'Yarışman bu boyutta görünür.';
+
+  @override
+  String get appearanceTextPreviewFormal => 'Yarışmanız bu boyutta görünür.';
+
+  @override
+  String get appearanceAccessibility => 'Erişilebilirlik';
+
+  @override
+  String get appearanceAccessibilityNote =>
+      'Cihazda açık olan ayar burada kapatılamaz.';
+
+  @override
+  String get reduceMotionTitle => 'Hareketi azalt';
+
+  @override
+  String get reduceMotionNote =>
+      'Zemin ve döngüler durur, geçişler anlık olur.';
+
+  @override
+  String get reduceTransparencyTitle => 'Şeffaflığı azalt';
+
+  @override
+  String get reduceTransparencyNote => 'Cam yüzeyler opak olur.';
+
+  @override
+  String get appearanceDeviceSettingOn => 'Cihaz ayarı açık';
+
+  @override
+  String appearanceLockedSemantic(String setting) {
+    return '$setting. Cihaz ayarı açık olduğu için burada kapatılamaz.';
+  }
+
+  @override
+  String get themeChoiceAutoShort => 'Otomatik';
+
+  @override
+  String appearanceTextScaleValue(int percent) {
+    return '%$percent';
+  }
+
+  @override
+  String appearanceTextScaleSpoken(int percent) {
+    return 'yüzde $percent';
+  }
+
+  @override
+  String appearanceTextScaleDevice(int percent) {
+    return 'Cihaz ayarı daha büyük: %$percent kullanılıyor.';
+  }
+
+  @override
+  String appearanceTextScaleDeviceSpoken(int percent) {
+    return 'Cihaz ayarı daha büyük: yüzde $percent kullanılıyor.';
+  }
 }

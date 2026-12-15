@@ -1,6 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_features/ilim_features.dart';
 import 'package:ilim_offline_data/ilim_offline_data.dart';
+import 'package:ilim_yolu/app_router.dart';
 import 'package:ilim_yolu/bootstrap.dart';
 
 /// Test sonunda kapanan bellek içi veri ortamı.
@@ -29,3 +33,36 @@ ContentPackManifest dummyManifest({required bool dev}) => ContentPackManifest(
   createdAt: DateTime.utc(2026),
   dev: dev,
 );
+
+/// Platformda "hareketi azalt" açık: döngüsel animasyonlar (Cam zemini,
+/// Başlat düğmesi) durur, `pumpAndSettle` biter.
+void reduceMotion(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+}
+
+/// [buildIlimRouter] ile kurulan yönlendirici ve sağlayıcı kabı. [profile]
+/// verilirse uygulama o profille açılır.
+({GoRouter router, ProviderContainer container}) routerFor({
+  List<UiFeatureModule> modules = const [],
+  bool enableGallery = true,
+  bool openGallery = false,
+  Profile? profile,
+}) {
+  final container = ProviderContainer(
+    overrides: [initialProfileProvider.overrideWithValue(profile)],
+  );
+  addTearDown(container.dispose);
+  final provider = Provider<GoRouter>((ref) {
+    final router = buildIlimRouter(
+      ref: ref,
+      modules: modules,
+      enableGallery: enableGallery,
+      openGallery: openGallery,
+    );
+    ref.onDispose(router.dispose);
+    return router;
+  });
+  return (router: container.read(provider), container: container);
+}

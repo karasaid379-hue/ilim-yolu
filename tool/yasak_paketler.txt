@@ -25,3 +25,13 @@ amplitude_flutter
 mixpanel_flutter
 appsflyer_sdk
 facebook_app_events
+# Konuşma tanıma (ADR 0016): sistem tanıyıcısı paketleri ve gömülü motorlar
+# Dal 1'de yasak. Gömülü motor (Vosk, Sherpa-ONNX) yalnızca Dal 2
+# paketlerinde (ilim_online_*) serbesttir; bu liste Dal 2'ye uygulanmaz.
+speech_to_text[a-z0-9_]*
+[a-z0-9_]*speech_recognition[a-z0-9_]*
+flutter_speech
+google_speech
+vosk[a-z0-9_]*
+sherpa_onnx[a-z0-9_]*
+whisper[a-z0-9_]*

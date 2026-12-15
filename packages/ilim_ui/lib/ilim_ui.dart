@@ -20,6 +20,7 @@ export 'src/components/iy_pressable.dart';
 export 'src/components/iy_result_glyph.dart';
 export 'src/components/iy_segmented.dart';
 export 'src/components/iy_sheen.dart';
+export 'src/components/iy_slider.dart';
 export 'src/components/iy_start_button.dart';
 export 'src/components/iy_stepper.dart';
 export 'src/components/iy_surface.dart';

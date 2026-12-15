@@ -1,0 +1,128 @@
+/// Dal 1 ekranlarının rotaları ve profil yönlendirmesi.
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../home/home_screen.dart';
+import '../module/ui_feature_module.dart';
+import '../parent_gate/parent_gate_dialog.dart' show ParentGatePassed;
+import '../placeholders/placeholder_screens.dart';
+import '../profile/appearance_screen.dart';
+import '../profile/profile_create_screen.dart';
+import '../profile/profile_edit_screen.dart';
+import '../profile/profile_screen.dart';
+import '../session/hooks.dart';
+import '../session/profile_providers.dart';
+import '../session/round_providers.dart';
+import '../settings/quiz_settings_screen.dart';
+import 'app_router.dart';
+import 'paths.dart';
+
+/// Dal 1 ekranlarının rotaları.
+List<RouteBase> ilimRoutes() => [
+  GoRoute(path: homePath, builder: (context, state) => const HomeScreen()),
+  GoRoute(
+    path: profileCreatePath,
+    builder: (context, state) => const ProfileCreateScreen(),
+  ),
+  GoRoute(
+    path: settingsPath,
+    builder: (context, state) => QuizSettingsScreen(
+      thisRoundOnly: state.uri.queryParameters['kip'] == settingsThisRoundQuery,
+    ),
+  ),
+  GoRoute(
+    path: profilePath,
+    builder: (context, state) => const ProfileScreen(),
+    routes: [
+      GoRoute(
+        path: 'duzenle/:id',
+        builder: (context, state) => ProfileEditScreen(
+          profileId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+        ),
+      ),
+      GoRoute(
+        path: 'gorunum',
+        builder: (context, state) => const AppearanceScreen(),
+      ),
+    ],
+  ),
+  GoRoute(
+    path: roundPath,
+    builder: (context, state) => const RoundPlaceholderScreen(),
+  ),
+  GoRoute(
+    path: leaderboardPath,
+    builder: (context, state) => const LeaderboardPlaceholderScreen(),
+  ),
+];
+
+/// Profil yönlendirmesi (K2):
+/// - profil yoksa her konum profil oluşturmaya gider ([unguarded] hariç);
+/// - profil varken profil oluşturma yalnızca ebeveyn kapısından geçilerek
+///   ([ParentGateAction.newProfile] için [ParentGatePassed] yüküyle) açılır,
+///   yoksa (yük yok ya da başka bir işlemin kanıtı) ana ekrana dönülür.
+String? profileRedirect({
+  required bool hasProfile,
+  required GoRouterState state,
+  Set<String> unguarded = const {},
+}) {
+  final location = state.matchedLocation;
+  if (unguarded.contains(location)) return null;
+  if (!hasProfile) {
+    return location == profileCreatePath ? null : profileCreatePath;
+  }
+  if (location == profileCreatePath) {
+    final extra = state.extra;
+    final gated =
+        extra is ParentGatePassed &&
+        extra.action == ParentGateAction.newProfile;
+    if (!gated) return homePath;
+  }
+  return null;
+}
+
+/// Profil durumunu izleyen yönlendirici. Son kullanılan profil varsa
+/// uygulama doğrudan ana ekranla açılır.
+///
+/// [extraRoutes] uygulamanın kendi rotalarıdır (ör. geliştirme galerisi);
+/// [unguarded] konumları profil olmadan da açılır.
+GoRouter buildProfileAwareRouter({
+  required Ref ref,
+  required List<UiFeatureModule> modules,
+  List<RouteBase> extraRoutes = const [],
+  Set<String> unguarded = const {},
+  String initialLocation = homePath,
+}) {
+  final hasProfile = ValueNotifier<bool>(
+    ref.read(activeProfileProvider) != null,
+  );
+  ref
+    ..listen(
+      activeProfileProvider,
+      (_, next) => hasProfile.value = next != null,
+    )
+    ..onDispose(hasProfile.dispose);
+  return buildAppRouter(
+    modules: modules,
+    baseRoutes: [...ilimRoutes(), ...extraRoutes],
+    initialLocation: initialLocation,
+    refreshListenable: hasProfile,
+    redirect: (context, state) {
+      final profile = profileRedirect(
+        hasProfile: hasProfile.value,
+        state: state,
+        unguarded: unguarded,
+      );
+      if (profile != null) return profile;
+      // Başla'ya basılmadan yarışma açılmaz (K8).
+      if (state.matchedLocation == roundPath &&
+          ref.read(pendingRoundProvider) == null) {
+        return homePath;
+      }
+      return null;
+    },
+  );
+}
