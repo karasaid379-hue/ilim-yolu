@@ -91,6 +91,188 @@ class AppLocalizationsTr extends AppLocalizations {
   String get feedbackTimeUp => 'Süre doldu';
 
   @override
+  String roundPointsRise(int points) {
+    return '+$points';
+  }
+
+  @override
+  String get roundReadingTitle => 'Önce soruyu oku';
+
+  @override
+  String get roundReadyButton => 'Hazırım';
+
+  @override
+  String get questionReadAloud => 'Soruyu sesli oku';
+
+  @override
+  String questionTopicDifficulty(String topic, String difficulty) {
+    return '$topic · $difficulty';
+  }
+
+  @override
+  String get roundEndTitle => 'Tur bitti!';
+
+  @override
+  String get roundEndTitleModern => 'Tur bitti';
+
+  @override
+  String roundEndCounts(int correct, int wrong, int empty) {
+    return '$correct doğru · $wrong yanlış · $empty boş';
+  }
+
+  @override
+  String get roundEndPointsUnit => 'puan';
+
+  @override
+  String roundStarsLabel(int stars) {
+    return '$stars yıldız';
+  }
+
+  @override
+  String roundResultDotsLabel(int correct, int wrong, int empty) {
+    return 'Soru sonuçları: $correct doğru, $wrong yanlış, $empty boş';
+  }
+
+  @override
+  String get roundViewResult => 'Sonucu gör';
+
+  @override
+  String get roundSavingHint => 'Kaydediliyor…';
+
+  @override
+  String get roundPlayAgain => 'Tekrar oyna';
+
+  @override
+  String get roundPausedTitle => 'Ara verildi';
+
+  @override
+  String get roundResume => 'Devam Et';
+
+  @override
+  String get roundQuit => 'Turu bırak';
+
+  @override
+  String get roundSaveErrorTitle => 'Kayıt yapılamadı';
+
+  @override
+  String get roundSaveErrorBody =>
+      'Sonucun henüz saklanmadı. Tekrar denersen hiçbir şey kaybolmaz.';
+
+  @override
+  String get roundSaveErrorBodyModern =>
+      'Sonucunuz henüz saklanmadı. Tekrar denerseniz hiçbir şey kaybolmaz.';
+
+  @override
+  String get roundRetry => 'Tekrar dene';
+
+  @override
+  String get roundExit => 'Çık';
+
+  @override
+  String get roundExitLabel => 'Yarışmadan çık';
+
+  @override
+  String get roundExitConfirmTitle => 'Turdan çıkılsın mı?';
+
+  @override
+  String get roundExitConfirmBody => 'Bu tur kaydedilmez ve puanı sayılmaz.';
+
+  @override
+  String get roundStartFailedTitle => 'Tur başlatılamadı';
+
+  @override
+  String get roundStartFailedBody =>
+      'Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsin.';
+
+  @override
+  String get roundStartFailedBodyModern =>
+      'Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsiniz.';
+
+  @override
+  String get roundStartErrorBody =>
+      'Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsin.';
+
+  @override
+  String get roundStartErrorBodyModern =>
+      'Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsiniz.';
+
+  @override
+  String get roundBackHome => 'Ana sayfaya dön';
+
+  @override
+  String roundQuestionCounter(int number, int total) {
+    return 'Soru $number / $total';
+  }
+
+  @override
+  String roundQuestionCounterOyun(int number, int total) {
+    return 'Soru $number/$total';
+  }
+
+  @override
+  String roundInfoClassic(int seconds) {
+    return 'Her soruya $seconds saniye var. Ne kadar hızlı, o kadar çok puan.';
+  }
+
+  @override
+  String roundInfoClassicOyun(int seconds) {
+    return 'Her soruya $seconds saniye! Ne kadar hızlı, o kadar çok puan!';
+  }
+
+  @override
+  String roundInfoClassicModern(int seconds) {
+    return 'Her soruya $seconds saniyeniz var. Ne kadar hızlı, o kadar çok puan.';
+  }
+
+  @override
+  String roundInfoRelaxed(int seconds) {
+    return 'Her soruya $seconds saniye var. Hızlı cevap daha çok puan getirir.';
+  }
+
+  @override
+  String roundInfoRelaxedOyun(int seconds) {
+    return 'Her soruya $seconds saniye! Hızlı cevap daha çok puan getirir.';
+  }
+
+  @override
+  String roundInfoRelaxedModern(int seconds) {
+    return 'Her soruya $seconds saniyeniz var. Hızlı cevap daha çok puan getirir.';
+  }
+
+  @override
+  String roundInfoUntimed(int points) {
+    return 'Süre sınırı yok. Her doğru cevap $points puan.';
+  }
+
+  @override
+  String roundInfoUntimedOyun(int points) {
+    return 'Süre yok, acele etme! Her doğru cevap $points puan.';
+  }
+
+  @override
+  String get roundInfoReading =>
+      'Önce soruyu oku, hazır olunca Hazırım\'a dokun.';
+
+  @override
+  String get roundInfoReadingOyun =>
+      'Önce soruyu oku, hazır olunca Hazırım\'a bas!';
+
+  @override
+  String get roundInfoReadingModern =>
+      'Önce soruyu okuyun, hazır olunca Hazırım\'a dokunun.';
+
+  @override
+  String get roundInfoPenalty =>
+      'Yanlış cevap puan düşürür (iki şıklı sorular hariç).';
+
+  @override
+  String get roundInfoStreak =>
+      'Art arda doğru cevaplar seri bonusu kazandırır.';
+
+  @override
+  String get roundInfoStreakOyun => 'Art arda bil, seri bonusu kazan!';
+
+  @override
   String get stepperDecrease => 'Azalt';
 
   @override
@@ -1007,7 +1189,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsReadingNote =>
-      'Şıklar, soruyu okuman için kısa bir süre sonra açılır.';
+      'Şıklar, soruyu okuman için uzunluğuna göre birkaç saniye sonra açılır; hazırsan Hazırım\'a dokun.';
 
   @override
   String get settingsPenalty => 'Yanlışa eksi puan';
@@ -1083,7 +1265,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.';
 
   @override
-  String get roundPlaceholder => 'Yarışma ekranı hazırlanıyor.';
+  String get resultPlaceholder => 'Sonuç ekranı hazırlanıyor.';
 
   @override
   String get leaderboardPlaceholder => 'Sıralama yakında açılacak.';

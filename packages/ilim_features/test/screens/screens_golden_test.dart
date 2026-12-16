@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_core/round_testing.dart';
 import 'package:ilim_features/ilim_features.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../support/assistant.dart';
 import '../support/fakes.dart';
 import '../support/harness.dart';
+import '../support/round_support.dart';
 
 /// Profil oluşturma, ana ekran, yarışma ayarları, profil sekmesi, profil
 /// düzenleme, ebeveyn kapısı ve Görünüm: dört palet (Oyun, Cam gece, Cam
@@ -185,4 +187,251 @@ void main() {
       await settle(tester);
     },
   );
+  _roundGoldens();
+}
+
+/// Yarışma ekranı golden'ları (A4 P6, G25): dört palet × metin ölçeği 1.0 ve
+/// 1.6. Varsayılan "hareketi azalt" açıktır (öteki ekranlarla aynı; kare
+/// kare deterministik, Cam zemini durağan). Hareketli kipin tek bir anı
+/// `*_hareketli` adlarıyla ayrıca alınır: saat ve çerçeve birlikte ilerler,
+/// bu yüzden kare her çalıştırmada aynıdır.
+///
+/// Sahne, sahte saatle kurulur: [setup] ekranı istenen ana getirir.
+void _roundGoldens() {
+  const reading = 9; // ≤10 yaş: okuma evresi var (bütün paletlerde)
+
+  // Geri sayım: puan barı yok, yerinde tur bilgisi (2026-12-16). Üç satırlı
+  // en dolu durum (klasik + okuma evresi + eksi puan: 19 yaş, sesli okuma
+  // açık) ve süresiz (palet yaşı; Oyun'da okuma evresi var).
+  roundGoldens(
+    'tur_geri_sayim',
+    age: 19,
+    penalty: true,
+    readAloud: FakeQuestionReadAloud.new,
+    setup: (rig) async {
+      await rig.elapse(900); // geri sayım "2"de
+    },
+  );
+  roundGoldens(
+    'tur_geri_sayim_suresiz',
+    mode: QuizMode.untimed,
+    setup: (rig) async {
+      await rig.elapse(900);
+    },
+  );
+  roundGoldens(
+    'tur_soru_bosta',
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(2000);
+    },
+  );
+  roundGoldens(
+    'tur_dogru_x3',
+    setup: (rig) async {
+      await rig.play(const PlayStep.correct(500));
+      await rig.play(const PlayStep.correct(500));
+      await rig.toAsking();
+      await rig.correctAt(2000);
+      await rig.elapse(100);
+    },
+  );
+  // Tasarım incelemesi oyun-3: 4 basamaklı toplamda ×1.6'da "+puan" sayıyı,
+  // "Taştı!" etiketini ve seri rozetini örtmez.
+  roundGoldens(
+    'tur_dogru_dort_basamak',
+    scales: const [1.6],
+    setup: (rig) async {
+      for (var i = 0; i < 9; i++) {
+        await rig.play(const PlayStep.correct(500));
+      }
+      await rig.toAsking();
+      await rig.correctAt(500);
+      await rig.elapse(100);
+      final s = rig.state;
+      expect(s.phase, RoundPhase.feedback);
+      expect(s.summary.rawScore + s.shownBonus, greaterThanOrEqualTo(1000));
+    },
+  );
+  roundGoldens(
+    'tur_yanlis',
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.wrongAt(3000);
+      await rig.elapse(100);
+    },
+  );
+  roundGoldens(
+    'tur_sure_doldu',
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.expire();
+    },
+  );
+  roundGoldens(
+    'tur_okuma',
+    age: reading,
+    setup: (rig) async {
+      while (rig.state.phase == RoundPhase.countdown) {
+        await rig.elapse(100);
+      }
+      await rig.elapse(500);
+    },
+  );
+  roundGoldens(
+    'tur_suresiz',
+    mode: QuizMode.untimed,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(2000);
+    },
+  );
+  roundGoldens(
+    'tur_sonu',
+    setup: (rig) async {
+      await rig.playAll(exampleAB);
+    },
+  );
+  roundGoldens(
+    'tur_ara_verildi',
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(3000);
+      await rig.backgroundAndReturn();
+    },
+  );
+  roundGoldens(
+    'tur_kayit_hatasi',
+    rounds: () => FakeRounds(failSaves: 1),
+    setup: (rig) async {
+      await rig.playAll(exampleC);
+    },
+  );
+
+  // Şeffaflığı azalt (Cam): cam yüzeyler opak.
+  const cam = [IyPalette.camNight, IyPalette.camDay];
+  roundGoldens(
+    'tur_soru_bosta_seffafsiz',
+    palettes: cam,
+    reduceTransparency: true,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(2000);
+    },
+  );
+  roundGoldens(
+    'tur_ara_verildi_seffafsiz',
+    palettes: cam,
+    reduceTransparency: true,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(3000);
+      await rig.backgroundAndReturn();
+    },
+  );
+  roundGoldens(
+    'tur_sonu_seffafsiz',
+    palettes: cam,
+    reduceTransparency: true,
+    setup: (rig) async {
+      await rig.playAll(exampleAB);
+    },
+  );
+
+  // Hareketli kip: tek bir an (Oyun ve Cam gece, ×1.0).
+  const motion = [IyPalette.oyun, IyPalette.camNight];
+  roundGoldens(
+    'tur_dogru_x3_hareketli',
+    palettes: motion,
+    scales: const [1.0],
+    reduceMotion: false,
+    setup: (rig) async {
+      for (var i = 0; i < 2; i++) {
+        await rig.toAsking();
+        await rig.correctAt(500);
+        await rig.endFeedback();
+      }
+      await rig.toAsking();
+      await rig.correctAt(2000);
+      await rig.elapse(300);
+    },
+  );
+  roundGoldens(
+    'tur_yanlis_hareketli',
+    palettes: motion,
+    scales: const [1.0],
+    reduceMotion: false,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.wrongAt(3000);
+      await rig.elapse(300);
+    },
+  );
+  roundGoldens(
+    'tur_okuma_hareketli',
+    palettes: motion,
+    scales: const [1.0],
+    age: reading,
+    reduceMotion: false,
+    setup: (rig) async {
+      while (rig.state.phase == RoundPhase.countdown) {
+        await rig.elapse(100);
+      }
+      await rig.elapse(500);
+    },
+  );
+  roundGoldens(
+    'tur_sonu_hareketli',
+    palettes: motion,
+    scales: const [1.0],
+    reduceMotion: false,
+    setup: (rig) async {
+      await rig.playAll(exampleAB);
+      await rig.elapse(600);
+    },
+  );
+}
+
+/// Bir yarışma sahnesini paletler × ölçekler için çizer ve
+/// `goldens/<ad>/<palet>_<ölçek>.png` ile karşılaştırır. [setup] sahneyi
+/// kurar (saat ve çerçeve [ScreenRig.elapse] ile birlikte ilerler).
+void roundGoldens(
+  String name, {
+  required Future<void> Function(ScreenRig rig) setup,
+  List<IyPalette> palettes = IyPalette.values,
+  List<double> scales = goldenTextScales,
+  int? age,
+  QuizMode mode = QuizMode.classic,
+  bool penalty = false,
+  QuestionReadAloud Function()? readAloud,
+  bool reduceMotion = true,
+  bool reduceTransparency = false,
+  FakeRounds Function()? rounds,
+}) {
+  for (final palette in palettes) {
+    for (final scale in scales) {
+      final scaleName = scale.toStringAsFixed(1);
+      testWidgets('$name · ${palette.name} · ×$scaleName', tags: ['golden'], (
+        tester,
+      ) async {
+        final rig = await ScreenRig.open(
+          tester,
+          palette: palette,
+          age: age,
+          mode: mode,
+          penalty: penalty,
+          readAloud: readAloud?.call(),
+          textScale: scale,
+          reduceMotion: reduceMotion,
+          reduceTransparency: reduceTransparency,
+          rounds: rounds?.call(),
+        );
+        await setup(rig);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/$name/${palette.name}_$scaleName.png'),
+        );
+      });
+    }
+  }
 }

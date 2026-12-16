@@ -24,8 +24,7 @@ final class DriftQuestionRepository implements QuestionRepository {
     final rows = await _database
         .customSelect(
           'SELECT q.id, q.topic_id, t.group_id, q.difficulty '
-          'FROM questions q JOIN topics t ON t.id = q.topic_id '
-          'WHERE ${filter.where} ORDER BY q.id',
+          '${filter.from} ORDER BY q.id',
           variables: filter.variables,
         )
         .get();
@@ -46,7 +45,7 @@ final class DriftQuestionRepository implements QuestionRepository {
     final filter = _filter(criteria);
     final row = await _database
         .customSelect(
-          'SELECT count(*) AS n FROM questions q WHERE ${filter.where}',
+          'SELECT count(*) AS n ${filter.from}',
           variables: filter.variables,
         )
         .getSingle();
@@ -161,8 +160,12 @@ final class DriftQuestionRepository implements QuestionRepository {
     return byIds([for (final row in rows) row.read<String>('question_id')]);
   }
 
-  /// Seviye, zorluk ve konu süzgeci (`questions q` üzerinde).
-  ({String where, List<Variable<Object>> variables}) _filter(
+  /// Seviye, zorluk ve konu süzgeci: `FROM … JOIN … WHERE …` parçası.
+  ///
+  /// [pick] ve [count] aynı parçayı kullanır; böylece sayılan soru ile
+  /// seçime aday olan soru aynıdır (`pick(c).length == min(c.count,
+  /// count(c))`).
+  ({String from, List<Variable<Object>> variables}) _filter(
     QuestionCriteria criteria,
   ) {
     final clauses = ['(q.levels & ?) != 0'];
@@ -178,6 +181,11 @@ final class DriftQuestionRepository implements QuestionRepository {
       clauses.add('q.topic_id IN ($marks)');
       variables.addAll(criteria.topicIds.map(Variable<String>.new));
     }
-    return (where: clauses.join(' AND '), variables: variables);
+    return (
+      from:
+          'FROM questions q JOIN topics t ON t.id = q.topic_id '
+          'WHERE ${clauses.join(' AND ')}',
+      variables: variables,
+    );
   }
 }

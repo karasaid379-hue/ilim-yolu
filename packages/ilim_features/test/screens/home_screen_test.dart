@@ -74,7 +74,7 @@ void main() {
     expect(config.topics, TopicSelection.mixed);
     expect(config.level, AgeLevel.yetiskin);
     expect(app.location, roundPath);
-    expect(find.byType(RoundPlaceholderScreen), findsOneWidget);
+    expect(find.byType(RoundScreen), findsOneWidget);
   });
 
   group('az soru (20 istendi, 12 var)', () {

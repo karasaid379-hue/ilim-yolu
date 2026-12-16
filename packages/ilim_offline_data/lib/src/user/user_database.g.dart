@@ -1415,6 +1415,88 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
     requiredDuringInsert: false,
     $customConstraints: 'NULL',
   );
+  static const VerificationMeta _scoringVersionMeta = const VerificationMeta(
+    'scoringVersion',
+  );
+  late final GeneratedColumn<int> scoringVersion = GeneratedColumn<int>(
+    'scoring_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 2',
+    defaultValue: const CustomExpression('2'),
+  );
+  static const VerificationMeta _penaltyPointsMeta = const VerificationMeta(
+    'penaltyPoints',
+  );
+  late final GeneratedColumn<int> penaltyPoints = GeneratedColumn<int>(
+    'penalty_points',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _averageResponseMsMeta = const VerificationMeta(
+    'averageResponseMs',
+  );
+  late final GeneratedColumn<int> averageResponseMs = GeneratedColumn<int>(
+    'average_response_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
+  static const VerificationMeta _guaranteePercentMeta = const VerificationMeta(
+    'guaranteePercent',
+  );
+  late final GeneratedColumn<int> guaranteePercent = GeneratedColumn<int>(
+    'guarantee_percent',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
+  static const VerificationMeta _penaltyEnabledMeta = const VerificationMeta(
+    'penaltyEnabled',
+  );
+  late final GeneratedColumn<bool> penaltyEnabled = GeneratedColumn<bool>(
+    'penalty_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _streakStepMeta = const VerificationMeta(
+    'streakStep',
+  );
+  late final GeneratedColumn<int> streakStep = GeneratedColumn<int>(
+    'streak_step',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 3',
+    defaultValue: const CustomExpression('3'),
+  );
+  static const VerificationMeta _streakCapMeta = const VerificationMeta(
+    'streakCap',
+  );
+  late final GeneratedColumn<int> streakCap = GeneratedColumn<int>(
+    'streak_cap',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 5',
+    defaultValue: const CustomExpression('5'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     runId,
@@ -1435,6 +1517,13 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
     lateCount,
     bestStreak,
     medianCorrectMs,
+    scoringVersion,
+    penaltyPoints,
+    averageResponseMs,
+    guaranteePercent,
+    penaltyEnabled,
+    streakStep,
+    streakCap,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1605,6 +1694,63 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
         ),
       );
     }
+    if (data.containsKey('scoring_version')) {
+      context.handle(
+        _scoringVersionMeta,
+        scoringVersion.isAcceptableOrUnknown(
+          data['scoring_version']!,
+          _scoringVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('penalty_points')) {
+      context.handle(
+        _penaltyPointsMeta,
+        penaltyPoints.isAcceptableOrUnknown(
+          data['penalty_points']!,
+          _penaltyPointsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('average_response_ms')) {
+      context.handle(
+        _averageResponseMsMeta,
+        averageResponseMs.isAcceptableOrUnknown(
+          data['average_response_ms']!,
+          _averageResponseMsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guarantee_percent')) {
+      context.handle(
+        _guaranteePercentMeta,
+        guaranteePercent.isAcceptableOrUnknown(
+          data['guarantee_percent']!,
+          _guaranteePercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('penalty_enabled')) {
+      context.handle(
+        _penaltyEnabledMeta,
+        penaltyEnabled.isAcceptableOrUnknown(
+          data['penalty_enabled']!,
+          _penaltyEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('streak_step')) {
+      context.handle(
+        _streakStepMeta,
+        streakStep.isAcceptableOrUnknown(data['streak_step']!, _streakStepMeta),
+      );
+    }
+    if (data.containsKey('streak_cap')) {
+      context.handle(
+        _streakCapMeta,
+        streakCap.isAcceptableOrUnknown(data['streak_cap']!, _streakCapMeta),
+      );
+    }
     return context;
   }
 
@@ -1686,6 +1832,34 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
         DriftSqlType.int,
         data['${effectivePrefix}median_correct_ms'],
       ),
+      scoringVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}scoring_version'],
+      )!,
+      penaltyPoints: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}penalty_points'],
+      )!,
+      averageResponseMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_response_ms'],
+      ),
+      guaranteePercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}guarantee_percent'],
+      ),
+      penaltyEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}penalty_enabled'],
+      )!,
+      streakStep: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}streak_step'],
+      )!,
+      streakCap: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}streak_cap'],
+      )!,
     );
   }
 
@@ -1717,6 +1891,27 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
   final int lateCount;
   final int bestStreak;
   final int? medianCorrectMs;
+
+  /// Turun puanlama ayarı (şema v4, karar 15). Dal 2 sunucusu puanı yaş
+  /// bandından değil bu alanlardan yeniden hesaplar; yaş ve seviye yazılmaz.
+  /// Varsayılanlar yalnız göç içindir (ALTER TABLE ADD COLUMN, NOT NULL
+  /// sütuna varsayılan ister): v4'ten önceki satırlar puanlama v2 ile
+  /// yazılmıştır. Depo her sütunu açıkça yazar.
+  final int scoringVersion;
+
+  /// Cezaların toplamı (pozitif, bilgi amaçlı; raw_score'dan zaten düşülmüş).
+  final int penaltyPoints;
+
+  /// Doğru ve yanlış cevapların ortalama süresi (ms); cevap yoksa NULL.
+  final int? averageResponseMs;
+
+  /// Garanti payı c (yüzde); v4'ten önceki satırlarda NULL.
+  final int? guaranteePercent;
+
+  /// Göçte config_json'daki "penalty" değerinden doldurulur.
+  final bool penaltyEnabled;
+  final int streakStep;
+  final int streakCap;
   const RoundRow({
     required this.runId,
     required this.profileId,
@@ -1736,6 +1931,13 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     required this.lateCount,
     required this.bestStreak,
     this.medianCorrectMs,
+    required this.scoringVersion,
+    required this.penaltyPoints,
+    this.averageResponseMs,
+    this.guaranteePercent,
+    required this.penaltyEnabled,
+    required this.streakStep,
+    required this.streakCap,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1760,6 +1962,17 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     if (!nullToAbsent || medianCorrectMs != null) {
       map['median_correct_ms'] = Variable<int>(medianCorrectMs);
     }
+    map['scoring_version'] = Variable<int>(scoringVersion);
+    map['penalty_points'] = Variable<int>(penaltyPoints);
+    if (!nullToAbsent || averageResponseMs != null) {
+      map['average_response_ms'] = Variable<int>(averageResponseMs);
+    }
+    if (!nullToAbsent || guaranteePercent != null) {
+      map['guarantee_percent'] = Variable<int>(guaranteePercent);
+    }
+    map['penalty_enabled'] = Variable<bool>(penaltyEnabled);
+    map['streak_step'] = Variable<int>(streakStep);
+    map['streak_cap'] = Variable<int>(streakCap);
     return map;
   }
 
@@ -1785,6 +1998,17 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       medianCorrectMs: medianCorrectMs == null && nullToAbsent
           ? const Value.absent()
           : Value(medianCorrectMs),
+      scoringVersion: Value(scoringVersion),
+      penaltyPoints: Value(penaltyPoints),
+      averageResponseMs: averageResponseMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(averageResponseMs),
+      guaranteePercent: guaranteePercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(guaranteePercent),
+      penaltyEnabled: Value(penaltyEnabled),
+      streakStep: Value(streakStep),
+      streakCap: Value(streakCap),
     );
   }
 
@@ -1812,6 +2036,13 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       lateCount: serializer.fromJson<int>(json['late_count']),
       bestStreak: serializer.fromJson<int>(json['best_streak']),
       medianCorrectMs: serializer.fromJson<int?>(json['median_correct_ms']),
+      scoringVersion: serializer.fromJson<int>(json['scoring_version']),
+      penaltyPoints: serializer.fromJson<int>(json['penalty_points']),
+      averageResponseMs: serializer.fromJson<int?>(json['average_response_ms']),
+      guaranteePercent: serializer.fromJson<int?>(json['guarantee_percent']),
+      penaltyEnabled: serializer.fromJson<bool>(json['penalty_enabled']),
+      streakStep: serializer.fromJson<int>(json['streak_step']),
+      streakCap: serializer.fromJson<int>(json['streak_cap']),
     );
   }
   @override
@@ -1836,6 +2067,13 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       'late_count': serializer.toJson<int>(lateCount),
       'best_streak': serializer.toJson<int>(bestStreak),
       'median_correct_ms': serializer.toJson<int?>(medianCorrectMs),
+      'scoring_version': serializer.toJson<int>(scoringVersion),
+      'penalty_points': serializer.toJson<int>(penaltyPoints),
+      'average_response_ms': serializer.toJson<int?>(averageResponseMs),
+      'guarantee_percent': serializer.toJson<int?>(guaranteePercent),
+      'penalty_enabled': serializer.toJson<bool>(penaltyEnabled),
+      'streak_step': serializer.toJson<int>(streakStep),
+      'streak_cap': serializer.toJson<int>(streakCap),
     };
   }
 
@@ -1858,6 +2096,13 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     int? lateCount,
     int? bestStreak,
     Value<int?> medianCorrectMs = const Value.absent(),
+    int? scoringVersion,
+    int? penaltyPoints,
+    Value<int?> averageResponseMs = const Value.absent(),
+    Value<int?> guaranteePercent = const Value.absent(),
+    bool? penaltyEnabled,
+    int? streakStep,
+    int? streakCap,
   }) => RoundRow(
     runId: runId ?? this.runId,
     profileId: profileId ?? this.profileId,
@@ -1879,6 +2124,17 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     medianCorrectMs: medianCorrectMs.present
         ? medianCorrectMs.value
         : this.medianCorrectMs,
+    scoringVersion: scoringVersion ?? this.scoringVersion,
+    penaltyPoints: penaltyPoints ?? this.penaltyPoints,
+    averageResponseMs: averageResponseMs.present
+        ? averageResponseMs.value
+        : this.averageResponseMs,
+    guaranteePercent: guaranteePercent.present
+        ? guaranteePercent.value
+        : this.guaranteePercent,
+    penaltyEnabled: penaltyEnabled ?? this.penaltyEnabled,
+    streakStep: streakStep ?? this.streakStep,
+    streakCap: streakCap ?? this.streakCap,
   );
   RoundRow copyWithCompanion(RoundsCompanion data) {
     return RoundRow(
@@ -1918,6 +2174,25 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       medianCorrectMs: data.medianCorrectMs.present
           ? data.medianCorrectMs.value
           : this.medianCorrectMs,
+      scoringVersion: data.scoringVersion.present
+          ? data.scoringVersion.value
+          : this.scoringVersion,
+      penaltyPoints: data.penaltyPoints.present
+          ? data.penaltyPoints.value
+          : this.penaltyPoints,
+      averageResponseMs: data.averageResponseMs.present
+          ? data.averageResponseMs.value
+          : this.averageResponseMs,
+      guaranteePercent: data.guaranteePercent.present
+          ? data.guaranteePercent.value
+          : this.guaranteePercent,
+      penaltyEnabled: data.penaltyEnabled.present
+          ? data.penaltyEnabled.value
+          : this.penaltyEnabled,
+      streakStep: data.streakStep.present
+          ? data.streakStep.value
+          : this.streakStep,
+      streakCap: data.streakCap.present ? data.streakCap.value : this.streakCap,
     );
   }
 
@@ -1941,13 +2216,20 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
           ..write('wrongCount: $wrongCount, ')
           ..write('lateCount: $lateCount, ')
           ..write('bestStreak: $bestStreak, ')
-          ..write('medianCorrectMs: $medianCorrectMs')
+          ..write('medianCorrectMs: $medianCorrectMs, ')
+          ..write('scoringVersion: $scoringVersion, ')
+          ..write('penaltyPoints: $penaltyPoints, ')
+          ..write('averageResponseMs: $averageResponseMs, ')
+          ..write('guaranteePercent: $guaranteePercent, ')
+          ..write('penaltyEnabled: $penaltyEnabled, ')
+          ..write('streakStep: $streakStep, ')
+          ..write('streakCap: $streakCap')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     runId,
     profileId,
     configJson,
@@ -1966,7 +2248,14 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     lateCount,
     bestStreak,
     medianCorrectMs,
-  );
+    scoringVersion,
+    penaltyPoints,
+    averageResponseMs,
+    guaranteePercent,
+    penaltyEnabled,
+    streakStep,
+    streakCap,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1988,7 +2277,14 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
           other.wrongCount == this.wrongCount &&
           other.lateCount == this.lateCount &&
           other.bestStreak == this.bestStreak &&
-          other.medianCorrectMs == this.medianCorrectMs);
+          other.medianCorrectMs == this.medianCorrectMs &&
+          other.scoringVersion == this.scoringVersion &&
+          other.penaltyPoints == this.penaltyPoints &&
+          other.averageResponseMs == this.averageResponseMs &&
+          other.guaranteePercent == this.guaranteePercent &&
+          other.penaltyEnabled == this.penaltyEnabled &&
+          other.streakStep == this.streakStep &&
+          other.streakCap == this.streakCap);
 }
 
 class RoundsCompanion extends UpdateCompanion<RoundRow> {
@@ -2010,6 +2306,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
   final Value<int> lateCount;
   final Value<int> bestStreak;
   final Value<int?> medianCorrectMs;
+  final Value<int> scoringVersion;
+  final Value<int> penaltyPoints;
+  final Value<int?> averageResponseMs;
+  final Value<int?> guaranteePercent;
+  final Value<bool> penaltyEnabled;
+  final Value<int> streakStep;
+  final Value<int> streakCap;
   final Value<int> rowid;
   const RoundsCompanion({
     this.runId = const Value.absent(),
@@ -2030,6 +2333,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     this.lateCount = const Value.absent(),
     this.bestStreak = const Value.absent(),
     this.medianCorrectMs = const Value.absent(),
+    this.scoringVersion = const Value.absent(),
+    this.penaltyPoints = const Value.absent(),
+    this.averageResponseMs = const Value.absent(),
+    this.guaranteePercent = const Value.absent(),
+    this.penaltyEnabled = const Value.absent(),
+    this.streakStep = const Value.absent(),
+    this.streakCap = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RoundsCompanion.insert({
@@ -2051,6 +2361,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     required int lateCount,
     required int bestStreak,
     this.medianCorrectMs = const Value.absent(),
+    this.scoringVersion = const Value.absent(),
+    this.penaltyPoints = const Value.absent(),
+    this.averageResponseMs = const Value.absent(),
+    this.guaranteePercent = const Value.absent(),
+    this.penaltyEnabled = const Value.absent(),
+    this.streakStep = const Value.absent(),
+    this.streakCap = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : runId = Value(runId),
        profileId = Value(profileId),
@@ -2088,6 +2405,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     Expression<int>? lateCount,
     Expression<int>? bestStreak,
     Expression<int>? medianCorrectMs,
+    Expression<int>? scoringVersion,
+    Expression<int>? penaltyPoints,
+    Expression<int>? averageResponseMs,
+    Expression<int>? guaranteePercent,
+    Expression<bool>? penaltyEnabled,
+    Expression<int>? streakStep,
+    Expression<int>? streakCap,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2109,6 +2433,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
       if (lateCount != null) 'late_count': lateCount,
       if (bestStreak != null) 'best_streak': bestStreak,
       if (medianCorrectMs != null) 'median_correct_ms': medianCorrectMs,
+      if (scoringVersion != null) 'scoring_version': scoringVersion,
+      if (penaltyPoints != null) 'penalty_points': penaltyPoints,
+      if (averageResponseMs != null) 'average_response_ms': averageResponseMs,
+      if (guaranteePercent != null) 'guarantee_percent': guaranteePercent,
+      if (penaltyEnabled != null) 'penalty_enabled': penaltyEnabled,
+      if (streakStep != null) 'streak_step': streakStep,
+      if (streakCap != null) 'streak_cap': streakCap,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2132,6 +2463,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     Value<int>? lateCount,
     Value<int>? bestStreak,
     Value<int?>? medianCorrectMs,
+    Value<int>? scoringVersion,
+    Value<int>? penaltyPoints,
+    Value<int?>? averageResponseMs,
+    Value<int?>? guaranteePercent,
+    Value<bool>? penaltyEnabled,
+    Value<int>? streakStep,
+    Value<int>? streakCap,
     Value<int>? rowid,
   }) {
     return RoundsCompanion(
@@ -2153,6 +2491,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
       lateCount: lateCount ?? this.lateCount,
       bestStreak: bestStreak ?? this.bestStreak,
       medianCorrectMs: medianCorrectMs ?? this.medianCorrectMs,
+      scoringVersion: scoringVersion ?? this.scoringVersion,
+      penaltyPoints: penaltyPoints ?? this.penaltyPoints,
+      averageResponseMs: averageResponseMs ?? this.averageResponseMs,
+      guaranteePercent: guaranteePercent ?? this.guaranteePercent,
+      penaltyEnabled: penaltyEnabled ?? this.penaltyEnabled,
+      streakStep: streakStep ?? this.streakStep,
+      streakCap: streakCap ?? this.streakCap,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2214,6 +2559,27 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     if (medianCorrectMs.present) {
       map['median_correct_ms'] = Variable<int>(medianCorrectMs.value);
     }
+    if (scoringVersion.present) {
+      map['scoring_version'] = Variable<int>(scoringVersion.value);
+    }
+    if (penaltyPoints.present) {
+      map['penalty_points'] = Variable<int>(penaltyPoints.value);
+    }
+    if (averageResponseMs.present) {
+      map['average_response_ms'] = Variable<int>(averageResponseMs.value);
+    }
+    if (guaranteePercent.present) {
+      map['guarantee_percent'] = Variable<int>(guaranteePercent.value);
+    }
+    if (penaltyEnabled.present) {
+      map['penalty_enabled'] = Variable<bool>(penaltyEnabled.value);
+    }
+    if (streakStep.present) {
+      map['streak_step'] = Variable<int>(streakStep.value);
+    }
+    if (streakCap.present) {
+      map['streak_cap'] = Variable<int>(streakCap.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2241,6 +2607,13 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
           ..write('lateCount: $lateCount, ')
           ..write('bestStreak: $bestStreak, ')
           ..write('medianCorrectMs: $medianCorrectMs, ')
+          ..write('scoringVersion: $scoringVersion, ')
+          ..write('penaltyPoints: $penaltyPoints, ')
+          ..write('averageResponseMs: $averageResponseMs, ')
+          ..write('guaranteePercent: $guaranteePercent, ')
+          ..write('penaltyEnabled: $penaltyEnabled, ')
+          ..write('streakStep: $streakStep, ')
+          ..write('streakCap: $streakCap, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4872,6 +5245,13 @@ typedef $RoundsCreateCompanionBuilder = RoundsCompanion Function({
   required int lateCount,
   required int bestStreak,
   Value<int?> medianCorrectMs,
+  Value<int> scoringVersion,
+  Value<int> penaltyPoints,
+  Value<int?> averageResponseMs,
+  Value<int?> guaranteePercent,
+  Value<bool> penaltyEnabled,
+  Value<int> streakStep,
+  Value<int> streakCap,
   Value<int> rowid,
 });
 typedef $RoundsUpdateCompanionBuilder = RoundsCompanion Function({
@@ -4893,6 +5273,13 @@ typedef $RoundsUpdateCompanionBuilder = RoundsCompanion Function({
   Value<int> lateCount,
   Value<int> bestStreak,
   Value<int?> medianCorrectMs,
+  Value<int> scoringVersion,
+  Value<int> penaltyPoints,
+  Value<int?> averageResponseMs,
+  Value<int?> guaranteePercent,
+  Value<bool> penaltyEnabled,
+  Value<int> streakStep,
+  Value<int> streakCap,
   Value<int> rowid,
 });
 
@@ -5026,6 +5413,41 @@ class $RoundsFilterComposer extends Composer<_$UserDatabase, Rounds> {
 
   ColumnFilters<int> get medianCorrectMs => $composableBuilder(
     column: $table.medianCorrectMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scoringVersion => $composableBuilder(
+    column: $table.scoringVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get penaltyPoints => $composableBuilder(
+    column: $table.penaltyPoints,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get averageResponseMs => $composableBuilder(
+    column: $table.averageResponseMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get guaranteePercent => $composableBuilder(
+    column: $table.guaranteePercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get penaltyEnabled => $composableBuilder(
+    column: $table.penaltyEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get streakStep => $composableBuilder(
+    column: $table.streakStep,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get streakCap => $composableBuilder(
+    column: $table.streakCap,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5171,6 +5593,41 @@ class $RoundsOrderingComposer extends Composer<_$UserDatabase, Rounds> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get scoringVersion => $composableBuilder(
+    column: $table.scoringVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get penaltyPoints => $composableBuilder(
+    column: $table.penaltyPoints,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get averageResponseMs => $composableBuilder(
+    column: $table.averageResponseMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get guaranteePercent => $composableBuilder(
+    column: $table.guaranteePercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get penaltyEnabled => $composableBuilder(
+    column: $table.penaltyEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get streakStep => $composableBuilder(
+    column: $table.streakStep,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get streakCap => $composableBuilder(
+    column: $table.streakCap,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $ProfilesOrderingComposer get profileId {
     final $ProfilesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -5272,6 +5729,39 @@ class $RoundsAnnotationComposer extends Composer<_$UserDatabase, Rounds> {
     builder: (column) => column,
   );
 
+  GeneratedColumn<int> get scoringVersion => $composableBuilder(
+    column: $table.scoringVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get penaltyPoints => $composableBuilder(
+    column: $table.penaltyPoints,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get averageResponseMs => $composableBuilder(
+    column: $table.averageResponseMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get guaranteePercent => $composableBuilder(
+    column: $table.guaranteePercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get penaltyEnabled => $composableBuilder(
+    column: $table.penaltyEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get streakStep => $composableBuilder(
+    column: $table.streakStep,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get streakCap =>
+      $composableBuilder(column: $table.streakCap, builder: (column) => column);
+
   $ProfilesAnnotationComposer get profileId {
     final $ProfilesAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -5367,6 +5857,13 @@ class $RoundsTableManager
                 Value<int> lateCount = const Value.absent(),
                 Value<int> bestStreak = const Value.absent(),
                 Value<int?> medianCorrectMs = const Value.absent(),
+                Value<int> scoringVersion = const Value.absent(),
+                Value<int> penaltyPoints = const Value.absent(),
+                Value<int?> averageResponseMs = const Value.absent(),
+                Value<int?> guaranteePercent = const Value.absent(),
+                Value<bool> penaltyEnabled = const Value.absent(),
+                Value<int> streakStep = const Value.absent(),
+                Value<int> streakCap = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundsCompanion(
                 runId: runId,
@@ -5387,6 +5884,13 @@ class $RoundsTableManager
                 lateCount: lateCount,
                 bestStreak: bestStreak,
                 medianCorrectMs: medianCorrectMs,
+                scoringVersion: scoringVersion,
+                penaltyPoints: penaltyPoints,
+                averageResponseMs: averageResponseMs,
+                guaranteePercent: guaranteePercent,
+                penaltyEnabled: penaltyEnabled,
+                streakStep: streakStep,
+                streakCap: streakCap,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5409,6 +5913,13 @@ class $RoundsTableManager
                 required int lateCount,
                 required int bestStreak,
                 Value<int?> medianCorrectMs = const Value.absent(),
+                Value<int> scoringVersion = const Value.absent(),
+                Value<int> penaltyPoints = const Value.absent(),
+                Value<int?> averageResponseMs = const Value.absent(),
+                Value<int?> guaranteePercent = const Value.absent(),
+                Value<bool> penaltyEnabled = const Value.absent(),
+                Value<int> streakStep = const Value.absent(),
+                Value<int> streakCap = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundsCompanion.insert(
                 runId: runId,
@@ -5429,6 +5940,13 @@ class $RoundsTableManager
                 lateCount: lateCount,
                 bestStreak: bestStreak,
                 medianCorrectMs: medianCorrectMs,
+                scoringVersion: scoringVersion,
+                penaltyPoints: penaltyPoints,
+                averageResponseMs: averageResponseMs,
+                guaranteePercent: guaranteePercent,
+                penaltyEnabled: penaltyEnabled,
+                streakStep: streakStep,
+                streakCap: streakCap,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

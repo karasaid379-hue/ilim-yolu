@@ -10,6 +10,7 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 | Yaş | 1 | Cihaz (Dal 2'de yalnızca yaş bandı sunucuda) | Seviye, tema, puan ön ayarı, sıralama ligi | Profil silinene kadar |
 | Avatar seçimi | 1 | Cihaz (Dal 2'de hazır avatar kimliği) | Görünüm | Profil silinene kadar |
 | Tur sonuçları ve cevaplar | 1/2 | Cihaz; Dal 2'de onaylıysa sunucu | İstatistik, sıralama | Sunucuda ham cevaplar 90 gün, haftalık toplamlar 8 hafta |
+| Turun puanlama ayarı (`scoring_version`, `guarantee_percent`, `penalty_enabled`, `streak_step`, `streak_cap`) ve bilgi amaçlı `penalty_points`, `average_response_ms` | 1/2 | Cihaz (`rounds`, şema v4; giden kutusu yükü v2); Dal 2'de onaylıysa sunucu | Sunucunun puanı yaş bandından değil turun kendi ayarından yeniden hesaplaması | Tur sonuçlarıyla aynı |
 | Takma ad | 2 | Sunucu | Herkese açık sıralama | Hesap silinene kadar |
 | Kurulum/hesap kimliği | 2 | Cihaz + sunucu | Tur eşleme, tekilleştirme | Hesap silinene kadar |
 | Ebeveyn onayı kaydı (küresel sıralama) | 2 | Sunucu | Kanıt | Onay geri alınana kadar + yasal süre |
@@ -17,6 +18,8 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 | "Yanlış anladı" bildirimi | 2 | Sunucu | Rehber kalitesi | Niyet JSON'u, istem sürümü, model kimliği; metin yok; 90 gün |
 
 Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, kişi listesi. Yapay zekâ sağlayıcısına ad, yaş, seviye, cevap geçmişi ve hesap kimliği gönderilmez.
+
+**Not (B1 ve B2 çocuk gizliliği denetimi):** Tur kaydında ve giden kutusu yükünde yaş ve seviye yoktur; yalnızca garanti payı `c` (`guarantee_percent`) vardır. Ancak `guarantee_percent = 80` kullanıcının 10 yaş ve altında olduğunu ele verir (11 yaş ve üstünde 60). B1 ve B2 denetimi bu alanın gönderimini ve sunucuda saklanmasını bu bilgiyle değerlendirir. Uygulama bu değeri loglara yazmaz (`ScoringPolicy` ve `FinishedRound` metin çıktısında yoktur).
 
 ### Silme
 

@@ -12,7 +12,14 @@ class IyMotion extends ThemeExtension<IyMotion> {
     this.flash = const Duration(milliseconds: 900),
     this.feedbackHold = const Duration(milliseconds: 1300),
     this.countdownStep = const Duration(milliseconds: 1000),
-    this.readingPhase = const Duration(milliseconds: 2500),
+    this.readingMin = const Duration(
+      milliseconds: ReadingTimePolicy.defaultMinMs,
+    ),
+    this.readingMax = const Duration(
+      milliseconds: ReadingTimePolicy.defaultMaxMs,
+    ),
+    this.pointsRise = const Duration(milliseconds: 1100),
+    this.pointsRiseModern = const Duration(milliseconds: 1000),
     this.countUp = const Duration(milliseconds: 1200),
     this.transfer = const Duration(milliseconds: 1400),
     this.streakPop = const Duration(milliseconds: 450),
@@ -56,13 +63,21 @@ class IyMotion extends ThemeExtension<IyMotion> {
   /// `assistantPulse` dinleme dalgasının devri, `mascotCycle` maskot Nur'un
   /// sallanma ve alev devrinin ortak katı (2,6 sn ve 1,2 sn'nin 15,6 sn'si),
   /// `startBreath*` büyük başlat düğmesinin nefes devri (temaya göre).
+  ///
+  /// Tur (A4): `readingMin` ve `readingMax` okuma evresinin alt ve üst sınırı
+  /// (karar 1; süre `ReadingTimePolicy` ile soru uzunluğundan hesaplanır),
+  /// `pointsRise` doğru cevaptaki "+puan" yükselmesi (Cam ve Oyun tuval
+  /// `rise 1.1s`), `pointsRiseModern` Modern'deki karşılığı (`rise 1s`).
   final Duration micro,
       feedbackIn,
       pop,
       flash,
       feedbackHold,
       countdownStep,
-      readingPhase,
+      readingMin,
+      readingMax,
+      pointsRise,
+      pointsRiseModern,
       countUp,
       transfer,
       streakPop,
@@ -98,7 +113,10 @@ class IyMotion extends ThemeExtension<IyMotion> {
     Duration? flash,
     Duration? feedbackHold,
     Duration? countdownStep,
-    Duration? readingPhase,
+    Duration? readingMin,
+    Duration? readingMax,
+    Duration? pointsRise,
+    Duration? pointsRiseModern,
     Duration? countUp,
     Duration? transfer,
     Duration? streakPop,
@@ -133,7 +151,10 @@ class IyMotion extends ThemeExtension<IyMotion> {
     flash: flash ?? this.flash,
     feedbackHold: feedbackHold ?? this.feedbackHold,
     countdownStep: countdownStep ?? this.countdownStep,
-    readingPhase: readingPhase ?? this.readingPhase,
+    readingMin: readingMin ?? this.readingMin,
+    readingMax: readingMax ?? this.readingMax,
+    pointsRise: pointsRise ?? this.pointsRise,
+    pointsRiseModern: pointsRiseModern ?? this.pointsRiseModern,
     countUp: countUp ?? this.countUp,
     transfer: transfer ?? this.transfer,
     streakPop: streakPop ?? this.streakPop,

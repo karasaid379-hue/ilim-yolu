@@ -91,8 +91,10 @@ void expectNoPercentOrMax(WidgetTester tester) {
     final s = r.text.toPlainText();
     expect(_forbidden.hasMatch(s), isFalse, reason: 'metin: "$s"');
   }
+  // Görünümün anlamsal ağacı görünümün kendi `PipelineOwner`ındadır;
+  // `rootPipelineOwner.semanticsOwner` kökü boş döner (ağaç taranmıyordu).
   final root =
-      tester.binding.rootPipelineOwner.semanticsOwner?.rootSemanticsNode;
+      tester.binding.renderViews.first.owner?.semanticsOwner?.rootSemanticsNode;
   void visit(SemanticsNode node) {
     final d = node.getSemanticsData();
     for (final s in [d.label, d.value, d.hint, d.tooltip]) {

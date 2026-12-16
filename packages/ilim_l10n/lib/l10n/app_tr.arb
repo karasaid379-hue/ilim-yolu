@@ -114,6 +114,230 @@
   "@feedbackTimeUp": {
     "description": "Süre bittiğinde geri bildirim."
   },
+  "roundPointsRise": "+{points}",
+  "@roundPointsRise": {
+    "description": "Doğru cevapta puan barının üstünde yükselip kaybolan ham puan artışı (ör. +91). Ekran okuyucuya okunmaz; aynı bilgi geri bildirim hapındadır.",
+    "placeholders": {
+      "points": {"type": "int"}
+    }
+  },
+  "roundReadingTitle": "Önce soruyu oku",
+  "@roundReadingTitle": {
+    "description": "Okuma evresinde (süre başlamadan önce) görünen başlık. Oyun temasında olduğu gibi yazılır."
+  },
+  "roundReadyButton": "Hazırım",
+  "@roundReadyButton": {
+    "description": "Okuma evresini erken bitirip cevap evresine geçiren düğme."
+  },
+  "questionReadAloud": "Soruyu sesli oku",
+  "@questionReadAloud": {
+    "description": "Soru kartındaki sesli okuma düğmesinin ekran okuyucu etiketi. Düğme yalnız cihazda sesli okuma yeteneği varsa görünür."
+  },
+  "questionTopicDifficulty": "{topic} · {difficulty}",
+  "@questionTopicDifficulty": {
+    "description": "Soru kartındaki konu ve zorluk etiketi (Cam ve Modern; Modern'de büyük harfle çizilir).",
+    "placeholders": {
+      "topic": {"type": "String"},
+      "difficulty": {"type": "String"}
+    }
+  },
+  "roundEndTitle": "Tur bitti!",
+  "@roundEndTitle": {
+    "description": "Tur sonu katmanının başlığı (Oyun ve Cam; Oyun'da büyük harfle çizilir)."
+  },
+  "roundEndTitleModern": "Tur bitti",
+  "@roundEndTitleModern": {
+    "description": "Tur sonu katmanının başlığı (Modern; ünlemsiz, büyük harfle çizilir)."
+  },
+  "roundEndCounts": "{correct} doğru · {wrong} yanlış · {empty} boş",
+  "@roundEndCounts": {
+    "description": "Tur sonu katmanında doğru, yanlış ve boş (süresi dolan) soru sayıları.",
+    "placeholders": {
+      "correct": {"type": "int"},
+      "wrong": {"type": "int"},
+      "empty": {"type": "int"}
+    }
+  },
+  "roundEndPointsUnit": "puan",
+  "@roundEndPointsUnit": {
+    "description": "Tur sonu katmanında toplam puanın yanındaki birim."
+  },
+  "roundStarsLabel": "{stars} yıldız",
+  "@roundStarsLabel": {
+    "description": "Tur sonu katmanındaki yıldızların ekran okuyucu etiketi (0–3 yıldız).",
+    "placeholders": {
+      "stars": {"type": "int"}
+    }
+  },
+  "roundResultDotsLabel": "Soru sonuçları: {correct} doğru, {wrong} yanlış, {empty} boş",
+  "@roundResultDotsLabel": {
+    "description": "Modern yarışma ekranında puan barının altındaki soru sonuçları satırının ekran okuyucu etiketi.",
+    "placeholders": {
+      "correct": {"type": "int"},
+      "wrong": {"type": "int"},
+      "empty": {"type": "int"}
+    }
+  },
+  "roundViewResult": "Sonucu gör",
+  "@roundViewResult": {
+    "description": "Tur sonu katmanında sonuç ekranına geçen düğme; kayıt bitene kadar etkin değildir."
+  },
+  "roundSavingHint": "Kaydediliyor…",
+  "@roundSavingHint": {
+    "description": "Tur sonunda kayıt sürerken etkin olmayan \"Sonucu gör\" düğmesinin ekran okuyucu ipucu."
+  },
+  "roundPlayAgain": "Tekrar oyna",
+  "@roundPlayAgain": {
+    "description": "Tur sonu katmanında aynı ayarlarla yeni tur başlatan düğme."
+  },
+  "roundPausedTitle": "Ara verildi",
+  "@roundPausedTitle": {
+    "description": "Uygulama arka plana alınınca ya da çıkış onayı açılınca görünen katmanın başlığı. Soru bu katmanın altında görünmez."
+  },
+  "roundResume": "Devam Et",
+  "@roundResume": {
+    "description": "Ara verilen turu kalan süreden sürdüren düğme."
+  },
+  "roundQuit": "Turu bırak",
+  "@roundQuit": {
+    "description": "Ara verilen turu bırakan düğme (tur kaydedilmez)."
+  },
+  "roundSaveErrorTitle": "Kayıt yapılamadı",
+  "@roundSaveErrorTitle": {
+    "description": "Biten tur cihaza yazılamazsa görünen katmanın başlığı. Kısa sözcüklerle: metin ölçeği 1.6'da da sözcük ortasından bölünmez."
+  },
+  "roundSaveErrorBody": "Sonucun henüz saklanmadı. Tekrar denersen hiçbir şey kaybolmaz.",
+  "@roundSaveErrorBody": {
+    "description": "Kayıt hatası katmanının açıklaması."
+  },
+  "roundSaveErrorBodyModern": "Sonucunuz henüz saklanmadı. Tekrar denerseniz hiçbir şey kaybolmaz.",
+  "@roundSaveErrorBodyModern": {
+    "description": "Kayıt hatası katmanının açıklaması (Modern; siz dili)."
+  },
+  "roundRetry": "Tekrar dene",
+  "@roundRetry": {
+    "description": "Kayıt hatasında turu aynı kimlikle yeniden yazmayı deneyen düğme."
+  },
+  "roundExit": "Çık",
+  "@roundExit": {
+    "description": "Kayıt hatasında turdan çıkan düğme; çıkış onay ister ve tur kaybolur."
+  },
+  "roundExitLabel": "Yarışmadan çık",
+  "@roundExitLabel": {
+    "description": "Yarışma ekranının sol üstündeki çıkış düğmesinin ekran okuyucu etiketi. Dokununca tur durur ve çıkış onayı açılır."
+  },
+  "roundExitConfirmTitle": "Turdan çıkılsın mı?",
+  "@roundExitConfirmTitle": {
+    "description": "Çıkış onayının başlığı. Onay açıkken tur durur, soru görünmez."
+  },
+  "roundExitConfirmBody": "Bu tur kaydedilmez ve puanı sayılmaz.",
+  "@roundExitConfirmBody": {
+    "description": "Çıkış onayının açıklaması: yarım kalan tur kaydedilmez."
+  },
+  "roundStartFailedTitle": "Tur başlatılamadı",
+  "@roundStartFailedTitle": {
+    "description": "Turun soruları yüklenemezse (soru yok, kaynak yok ya da veri hatası) görünen başlık."
+  },
+  "roundStartFailedBody": "Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsin.",
+  "@roundStartFailedBody": {
+    "description": "Tur başlatılamadığında gösterilen açıklama."
+  },
+  "roundStartFailedBodyModern": "Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsiniz.",
+  "@roundStartFailedBodyModern": {
+    "description": "Tur başlatılamadığında (bu ayarlarla soru yok) gösterilen açıklama (Modern; siz dili)."
+  },
+  "roundStartErrorBody": "Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsin.",
+  "@roundStartErrorBody": {
+    "description": "Tur soru yokluğundan değil, veri hatası ya da desteklenmeyen tur kaynağı yüzünden başlatılamadığında gösterilen açıklama."
+  },
+  "roundStartErrorBodyModern": "Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsiniz.",
+  "@roundStartErrorBodyModern": {
+    "description": "Tur veri hatası ya da desteklenmeyen kaynak yüzünden başlatılamadığında gösterilen açıklama (Modern; siz dili)."
+  },
+  "roundBackHome": "Ana sayfaya dön",
+  "@roundBackHome": {
+    "description": "Tur başlatılamadığında ana sayfaya dönen düğme."
+  },
+  "roundQuestionCounter": "Soru {number} / {total}",
+  "@roundQuestionCounter": {
+    "description": "Yarışma ekranının üstündeki soru sayacı (Cam ve Modern). Yalnız soru sırası ve tur soru sayısı; en yüksek puan yazılmaz.",
+    "placeholders": {
+      "number": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "roundQuestionCounterOyun": "Soru {number}/{total}",
+  "@roundQuestionCounterOyun": {
+    "description": "Yarışma ekranının üstündeki soru sayacı (Oyun; tuvaldeki gibi boşluksuz).",
+    "placeholders": {
+      "number": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "roundInfoClassic": "Her soruya {seconds} saniye var. Ne kadar hızlı, o kadar çok puan.",
+  "@roundInfoClassic": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Cam). Saniye motorun gerçek cevap süresinden gelir.",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoClassicOyun": "Her soruya {seconds} saniye! Ne kadar hızlı, o kadar çok puan!",
+  "@roundInfoClassicOyun": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Oyun).",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoClassicModern": "Her soruya {seconds} saniyeniz var. Ne kadar hızlı, o kadar çok puan.",
+  "@roundInfoClassicModern": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Modern; siz dili).",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoRelaxed": "Her soruya {seconds} saniye var. Hızlı cevap daha çok puan getirir.",
+  "@roundInfoRelaxed": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Cam). Saniye motorun gerçek cevap süresinden gelir.",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoRelaxedOyun": "Her soruya {seconds} saniye! Hızlı cevap daha çok puan getirir.",
+  "@roundInfoRelaxedOyun": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Oyun).",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoRelaxedModern": "Her soruya {seconds} saniyeniz var. Hızlı cevap daha çok puan getirir.",
+  "@roundInfoRelaxedModern": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Modern; siz dili).",
+    "placeholders": {"seconds": {"type": "int"}}
+  },
+  "roundInfoUntimed": "Süre sınırı yok. Her doğru cevap {points} puan.",
+  "@roundInfoUntimed": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: süresiz mod (Cam ve Modern). Puan, puanlama politikasının taban puanıdır (ilim_core).",
+    "placeholders": {"points": {"type": "int"}}
+  },
+  "roundInfoUntimedOyun": "Süre yok, acele etme! Her doğru cevap {points} puan.",
+  "@roundInfoUntimedOyun": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: süresiz mod (Oyun).",
+    "placeholders": {"points": {"type": "int"}}
+  },
+  "roundInfoReading": "Önce soruyu oku, hazır olunca Hazırım'a dokun.",
+  "@roundInfoReading": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Cam): turda okuma evresi varsa (10 yaş ve altı ya da sesli okuma)."
+  },
+  "roundInfoReadingOyun": "Önce soruyu oku, hazır olunca Hazırım'a bas!",
+  "@roundInfoReadingOyun": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Oyun)."
+  },
+  "roundInfoReadingModern": "Önce soruyu okuyun, hazır olunca Hazırım'a dokunun.",
+  "@roundInfoReadingModern": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Modern; siz dili)."
+  },
+  "roundInfoPenalty": "Yanlış cevap puan düşürür (iki şıklı sorular hariç).",
+  "@roundInfoPenalty": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının eksi puan satırı (bütün temalar): yalnız yanlışa eksi puan açıkken (13 yaş ve üstü). İki şıklı soruda ceza yoktur (ScoringPolicy.penaltyFor)."
+  },
+  "roundInfoStreak": "Art arda doğru cevaplar seri bonusu kazandırır.",
+  "@roundInfoStreak": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının seri bonusu satırı (Cam ve Modern): eksi puan kapalıyken."
+  },
+  "roundInfoStreakOyun": "Art arda bil, seri bonusu kazan!",
+  "@roundInfoStreakOyun": {
+    "description": "Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının seri bonusu satırı (Oyun): eksi puan kapalıyken."
+  },
   "stepperDecrease": "Azalt",
   "@stepperDecrease": {
     "description": "Sayı ayarlayıcının eksilt düğmesinin varsayılan ekran okuyucu etiketi."
@@ -124,18 +348,18 @@
   },
   "scoreLabel": "Puan",
   "@scoreLabel": {
-    "description": "Puan barının başındaki kısa etiket ve ekran okuyucu etiketi. Tur sırasında yalnızca ham puan gösterilir."
+    "description": "Puan barının başındaki kısa etiket ve ekran okuyucu etiketi. Tur sırasında sayı toplamdır (ham puan + seri bonusu, en az 0; karar 9, 2026-12-15)."
   },
   "scoreValue": "{points}",
   "@scoreValue": {
-    "description": "Tur sırasında gösterilen ham puan (binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.",
+    "description": "Tur sırasında ve tur sonunda gösterilen puan: toplam (ham puan + seri bonusu, en az 0; binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.",
     "placeholders": {
       "points": {"type": "int", "format": "decimalPattern"}
     }
   },
   "scoreValueOverflowing": "{points}, taştı",
   "@scoreValueOverflowing": {
-    "description": "Puan barı kapasiteyi aştığında ekran okuyucunun okuduğu değer: ham puan (binlik ayraçlı) ve taşma durumu. Yüzde ve kapasite okunmaz.",
+    "description": "Puan barı kapasiteyi aştığında ekran okuyucunun okuduğu değer: toplam puan (binlik ayraçlı) ve taşma durumu. Yüzde ve kapasite okunmaz.",
     "placeholders": {
       "points": {"type": "int", "format": "decimalPattern"}
     }
@@ -1295,9 +1519,9 @@
   "@settingsUntimedNote": {
     "description": "Süresiz kip seçiliyken görünen not."
   },
-  "settingsReadingNote": "Şıklar, soruyu okuman için kısa bir süre sonra açılır.",
+  "settingsReadingNote": "Şıklar, soruyu okuman için uzunluğuna göre birkaç saniye sonra açılır; hazırsan Hazırım'a dokun.",
   "@settingsReadingNote": {
-    "description": "10 yaş ve altında okuma süresi bilgisi."
+    "description": "10 yaş ve altında okuma süresi bilgisi: süre soru ve şıkların uzunluğundan hesaplanır (3–20 sn), Hazırım ile erken geçilir."
   },
   "settingsPenalty": "Yanlışa eksi puan",
   "@settingsPenalty": {
@@ -1397,9 +1621,9 @@
   "@assistantScopeNote": {
     "description": "Rehber alt sayfasındaki sabit kapsam notu. Fetva reddi yalnızca tanınan kalıplar için garanti edilir; bu not bu yüzden her zaman görünür."
   },
-  "roundPlaceholder": "Yarışma ekranı hazırlanıyor.",
-  "@roundPlaceholder": {
-    "description": "A4'e kadar /tur yer tutucusu."
+  "resultPlaceholder": "Sonuç ekranı hazırlanıyor.",
+  "@resultPlaceholder": {
+    "description": "A5'e kadar /sonuc yer tutucusu (tur sonucu ekranı)."
   },
   "leaderboardPlaceholder": "Sıralama yakında açılacak.",
   "@leaderboardPlaceholder": {

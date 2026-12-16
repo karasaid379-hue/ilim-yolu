@@ -22,7 +22,7 @@ class UserDatabase extends _$UserDatabase {
   UserDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,6 +69,28 @@ class UserDatabase extends _$UserDatabase {
       );
       await m.database.customStatement(
         'ALTER TABLE profiles DROP COLUMN text_size',
+      );
+    },
+    // v4: her tur kendi puanlama ayarını taşır (A4 karar 15). Eski satırlar
+    // puanlama v2 ile yazılmıştır: sütun varsayılanları (sürüm 2, ceza
+    // toplamı 0, adım 3, tavan 5) onlara uyar; ortalama süre ve c bilinmez,
+    // NULL kalır. Eksi puan bayrağı eski `config_json.penalty` değerinden
+    // gelir. Tablo yeniden kurulmaz: bağlı cevaplar ve giden kutusu
+    // satırları ON DELETE CASCADE'e takılmaz.
+    from3To4: (m, schema) async {
+      final rounds = schema.rounds;
+      await m.addColumn(rounds, rounds.scoringVersion);
+      await m.addColumn(rounds, rounds.penaltyPoints);
+      await m.addColumn(rounds, rounds.averageResponseMs);
+      await m.addColumn(rounds, rounds.guaranteePercent);
+      await m.addColumn(rounds, rounds.penaltyEnabled);
+      await m.addColumn(rounds, rounds.streakStep);
+      await m.addColumn(rounds, rounds.streakCap);
+      await m.database.customStatement(
+        // Bozuk JSON göçü düşürmesin: geçersizse kapalı sayılır.
+        'UPDATE rounds SET penalty_enabled = CASE WHEN json_valid(config_json) '
+        "THEN coalesce(json_extract(config_json, '\$.penalty'), 0) = 1 "
+        'ELSE 0 END',
       );
     },
   );

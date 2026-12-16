@@ -13,6 +13,7 @@ import '../profile/appearance_screen.dart';
 import '../profile/profile_create_screen.dart';
 import '../profile/profile_edit_screen.dart';
 import '../profile/profile_screen.dart';
+import '../round/round_screen.dart';
 import '../session/hooks.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
@@ -49,9 +50,17 @@ List<RouteBase> ilimRoutes() => [
       ),
     ],
   ),
+  // Yarışma geçişsiz açılır: geri sayım ekran açılınca başlar ve kendisi
+  // girişi canlandırır; sayfa geçişi "3"ün üstüne binmesin.
   GoRoute(
     path: roundPath,
-    builder: (context, state) => const RoundPlaceholderScreen(),
+    pageBuilder: (context, state) =>
+        NoTransitionPage<void>(key: state.pageKey, child: const RoundScreen()),
+  ),
+  GoRoute(
+    path: resultPath,
+    builder: (context, state) =>
+        ResultPlaceholderScreen(runId: state.pathParameters['runId'] ?? ''),
   ),
   GoRoute(
     path: leaderboardPath,

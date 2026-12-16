@@ -188,6 +188,25 @@ void main() {
         );
       }
 
+      testWidgets(
+        palette.isCam
+            ? '"Hazır ol" Cam zemin okunurluk katmanı üstünde'
+            : '"Hazır ol" doğrudan çizilir (okunurluk katmanı yalnız Cam)',
+        (tester) async {
+          await pumpIy(
+            tester,
+            const Center(child: IyCountdown(running: false)),
+            palette: palette,
+            reduceMotion: true,
+          );
+          final onScrim = find.descendant(
+            of: find.byType(CamZeminTextScrim),
+            matching: find.byType(Text),
+          );
+          expect(onScrim, palette.isCam ? findsOneWidget : findsNothing);
+        },
+      );
+
       testWidgets('metin ölçeği 1.6 taşmaz', (tester) async {
         await pumpIy(
           tester,

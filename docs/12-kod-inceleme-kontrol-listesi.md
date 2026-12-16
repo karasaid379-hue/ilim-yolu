@@ -14,7 +14,7 @@
 - [ ] **Kritik (Dal 2):** Sunucu istemcinin gönderdiği puana güvenmiyor; `run_id` ile tekilleştirme var.
 - [ ] Zaman ölçümünde `Stopwatch`/`Clock`; `DateTime.now()` puana girmiyor.
 - [ ] Durum makinesi geçişleri testli; `asking` dışında dokunma yok sayılıyor.
-- [ ] **Kritik:** Tur içinde en yüksek puan, yüzde veya seri dahil toplam gösterilmiyor; bar ham puan + bonus katmanıyla çiziliyor, kapasite soru sayısı × 100 (Puanlama v2).
+- [ ] **Kritik:** Tur içinde en yüksek puan ve yüzde gösterilmiyor; sayı `totalScore` (ham + seri bonusu, en az 0; karar 2026-12-15); bar ham puan + bonus katmanıyla çiziliyor (`visibleRaw + visibleBonus == totalScore`), kapasite soru sayısı × 100 (Puanlama v2).
 - [ ] Seri rozeti yalnızca x2–x6 gösteriyor (yüzde yok); bonus `3 × min(k − 1, 5)` ile `ilim_core`'dan geliyor.
 - [ ] Süresiz ve yanlış tekrarı turları sıralamaya, tekrar turları genel puana yazılmıyor.
 

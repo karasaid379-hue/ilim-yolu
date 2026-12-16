@@ -9,5 +9,6 @@ environment:
 dev_dependencies:
   test: ^1.32.0
 dependencies:
+  characters: ^1.4.1
   collection: ^1.19.1
   meta: ^1.19.0

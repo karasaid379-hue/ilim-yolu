@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ilim_audio/ilim_audio.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_features/ilim_features.dart';
 import 'package:ilim_l10n/ilim_l10n.dart';
@@ -71,6 +72,13 @@ Future<void> bootstrap({
         parentGateProvider.overrideWithValue(const DialogParentGate()),
         contentPackStateProvider.overrideWithValue(
           environment.contentPackState,
+        ),
+        // Yarışma sesleri ve titreşim A6'ya kadar sessizdir; sesli okuma
+        // yoktur (Dal 1'de metin okuma paketi yok).
+        audioServiceProvider.overrideWithValue(const SilentAudioService()),
+        hapticServiceProvider.overrideWithValue(const SilentHapticService()),
+        questionReadAloudProvider.overrideWithValue(
+          const NoQuestionReadAloud(),
         ),
       ],
       child: const IlimYoluApp(),

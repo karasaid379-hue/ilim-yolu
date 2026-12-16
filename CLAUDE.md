@@ -88,7 +88,7 @@ Windows kullanıcı adında `İ` gibi bir harf varsa sqlite3 build hook'u düşe
 | Akıllı Rehber / Niyet | `Assistant` / `QuizIntent` | Doğal Türkçe komutu yarışma ayarına çeviren özellik; bkz. `docs/08-yapay-zeka.md` |
 | Seviye | `AgeLevel` | fidan (4–6), filiz (7–10), genc (11–14), yetiskin (15+); içerik seviyesidir, dört değerli kalır. 1–3 yaş ayrı yaş bandıdır (`AgeBand.guided`, "Ebeveyn Eşliğinde") ve fidan içeriğini kullanır; yaş kuralları `AgeRules.forAge` |
 | Tema | `AppTheme` | oyun (0–14 yaş), cam (15–29), modern (30+); kullanıcı değiştirebilir |
-| Okuma süresi | `readingPhase` | 10 yaş ve altında süre başlamadan önce |
+| Okuma süresi | `ReadingTimePolicy` / `RoundPhase.reading` | Cevap süresinden önce; `clamp(karakter × 100 ms, 3–20 sn)`; 10 yaş ve altında her modda, 11+ yalnız sesli okuma açıkken; "Hazırım" ile geçilir (ADR 0017) |
 | Giden kutusu | `Outbox` | Dal 1'de dolar, Dal 2'de gönderilir |
 
 ## Tasarım

@@ -22,10 +22,24 @@ final class DriftRoundRepository implements RoundRepository {
   final Clock _clock;
   final String Function(FinishedRound round) _encodePayload;
 
+  /// Turu, cevaplarını ve giden kutusu kaydını tek işlemde yazar.
+  ///
+  /// Aynı `runId` ile idempotenttir (K5): tur zaten yazılmışsa hiçbir şey
+  /// yapmadan döner; ilk kayıt, giden kutusu satırı ve yükü değişmez. Böylece
+  /// "Tekrar dene" aynı kimlikle kayıpsız yeniden yazar. Herhangi bir adım
+  /// hata atarsa üç tabloya da hiçbir şey yazılmaz. Olmayan profil yine hata
+  /// verir.
   @override
   Future<void> saveFinished(FinishedRound round) =>
-      // Herhangi bir adım hata atarsa üç tabloya da hiçbir şey yazılmaz.
+      // drift işlemleri aynı bağlantıda sırayla çalışır: eşzamanlı çağrılarda
+      // ikincisi birincinin yazdığını görür.
       _database.transaction(() async {
+        final existing =
+            await (_database.selectOnly(_database.rounds)
+                  ..addColumns([_database.rounds.runId])
+                  ..where(_database.rounds.runId.equals(round.runId)))
+                .getSingleOrNull();
+        if (existing != null) return;
         await _database.into(_database.rounds).insert(_roundRow(round));
         for (final answer in round.answers) {
           await _database
@@ -79,17 +93,37 @@ final class DriftRoundRepository implements RoundRepository {
   }
 
   @override
-  Future<Set<String>> recentQuestionIds(int profileId, {int rounds = 3}) async {
+  Future<List<Set<String>>> recentRoundQuestionIds(
+    int profileId, {
+    int rounds = 5,
+  }) async {
     RangeError.checkNotNegative(rounds, 'rounds');
-    final rows = await _database
-        .customSelect(
-          'SELECT DISTINCT question_id FROM round_answers WHERE run_id IN '
-          '(SELECT run_id FROM rounds WHERE profile_id = ? '
-          'ORDER BY finished_at DESC, run_id DESC LIMIT ?)',
-          variables: [Variable<int>(profileId), Variable<int>(rounds)],
-        )
-        .get();
-    return {for (final row in rows) row.read<String>('question_id')};
+    // İki sorgu aynı anlık görüntüyü görsün diye tek işlemde.
+    return _database.transaction(() async {
+      // Sıra [history] ile aynı: bitiş anı, eşitse run_id, yeniden eskiye.
+      final runs = await _database
+          .customSelect(
+            'SELECT run_id FROM rounds WHERE profile_id = ? '
+            'ORDER BY finished_at DESC, run_id DESC LIMIT ?',
+            variables: [Variable<int>(profileId), Variable<int>(rounds)],
+          )
+          .get();
+      final runIds = [for (final row in runs) row.read<String>('run_id')];
+      if (runIds.isEmpty) return const <Set<String>>[];
+      final marks = List.filled(runIds.length, '?').join(', ');
+      final rows = await _database
+          .customSelect(
+            'SELECT run_id, question_id FROM round_answers '
+            'WHERE run_id IN ($marks)',
+            variables: [for (final id in runIds) Variable<String>(id)],
+          )
+          .get();
+      final byRun = {for (final id in runIds) id: <String>{}};
+      for (final row in rows) {
+        byRun[row.read<String>('run_id')]!.add(row.read<String>('question_id'));
+      }
+      return [for (final id in runIds) byRun[id]!];
+    });
   }
 
   @override
@@ -123,7 +157,8 @@ final class DriftRoundRepository implements RoundRepository {
       'topics': round.topicIds.toList()..sort(),
       'difficulty': round.difficulty.name,
       'question_count': round.questionCount,
-      'penalty': round.penalty,
+      // Geri uyum: eski okuyucular ve v3 → v4 göçü bu alanı kullanır.
+      'penalty': round.penaltyEnabled,
     }),
     source: round.source.name,
     mode: round.mode.name,
@@ -140,6 +175,13 @@ final class DriftRoundRepository implements RoundRepository {
     lateCount: round.lateCount,
     bestStreak: round.bestStreak,
     medianCorrectMs: Value(round.medianCorrectMs),
+    scoringVersion: Value(round.scoringVersion),
+    penaltyPoints: Value(round.penaltyPoints),
+    averageResponseMs: Value(round.averageResponseMs),
+    guaranteePercent: Value(round.guaranteePercent),
+    penaltyEnabled: Value(round.penaltyEnabled),
+    streakStep: Value(round.streakStep),
+    streakCap: Value(round.streakCap),
   );
 
   Future<List<FinishedRound>> _withAnswers(List<RoundRow> rows) async {
@@ -177,7 +219,7 @@ final class DriftRoundRepository implements RoundRepository {
       topicIds: (config['topics']! as List<Object?>).cast<String>(),
       difficulty: Difficulty.values.byName(config['difficulty']! as String),
       questionCount: config['question_count']! as int,
-      penalty: config['penalty']! as bool,
+      penaltyEnabled: row.penaltyEnabled,
       mode: QuizMode.values.byName(row.mode),
       source: RoundSource.values.byName(row.source),
       packVersion: row.packVersion,
@@ -193,6 +235,12 @@ final class DriftRoundRepository implements RoundRepository {
       lateCount: row.lateCount,
       bestStreak: row.bestStreak,
       medianCorrectMs: row.medianCorrectMs,
+      scoringVersion: row.scoringVersion,
+      penaltyPoints: row.penaltyPoints,
+      averageResponseMs: row.averageResponseMs,
+      guaranteePercent: row.guaranteePercent,
+      streakStep: row.streakStep,
+      streakCap: row.streakCap,
       answers: answers,
     );
   }

@@ -1,6 +1,8 @@
 /// Ekran testleri için bellek içi depolar.
 library;
 
+import 'dart:math';
+
 import 'package:ilim_core/ilim_core.dart';
 
 /// Bellek içi profil deposu.
@@ -100,58 +102,184 @@ final class FakeProfiles implements ProfileRepository {
   }
 }
 
-/// Yalnızca bitiş anlarını veren tur deposu.
+/// Bellek içi tur deposu: bitiş anları, kayıtlar ve son turların soruları.
+///
+/// Varsayılan kurucu eskisi gibi yalnızca [times] verir. Kayıt kipi gerçek
+/// depoyu taklit eder: aynı `runId` ikinci kez yazılırsa tek kayıt kalır
+/// (idempotent); [failSaves] kadar ilk çağrı hata atar ve hiçbir şey yazmaz.
 final class FakeRounds implements RoundRepository {
   /// Depo.
-  FakeRounds({this.times = const []});
+  ///
+  /// [failSaves] ilk kaç `saveFinished` çağrısının hata atacağıdır;
+  /// [recent] kayıtlardan sonra gelen hazır tur geçmişidir (yeniden eskiye).
+  FakeRounds({
+    this.times = const [],
+    this.failSaves = 0,
+    Iterable<Set<String>> recent = const [],
+  }) : seededRecent = [for (final round in recent) Set.unmodifiable(round)];
 
   /// Bitmiş turların anları (UTC).
   final List<DateTime> times;
 
-  @override
-  Future<List<DateTime>> finishedTimes(
-    int profileId, {
-    DateTime? since,
-  }) async => times;
+  /// Hata atılacak kalan `saveFinished` çağrı sayısı; her hatada bir azalır.
+  int failSaves;
+
+  /// `saveFinished` çağrı sayısı (hata atanlar dahil).
+  int saveCalls = 0;
+
+  /// Kayıtlardan sonra `recentRoundQuestionIds`'e eklenen hazır geçmiş.
+  final List<Set<String>> seededRecent;
+
+  /// `recentRoundQuestionIds` çağrıları: (profil kimliği, istenen tur sayısı).
+  final List<(int, int)> recentCalls = [];
+
+  final Map<String, FinishedRound> _saved = {};
+
+  /// Başarıyla yazılan turlar (her `runId` bir kez), ilk yazılma sırasıyla.
+  List<FinishedRound> get saved => List.unmodifiable(_saved.values);
+
+  List<FinishedRound> _newestFirst(int profileId) =>
+      _saved.values.where((round) => round.profileId == profileId).toList()
+        ..sort((a, b) {
+          final byTime = b.finishedAt.compareTo(a.finishedAt);
+          return byTime != 0 ? byTime : b.runId.compareTo(a.runId);
+        });
 
   @override
-  Future<void> saveFinished(FinishedRound round) async {}
+  Future<List<DateTime>> finishedTimes(int profileId, {DateTime? since}) async {
+    final own = [
+      for (final round in _newestFirst(profileId))
+        if (since == null || round.finishedAt.isAfter(since)) round.finishedAt,
+    ];
+    if (own.isEmpty) return times;
+    return [...times, ...own]..sort((a, b) => b.compareTo(a));
+  }
 
   @override
-  Future<FinishedRound?> byRunId(String runId) async => null;
+  Future<void> saveFinished(FinishedRound round) async {
+    saveCalls++;
+    if (failSaves > 0) {
+      failSaves--;
+      throw StateError('kukla kayıt hatası');
+    }
+    _saved[round.runId] = round;
+  }
+
+  @override
+  Future<FinishedRound?> byRunId(String runId) async => _saved[runId];
 
   @override
   Future<List<FinishedRound>> history(int profileId, {int limit = 50}) async =>
-      const [];
+      _newestFirst(profileId).take(limit).toList();
 
   @override
-  Future<Set<String>> recentQuestionIds(
+  Future<List<Set<String>>> recentRoundQuestionIds(
     int profileId, {
-    int rounds = 3,
-  }) async => const {};
+    int rounds = 5,
+  }) async {
+    RangeError.checkNotNegative(rounds, 'rounds');
+    recentCalls.add((profileId, rounds));
+    return [
+      for (final round in _newestFirst(profileId))
+        {for (final answer in round.answers) answer.questionId},
+      ...seededRecent,
+    ].take(rounds).toList();
+  }
 }
 
-/// Soru sayısını ölçüte göre veren banka.
+/// Soru sayısını ölçüte göre veren ya da gerçek soru listesinden seçen banka.
+///
+/// Varsayılan kurucu yalnızca [available] ile sayar ve `pick` boş döner.
+/// [FakeQuestions.fromList] kipinde `count` ile `pick` aynı süzgeci (seviye,
+/// zorluk, konu) kullanır, böylece `pick(...).length == min(n, count(...))`.
 final class FakeQuestions implements QuestionRepository {
   /// Banka; [available] verilmezse her seçimde 100 soru.
   FakeQuestions({int Function(QuestionCriteria criteria)? available})
-    : available = available ?? ((_) => 100);
+    : available = available ?? ((_) => 100),
+      questions = null,
+      _sampler = null;
+
+  /// Gerçek sorulardan oluşan banka. [sampler] verilmezse tohumu sabit bir
+  /// `QuestionSampler` kullanılır.
+  FakeQuestions.fromList(
+    Iterable<Question> questions, {
+    QuestionSampler? sampler,
+  }) : this._list(
+         List.unmodifiable(questions),
+         sampler ?? QuestionSampler(random: Random(7)),
+       );
+
+  FakeQuestions._list(List<Question> list, QuestionSampler this._sampler)
+    : questions = list,
+      available = ((criteria) => _matching(list, criteria).length);
+
+  /// Liste kipindeki sorular; sayı kipinde `null`.
+  final List<Question>? questions;
 
   /// Seçimdeki soru sayısı.
   final int Function(QuestionCriteria criteria) available;
 
-  @override
-  Future<int> count(QuestionCriteria criteria) async => available(criteria);
+  final QuestionSampler? _sampler;
+
+  /// `count` çağrılarının ölçütleri.
+  final List<QuestionCriteria> countCalls = [];
+
+  /// `pick` çağrılarının ölçütleri.
+  final List<QuestionCriteria> pickCalls = [];
+
+  static Iterable<Question> _matching(
+    List<Question> list,
+    QuestionCriteria criteria,
+  ) => list.where(
+    (q) =>
+        q.levels.contains(criteria.level) &&
+        (criteria.topicIds.isEmpty || criteria.topicIds.contains(q.topicId)) &&
+        (criteria.difficulty == Difficulty.mixed ||
+            criteria.difficulty == q.difficulty),
+  );
 
   @override
-  Future<List<Question>> pick(QuestionCriteria criteria) async => const [];
+  Future<int> count(QuestionCriteria criteria) async {
+    countCalls.add(criteria);
+    return available(criteria);
+  }
 
   @override
-  Future<List<Question>> byIds(List<String> ids) async => const [];
+  Future<List<Question>> pick(QuestionCriteria criteria) async {
+    pickCalls.add(criteria);
+    final list = questions;
+    if (list == null) return const [];
+    final candidates = [
+      for (final q in _matching(list, criteria))
+        QuestionCandidate(
+          id: q.id,
+          topicId: q.topicId,
+          groupId: q.topicId.split('.').first,
+          difficulty: q.difficulty,
+        ),
+    ];
+    final ids = _sampler!.sample(candidates, criteria);
+    final byId = {for (final q in list) q.id: q};
+    return [for (final id in ids) byId[id]!];
+  }
 
   @override
-  Future<List<Question>> search(String query, {int limit = 20}) async =>
-      const [];
+  Future<List<Question>> byIds(List<String> ids) async {
+    final list = questions;
+    if (list == null) return const [];
+    final byId = {for (final q in list) q.id: q};
+    return [for (final id in ids) ?byId[id]];
+  }
+
+  @override
+  Future<List<Question>> search(String query, {int limit = 20}) async {
+    final list = questions;
+    if (list == null) return const [];
+    return [
+      for (final q in list)
+        if (q.text.contains(query)) q,
+    ].take(limit).toList();
+  }
 }
 
 /// Sabit katalog.

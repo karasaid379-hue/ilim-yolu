@@ -2,7 +2,13 @@
 
 Kaynak: `docs/arastirma/Puanlama sıralama yapay zekâ ve ses.md` (kaynaklı araştırma raporu). Buradaki değerler deneme oyunlarıyla kalibre edilir; değişiklikler `PROGRESS.md` kararlar günlüğüne yazılır.
 
-**Puanlama v2 (2026-12-13):** Her soru en fazla 100 puan (zorluktan bağımsız), seri bonusu adım başına %3 ve en çok 5 adım, ekranda yalnızca ham puan ve x2…x6 seri rozeti, bar kapasitesi ve taşma. v1 değerleri (100/150/200 taban puan, %10 seri adımı, yaşa göre seri tavanı, "tam puan" göstergesi) kaldırıldı.
+**Puanlama v2 (2026-12-13):** Her soru en fazla 100 puan (zorluktan bağımsız), seri bonusu adım başına %3 ve en çok 5 adım, x2…x6 seri rozeti, bar kapasitesi ve taşma. v1 değerleri (100/150/200 taban puan, %10 seri adımı, yaşa göre seri tavanı, "tam puan" göstergesi) kaldırıldı.
+
+**v2 düzeltmesi (2026-12-15):** Henüz puanlanmış kayıt olmadığı için sürüm 2 kalır (`scoring_version = 2`).
+- Süresiz modda her doğru cevap 100 puan alır; hız ölçeği yoktur.
+- İki şıklı soruda ceza yoktur (3 şıkta −50, 4 şıkta −33).
+- Tur sırasında ekrandaki sayı **toplam puandır** (ham puan + seri bonusu, en az 0). 2026-12-13'teki "tur sırasında yalnız ham puan" kuralının yerine geçer.
+- Okuma süresi sabit 2,5 sn değildir: `clamp(karakter × 100 ms, 3 sn, 20 sn)` (`docs/02-oyun-akisi.md` §4, ADR 0017).
 
 ## 1. İlkeler
 
@@ -16,24 +22,37 @@ Kaynak: `docs/arastirma/Puanlama sıralama yapay zekâ ve ses.md` (kaynaklı ara
 ## 2. Formül
 
 ```
-B = 100 (her zorlukta)     T = 10 sn hız ölçeği (her modda aynı)     g = 1 sn tolerans
+B = 100 (her zorlukta)     T = 10 sn hız ölçeği (klasik ve rahat modda)     g = 1 sn tolerans
 s = 0,03 seri adımı        K = 5 seri tavanı (tüm yaşlarda)
 f(t)  = 1 − clamp((t − g) / (T − g), 0, 1)
-P     = round(B × (c + (1 − c) × f(t)))                       doğru cevabın hız puanı (ham puan)
+P     = B × (c + (1 − c) × f(t)), yarım yukarı yuvarlanır     klasik ve rahat modda doğru cevabın puanı
+P     = 100                                                  süresiz modda her doğru cevap (hız ölçeği yok)
 bonus = round(B × s × min(k − 1, K)) = 3 × min(k − 1, 5)      seri bonusu; k = bu cevap dahil art arda doğru
-Yanlış = 0 (eksi puan açıksa −round(B / (şık sayısı − 1)))  ·  Süre doldu = 0  ·  ikisinde seri sıfırlanır
-Ham puan = Σ P − cezalar     Seri bonusu = Σ bonus     Toplam = max(0, ham puan + seri bonusu)
+Yanlış = 0; eksi puan açıksa ceza 3 şıkta 50, 4 şıkta 33, 2 şıkta 0  ·  Süre doldu = 0 (ceza yok)  ·  ikisinde seri sıfırlanır
+Ham puan = Σ P − Σ ceza (eksi olabilir)     Seri bonusu = Σ bonus     Toplam = max(0, ham puan + seri bonusu)
 ```
+
+**Tam sayı aritmetiği.** Hesap kayan nokta kullanmaz; uygulama ve Dal 2 sunucusu aynı girdiyle aynı puanı bu biçimle üretir (`ScoringPolicy`, `ilim_core`):
+
+```
+c    = garanti payı, yüzde (80 veya 60)        x = clamp(t_ms − 1000, 0, 9000)
+P    = (c × 9000 + (100 − c) × (9000 − x) + 4500) ~/ 9000        ~/ tam sayı bölmesi; + 4500 yarım yukarı yuvarlar
+ceza = (200 + (n − 1)) ~/ (2 × (n − 1))   n = şık sayısı ≥ 3 (3 şık 50, 4 şık 33); n = 2 → 0
+```
+
+Ortak test vektörleri tek kaynaktır: `packages/ilim_core/test/fixtures/scoring_v2_vectors.json`. Dal 2 sunucusu aynı dosyayı kullanır.
 
 | Ön ayar | c (garanti payı) | Okuma süresi | Eksi puan seçeneği |
 |---|---|---|---|
-| 10 yaş ve altı | 0,8 | var (2,5 sn veya sesli okuma süresi) | gizli |
-| 11–12 yaş | 0,6 | yok | gizli |
-| 13 yaş ve üstü | 0,6 | yok | var (varsayılan kapalı, "pas" düğmesiyle) |
+| 10 yaş ve altı | 0,8 | her soruda, her modda (süresiz dahil) | gizli |
+| 11–12 yaş | 0,6 | yalnız sesli okuma açıkken | gizli |
+| 13 yaş ve üstü | 0,6 | yalnız sesli okuma açıkken | var (varsayılan kapalı, "pas" düğmesiyle) |
 
-`t`, şıkların dokunulabilir olduğu kareden itibaren `Stopwatch` ile ölçülür; geri sayım, okuma süresi ve giriş animasyonu sayılmaz.
+Okuma süresi `clamp(karakter × 100 ms, 3 sn, 20 sn)`dir (`ReadingTimePolicy`). Okuma evresinde puan saati çalışmaz. A4'te sesli okuma motoru yoktur; bu yüzden 11 yaş ve üstünde okuma evresi açılmaz. Ayrıntı: `docs/02-oyun-akisi.md` §4, ADR 0017.
 
-**Modlar ve süre:** Klasik 10 sn, Rahat 20 sn, Süresiz. Mod yalnızca cevap verme süresini değiştirir; hız puanı her modda 10 saniyelik ölçeğe göre hesaplanır. Rahat ve süresiz modda 10. saniyeden sonra verilen doğru cevap `c × 100` alır. (Böylece daha uzun süre seçmek ek hız puanı kazandırmaz.)
+`t`, cevap evresinin başından (şıklar dokunulabilir olunca) monotonik saatle ölçülür; geri sayım, okuma evresi, ara verme ve donma süreleri sayılmaz. Cevap `0 ≤ t ≤ L` aralığında kabul edilir (L: modun süresi; `t = L` oyuncu lehine).
+
+**Modlar ve süre:** Klasik 10 sn, Rahat 20 sn, Süresiz. Klasik ve rahat modda hız puanı 10 saniyelik ölçeğe göre hesaplanır. Rahat modda 10. ile 20. saniye arasında verilen doğru cevap `c × 100` alır; bu bilinçli bir karardır: rahat mod düşünmeye süre verir, daha uzun süre seçmek ek hız puanı kazandırmaz. Süresiz modda hız ölçeği yoktur; her doğru cevap 100 alır (`UntimedRule.flatBase`). Süresiz turlar sıralamaya ve genel puana girmez (§3, §4).
 
 ### Seri
 
@@ -53,7 +72,7 @@ Rozet x6'da kalır (seri sürse de bonus artmaz, rozet "en yüksek seri" efektiy
 | 3 sn | 91 | 96 |
 | 5 sn | 82 | 91 |
 | 8 sn | 69 | 84 |
-| 10 sn ve sonrası (rahat/süresiz modda) | 60 | 80 |
+| 10 sn ve sonrası (rahat modda) | 60 | 80 |
 | Yanlış / süre doldu | 0 | 0 |
 
 ### Birim test örnekleri (zorunlu)
@@ -65,14 +84,15 @@ Rozet x6'da kalır (seri sürse de bonus artmaz, rozet "en yüksek seri" efektiy
 ## 3. Bar kapasitesi ve gösterim
 
 - **Bar kapasitesi = soru sayısı × 100** (tur, bankada yeterli soru olmadığı için daha az soruyla başladıysa gerçek soru sayısı). 10 soruda 1.000.
-- **Doluluk = (ham puan + seri bonusu) / kapasite.** Ham puan tema renginde sıvı gibi dolar; seri bonusu, seri rozetinden kopan bir damla olarak bara düşer ve sıvının üstünde altın bir katman oluşturur.
+- **Doluluk = toplam / kapasite** (toplam = `max(0, ham puan + seri bonusu)`). Ham puan tema renginde sıvı gibi dolar; seri bonusu, seri rozetinden kopan bir damla olarak bara düşer ve sıvının üstünde altın bir katman oluşturur.
+- **Görünen katmanlar:** `visibleRaw = min(max(0, ham puan), toplam)`, `visibleBonus = toplam − visibleRaw` (her zaman ≥ 0); ikisinin toplamı her durumda toplama eşittir. Ham −20 + bonus 15 → toplam 0, iki katman da 0; ham −40 + bonus 60 → 0 / 20 (`ScoreBarGeometry`).
 - **Tam dolum ve taşma:** Toplam kapasiteye ulaşınca bar uçtan uca dolar (barda boşluk ya da ayrılmış taşma payı bırakılmaz). Tur sürer; kapasiteyi aşan puan ve seri bonusları aynı barda birikir; bar yeniden dolmaz, dönüşen bölüm aşan puanın kapasiteye oranı kadardır (10 soruda en çok %10,5). Barın rengi sağ uçtan sola orantılı dönüşür (sol taraf aynı kalır), her ek puanda uçtan yıldızlar saçılır ve bar parlar; hareketi azalt açıkken durağan ışıma ve "Taştı" etiketi.
-- **Tur sırasında** sayı olarak yalnızca **ham puan** görünür. "/ en yüksek puan" ve yüzde yoktur; seri bonusu sayıya eklenmez, yalnızca bara iner.
+- **Tur sırasında** ekrandaki sayı **toplam puandır** (her zaman ≥ 0); böylece sayı ile barın dolumu tutar. Bonus damlası bara değince sayı da artar. Doğru cevaptaki "+91" yükselmesi yalnızca ham puan artışını gösterir. "/ en yüksek puan" ve yüzde yoktur. Kayıtta ham puan eksi olarak saklanabilir.
 - **Sonuç ekranında** önce ham puan sayılır, sonra seri bonusu damlaları eklenir ve **toplam** gösterilir (ör. "Ham puan 694 · Seri bonusu +21 · Toplam 715"). Taştıysa "Bar taştı!" kutlaması. Yüzde ve en yüksek puan burada da gösterilmez.
-- **Yıldızlar:** toplamın bar kapasitesine oranı %30, %60, %80'e ulaşınca.
-- **Genel puan:** Tur toplamı genel puana eklenir (sonuç ekranında animasyonla). Yanlış tekrarı turları genel puana ve sıralamaya eklenmez.
+- **Yıldızlar:** `toplam / kapasite` oranı %30, %60 ve %80'e ulaşınca 1, 2 ve 3 yıldız. Tam sayıyla karşılaştırılır (`ScoreBarGeometry.stars`); `RoundSummary.stars` buradan gelir.
+- **Genel puan:** Tur toplamı genel puana eklenir (sonuç ekranında animasyonla). Süresiz turlar ve yanlış tekrarı turları genel puana ve sıralamaya eklenmez (genel puan A5'te gelir).
 
-En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `115 × n − 45` (n ≥ 5).
+En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `100n + Σ 3 · min(k − 1, 5)` (k = 1…n). n ≥ 5 için bu `115n − 45`'e eşittir; daha küçük turlarda n = 1…5 için 100, 203, 309, 418, 530.
 
 | Soru sayısı | 10 | 15 | 20 | 30 | 40 | 50 |
 |---|---|---|---|---|---|---|
@@ -102,7 +122,7 @@ En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `115 × n − 45`
 
 | Tehdit | Önlem |
 |---|---|
-| İstemcinin puanı değiştirmesi | İstemci puan göndermez; sunucu cevap anahtarı ve sürelerle yeniden puanlar |
+| İstemcinin puanı değiştirmesi | İstemci puan göndermez; sunucu cevap anahtarı, süreler ve turun kayıtlı puanlama ayarıyla (yaş bandından değil) yeniden puanlar |
 | Aynı turu tekrar gönderme | Cihazda üretilen `run_id` (UUID) idempotency anahtarı, benzersiz kısıt |
 | Soru setini önceden bilme | Hız turunda sunucu soru setini nonce ile verir, süreyi sunucu ölçer |
 | Otomatik dokunma | Alt süre sınırı, tutarlılık kontrolleri, hız sınırı |
@@ -112,7 +132,15 @@ En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `115 × n − 45`
 
 ## 6. Senkron (Dal 1 → Dal 2)
 
-1. Dal 1: tur bitince `rounds`, `round_answers` ve `outbox` kaydı tek işlemde yazılır. `outbox.payload` = sürüm numaralı JSON (run_id, profil yerel kimliği, ayar, mod, tur kaynağı (normal/tekrar), paket sürümü, cevaplar ve süreler).
+1. Dal 1: tur bitince `rounds`, `round_answers` ve `outbox` kaydı tek işlemde yazılır. Aynı `run_id` ile yeniden yazmak yeni kayıt oluşturmaz; kayıt hatasında "Tekrar dene" aynı kimlikle yazar. `outbox.payload` sürüm numaralı JSON'dur (yük sürümü 2):
+   - `run_id`, profil yerel kimliği, ayar (`config`: konular, zorluk, soru sayısı, `penalty`), `mode`, `source` (standard/review), `pack_version`, `started_at`, `finished_at`, `paused`;
+   - turun puanlama ayarı: `scoring_version`, `guarantee_percent` (`c`), `penalty_enabled`, `streak_step` (3), `streak_cap` (5);
+   - bilgi amaçlı `penalty_points` ve `average_response_ms`;
+   - cevaplar: `idx`, `question_id`, `choice`, `reading_ms`, `answer_ms`.
+
+   Yükte ad, yaş, seviye ve puan (ham, bonus, toplam) yoktur. Her tur kendi puanlama ayarını sakladığı için B2 sunucusu puanı yaş bandından değil bu alanlardan yeniden hesaplar. Yaş yerine yalnızca `c` yazılır; `guarantee_percent = 80` kullanıcının 10 yaş ve altında olduğunu ele verir (B1 ve B2 çocuk gizliliği denetimine not; `docs/09-gizlilik-ve-magaza.md` §1). Cevaplardaki `reading_ms` de yaşı dolaylı ele verir (10 yaş ve altında her soruda > 0). `penalty_points` ve `average_response_ms` istemcinin türettiği değerlerdir; sunucu bunlara güvenmez, cevaplardan yeniden hesaplar.
+
+   **`scoring_version` kuralı:** 2026-12-15 düzeltmesi henüz puanlanmış kayıt yokken yapıldığı için sürüm 2 kaldı. İlk kayıttan sonraki her formül değişikliği yeni sürümdür (v3); sürüm her turla saklanır.
 2. Dal 2: `OutboxReader` bekleyenleri okur → toplu gönderim → sunucu 200 döndürürse `sent_at` işaretlenir. Hata durumunda üstel geri çekilme.
 3. "Herkes" tablosu: son indirilen anlık görüntü yerelde önbelleklenir, "son güncelleme" zamanıyla gösterilir.
 

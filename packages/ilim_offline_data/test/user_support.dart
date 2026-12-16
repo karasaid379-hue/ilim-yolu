@@ -47,7 +47,11 @@ RoundAnswerRecord answer(int index, String questionId, {int? choice = 1}) =>
       bonus: 0,
     );
 
-/// Kukla bitmiş tur.
+/// Kukla bitmiş tur. Puanlama ayarı alanları (şema v4) bilerek ayrı ayrı
+/// değerlerdedir; hiçbiri başka bir alanla aynı sayıyı taşımaz.
+///
+/// Boş değer verilebilen alanlar ([averageResponseMs], [guaranteePercent])
+/// açıkça `null` geçilerek boşaltılır.
 FinishedRound sampleRound({
   required int profileId,
   String runId = 'kukla-tur-1',
@@ -55,6 +59,16 @@ FinishedRound sampleRound({
   List<RoundAnswerRecord>? answers,
   Set<String> topicIds = const {'ornek.iki', 'kukla.ilk'},
   int? medianCorrectMs = 1500,
+  int rawScore = 180,
+  int streakBonus = 12,
+  int totalScore = 192,
+  bool penaltyEnabled = true,
+  int scoringVersion = 2,
+  int penaltyPoints = 66,
+  int? averageResponseMs = 2345,
+  int? guaranteePercent = 80,
+  int streakStep = 3,
+  int streakCap = 5,
 }) {
   final end = finishedAt ?? DateTime.utc(2026, 1, 1, 12, 5);
   return FinishedRound(
@@ -63,22 +77,28 @@ FinishedRound sampleRound({
     topicIds: topicIds,
     difficulty: Difficulty.mixed,
     questionCount: 10,
-    penalty: true,
+    penaltyEnabled: penaltyEnabled,
     mode: QuizMode.relaxed,
     source: RoundSource.review,
     packVersion: '9.9.9',
     startedAt: end.subtract(const Duration(minutes: 2)),
     finishedAt: end,
     paused: true,
-    rawScore: 180,
-    streakBonus: 12,
-    totalScore: 192,
+    rawScore: rawScore,
+    streakBonus: streakBonus,
+    totalScore: totalScore,
     barCapacity: 1000,
     correctCount: 2,
     wrongCount: 0,
     lateCount: 1,
     bestStreak: 2,
     medianCorrectMs: medianCorrectMs,
+    scoringVersion: scoringVersion,
+    penaltyPoints: penaltyPoints,
+    averageResponseMs: averageResponseMs,
+    guaranteePercent: guaranteePercent,
+    streakStep: streakStep,
+    streakCap: streakCap,
     answers:
         answers ??
         [

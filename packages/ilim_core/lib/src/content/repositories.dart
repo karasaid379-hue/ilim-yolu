@@ -11,7 +11,8 @@ abstract interface class QuestionRepository {
   Future<List<Question>> pick(QuestionCriteria criteria);
 
   /// Seviye, zorluk ve konu süzgecine uyan soru sayısı
-  /// (`count` ve son turlar dikkate alınmaz).
+  /// (`count` ve son turlar dikkate alınmaz). [pick] ile aynı süzgeci
+  /// kullanır: `pick(c).length == min(c.count, count(c))`.
   Future<int> count(QuestionCriteria criteria);
 
   /// Kimlikleri verilen sorular, verilen sırayla; bulunmayanlar atlanır.

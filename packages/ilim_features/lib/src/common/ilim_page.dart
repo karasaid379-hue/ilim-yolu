@@ -6,8 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// Temanın sayfa zemini: Oyun deseni, Cam hareketli zemin, Modern filigran.
 class IlimBackground extends StatelessWidget {
-  /// Zemin.
-  const IlimBackground({super.key});
+  /// Zemin. [camSpeed] Cam zemininin zaman çarpanıdır (soru sırasında 0,5:
+  /// zemin dikkat dağıtmasın).
+  const IlimBackground({this.camSpeed = 1, super.key});
+
+  /// Cam zemininin hızı.
+  final double camSpeed;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +19,7 @@ class IlimBackground extends StatelessWidget {
     final c = iy.colors;
     final Widget art = switch (iy.palette) {
       IyPalette.oyun => const OyunDesen(),
-      IyPalette.camNight || IyPalette.camDay => const CamZemin(),
+      IyPalette.camNight || IyPalette.camDay => CamZemin(speed: camSpeed),
       IyPalette.modern => const ModernFiligran(),
     };
     return DecoratedBox(

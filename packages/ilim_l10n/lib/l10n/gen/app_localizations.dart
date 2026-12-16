@@ -211,6 +211,288 @@ abstract class AppLocalizations {
   /// **'Süre doldu'**
   String get feedbackTimeUp;
 
+  /// Doğru cevapta puan barının üstünde yükselip kaybolan ham puan artışı (ör. +91). Ekran okuyucuya okunmaz; aynı bilgi geri bildirim hapındadır.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{points}'**
+  String roundPointsRise(int points);
+
+  /// Okuma evresinde (süre başlamadan önce) görünen başlık. Oyun temasında olduğu gibi yazılır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce soruyu oku'**
+  String get roundReadingTitle;
+
+  /// Okuma evresini erken bitirip cevap evresine geçiren düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırım'**
+  String get roundReadyButton;
+
+  /// Soru kartındaki sesli okuma düğmesinin ekran okuyucu etiketi. Düğme yalnız cihazda sesli okuma yeteneği varsa görünür.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruyu sesli oku'**
+  String get questionReadAloud;
+
+  /// Soru kartındaki konu ve zorluk etiketi (Cam ve Modern; Modern'de büyük harfle çizilir).
+  ///
+  /// In tr, this message translates to:
+  /// **'{topic} · {difficulty}'**
+  String questionTopicDifficulty(String topic, String difficulty);
+
+  /// Tur sonu katmanının başlığı (Oyun ve Cam; Oyun'da büyük harfle çizilir).
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur bitti!'**
+  String get roundEndTitle;
+
+  /// Tur sonu katmanının başlığı (Modern; ünlemsiz, büyük harfle çizilir).
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur bitti'**
+  String get roundEndTitleModern;
+
+  /// Tur sonu katmanında doğru, yanlış ve boş (süresi dolan) soru sayıları.
+  ///
+  /// In tr, this message translates to:
+  /// **'{correct} doğru · {wrong} yanlış · {empty} boş'**
+  String roundEndCounts(int correct, int wrong, int empty);
+
+  /// Tur sonu katmanında toplam puanın yanındaki birim.
+  ///
+  /// In tr, this message translates to:
+  /// **'puan'**
+  String get roundEndPointsUnit;
+
+  /// Tur sonu katmanındaki yıldızların ekran okuyucu etiketi (0–3 yıldız).
+  ///
+  /// In tr, this message translates to:
+  /// **'{stars} yıldız'**
+  String roundStarsLabel(int stars);
+
+  /// Modern yarışma ekranında puan barının altındaki soru sonuçları satırının ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru sonuçları: {correct} doğru, {wrong} yanlış, {empty} boş'**
+  String roundResultDotsLabel(int correct, int wrong, int empty);
+
+  /// Tur sonu katmanında sonuç ekranına geçen düğme; kayıt bitene kadar etkin değildir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu gör'**
+  String get roundViewResult;
+
+  /// Tur sonunda kayıt sürerken etkin olmayan "Sonucu gör" düğmesinin ekran okuyucu ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydediliyor…'**
+  String get roundSavingHint;
+
+  /// Tur sonu katmanında aynı ayarlarla yeni tur başlatan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar oyna'**
+  String get roundPlayAgain;
+
+  /// Uygulama arka plana alınınca ya da çıkış onayı açılınca görünen katmanın başlığı. Soru bu katmanın altında görünmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara verildi'**
+  String get roundPausedTitle;
+
+  /// Ara verilen turu kalan süreden sürdüren düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam Et'**
+  String get roundResume;
+
+  /// Ara verilen turu bırakan düğme (tur kaydedilmez).
+  ///
+  /// In tr, this message translates to:
+  /// **'Turu bırak'**
+  String get roundQuit;
+
+  /// Biten tur cihaza yazılamazsa görünen katmanın başlığı. Kısa sözcüklerle: metin ölçeği 1.6'da da sözcük ortasından bölünmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt yapılamadı'**
+  String get roundSaveErrorTitle;
+
+  /// Kayıt hatası katmanının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucun henüz saklanmadı. Tekrar denersen hiçbir şey kaybolmaz.'**
+  String get roundSaveErrorBody;
+
+  /// Kayıt hatası katmanının açıklaması (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucunuz henüz saklanmadı. Tekrar denerseniz hiçbir şey kaybolmaz.'**
+  String get roundSaveErrorBodyModern;
+
+  /// Kayıt hatasında turu aynı kimlikle yeniden yazmayı deneyen düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get roundRetry;
+
+  /// Kayıt hatasında turdan çıkan düğme; çıkış onay ister ve tur kaybolur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çık'**
+  String get roundExit;
+
+  /// Yarışma ekranının sol üstündeki çıkış düğmesinin ekran okuyucu etiketi. Dokununca tur durur ve çıkış onayı açılır.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmadan çık'**
+  String get roundExitLabel;
+
+  /// Çıkış onayının başlığı. Onay açıkken tur durur, soru görünmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Turdan çıkılsın mı?'**
+  String get roundExitConfirmTitle;
+
+  /// Çıkış onayının açıklaması: yarım kalan tur kaydedilmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tur kaydedilmez ve puanı sayılmaz.'**
+  String get roundExitConfirmBody;
+
+  /// Turun soruları yüklenemezse (soru yok, kaynak yok ya da veri hatası) görünen başlık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur başlatılamadı'**
+  String get roundStartFailedTitle;
+
+  /// Tur başlatılamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsin.'**
+  String get roundStartFailedBody;
+
+  /// Tur başlatılamadığında (bu ayarlarla soru yok) gösterilen açıklama (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ayarlarla soru bulunamadı. Ana sayfadan ayarları değiştirip yeniden deneyebilirsiniz.'**
+  String get roundStartFailedBodyModern;
+
+  /// Tur soru yokluğundan değil, veri hatası ya da desteklenmeyen tur kaynağı yüzünden başlatılamadığında gösterilen açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsin.'**
+  String get roundStartErrorBody;
+
+  /// Tur veri hatası ya da desteklenmeyen kaynak yüzünden başlatılamadığında gösterilen açıklama (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorular yüklenirken bir sorun oldu. Ana sayfaya dönüp yeniden deneyebilirsiniz.'**
+  String get roundStartErrorBodyModern;
+
+  /// Tur başlatılamadığında ana sayfaya dönen düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana sayfaya dön'**
+  String get roundBackHome;
+
+  /// Yarışma ekranının üstündeki soru sayacı (Cam ve Modern). Yalnız soru sırası ve tur soru sayısı; en yüksek puan yazılmaz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru {number} / {total}'**
+  String roundQuestionCounter(int number, int total);
+
+  /// Yarışma ekranının üstündeki soru sayacı (Oyun; tuvaldeki gibi boşluksuz).
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru {number}/{total}'**
+  String roundQuestionCounterOyun(int number, int total);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Cam). Saniye motorun gerçek cevap süresinden gelir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniye var. Ne kadar hızlı, o kadar çok puan.'**
+  String roundInfoClassic(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniye! Ne kadar hızlı, o kadar çok puan!'**
+  String roundInfoClassicOyun(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: klasik mod (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniyeniz var. Ne kadar hızlı, o kadar çok puan.'**
+  String roundInfoClassicModern(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Cam). Saniye motorun gerçek cevap süresinden gelir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniye var. Hızlı cevap daha çok puan getirir.'**
+  String roundInfoRelaxed(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniye! Hızlı cevap daha çok puan getirir.'**
+  String roundInfoRelaxedOyun(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: rahat mod (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Her soruya {seconds} saniyeniz var. Hızlı cevap daha çok puan getirir.'**
+  String roundInfoRelaxedModern(int seconds);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: süresiz mod (Cam ve Modern). Puan, puanlama politikasının taban puanıdır (ilim_core).
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı yok. Her doğru cevap {points} puan.'**
+  String roundInfoUntimed(int points);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının ilk satırı: süresiz mod (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre yok, acele etme! Her doğru cevap {points} puan.'**
+  String roundInfoUntimedOyun(int points);
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Cam): turda okuma evresi varsa (10 yaş ve altı ya da sesli okuma).
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce soruyu oku, hazır olunca Hazırım\'a dokun.'**
+  String get roundInfoReading;
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Oyun).
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce soruyu oku, hazır olunca Hazırım\'a bas!'**
+  String get roundInfoReadingOyun;
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının okuma evresi satırı (Modern; siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce soruyu okuyun, hazır olunca Hazırım\'a dokunun.'**
+  String get roundInfoReadingModern;
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının eksi puan satırı (bütün temalar): yalnız yanlışa eksi puan açıkken (13 yaş ve üstü). İki şıklı soruda ceza yoktur (ScoringPolicy.penaltyFor).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış cevap puan düşürür (iki şıklı sorular hariç).'**
+  String get roundInfoPenalty;
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının seri bonusu satırı (Cam ve Modern): eksi puan kapalıyken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Art arda doğru cevaplar seri bonusu kazandırır.'**
+  String get roundInfoStreak;
+
+  /// Geri sayımda (3, 2, 1) puan barının yerindeki tur bilgi alanının seri bonusu satırı (Oyun): eksi puan kapalıyken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Art arda bil, seri bonusu kazan!'**
+  String get roundInfoStreakOyun;
+
   /// Sayı ayarlayıcının eksilt düğmesinin varsayılan ekran okuyucu etiketi.
   ///
   /// In tr, this message translates to:
@@ -223,19 +505,19 @@ abstract class AppLocalizations {
   /// **'Artır'**
   String get stepperIncrease;
 
-  /// Puan barının başındaki kısa etiket ve ekran okuyucu etiketi. Tur sırasında yalnızca ham puan gösterilir.
+  /// Puan barının başındaki kısa etiket ve ekran okuyucu etiketi. Tur sırasında sayı toplamdır (ham puan + seri bonusu, en az 0; karar 9, 2026-12-15).
   ///
   /// In tr, this message translates to:
   /// **'Puan'**
   String get scoreLabel;
 
-  /// Tur sırasında gösterilen ham puan (binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.
+  /// Tur sırasında ve tur sonunda gösterilen puan: toplam (ham puan + seri bonusu, en az 0; binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.
   ///
   /// In tr, this message translates to:
   /// **'{points}'**
   String scoreValue(int points);
 
-  /// Puan barı kapasiteyi aştığında ekran okuyucunun okuduğu değer: ham puan (binlik ayraçlı) ve taşma durumu. Yüzde ve kapasite okunmaz.
+  /// Puan barı kapasiteyi aştığında ekran okuyucunun okuduğu değer: toplam puan (binlik ayraçlı) ve taşma durumu. Yüzde ve kapasite okunmaz.
   ///
   /// In tr, this message translates to:
   /// **'{points}, taştı'**
@@ -1867,10 +2149,10 @@ abstract class AppLocalizations {
   /// **'Sıralamaya girmez'**
   String get settingsUntimedNote;
 
-  /// 10 yaş ve altında okuma süresi bilgisi.
+  /// 10 yaş ve altında okuma süresi bilgisi: süre soru ve şıkların uzunluğundan hesaplanır (3–20 sn), Hazırım ile erken geçilir.
   ///
   /// In tr, this message translates to:
-  /// **'Şıklar, soruyu okuman için kısa bir süre sonra açılır.'**
+  /// **'Şıklar, soruyu okuman için uzunluğuna göre birkaç saniye sonra açılır; hazırsan Hazırım\'a dokun.'**
   String get settingsReadingNote;
 
   /// Eksi puan anahtarının başlığı (13 yaş ve üstü).
@@ -1987,11 +2269,11 @@ abstract class AppLocalizations {
   /// **'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.'**
   String get assistantScopeNote;
 
-  /// A4'e kadar /tur yer tutucusu.
+  /// A5'e kadar /sonuc yer tutucusu (tur sonucu ekranı).
   ///
   /// In tr, this message translates to:
-  /// **'Yarışma ekranı hazırlanıyor.'**
-  String get roundPlaceholder;
+  /// **'Sonuç ekranı hazırlanıyor.'**
+  String get resultPlaceholder;
 
   /// A5'e kadar /siralama yer tutucusu.
   ///

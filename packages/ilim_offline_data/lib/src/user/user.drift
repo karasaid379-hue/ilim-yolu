@@ -57,7 +57,23 @@ CREATE TABLE rounds (
     wrong_count INTEGER NOT NULL,
     late_count INTEGER NOT NULL,
     best_streak INTEGER NOT NULL,
-    median_correct_ms INTEGER NULL
+    median_correct_ms INTEGER NULL,
+    -- Turun puanlama ayarı (şema v4, karar 15). Dal 2 sunucusu puanı yaş
+    -- bandından değil bu alanlardan yeniden hesaplar; yaş ve seviye yazılmaz.
+    -- Varsayılanlar yalnız göç içindir (ALTER TABLE ADD COLUMN, NOT NULL
+    -- sütuna varsayılan ister): v4'ten önceki satırlar puanlama v2 ile
+    -- yazılmıştır. Depo her sütunu açıkça yazar.
+    scoring_version INTEGER NOT NULL DEFAULT 2,
+    -- Cezaların toplamı (pozitif, bilgi amaçlı; raw_score'dan zaten düşülmüş).
+    penalty_points INTEGER NOT NULL DEFAULT 0,
+    -- Doğru ve yanlış cevapların ortalama süresi (ms); cevap yoksa NULL.
+    average_response_ms INTEGER NULL,
+    -- Garanti payı c (yüzde); v4'ten önceki satırlarda NULL.
+    guarantee_percent INTEGER NULL,
+    -- Göçte config_json'daki "penalty" değerinden doldurulur.
+    penalty_enabled BOOLEAN NOT NULL DEFAULT 0,
+    streak_step INTEGER NOT NULL DEFAULT 3,
+    streak_cap INTEGER NOT NULL DEFAULT 5
 ) AS RoundRow;
 
 CREATE INDEX rounds_profile ON rounds (profile_id, finished_at);

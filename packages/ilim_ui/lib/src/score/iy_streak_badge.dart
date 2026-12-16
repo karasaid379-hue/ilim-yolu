@@ -35,14 +35,14 @@ class IyStreakBadge extends StatefulWidget {
   final int streak;
 
   /// Gösterilen en büyük seviye.
-  static const int maxLevel = 6;
+  static const int maxLevel = StreakRules.maxBadge;
 
   /// Rozetin göründüğü en küçük seri.
-  static const int minLevel = 2;
+  static const int minLevel = StreakRules.minBadge;
 
-  /// [streak] değerinin rozet seviyesi (0: görünmez, 2–6).
-  static int levelFor(int streak) =>
-      streak < minLevel ? 0 : math.min(streak, maxLevel);
+  /// [streak] değerinin rozet seviyesi (0: görünmez, 2–6). Kural
+  /// `ilim_core`'daki [StreakRules.badgeLevel]'dadır.
+  static int levelFor(int streak) => StreakRules.badgeLevel(streak);
 
   /// Rozetin yerleşim kutusunun (hap) üstüne ve altına taşan çizimin payı:
   /// Nur yıldızı, x6 hâlesi ve nabzı, ışıma ve basamak noktaları (en büyük

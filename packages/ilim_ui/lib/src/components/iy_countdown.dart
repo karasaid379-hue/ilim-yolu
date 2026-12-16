@@ -5,6 +5,7 @@ import 'package:ilim_core/ilim_core.dart' show trUpper;
 import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../backgrounds/cam_zemin_text_scrim.dart';
 import '../foundation/iy_keyframes.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../motifs/motif_geometry.dart';
@@ -487,7 +488,19 @@ class _IyCountdownState extends State<IyCountdown>
           children: [
             stack,
             SizedBox(height: gap),
-            Text(readyText, style: labelStyle, textAlign: TextAlign.center),
+            // Cam'da "Hazır ol" zemine doğrudan konan metindir: gece
+            // zemininin parlayan anlarında da 4.5:1 kalsın diye okunurluk
+            // katmanı üstünde durur (gündüz saydam; docs/06 CamZemin).
+            if (palette.isCam)
+              CamZeminTextScrim(
+                child: Text(
+                  readyText,
+                  style: labelStyle,
+                  textAlign: TextAlign.center,
+                ),
+              )
+            else
+              Text(readyText, style: labelStyle, textAlign: TextAlign.center),
             if (dots != null) ...[SizedBox(height: gap), dots],
             if (subtitle != null) ...[SizedBox(height: gap), subtitle],
           ],

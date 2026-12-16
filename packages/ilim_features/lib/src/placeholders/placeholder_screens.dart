@@ -1,4 +1,5 @@
-/// Sonraki aşamaların ekranları için yer tutucular (A4 yarışma, A5 sıralama).
+/// Sonraki aşamaların ekranları için yer tutucular (A5 tur sonucu ve
+/// sıralama).
 library;
 
 import 'package:ilim_l10n/ilim_l10n.dart';
@@ -33,14 +34,17 @@ class _Placeholder extends StatelessWidget {
   }
 }
 
-/// `/tur` yer tutucusu (A4'te yarışma ekranı).
-class RoundPlaceholderScreen extends StatelessWidget {
-  /// Ekran.
-  const RoundPlaceholderScreen({super.key});
+/// `/sonuc/:runId` yer tutucusu (A5'te tur sonucu ekranı).
+class ResultPlaceholderScreen extends StatelessWidget {
+  /// Ekran. [runId] sonucu gösterilecek turun kimliğidir.
+  const ResultPlaceholderScreen({required this.runId, super.key});
+
+  /// Turun kimliği.
+  final String runId;
 
   @override
   Widget build(BuildContext context) =>
-      _Placeholder(message: AppLocalizations.of(context).roundPlaceholder);
+      _Placeholder(message: AppLocalizations.of(context).resultPlaceholder);
 }
 
 /// `/siralama` yer tutucusu (A5).

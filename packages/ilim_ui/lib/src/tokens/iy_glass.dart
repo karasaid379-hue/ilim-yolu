@@ -91,6 +91,12 @@ abstract final class IyGlassBackdrop {
 
   /// Başlat küresi (Cam-Ana).
   static const GlassBlur orb = GlassBlur(blur: 14, saturate: 1.8);
+
+  /// Soru kartı (Cam-Soru `.g`).
+  static const GlassBlur questionCard = GlassBlur(blur: 22, saturate: 1.6);
+
+  /// Tam ekran tur katmanlarının örtüsü (Cam-Soru tur sonu).
+  static const GlassBlur overlay = GlassBlur(blur: 10);
 }
 
 /// Cam "küre" tarifi (büyük yuvarlak başlat düğmesi).

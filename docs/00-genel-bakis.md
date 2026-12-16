@@ -20,7 +20,7 @@ Tema yaşa göre otomatik atanır (0–14 Oyun, 15–29 Cam, 30+ Modern) ve kull
 1. İlk açılış: ad, yaş (klavyeden) ve avatar → profil kaydedilir, yaşa göre tema açılır. Sonraki açılışlarda aynı profil doğrudan açılır.
 2. Ana ekran: uygulama adı, ayarlar düğmesi ("Karışık · Orta · 10 soru"), altta büyük yuvarlak **Başlat**, **Akıllı Rehber** komut çubuğu ("Bana namazdan 20 soru sor" → "Yarışman Hazır!" kartı → Başla).
 3. Ayarlar: konu (varsayılan Karışık; konu grupları ve alt konular), zorluk (kolay/orta/zor/karışık), soru sayısı (10–50, 5'er), mod (klasik 10 sn / rahat 20 sn / süresiz), yanlışa eksi puan (isteğe bağlı), "ayarları hatırla".
-4. Başlat → 3-2-1 → (küçüklerde okuma süresi) → 10 saniyelik süre barı → cevap → yeşil "Doğru!" veya kırmızı "Yanlış" → sonraki soru. Her soru en fazla 100 puan, hızlı cevap daha çok puan; seri x2…x6 rozetiyle ilerler ve bonusu bara damla olarak iner; bar dolup taşabilir. Ekranda yalnızca ham puan görünür.
+4. Başlat → 3-2-1 → (küçüklerde okuma süresi) → 10 saniyelik süre barı → cevap → yeşil "Doğru!" veya kırmızı "Yanlış" → sonraki soru. Her soru en fazla 100 puan, hızlı cevap daha çok puan; seri x2…x6 rozetiyle ilerler ve bonusu bara damla olarak iner; bar dolup taşabilir. Ekranda sayı olarak toplam puan (ham puan + seri bonusu, en az 0) görünür.
 5. Tur sonu: ham puan, seri bonusu ve toplam; doğru, yanlış, boş, en uzun seri, ortalama süre; toplam genel puana eklenir.
 6. Sıralama: Puan ve En hızlı; "Bu cihaz" (Dal 1) ve "Herkes" (Dal 2); konu, zorluk ve dönem filtreleri.
 

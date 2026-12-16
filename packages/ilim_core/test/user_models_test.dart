@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:test/test.dart';
 
+import 'support/finished_round_support.dart';
+
 Profile _profile({int age = 9, String name = 'Kukla'}) => Profile(
   id: 1,
   name: name,
@@ -40,7 +42,7 @@ FinishedRound _round({String runId = 'run-1'}) => FinishedRound(
   topicIds: ['b.konu', 'a.konu'],
   difficulty: Difficulty.mixed,
   questionCount: 2,
-  penalty: false,
+  penaltyEnabled: false,
   mode: QuizMode.relaxed,
   source: RoundSource.review,
   packVersion: '1.0.0',
@@ -56,6 +58,12 @@ FinishedRound _round({String runId = 'run-1'}) => FinishedRound(
   lateCount: 1,
   bestStreak: 1,
   medianCorrectMs: 3000,
+  scoringVersion: 2,
+  penaltyPoints: 0,
+  averageResponseMs: 3000,
+  guaranteePercent: 80,
+  streakStep: 3,
+  streakCap: 5,
   answers: [_answer, _lateAnswer],
 );
 
@@ -204,13 +212,20 @@ void main() {
     });
   });
 
-  group('outbox yükü v1', () {
-    final payload =
-        jsonDecode(encodeRoundPayload(_round())) as Map<String, Object?>;
+  group('outbox yükü v2', () {
+    Map<String, Object?> encode(FinishedRound round) =>
+        jsonDecode(encodeRoundPayload(round)) as Map<String, Object?>;
 
-    test('sürüm, tur bilgisi ve süreler', () {
+    final payload = encode(_round());
+
+    test('yük sürümü 2', () {
+      expect(outboxPayloadVersion, 2);
+      expect(payload['v'], 2);
+    });
+
+    test('sürüm, tur bilgisi, puanlama ayarı ve süreler', () {
       expect(payload, {
-        'v': 1,
+        'v': 2,
         'run_id': 'run-1',
         'profile_id': 7,
         'config': {
@@ -225,6 +240,15 @@ void main() {
         'started_at': '2026-01-01T10:00:00.000Z',
         'finished_at': '2026-01-01T10:01:00.000Z',
         'paused': true,
+        // Puanlama ayarı (karar 15): sunucu puanı bu alanlardan yeniden
+        // hesaplar; yaş ve seviye yazılmaz, yalnız c değeri yazılır.
+        'scoring_version': 2,
+        'guarantee_percent': 80,
+        'penalty_enabled': false,
+        'streak_step': 3,
+        'streak_cap': 5,
+        'penalty_points': 0,
+        'average_response_ms': 3000,
         'answers': [
           {
             'idx': 0,
@@ -259,9 +283,128 @@ void main() {
         'bonus',
         'score',
         'raw_score',
+        // Puanı sunucu yeniden hesaplar; istemcinin sonucu gönderilmez.
+        'total_score',
+        'streak_bonus',
+        'bar_capacity',
+        'overflow',
+        'stars',
       ]) {
-        expect(keys, isNot(contains(forbidden)));
+        expect(keys, isNot(contains(forbidden)), reason: forbidden);
       }
+    });
+
+    // Çocuk gizliliği: yük, anahtar beyaz listesinin dışına çıkamaz. Yeni bir
+    // alan (örn. profil adı, yaş, cihaz kimliği) eklenirse bu test düşer ve
+    // eklenti bilinçli olarak gözden geçirilmek zorunda kalır.
+    test('anahtar beyaz listesi: bilinmeyen alan yok', () {
+      const allowed = {
+        'v',
+        'run_id',
+        'profile_id',
+        'config',
+        'topics',
+        'difficulty',
+        'question_count',
+        'penalty',
+        'mode',
+        'source',
+        'pack_version',
+        'started_at',
+        'finished_at',
+        'paused',
+        'scoring_version',
+        'guarantee_percent',
+        'penalty_enabled',
+        'streak_step',
+        'streak_cap',
+        'penalty_points',
+        'average_response_ms',
+        'answers',
+        'idx',
+        'question_id',
+        'choice',
+        'reading_ms',
+        'answer_ms',
+      };
+      final rounds = [
+        _round(),
+        directRound(),
+        directRound(
+          penaltyEnabled: false,
+          averageResponseMs: null,
+          guaranteePercent: null,
+        ),
+        directRound(
+          topicIds: const <String>[],
+          answers: const <RoundAnswerRecord>[],
+        ),
+      ];
+      for (final round in rounds) {
+        final keys = _keys(encode(round)).toSet();
+        expect(keys.difference(allowed), isEmpty);
+      }
+      // Yedi yeni alanın hepsi gerçekten yazılır (beyaz liste boş kalmasın).
+      expect(
+        encode(directRound()).keys,
+        containsAll([
+          'scoring_version',
+          'guarantee_percent',
+          'penalty_enabled',
+          'streak_step',
+          'streak_cap',
+          'penalty_points',
+          'average_response_ms',
+        ]),
+      );
+    });
+
+    test('eksi puan açık tur: ceza ve ayar alanları değerini taşır', () {
+      final p = encode(
+        directRound(
+          penaltyEnabled: true,
+          penaltyPoints: 66,
+          averageResponseMs: 4321,
+          guaranteePercent: 60,
+        ),
+      );
+
+      expect(p['penalty_enabled'], isTrue);
+      expect(p['penalty_points'], 66);
+      expect(p['average_response_ms'], 4321);
+      expect(p['guarantee_percent'], 60);
+      expect(p['scoring_version'], 2);
+      expect(p['streak_step'], 3);
+      expect(p['streak_cap'], 5);
+      // Ceza bilgi amaçlıdır; toplam ya da ham puan olarak yazılmaz.
+      expect(p.containsKey('raw_score'), isFalse);
+    });
+
+    test('alanlar sabit değil, kayıttan okunur', () {
+      final p = encode(
+        directRound(
+          scoringVersion: 3,
+          guaranteePercent: 70,
+          streakStep: 4,
+          streakCap: 7,
+          penaltyEnabled: false,
+          penaltyPoints: 0,
+        ),
+      );
+
+      expect(p['scoring_version'], 3);
+      expect(p['guarantee_percent'], 70);
+      expect(p['streak_step'], 4);
+      expect(p['streak_cap'], 7);
+      expect(p['penalty_enabled'], isFalse);
+      expect(p['penalty_points'], 0);
+    });
+
+    test('cevap yoksa ortalama süre null olarak yazılır (anahtar durur)', () {
+      final p = encode(directRound(averageResponseMs: null));
+
+      expect(p.containsKey('average_response_ms'), isTrue);
+      expect(p['average_response_ms'], isNull);
     });
   });
 

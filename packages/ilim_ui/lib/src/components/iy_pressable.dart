@@ -31,6 +31,7 @@ class IyPressable extends StatefulWidget {
     required this.builder,
     required this.onPressed,
     this.semanticLabel,
+    this.semanticHint,
     this.selected,
     this.toggled,
     this.isButton = true,
@@ -49,6 +50,9 @@ class IyPressable extends StatefulWidget {
 
   /// Ekran okuyucu etiketi; verilmezse içerikteki metin okunur.
   final String? semanticLabel;
+
+  /// Ekran okuyucu ipucu (ör. devre dışı düğmede "Kaydediliyor…").
+  final String? semanticHint;
 
   /// Seçili durumu (hap, sekme).
   final bool? selected;
@@ -111,6 +115,7 @@ class _IyPressableState extends State<IyPressable> {
         selected: widget.selected,
         toggled: widget.toggled,
         label: widget.semanticLabel,
+        hint: widget.semanticHint,
         onTap: widget.onPressed,
         child: ExcludeSemantics(
           excluding: widget.semanticLabel != null,

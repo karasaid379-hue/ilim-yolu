@@ -16,6 +16,7 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   go_router: ^18.2.0
+  ilim_audio: any
   ilim_core: any
   ilim_features: any
   ilim_l10n: any

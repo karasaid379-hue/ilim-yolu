@@ -19,9 +19,9 @@ Tema seçimi: `AppTheme { oyun, cam, modern }` + `ThemeMode.auto` (yaşa göre).
 
 Renk, yazı, köşe, boşluk, cam ve hareket değerleri JSON dosyasındadır. Önemli kurallar:
 
-- **Hareket:** mikro 150 ms, geri bildirim girişi 250 ms, "pop" 500 ms, seri rozeti büyümesi 450 ms, bonus yıldızı düşüşü 700 ms + sıçrama 300 ms, ekran parlaması 900 ms, puan barı dolumu 700 ms, taşma renk kayması 1,2 sn, taşma nefesi 2,4 sn döngü, eşik işareti pop 420 ms ve halka 600 ms, geri bildirimde bekleme 1,3 sn, geri sayım adımı 1 sn, okuma 2,5 sn, puan sayma 1,2 sn, genel puana aktarma 1,4 sn. Eğri: standart (0.2, 0.8, 0.2, 1), yaylı (0.2, 0.9, 0.3, 1.2), düşüş (0.55, 0, 1, 0.45), bar dolumu (0.16, 1, 0.3, 1), taşma kayması (0.37, 0, 0.63, 1).
+- **Hareket:** mikro 150 ms, geri bildirim girişi 250 ms, "pop" 500 ms, seri rozeti büyümesi 450 ms, bonus yıldızı düşüşü 700 ms + sıçrama 300 ms, ekran parlaması 900 ms (yalnız Cam ve Modern; Oyun'da tam ekran parlama yok), puan yükselmesi ("+91") Cam ve Oyun 1,1 sn (`pointsRise`), Modern 1 sn (`pointsRiseModern`), puan barı dolumu 700 ms, taşma renk kayması 1,2 sn, taşma nefesi 2,4 sn döngü, eşik işareti pop 420 ms ve halka 600 ms, geri bildirimde bekleme 1,3 sn, geri sayım adımı 1 sn, okuma evresi en az 3 sn (`readingMin`) en çok 20 sn (`readingMax`; arası `karakter × 100 ms`, `ReadingTimePolicy`), puan sayma 1,2 sn, genel puana aktarma 1,4 sn. Eğri: standart (0.2, 0.8, 0.2, 1), yaylı (0.2, 0.9, 0.3, 1.2), düşüş (0.55, 0, 1, 0.45), bar dolumu (0.16, 1, 0.3, 1), taşma kayması (0.37, 0, 0.63, 1).
 - **Yıldız eşikleri:** bar kapasitesinin %30, %60, %80'i.
-- **Puan gösterimi:** tur sırasında yalnızca ham puan; "/ en yüksek puan" ve yüzde hiçbir bileşende yok; seri yalnızca x2…x6.
+- **Puan gösterimi:** tur sırasında sayı toplam puandır (ham puan + seri bonusu, en az 0; 2026-12-15); "+91" yükselmesi yalnız ham puan artışını gösterir; "/ en yüksek puan" ve yüzde hiçbir bileşende yok; seri yalnızca x2…x6.
 - **Dokunma:** en az 44 dp; şık en az 56 dp.
 
 ## 3. Bileşenler
@@ -51,8 +51,8 @@ Yükseklik: Oyun 18, Cam 12, Modern 8 dp. %30'un altında renk değişir (Oyun t
 
 | Özellik | Tür | Açıklama |
 |---|---|---|
-| `rawScore` | int | Ham puan; sayı olarak yalnızca bu gösterilir |
-| `streakBonus` | int | Seri bonusu; sayıya eklenmez, altın katman olarak çizilir |
+| `rawScore` | int | Ham puan (eksi olabilir) |
+| `streakBonus` | int | Seri bonusu; altın katman olarak çizilir ve sayıya (toplam) girer |
 | `capacity` | int | Soru sayısı × 100 |
 | `pendingDrop` | int? | Düşmekte olan bonus yıldızı (animasyon bitince `streakBonus`'a katılır) |
 
@@ -66,7 +66,7 @@ Yükseklik: Oyun 18, Cam 12, Modern 8 dp. %30'un altında renk değişir (Oyun t
 | Hareketi azalt | Damla, pop, dönüş, halka ve süpürme yok; değerler anında; taşma durağan ışıma (orta değer) + "Taştı" etiketi |
 | Şeffaflığı azalt | İz opak (`trackSolid`), ışımalar yok, taşma sınırı keskin çizgi (`overflowEdge`), ön kenar düz çizgi |
 
-Geri çağrılar: `onDropLanded` (seri bonusunun düşen yıldızı bara değdi; çağıran bonusu `streakBonus`'a katar ve `pendingDrop`'u temizler), `onFilled` ("Doldu!" anı; titreşim ve ses için). Bar puan hesaplamaz: verilen sayıları `ilim_core` içindeki `ScoreBarGeometry` ile oranlara çevirir (toplam = kapasite → 1.0; taşma sağ uçtan başlar, 1105/1000 → 0.105; yıldız eşikleri %30/%60/%80, tam sayı karşılaştırmasıyla). Sayı olarak yalnızca ham puan yazılır; "/ en yüksek" ve yüzde hiçbir yerde yoktur. Ekran okuyucu "Puan" etiketini ve ham puanı okur; taşmada "taştı" eki eklenir (yüzde ve kapasite okunmaz). Bütün efektler (dolum, renk kayması, süpürme, düşen yıldız, taşma parıltısı, nefes) tek bir `AnimationController` ile çizilir; saat yalnız geçiş, tek seferlik efekt ya da taşma nefesi varken çalışır; "Taştı" etiketi ARB'den gelir (Oyun "TAŞTI!", Cam "Taştı!", Modern "Taştı"). Pil dostu kalitede yalnızca nefes durur.
+Geri çağrılar: `onDropLanded` (seri bonusunun düşen yıldızı bara değdi; çağıran bonusu `streakBonus`'a katar ve `pendingDrop`'u temizler), `onFilled` ("Doldu!" anı; titreşim ve ses için). Bar puan hesaplamaz: verilen sayıları `ilim_core` içindeki `ScoreBarGeometry` ile oranlara çevirir (toplam = kapasite → 1.0; taşma sağ uçtan başlar, 1105/1000 → 0.105; yıldız eşikleri %30/%60/%80, tam sayı karşılaştırmasıyla). Sayı olarak toplam yazılır (`ScoreBarGeometry.total`; katmanlar `visibleRaw` + `visibleBonus` = toplam); "/ en yüksek" ve yüzde hiçbir yerde yoktur. Ekran okuyucu "Puan" etiketini ve toplamı okur; taşmada "taştı" eki eklenir (yüzde ve kapasite okunmaz). Bütün efektler (dolum, renk kayması, süpürme, düşen yıldız, taşma parıltısı, nefes) tek bir `AnimationController` ile çizilir; saat yalnız geçiş, tek seferlik efekt ya da taşma nefesi varken çalışır; "Taştı" etiketi ARB'den gelir (Oyun "TAŞTI!", Cam "Taştı!", Modern "Taştı"). Pil dostu kalitede yalnızca nefes durur.
 
 Görünüm (v4 "Nur akışı", kullanıcı kararı 2026-12-14): bar soru sayısı kadar dilime ince çizgilerle bölünür; akan şerit, gerilme, çatlak ve titreme yoktur. %30/%60/%80 ve uçtaki işaretler düz üstlü sekizgen kristallerdir: sönükken yalnız kontur, ulaşılınca dolu ve iç kristal yüzeyli, radyal ışımalı; yandığı an bir kez büyüyüp 45° döner ve sekizgen halka açılır (sürekli döngü yok). Ön kenar ışığı blur değil gradyandır. Tasarım tuvalindeki bar v2 görünümüdür; v4 bu tabloya ve tokenlara göre yapılır (`shared.score.thresholdIcon` = `sekizgen-kristal`, `overflowLayer` = `same-bar-color-shift`).
 
@@ -92,6 +92,28 @@ Görünüm (v3): rozet bir **seri madalyonudur**: ortada xN, arkasında 16 köş
 ### IyBonusDrop (düşen bonus yıldızı)
 
 Seri bonusu oluşunca rozetten kopar, 700 ms'de bara iner (düşüş eğrisi), 300 ms sıçrama. Dönerek ve parıltı izi bırakarak düşer; Cam ve Oyun: sekiz kollu yıldız; Modern: dört köşeli küçük parıltı. Yıldız üstünde sayı yazmaz (bonus tutarı yalnızca sonuç ekranında görünür).
+
+### Tur ekranı bileşenleri (A4)
+
+- **IyQuestionCard:** konu ve zorluk etiketi, soru metni (kırpılmaz), "Soruyu sesli oku" düğmesi yalnız sesli okuma yeteneği varsa. Hadis künyesi bu karta girmez (A5 açıklama ekranı). Modern'de etiket ve soru metni yatayda ortalıdır (sesli oku düğmesinin karşısında aynı genişlikte boşluk bırakılır); Oyun ve Cam tuvaldeki gibi sola yaslıdır.
+- **IyReadingPill:** okuma evresi hapı: "Önce soruyu oku", boşalan çubuk ve "Hazırım" (Oyun'da sarı vurgu, Cam ve Modern'de birincil düğme: okuma evresinin tek ana eylemi). Çubuk kendi saatini tutmaz, motorun kalan okuma süresini gösterir (`RoundEngine.phaseTimer`); ara verme, çıkış onayı, donma ve sesli okumanın 20 sn'lik uzatması çubukta da görünür. Hareketi azalt açıkken çubuk dolu durur. Okuma evresi olan turlarda hap yeri her soruda ayrılır ve süre barı okumada dolu durur: okumadan cevaba geçerken yerleşim zıplamaz. Modern'de hap ve "Hazırım" yuvanın genişliğini doldurur (şıklarla aynı genişlik çizgisi; çubuk hapın içini kaplar, büyük metinde başlık hapın içinde sarar); Oyun ve Cam'da hap içeriği kadardır. Soru kartıyla şıklar arasındaki yuva yalnız okuma hapı ve geri bildirim hapı içindir, her temada ortalıdır; cevap beklenirken boştur (ipucu metni yok).
+- **IyRoundInfo:** geri sayımda (3, 2, 1) puan barının yerinde duran sade tur bilgisi; puan barı geri sayımda çizilmez, ilk soruyla (okuma evresi dahil) gelir. Turun ayarına göre en çok üç satır, öncelik sırasıyla: (a) süre ve puan kuralı (klasik/rahat: motorun cevap süresi `QuizMode.answerSeconds` ve "hızlı cevap daha çok puan"; süresiz: süre sınırı yok ve taban puan `ScoringPolicy.basePoints`), (b) okuma evresi varsa "Önce soruyu oku, hazır olunca Hazırım'a dokun", (c) eksi puan açıksa "Yanlış cevap puan düşürür (iki şıklı sorular hariç)", değilse seri bonusu. Oyun'da oyunsu, Modern'de "siz" dili (ARB `roundInfo*`). Görünüm: Oyun'da beyaz 3B kart, Cam'da soluk cam (`IySurfaceKind.soft`), Modern'de kartsız, üstte puan bölümündeki ince çizgi; her satırda küçük simge (saat, kitap, uyarı/alev). Metin ölçeği 1.6'da satırlar sarar, alan büyür; ekran okuyucu tek blok olarak okur; animasyonu yoktur. Tokenlar `shared.detail.roundInfo*`.
+- **IyTimerBar**, **IyScoreBar**, **IyStreakBadge**, **IyBonusDrop:** yukarıdaki tanımlar. Süresiz modda süre barı ve saniye çizilmez.
+- **IyScreenFlash:** cevaptan sonra tek seferlik tam ekran parlama; Cam (radyal degrade) ve Modern (ince iç halka). Oyun'da yoktur; "Süre doldu"da, hareketi azaltta ve Pil dostu kalitede çizilmez.
+- **IyPointsRise:** doğru cevapta "+91" yükselmesi (`pointsRise`, `pointsRiseModern`); yalnız ham puan artışı. Hareketi azalt açıkken anında ve yerinde görünür.
+- **IyRoundOverlay:** tam ekran katman; tur sonu, ara verildi ("Devam Et", "Turu bırak"; örtü opak, soru görünmez) ve kayıt hatası ("Tekrar dene", "Çık"). Kart `IySurface` ile çizilir; Cam'da Yüksek kalitede `IyGlassBackdrop.overlay`; şeffaflığı azalt açıkken örtüler opak.
+- **IyResultDots** (yalnız Modern, tuval Modern-Soru): puan barının altında soru başına bir şerit. Renge ek şekil: doğru dolu, yanlış ortasından kırık, boş içi boş çerçeveli; şu anki soru vurgu renginde. Ekran okuyucu tek görsel olarak "Soru sonuçları: N doğru, N yanlış, N boş" okur.
+- Soru sırasında Cam zemininin hızı 0,5'tir.
+- **Pil dostu kalitede tur ekranı:** döngüsel ve tam ekran parlamalar kapanır (`IyScreenFlash` çizilmez, puan barının nefesi durur); tek seferlik efektler sürer ("+puan" yükselmesi, okuma hapının boşalması, damla ve dolum geçişi).
+
+**Tuvalden türetilenler (tasarım onayı bekliyor):** şu öğeler tuvalde yoktur ya da yalnız bir temada vardır; tuvalin düzeni ve tokenlarıyla türetildi:
+- "Hazırım" düğmesi ve Cam ile Modern'deki okuma hapı (tuvalde okuma evresi yalnız Oyun'da var; ADR 0017);
+- "Ara verildi" ve "Kayıt yapılamadı" katmanları;
+- Cam ve Modern tur sonundaki yıldızlar;
+- geri sayımın, soru ve şıklar gizliyken sayaçla aynı yerleşimde çizilmesi;
+- geri sayımdaki tur bilgi alanı (`IyRoundInfo`; kullanıcı kararı 2026-12-16): tuvalde yoktur, puan kartının yerinde ve tuvalin yüzey, çizgi ve yazı tokenlarıyla türetildi.
+
+**Tuvalden bilinçli sapma (kullanıcı kararı 2026-12-16):** Modern soru ekranında konu · zorluk etiketi, soru metni, okuma hapı ve geri bildirim yuvası tuvaldeki (Modern-Soru) sola yaslı düzen yerine yatayda ortalıdır; okuma hapı şıklarla aynı genişliktedir. Şıkların iç düzeni (harf rozeti ve sola yaslı metin) değişmedi.
 
 ### IyAssistantSheet ve IyQuizReadyCard (Akıllı Rehber)
 
@@ -194,7 +216,7 @@ Soru ekranında hız yarıya iner; uygulama arka plandayken durur; hareketi azal
   Ekran düzeni (sıkı; 390 × 844 ×1.0'da bütün ayarlar en çok 1,5 ekran, testle denetlenir): her bölüm tek kart; başlık ve kısa not. Tema (Otomatik / Oyun / Cam / Modern), Cam görünümü ve Görsel kalite `IySegmented` (genişleyen) ile seçilir; altında yalnızca seçili seçeneğin tek satır açıklaması (Otomatik'te ve Cihaza uy'da "Şu an: …"). `IySegmented` genişleyen kipte önce eşit paylaşır, en geniş etiket sığmazsa genişlikleri etiketle orantılı yapar, toplam da sığmazsa (dar ekran, ×1.6–2.0) seçenekleri alt alta dizer; metin küçültülmez. Kart aralığı `spacing.m`, kart içi `spacing.l`/`spacing.s`. Kayıtlı alan sürekli değerdir: `profiles.text_scale REAL` (şema v3; v2'deki `text_size` metni göçte normal 1.0, large 1.3, larger 1.6, largest 2.0 olarak eşlenir).
 
   Kökte `IlimAppearanceRoot` bunları `MediaQuery` (`textScaler`, `disableAnimations`) ve `IyVisualSettings` ile bir kez uygular. Platformun "kalın yazı" ayarı Flutter'ın `Text` bileşeni tarafından zaten uygulanır; ayrı bir uygulama ayarı yoktur. Yüksek kontrast paleti yoktur (A6).
-- Süre: 10 sn / 20 sn / süresiz; okuma süresi; sesli okuma.
+- Süre: 10 sn / 20 sn / süresiz; okuma evresi (`karakter × 100 ms`, 3–20 sn, "Hazırım" ile erken geçilir); sesli okuma (A6; ADR 0017).
 
 ## 6. Görsel dil ve dini hassasiyet
 

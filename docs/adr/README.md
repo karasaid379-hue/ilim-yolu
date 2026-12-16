@@ -20,6 +20,7 @@
 | [0014](0014-svg-kod-uretici.md) | SVG için kod üretici (`tools/svg_kod`); avatar uzantı yuvası | Kabul |
 | [0015](0015-niyet-semasi-v3.md) | Akıllı Rehber niyet şeması v3 | Kabul |
 | [0016](0016-sesli-komut.md) | Sesli komut: Dal 1'de paket yok, Dal 2'de gömülü motor | Kabul |
+| [0017](0017-okuma-suresi-ve-sesli-okuma.md) | Okuma süresi (uzunluğa bağlı, 3–20 sn) ve sesli okuma | Kabul |
 
 Sonraki kayıtlar (aşamalarda yazılacak): barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
 

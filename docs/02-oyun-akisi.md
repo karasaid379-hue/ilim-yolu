@@ -19,8 +19,8 @@ Görsel karşılıklar için tasarım tuvali: https://claude.ai/artifact/A5dmtd7
 | Ebeveyn Eşliğinde (`guided`) | 1–3 | Fidan | Oyun | Açık | Gizli | Süresiz (değiştirilebilir) | "Bir büyükle birlikte kullanılır" |
 | Fidan | 4–6 | Fidan | Oyun | Açık | Gizli | Klasik | |
 | Filiz | 7–10 | Filiz | Oyun | Açık | Gizli | Klasik | |
-| Genç | 11–14 | Genç | Oyun | Yok | 11–12 gizli, 13–14 var | Klasik | |
-| Yetişkin | 15+ | Yetişkin | 15–29 Cam, 30+ Modern | Yok | Var | Klasik | |
+| Genç | 11–14 | Genç | Oyun | Yalnız sesli okuma açıkken | 11–12 gizli, 13–14 var | Klasik | |
+| Yetişkin | 15+ | Yetişkin | 15–29 Cam, 30+ Modern | Yalnız sesli okuma açıkken | Var | Klasik | |
 
 Yazılı Akıllı Rehber her bantta açıktır. Sesli komut için her yaşta yalnızca cihaz üstü tanıma kuralı geçerlidir (Dal 1'de mikrofon gizli; `docs/adr/0016-sesli-komut.md`). Puan ön ayarları (garanti payı, okuma süresi) `docs/03-puanlama-ve-siralama.md` §2'dedir.
 
@@ -59,25 +59,66 @@ Yazılı Akıllı Rehber her bantta açıktır. Sesli komut için her yaşta yal
 
 **Karışık zorlukta** kolay, orta ve zor sorular dengeli seçilir ve tur içinde kolaydan zora sıralanır.
 
+### Soru seçimi
+
+Turdaki soru sayısı her zaman `n = min(istenen, seçimdeki soru)`dur; ana ekranda ve Rehber kartında görünen sayı budur (sayım ve seçim aynı süzgeci kullanır). Aşağıdaki kurallar yumuşaktır: her biri yalnızca n'e ulaşmayı bozmadığı ölçüde uygulanır, kalan boşluk bütün seçimden doldurulur. Öncelik sırası:
+
+1. **Zorluk kotası** (yalnız Karışık zorlukta): her zorluğa `⌊n/3⌋` soru, kalan kolaydan başlayarak dağıtılır. Kota seçimdeki bütün sorulara göre hesaplanır. Bir zorlukta soru yetmezse açık en yakın zorluğa geçer: kolay için önce orta sonra zor, zor için önce orta sonra kolay, orta için önce kolay sonra zor.
+2. **%40 tavanı:** önce konu grubuna, sonra alt konuya ayrı ayrı uygulanır. Seçimde sorusu olan birim sayısı 3 ve üstüyse birim başına en çok `max(1, ⌊0,4n⌋)` soru; 2 birimde olabildiğince eşit (birim başına en çok `⌈n/2⌉`; bu eşitlik %40 tavanlarından sonra gelir); 1 birimde bütün sorular o birimden.
+3. **Tazelik (son 5 tur):** önce son 5 turda hiç sorulmamış sorular; yetmezse 5 tur önceki, sonra 4, 3 ve 2 tur önceki turların soruları; en son turunkiler en son. Bir soru birden çok turdaysa en yeni turu sayılır.
+4. **Grup dengesi**, sonra **alt konu dengesi**.
+
+Tur içinde aynı soru iki kez gelmez. Küçük turlarda Karışık zorluğun dağılımı (kolay / orta / zor):
+
+| n | Dağılım | Not |
+|---|---|---|
+| 1 | 1 / 0 / 0 | Kolay yoksa en yakın mevcut zorluk |
+| 2 | 1 / 1 / 0 | |
+| 3 | 1 / 1 / 1 | |
+| 4 | 2 / 1 / 1 | |
+| 5 | 2 / 2 / 1 | |
+| 6 ve üstü | her zorluk en az `⌊n/3⌋` | Havuzda varsa her zorluk en az %25 |
+
 ## 4. Tur
 
 | Durum | Süre | Ne olur |
 |---|---|---|
-| Geri sayım | 3 sn | 3-2-1 animasyonu, kısa "tık" sesleri |
-| Okuma (≤ 10 yaş veya sesli okuma açık) | 2,5 sn veya sesli okuma bitene kadar | Soru ve şıklar görünür ama dokunulamaz, "Önce soruyu oku" |
-| Soru | 10 sn (rahatta 20 sn, süresizde sınırsız) | Üstte süre barı ve saniye; %30'un altında renk değişir |
-| Geri bildirim | 1,3 sn | Doğru: yeşil şık + "Doğru!" + ham puan ("+91"); yanlış: kırmızı şık + "Yanlış", doğru şık yeşil çerçeveyle; süre doldu: "Süre doldu" |
+| Geri sayım | 3 sn | 3-2-1 animasyonu, kısa "tık" sesleri. Puan barı yoktur; yerinde turun ayarına göre en çok üç satırlık bilgi: süre ve puan kuralı, okuma evresi varsa "Önce soruyu oku…", eksi puan açıksa ceza, değilse seri bonusu (`IyRoundInfo`) |
+| Okuma (≤ 10 yaş veya sesli okuma açık) | `clamp(karakter × 100 ms, 3 sn, 20 sn)`; "Hazırım" ya da sesli okumanın bitişiyle erken biter | Soru ve şıklar görünür ama dokunulamaz, "Önce soruyu oku", boşalan çubuk ve "Hazırım" |
+| Soru | 10 sn (rahatta 20 sn, süresizde sınırsız) | Üstte süre barı ve saniye; %30'un altında renk değişir. Süresizde süre barı ve saniye yoktur |
+| Geri bildirim | 1,3 sn | Doğru: yeşil şık + "Doğru!" + ham puan artışı ("+91"); yanlış: kırmızı şık + "Yanlış", doğru şık yeşil çerçeveyle; süre doldu: "Süre doldu" |
 | Seri | geri bildirimle birlikte | k ≥ 2 ise seri rozeti x2…x6 efektle büyür; seri bonusu rozetten kopan bir damla olarak puan barına düşer |
-| Sonraki | – | Ham puan sayısı artar; bar dolar, yıldızlar yanar |
-| Tur sonu | – | Özet katmanı → Sonuç ekranı |
+| Sonraki | – | Toplam puan sayısı artar; bar dolar, yıldızlar yanar |
+| Tur sonu | – | Tur sonu katmanı → Sonuç ekranı (A5; A4'te `/sonuc/:runId` yer tutucu) |
+
+### Okuma evresi
+
+- **Süre:** `clamp(karakter × 100 ms, 3 sn, 20 sn)` (`ReadingTimePolicy`). Sayıma soru metni ve bütün şıklar girer; boşluklar sayılmaz. Karakter Unicode grapheme kümesidir: Arapça harekeler, birleşik emojiler ve birleştirici işaretler ayrı sayılmaz.
+- **Kime:** 10 yaş ve altında (1–3 yaş dahil) her soruda, her modda (süresiz dahil). 11 yaş ve üstünde yalnızca sesli okuma açıkken. A4'te sesli okuma motoru yoktur (`NoQuestionReadAloud`); bu yüzden 11 yaş ve üstünde okuma evresi açılmaz.
+- **Bitiş:** "Hazırım"a dokununca, sesli okuma bitince ya da süre dolunca cevap evresi başlar. Sesli okuma başlarsa evre en çok 20 sn sürer; okuma 20 sn'yi aşarsa ses durdurulur.
+- Okuma evresinde puan saati çalışmaz; okuma süresi puanı etkilemez (cevapta `reading_ms` olarak ayrıca saklanır).
+- Gerekçe ve sesli okuma kuralları: ADR 0017.
 
 Puan gösterimi (ayrıntı: `docs/03-puanlama-ve-siralama.md` §3):
-- Sayı olarak yalnızca **ham puan** görünür. "/ en yüksek puan" ve yüzde yoktur.
+- Ekrandaki sayı **toplam puandır** (ham puan + seri bonusu, en az 0). "/ en yüksek puan" ve yüzde yoktur.
 - Bar kapasitesi soru sayısı × 100'dür. Ham puan sıvı gibi dolar, seri bonusu üstte altın katman olur.
 - Toplam kapasiteye ulaşınca bar uçtan uca **tam dolar** ("Doldu!" anı). Tur sürer: sonraki puanlar ve seri bonusları aynı barda birikir: bar yeniden dolmaz, sol taraf aynı kalır; barın rengi **sağ uçtan sola** doğru taşma tonuna döner ve her ek puanda uçtan yıldızlar saçılır.
 
+**Cevap ve süre sınırı:** Cevap `0 ≤ t ≤ L` aralığında kabul edilir (L: modun süresi). `t = L` oyuncu lehinedir; ek tolerans yoktur. Süre dolduktan sonra gelen dokunuşta önce süre dolması işlenir, dokunuş reddedilir. Aynı soruda yalnızca ilk cevap geçerlidir.
+
+**Ara verme ve donma:**
+- `inactive` (iOS kontrol merkezi, sistem diyaloğu, bazı Android cihazlarda bildirim paneli): süre hemen ve sessizce donar. Uygulama `hidden` durumuna geçmeden geri dönerse süre kaldığı yerden sürer; "Devam Et" gösterilmez, tur "ara verildi" işaretlenmez.
+- `hidden` veya `paused` (arka plan): tam ara verme. Soru ve şıklar gizlenir, "Ara verildi" katmanı ("Devam Et", "Turu bırak") çıkar; dönüşte tur kendiliğinden sürmez. "Devam Et" ile kalan süreden sürer. Tur "ara verildi" işaretlenir (en hızlı tablosuna girmez).
+- Donma ve ara verme süreleri cevap süresine ve okuma süresine eklenmez.
+- **Çıkış onayı:** "Yarışmadan çık" turu durdurur, soru gizlenir ("Turdan çıkılsın mı? Bu tur kaydedilmez ve puanı sayılmaz."). "Vazgeç" kalan süreden sürdürür; "Çık" turu kaydetmeden kapatır.
+- Uygulama tamamen kapanırsa tamamlanmamış tur kaydedilmez.
+
+**Tur sonu ve kayıt:**
+- Tur sonu katmanı yıldızları (toplam / kapasite %30, %60, %80), "Tur bitti!", "N doğru · N yanlış · N boş" ve toplam puanı gösterir. En yüksek puan ve yüzde yazılmaz.
+- Tur, cevaplar ve giden kutusu kaydı tek işlemde yazılır. "Sonucu gör" yalnızca kayıt başarılıysa etkindir. "Tekrar oyna" aynı ayarla, yeni tur kimliğiyle soru seçimini yeniden yapar.
+- Kayıt hatasında "Kayıt yapılamadı" katmanı çıkar: "Tekrar dene" aynı tur kimliğiyle kayıpsız yeniden yazar (çift kayıt olmaz); "Çık" onay ister ve tur kaydedilmez.
+
 Kenar durumları:
-- Uygulama arka plana geçerse süre durur, dönüşte "Devam" katmanı çıkar; tur "ara verildi" işaretlenir (en hızlı tablosuna girmez).
 - Yeterli soru yoksa tur başlamadan sorulur: "20 soru istedin; bu seçimde 12 soru var", düğme "12 soruyla başla" (bar kapasitesi gerçek soru sayısına göre). Ana ekrandaki Başlat da Rehber kartı da aynı onayı ister. Seçimde hiç soru yoksa Başla düğmesi yoktur.
 - Hızlı art arda dokunma: yalnızca "Soru" durumundaki ilk dokunma sayılır.
 

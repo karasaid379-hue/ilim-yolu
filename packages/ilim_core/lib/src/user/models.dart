@@ -6,6 +6,9 @@ import 'package:meta/meta.dart';
 
 import '../content/levels.dart';
 import '../content/topic_selection.dart';
+import '../round/round_config.dart';
+import '../round/round_summary.dart';
+import '../scoring/scoring_policy.dart';
 import 'appearance.dart';
 import 'settings_policy.dart';
 
@@ -316,6 +319,11 @@ final class RoundAnswerRecord {
 }
 
 /// Bitmiş tur. Puanlar `ilim_core` puanlamasından gelir; depolar hesaplamaz.
+///
+/// Her tur kendi puanlama ayarını taşır ([scoringVersion],
+/// [guaranteePercent], [penaltyEnabled], [streakStep], [streakCap]; karar 15):
+/// Dal 2 sunucusu puanı yaş bandından değil, bu alanlardan yeniden hesaplar.
+/// Yaş ve seviye yazılmaz.
 @immutable
 final class FinishedRound {
   /// Bitmiş bir tur oluşturur. Koleksiyonlar kopyalanır.
@@ -325,7 +333,7 @@ final class FinishedRound {
     required Iterable<String> topicIds,
     required Difficulty difficulty,
     required int questionCount,
-    required bool penalty,
+    required bool penaltyEnabled,
     required QuizMode mode,
     required RoundSource source,
     required String packVersion,
@@ -341,6 +349,12 @@ final class FinishedRound {
     required int lateCount,
     required int bestStreak,
     required int? medianCorrectMs,
+    required int scoringVersion,
+    required int penaltyPoints,
+    required int? averageResponseMs,
+    required int? guaranteePercent,
+    required int streakStep,
+    required int streakCap,
     required Iterable<RoundAnswerRecord> answers,
   }) => FinishedRound._(
     runId: runId,
@@ -348,7 +362,7 @@ final class FinishedRound {
     topicIds: Set.unmodifiable(topicIds),
     difficulty: difficulty,
     questionCount: questionCount,
-    penalty: penalty,
+    penaltyEnabled: penaltyEnabled,
     mode: mode,
     source: source,
     packVersion: packVersion,
@@ -364,7 +378,67 @@ final class FinishedRound {
     lateCount: lateCount,
     bestStreak: bestStreak,
     medianCorrectMs: medianCorrectMs,
+    scoringVersion: scoringVersion,
+    penaltyPoints: penaltyPoints,
+    averageResponseMs: averageResponseMs,
+    guaranteePercent: guaranteePercent,
+    streakStep: streakStep,
+    streakCap: streakCap,
     answers: List.unmodifiable(answers),
+  );
+
+  /// Motorun özetinden kayıt. Özet ile kayıt arasındaki ad eşlemesi yalnız
+  /// burada yapılır (K5):
+  ///
+  /// - `timeoutCount → lateCount`, `longestStreak → bestStreak`,
+  ///   `wasPaused → paused`;
+  /// - `config.timeMode → mode`, `config.penalty → penaltyEnabled`;
+  /// - puanlama ayarı (`scoringVersion`, `guaranteePercent`, `streakStep`,
+  ///   `streakCap`) [policy]'den okunur, yaş ön ayarından değil.
+  ///
+  /// `questionCount` özetteki oynanan soru sayısıdır
+  /// ([RoundSummary.questionCount]; kapasiteden geri türetilmez), ayardaki
+  /// sayı değil: paket daha az soru verdiyse kayıt gerçeği yazar. Profil kimliği
+  /// [RoundConfig]'e girmez; ayrı parametredir.
+  factory FinishedRound.fromSummary(
+    RoundSummary summary,
+    RoundConfig config,
+    ScoringPolicy policy, {
+    required int profileId,
+    required String runId,
+    required String packVersion,
+    required DateTime startedAt,
+    required DateTime finishedAt,
+    required Iterable<RoundAnswerRecord> answers,
+  }) => FinishedRound(
+    runId: runId,
+    profileId: profileId,
+    topicIds: config.topics.ids,
+    difficulty: config.difficulty,
+    questionCount: summary.questionCount,
+    penaltyEnabled: config.penalty,
+    mode: config.timeMode,
+    source: config.source,
+    packVersion: packVersion,
+    startedAt: startedAt,
+    finishedAt: finishedAt,
+    paused: summary.wasPaused,
+    rawScore: summary.rawScore,
+    streakBonus: summary.streakBonus,
+    totalScore: summary.totalScore,
+    barCapacity: summary.barCapacity,
+    correctCount: summary.correctCount,
+    wrongCount: summary.wrongCount,
+    lateCount: summary.timeoutCount,
+    bestStreak: summary.longestStreak,
+    medianCorrectMs: summary.medianCorrectMs,
+    scoringVersion: policy.scoringVersion,
+    penaltyPoints: summary.penaltyPoints,
+    averageResponseMs: summary.averageResponseMs,
+    guaranteePercent: policy.guaranteePercent,
+    streakStep: policy.streakStep,
+    streakCap: policy.streakCap,
+    answers: answers,
   );
 
   const FinishedRound._({
@@ -373,7 +447,7 @@ final class FinishedRound {
     required this.topicIds,
     required this.difficulty,
     required this.questionCount,
-    required this.penalty,
+    required this.penaltyEnabled,
     required this.mode,
     required this.source,
     required this.packVersion,
@@ -389,6 +463,12 @@ final class FinishedRound {
     required this.lateCount,
     required this.bestStreak,
     required this.medianCorrectMs,
+    required this.scoringVersion,
+    required this.penaltyPoints,
+    required this.averageResponseMs,
+    required this.guaranteePercent,
+    required this.streakStep,
+    required this.streakCap,
     required this.answers,
   });
 
@@ -408,7 +488,7 @@ final class FinishedRound {
   final int questionCount;
 
   /// Eksi puan açık mıydı.
-  final bool penalty;
+  final bool penaltyEnabled;
 
   /// Mod.
   final QuizMode mode;
@@ -428,13 +508,13 @@ final class FinishedRound {
   /// Ara verildi mi.
   final bool paused;
 
-  /// Ham puan.
+  /// Ham puan: doğru puanları eksi cezalar (eksi olabilir).
   final int rawScore;
 
   /// Seri bonusu.
   final int streakBonus;
 
-  /// Toplam puan.
+  /// Toplam puan: `max(0, ham + bonus)`.
   final int totalScore;
 
   /// Bar kapasitesi.
@@ -455,6 +535,25 @@ final class FinishedRound {
   /// Doğru cevapların ortanca süresi (ms); doğru yoksa null.
   final int? medianCorrectMs;
 
+  /// Puanlama sürümü ([ScoringPolicy.version]).
+  final int scoringVersion;
+
+  /// Cezaların toplamı (pozitif, bilgi amaçlı; ham puandan zaten
+  /// düşülmüştür, toplama ayrıca girmez).
+  final int penaltyPoints;
+
+  /// Doğru ve yanlış cevapların ortalama süresi (ms); cevap yoksa null.
+  final int? averageResponseMs;
+
+  /// Garanti payı `c` (yüzde). Şema v4'ten önceki kayıtlarda null.
+  final int? guaranteePercent;
+
+  /// Seri bonusunun adımı.
+  final int streakStep;
+
+  /// Seri bonusunun adım tavanı.
+  final int streakCap;
+
   /// Cevaplar.
   final List<RoundAnswerRecord> answers;
 
@@ -466,7 +565,7 @@ final class FinishedRound {
     topicIds,
     difficulty,
     questionCount,
-    penalty,
+    penaltyEnabled,
     mode,
     source,
     packVersion,
@@ -482,6 +581,12 @@ final class FinishedRound {
     lateCount,
     bestStreak,
     medianCorrectMs,
+    scoringVersion,
+    penaltyPoints,
+    averageResponseMs,
+    guaranteePercent,
+    streakStep,
+    streakCap,
     answers,
   ];
 
@@ -494,5 +599,7 @@ final class FinishedRound {
   int get hashCode => _equality.hash(_values);
 
   @override
+  // Puan ayarı yazılmaz: garanti payı 80, kullanıcının 10 yaş ve altında
+  // olduğunu ele verir (çocuk gizliliği; loglara düşmesin).
   String toString() => 'FinishedRound($runId)';
 }

@@ -88,6 +88,20 @@ enum IyGlyph {
   /// Karıştır (karışık konular).
   shuffle(['M16 3h5v5', 'M4 20L21 3', 'M21 16v5h-5', 'M15 15l6 6', 'M4 4l5 5']),
 
+  /// Hoparlör ve tek ses dalgası: "Soruyu sesli oku" (Oyun-Soru). Yay
+  /// komutu (`a4 4 0 0 1 0 6`) eşdeğer kübik eğriyle yazıldı.
+  speaker([
+    'M4 9.5h3.5L12 5.5v13l-4.5-4H4z',
+    'M15.5 9C17.306 10.593 17.306 13.407 15.5 15',
+  ]),
+
+  /// Açık kitap: "Önce soruyu oku" (Oyun-Soru okuma evresi).
+  book([
+    'M12 6.5c-2-1.3-5-1.8-8-1.3v12c3-.5 6 0 8 1.3 2-1.3 5-1.8 8-1.3v-12'
+        'c-3-.5-6 0-8 1.3z',
+    'M12 6.5v12',
+  ]),
+
   /// Ekle (yeni profil).
   plus(['M12 5v14', 'M5 12h14']),
 

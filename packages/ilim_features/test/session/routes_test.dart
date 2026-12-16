@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_features/ilim_features.dart';
+import 'package:ilim_ui/ilim_ui.dart';
 
 import '../support/fakes.dart';
 import '../support/harness.dart';
+import '../support/round_support.dart';
 
 void main() {
   testWidgets('profil yokken her konum profil oluşturmaya gider', (
@@ -39,7 +41,7 @@ void main() {
       initialLocation: roundPath,
     );
     expect(app.location, homePath);
-    expect(find.byType(RoundPlaceholderScreen), findsNothing);
+    expect(find.byType(RoundScreen), findsNothing);
 
     app.container
         .read(pendingRoundProvider.notifier)
@@ -58,7 +60,50 @@ void main() {
     app.router.go(roundPath);
     await settle(tester);
     expect(app.location, roundPath);
-    expect(find.byType(RoundPlaceholderScreen), findsOneWidget);
+    expect(find.byType(RoundScreen), findsOneWidget);
+  });
+
+  testWidgets('/tur bekleyen ayarla yarışma ekranını açar; sorular '
+      'yüklenir ve geri sayım başlar', (tester) async {
+    final app = await pumpApp(
+      tester,
+      profile: sampleProfile(),
+      questions: FakeQuestions.fromList(kuklaQuestions(10)),
+      reduceMotion: true,
+    );
+    app.container
+        .read(pendingRoundProvider.notifier)
+        .start(kuklaConfig(age: 19));
+    app.router.go(roundPath);
+    // Ekranda sürekli bir Ticker çalışır: pumpAndSettle bitmez.
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(app.location, roundPath);
+    expect(find.byType(RoundScreen), findsOneWidget);
+    expect(find.byType(IyCountdown), findsOneWidget);
+    expect(app.container.read(pendingRoundProvider), isNotNull);
+  });
+
+  testWidgets('/sonuc/:runId profil varken açılır, bekleyen ayar gerekmez', (
+    tester,
+  ) async {
+    expect(sonucLocation('run-1'), '/sonuc/run-1');
+    final app = await pumpApp(
+      tester,
+      profile: sampleProfile(),
+      initialLocation: sonucLocation('run-1'),
+    );
+    expect(app.location, sonucLocation('run-1'));
+    expect(find.byType(ResultPlaceholderScreen), findsOneWidget);
+    expect(find.byType(RoundScreen), findsNothing);
+  });
+
+  testWidgets('/sonuc/:runId profil yokken profil oluşturmaya gider', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, initialLocation: sonucLocation('run-1'));
+    expect(app.location, profileCreatePath);
   });
 
   testWidgets('son profil silinince profil oluşturma açılır', (tester) async {

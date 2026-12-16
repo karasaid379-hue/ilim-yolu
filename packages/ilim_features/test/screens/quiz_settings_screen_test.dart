@@ -221,12 +221,18 @@ void main() {
   testWidgets('okuma süresi bilgisi 10 yaş ve altında', (tester) async {
     await open(tester, age: 10);
     expect(
-      find.text('Şıklar, soruyu okuman için kısa bir süre sonra açılır.'),
+      find.text(
+        'Şıklar, soruyu okuman için uzunluğuna göre birkaç saniye sonra '
+        "açılır; hazırsan Hazırım'a dokun.",
+      ),
       findsOneWidget,
     );
     await open(tester, age: 11);
     expect(
-      find.text('Şıklar, soruyu okuman için kısa bir süre sonra açılır.'),
+      find.text(
+        'Şıklar, soruyu okuman için uzunluğuna göre birkaç saniye sonra '
+        "açılır; hazırsan Hazırım'a dokun.",
+      ),
       findsNothing,
     );
   });

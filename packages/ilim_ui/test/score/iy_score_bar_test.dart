@@ -18,8 +18,10 @@ Widget _bar(
   int capacity = 1000,
   int? pendingDrop,
   Widget? badge,
+  Widget? numberAccessory,
   VoidCallback? onDropLanded,
   VoidCallback? onFilled,
+  ValueChanged<int>? onStarLit,
 }) => Padding(
   padding: const EdgeInsets.fromLTRB(20, 80, 20, 0),
   child: Align(
@@ -30,8 +32,10 @@ Widget _bar(
       capacity: capacity,
       pendingDrop: pendingDrop,
       badge: badge,
+      numberAccessory: numberAccessory,
       onDropLanded: onDropLanded,
       onFilled: onFilled,
+      onStarLit: onStarLit,
     ),
   ),
 );
@@ -44,11 +48,13 @@ class _Host extends StatefulWidget {
     this.pending,
     this.onLanded,
     this.onFilled,
+    this.onStarLit,
   });
 
   final int raw, bonus;
   final int? pending;
   final VoidCallback? onLanded, onFilled;
+  final ValueChanged<int>? onStarLit;
 
   @override
   State<_Host> createState() => _HostState();
@@ -78,6 +84,7 @@ class _HostState extends State<_Host> {
     badge: const IyStreakBadge(streak: 4),
     onDropLanded: widget.onLanded,
     onFilled: widget.onFilled,
+    onStarLit: widget.onStarLit,
   );
 }
 
@@ -195,6 +202,69 @@ void main() {
 
   for (final palette in allPalettes) {
     group('IyScoreBar · ${palette.name}', () {
+      testWidgets('"+puan" yükselişi sayının ve "Taştı!" etiketinin sağında '
+          '(yer yoksa üstünde) durur; hiçbir metnin ve seri rozetinin üstüne '
+          'binmez (1.0 ve 1.6, 2–4 basamak)', (tester) async {
+        for (final scale in [1.0, 1.6]) {
+          for (final raw in [98, 307, 1307]) {
+            await pumpIy(
+              tester,
+              _bar(
+                raw,
+                0,
+                badge: const IyStreakBadge(streak: 6),
+                numberAccessory: const IyPointsRise(points: 98),
+              ),
+              palette: palette,
+              textScale: scale,
+              reduceMotion: true,
+            );
+            final why = '×$scale, $raw';
+            final rise = tester.getRect(find.byType(IyPointsRise));
+            final texts = find.descendant(
+              of: find.byType(IyScoreBar),
+              matching: find.byType(Text),
+            );
+            final inRise = find.descendant(
+              of: find.byType(IyPointsRise),
+              matching: find.byType(Text),
+            );
+            final riseTexts = tester.widgetList(inRise).toSet();
+            var others = 0;
+            for (final e in texts.evaluate()) {
+              if (riseTexts.contains(e.widget)) continue;
+              final r = tester.getRect(find.byElementPredicate((x) => x == e));
+              expect(rise.overlaps(r), isFalse, reason: '$why: $r / $rise');
+              others++;
+            }
+            expect(others, greaterThan(0), reason: why);
+            final number = tester.getRect(
+              find.descendant(
+                of: find.byType(IyScoreBar),
+                matching: find.byWidgetPredicate(
+                  (w) => w is Text && RegExp(r'^\d').hasMatch(w.data ?? ''),
+                ),
+              ),
+            );
+            // Yer varsa sayının (ya da etiketin) sağında, alt kenarı hizalı;
+            // yoksa satırın üstünde.
+            expect(
+              rise.left >= number.right || rise.bottom <= number.top,
+              isTrue,
+              reason: '$why: $rise / $number',
+            );
+            if (raw < 1000 && scale == 1.0) {
+              expect(rise.left, greaterThanOrEqualTo(number.right));
+              expect(rise.bottom, closeTo(number.bottom, 1), reason: why);
+            }
+            final badge = tester.getRect(find.byType(IyStreakBadge));
+            expect(rise.right, lessThanOrEqualTo(badge.left), reason: why);
+            expect(rise.overlaps(badge), isFalse, reason: '$why: rozet');
+          }
+        }
+        expect(tester.takeException(), isNull);
+      });
+
       testWidgets('eşik işaretleri bar sınırında kalır; seri rozetinin '
           'noktalarına ve başlık satırına binmez (1.0 ve 1.6)', (tester) async {
         for (final scale in [1.0, 1.6]) {
@@ -648,7 +718,11 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       });
 
-      testWidgets('ekran okuyucu ham puanı (taşmada "taştı" ekiyle) okur', (
+      // Karar 9 (2026-12-15): tur sırasında ekrandaki sayı `totalScore`dır
+      // (ham puan + bonus, en az 0). Önceki v4 kuralı ("yalnızca ham puan")
+      // bununla değişti: sayı ile barın dolumu tutar; damla bara değince
+      // sayı da artar. En yüksek puan ve yüzde yine gösterilmez.
+      testWidgets('ekran okuyucu toplamı (taşmada "taştı" ekiyle) okur', (
         tester,
       ) async {
         final handle = tester.ensureSemantics();
@@ -656,7 +730,7 @@ void main() {
         final node = tester.getSemantics(find.bySemanticsLabel('Puan'));
         final data = node.getSemanticsData();
         expect(data.label, 'Puan');
-        expect(data.value, '694');
+        expect(data.value, '715'); // örnek A: 694 + 21
         expectNoPercentOrMax(tester);
         await pumpIy(
           tester,
@@ -667,24 +741,100 @@ void main() {
         final over = tester
             .getSemantics(find.bySemanticsLabel('Puan'))
             .getSemanticsData();
-        // Taşmada ham puan ve durum okunur; toplam (1.105), yüzde ve
-        // kapasite okunmaz.
-        expect(over.value, '1.000, taştı');
-        expect(over.value, isNot(contains('1.105')));
+        // Taşmada toplam (örnek C: 1.105) ve durum okunur; yüzde ve kapasite
+        // okunmaz.
+        expect(over.value, '1.105, taştı');
         expect(over.value, isNot(contains('%')));
         expectNoPercentOrMax(tester);
         handle.dispose();
       });
 
-      testWidgets('sayı olarak yalnızca ham puan; binlik ayraç', (
+      testWidgets(
+        'sayı toplamdır (ham + bonus); binlik ayraç; "/" ve "%" yok',
+        (tester) async {
+          await pumpIy(tester, _bar(694, 21), palette: palette);
+          expect(find.text('715'), findsOneWidget);
+          expect(find.text('694'), findsNothing);
+          await pumpIy(tester, _bar(1000, 105), palette: palette);
+          expect(find.text('1.105'), findsOneWidget);
+          expect(find.text('1.000'), findsNothing);
+          expect(find.textContaining('/'), findsNothing);
+          expect(find.textContaining('%'), findsNothing);
+          expectNoPercentOrMax(tester);
+          await tester.pumpWidget(const SizedBox());
+        },
+      );
+
+      testWidgets('kusursuz tur: 1.000 + 105 = 1.105 ve "Taştı"', (
         tester,
       ) async {
-        await pumpIy(tester, _bar(1000, 105), palette: palette);
-        expect(find.text('1.000'), findsOneWidget);
-        expect(find.textContaining('1.105'), findsNothing);
-        expect(find.textContaining('105'), findsNothing);
+        await pumpIy(
+          tester,
+          _bar(1000, 105),
+          palette: palette,
+          reduceMotion: true,
+        );
+        expect(find.text('1.105'), findsOneWidget);
+        expect(find.text(_overflowLabel(palette)), findsOneWidget);
+      });
+
+      // Karar 11: görünen ham = min(max(0, ham), toplam); görünen bonus =
+      // toplam − görünen ham. Sayı her zaman toplamdır ve 0'ın altına inmez.
+      testWidgets('ham −20 + bonus 15: toplam 0, bar boş, sayı 0 ("-20" yok)', (
+        tester,
+      ) async {
+        await pumpIy(
+          tester,
+          _bar(-20, 15),
+          palette: palette,
+          reduceMotion: true,
+        );
+        expect(find.text('0'), findsOneWidget);
+        expect(find.text('-20'), findsNothing);
+        expect(find.text('−20'), findsNothing);
+        expect(find.text('15'), findsNothing);
+        final bar = _bs(tester);
+        expect(bar.displayedRaw, 0);
+        expect(bar.displayedFill, 0);
+        expect(find.text(_overflowLabel(palette)), findsNothing);
         expectNoPercentOrMax(tester);
-        await tester.pumpWidget(const SizedBox());
+      });
+
+      testWidgets(
+        'ham −40 + bonus 60: toplam 20; ham katman 0, bonus 20/1000',
+        (tester) async {
+          await pumpIy(
+            tester,
+            _bar(-40, 60),
+            palette: palette,
+            reduceMotion: true,
+          );
+          expect(find.text('20'), findsOneWidget);
+          final bar = _bs(tester);
+          expect(bar.displayedRaw, 0, reason: 'ham katman görünmez');
+          expect(
+            bar.displayedFill,
+            closeTo(0.02, 1e-9),
+            reason: 'bonus 20 / 1000',
+          );
+          expectNoPercentOrMax(tester);
+        },
+      );
+
+      testWidgets('bonus düşene dek sayı artmaz; damla bara değince bonus '
+          'sayıya girer', (tester) async {
+        await pumpIy(tester, const _Host(raw: 450, bonus: 0), palette: palette);
+        expect(find.text('450'), findsOneWidget);
+        _host(tester).set(pending: 15);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(find.text('450'), findsOneWidget, reason: 'damla havada');
+        // Damla bara değdi: çağıran bonusu katar ve bekleyeni temizler.
+        _host(tester).set(bonus: 15, clearPending: true);
+        await tester.pump();
+        expect(find.text('465'), findsOneWidget);
+        expect(find.text('450'), findsNothing);
+        await tester.pump(const Duration(seconds: 2));
       });
 
       testWidgets('"Taştı" yalnızca kapasite aşılınca, ARB metniyle', (
@@ -825,11 +975,12 @@ void main() {
         var box = scoreBarBox(tester);
         var shot = await captureScreen(tester);
         final before = pixel(tester, shot, barPoint(box, 0.92, 0.5));
-        expect(find.text('990'), findsOneWidget);
+        // Karar 9: sayı toplamdır (990 + 60).
+        expect(find.text('1.050'), findsOneWidget);
 
         _host(tester).set(raw: 1000, bonus: 105);
         await tester.pump();
-        expect(find.text('1.000'), findsOneWidget);
+        expect(find.text('1.105'), findsOneWidget);
         box = scoreBarBox(tester);
         shot = await captureScreen(tester);
         final after = pixel(tester, shot, barPoint(box, 0.92, 0.5));
@@ -838,6 +989,56 @@ void main() {
         expect(after, isNot(closeToColor(before, tolerance: 8)));
         expect(find.byType(IyScoreBar), findsOneWidget);
       });
+
+      testWidgets('onStarLit: işaret dolgu eşiğe vardığı karede yanar ve '
+          'yanan sayısıyla bildirilir (ses görselle birlikte)', (tester) async {
+        final lit = <int>[];
+        await pumpIy(
+          tester,
+          _Host(raw: 250, bonus: 0, onStarLit: lit.add),
+          palette: palette,
+          quality: VisualQuality.batterySaver,
+        );
+        expect(lit, isEmpty, reason: 'kurulurken bildirilmez');
+        // 250 → 650: %30 ve %60 eşikleri dolgu ilerledikçe ayrı karelerde.
+        _host(tester).set(raw: 650);
+        await tester.pump();
+        expect(lit, isEmpty, reason: 'dolgu henüz eşiğe varmadı');
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        expect(lit, [1, 2]);
+        expect(_bs(tester).litMarkers, [true, true, false]);
+        // Puan düşüp yeniden çıkınca sayı yine bildirilir (tekrarı süzmek
+        // çağıranın işidir).
+        _host(tester).set(raw: 100);
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(_bs(tester).litMarkers, [false, false, false]);
+        _host(tester).set(raw: 900);
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        expect(lit, [1, 2, 1, 2, 3]);
+      });
+
+      testWidgets(
+        'onStarLit hareketi azaltta değerin geldiği karenin sonunda',
+        (tester) async {
+          final lit = <int>[];
+          await pumpIy(
+            tester,
+            _Host(raw: 0, bonus: 0, onStarLit: lit.add),
+            palette: palette,
+            reduceMotion: true,
+          );
+          _host(tester).set(raw: 850);
+          await tester.pump();
+          expect(lit, [3]);
+          expect(tester.hasRunningAnimations, isFalse);
+        },
+      );
 
       testWidgets('kapasiteye ulaşınca onFilled bir kez (hareketle)', (
         tester,
@@ -892,7 +1093,7 @@ void main() {
       testWidgets('büyük ölçekte başlık küçültülmez, alt satıra sarılır', (
         tester,
       ) async {
-        double numberSize() => tester.getSize(find.text('1.000')).height;
+        double numberSize() => tester.getSize(find.text('1.105')).height;
         await pumpIy(
           tester,
           _bar(1000, 105, badge: const IyStreakBadge(streak: 6)),
@@ -983,6 +1184,82 @@ void main() {
       await tester.pump(); // ölçüm
       await tester.pump(const Duration(milliseconds: 350));
     },
+  );
+
+  // Eksi ham puan (karar 11): ham −20 + bonus 15 → bar boş, sayı 0; ham −40 +
+  // bonus 60 → ham katman yok, yalnız 20 puanlık bonus.
+  goldenMatrix(
+    'iy_score_bar/negative_raw',
+    (context) => const _NegativeStates(),
+  );
+
+  // "Doldu!" anı: toplam 960 → 1000, dolgu uca ulaşınca ışık süpürmesi
+  // (fullSweep) bir kez; kare süpürmenin ortasında.
+  goldenMatrix(
+    'iy_score_bar/filled_sweep',
+    (context) => const IyScene(children: [_FillDemo()]),
+    size: const Size(390, 260),
+    reduceMotion: false,
+    beforeCapture: (tester) async {
+      await tester.pump(); // güncelleme
+      // 700 ms dolum + 350 ms süpürme.
+      await tester.pump(const Duration(milliseconds: 1050));
+    },
+  );
+}
+
+/// Eksi ham puanlı iki durum (karar 11).
+class _NegativeStates extends StatelessWidget {
+  const _NegativeStates();
+
+  @override
+  Widget build(BuildContext context) => const IyScene(
+    gap: 20,
+    children: [
+      // Toplam 0: iki katman da boş, sayı 0.
+      ScoreCard(
+        child: IyScoreBar(rawScore: -20, streakBonus: 15, capacity: 1000),
+      ),
+      // Toplam 20: yalnız bonus katmanı.
+      ScoreCard(
+        child: IyScoreBar(
+          rawScore: -40,
+          streakBonus: 60,
+          capacity: 1000,
+          badge: IyStreakBadge(streak: 3),
+        ),
+      ),
+    ],
+  );
+}
+
+/// İlk kareden sonra toplamı 960'tan tam 1000'e (kapasite) çıkaran bar.
+class _FillDemo extends StatefulWidget {
+  const _FillDemo();
+
+  @override
+  State<_FillDemo> createState() => _FillDemoState();
+}
+
+class _FillDemoState extends State<_FillDemo> {
+  int _raw = 900;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _raw = 940);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => ScoreCard(
+    child: IyScoreBar(
+      rawScore: _raw,
+      streakBonus: 60,
+      capacity: 1000,
+      badge: const IyStreakBadge(streak: 6),
+    ),
   );
 }
 

@@ -60,11 +60,18 @@ enum AgePreset {
     return thirteenAndUp;
   }
 
-  /// Soru gösterilince şıklar kısa bir okuma süresince kilitli mi.
+  /// Soru gösterilince şıklar okuma süresince kilitli mi. Süre sorunun
+  /// uzunluğundan hesaplanır (`ReadingTimePolicy`: karakter × 100 ms, 3–20
+  /// sn). 11 yaş ve üstünde okuma evresi yalnız sesli okuma açıkken olur.
   bool get hasReadingPhase => this == upToTen;
 
   /// "Yanlışa eksi puan" seçeneği görünür mü.
   bool get penaltyAvailable => this == thirteenAndUp;
+
+  /// Doğru cevabın garanti payı `c` (yüzde): 10 yaş ve altında 80, üstünde
+  /// 60. Puan formülü `ScoringPolicy` içindedir; burada yalnız ön ayarın
+  /// değeri durur.
+  int get guaranteePercent => this == upToTen ? 80 : 60;
 }
 
 /// Ad doğrulama sonucu.

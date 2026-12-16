@@ -9,6 +9,7 @@ import 'dart:math';
 
 import 'package:meta/meta.dart';
 
+import '../time/monotonic.dart';
 import 'device_settings.dart';
 
 /// Kapının sorusu: iki basamaklı × tek basamaklı çarpma. Ekranda sayılar
@@ -80,11 +81,6 @@ final class ParentGateLocked extends ParentGateOutcome {
   /// Kalan bekleme.
   final Duration remaining;
 }
-
-/// Monotonik geçen süre (ör. uygulama açılışında başlatılmış bir
-/// `Stopwatch`'ın `elapsed` değeri). Cihaz saati kullanılmaz: saati geri
-/// almak beklemeyi kısaltmaz.
-typedef MonotonicElapsed = Duration Function();
 
 /// Ebeveyn kapısının durum makinesi. Uygulama açıkken tek bir örnek
 /// kullanılır; böylece kapı kapatılıp yeniden açılınca bekleme sıfırlanmaz.

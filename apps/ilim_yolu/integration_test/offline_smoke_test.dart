@@ -18,6 +18,11 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Paket içeriği değişebildiğinden kartın sayısı sabitlenmez: Rehber hazır
 /// kartı (gerekirse "N soruyla başla") gösterir ve Başla turu açar.
+///
+/// Sonra (A4) gerçek paketle karışık konu ve karışık zorlukta 10 soruluk bir
+/// tur oynanır. Cihazdaki veritabanı koşular arasında kalır; bu yüzden
+/// sayılar "önce/sonra" farkı olarak ölçülür. Giden kutusu bu girişten
+/// okunamaz; yükü (sürüm 2) cihazsız eşi `test/round_flow_test.dart` doğrular.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -36,13 +41,32 @@ void main() {
     await settle(tester);
   }
 
+  /// Oyun teması etiketleri büyük harfle yazar.
+  Finder label(String text) => find
+      .byWidgetPredicate(
+        (w) => w is Text && (w.data == text || w.data == trUpper(text)),
+      )
+      .first;
+
+  /// [count] çerçeve çizer (sürekli animasyon varken pumpAndSettle yerine).
+  Future<void> pumpFrames(WidgetTester tester, int count) async {
+    for (var i = 0; i < count; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
   BuildContext ctx(WidgetTester tester) =>
       tester.element(find.byType(Navigator).first);
 
   String location(WidgetTester tester) =>
-      GoRouter.of(ctx(tester)).routerDelegate.currentConfiguration.uri.path;
+      GoRouter.of(ctx(tester))
+          .routerDelegate
+          .currentConfiguration
+          .last
+          // En üstteki sayfa (push ile açılanlar dahil).
+          .matchedLocation;
 
-  testWidgets('profil → ayarlar → Rehber → kart → Başla', (tester) async {
+  testWidgets('profil → ayarlar → Rehber → kart → Başla → tur', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -106,10 +130,87 @@ void main() {
       }),
     );
     expect(start, findsOneWidget);
-    await tapVisible(tester, start);
+    // Tur ekranında sürekli bir Ticker çalışır: pumpAndSettle bitmez.
+    await tester.ensureVisible(start);
+    await tester.pump();
+    await tester.tap(start);
+    await pumpFrames(tester, 12);
     expect(location(tester), roundPath);
     final config = container.read(pendingRoundProvider)!;
     expect(config.topics, SelectedTopics({'ilmihal.namaz'}));
     expect(config.timeMode, QuizMode.relaxed);
+    expect(find.byType(RoundScreen), findsOneWidget);
+
+    // 6. Turdan çık: onay istenir; hiçbir şey kaydedilmez.
+    final profile = container.read(activeProfileProvider)!;
+    final rounds = container.read(roundRepositoryProvider);
+    final roundsBefore = (await rounds.history(profile.id)).length;
+    await tester.tap(find.byKey(roundExitKey));
+    await pumpFrames(tester, 4);
+    await tester.tap(find.byKey(roundExitConfirmKey));
+    await pumpFrames(tester, 12);
+    expect(location(tester), homePath);
+    expect(container.read(pendingRoundProvider), isNull);
+    expect((await rounds.history(profile.id)).length, roundsBefore);
+
+    // 7. Karışık konu, karışık zorluk: 10 soruluk tur oynanır.
+    final dailyBefore = await container.read(dailyProgressProvider.future);
+    container
+        .read(pendingRoundProvider.notifier)
+        .start(
+          RoundConfig(
+            topics: TopicSelection.mixed,
+            difficulty: Difficulty.mixed,
+            requestedCount: 10,
+            availableCount: 10,
+            timeMode: QuizMode.classic,
+            penalty: false,
+            level: AgeLevel.fromAge(profile.age),
+            agePreset: AgeRules.forAge(profile.age).preset,
+          ),
+        );
+    GoRouter.of(ctx(tester)).go(roundPath);
+    await pumpFrames(tester, 12);
+    expect(find.byType(RoundScreen), findsOneWidget);
+
+    var guard = 0;
+    while (container.read(roundControllerProvider).saveStatus !=
+            RoundSaveStatus.saved &&
+        guard++ < 900) {
+      final state = container.read(roundControllerProvider);
+      if (state.stage == RoundStage.failed) fail('tur başlatılamadı');
+      if (state.phase == RoundPhase.reading) {
+        await tester.ensureVisible(label('Hazırım'));
+        await tester.tap(label('Hazırım'));
+      } else if (state.phase == RoundPhase.asking &&
+          state.chosenIndex == null) {
+        // Gerçek saat: kısa bir bekleme, sonra doğru şık.
+        await tester.pump(const Duration(milliseconds: 300));
+        final tile = find.byType(IyAnswerTile).at(state.question!.answerIndex);
+        // Küçük ekranda alttaki şıklar kaydırılarak açılır.
+        await tester.ensureVisible(tile);
+        await tester.tap(tile);
+      }
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final finished = container.read(roundControllerProvider);
+    expect(finished.saveStatus, RoundSaveStatus.saved);
+    expect(finished.summary.correctCount, 10);
+
+    final history = await rounds.history(profile.id);
+    expect(history.length, roundsBefore + 1, reason: 'bir tur satırı');
+    final round = history.firstWhere((r) => r.runId == finished.runId);
+    expect(round.questionCount, 10);
+    expect(round.answers, hasLength(10), reason: 'on cevap satırı');
+    expect(round.difficulty, Difficulty.mixed);
+    expect(round.scoringVersion, 2);
+    expect(round.totalScore, finished.summary.totalScore);
+    final dailyAfter = await container.read(dailyProgressProvider.future);
+    expect(dailyAfter.roundsToday, dailyBefore.roundsToday + 1);
+
+    await tester.tap(label('Sonucu gör'));
+    await pumpFrames(tester, 12);
+    expect(location(tester), sonucLocation(round.runId));
+    expect(container.read(pendingRoundProvider), isNull);
   });
 }

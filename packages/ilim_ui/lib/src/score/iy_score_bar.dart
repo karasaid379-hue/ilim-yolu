@@ -2,6 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui show Gradient;
 import 'dart:ui' show lerpDouble;
 
+import 'package:flutter/rendering.dart';
+
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,9 +47,10 @@ class _Fill {
 /// [onFilled]). Aşarsa bar yeniden dolmaz: dolu barın rengi sağ uçtan sola
 /// doğru, aşan puanın kapasiteye oranı kadar ve yavaşça taşma tonuna dönüşür
 /// (sol taraf aynı kalır); her ek puanda uçtan yıldızlar saçılır; bar sakin
-/// bir nefesle parlar ve "Taştı" etiketi görünür. Sayı olarak yalnızca ham
-/// puan yazılır; en yüksek puan ve yüzde hiçbir yerde gösterilmez. Ekran
-/// okuyucu ham puanı, taşmada "taştı" ekiyle okur.
+/// bir nefesle parlar ve "Taştı" etiketi görünür. Sayı toplamdır (ham puan
+/// + bonus, en az 0; karar 9, 2026-12-15): bonus damlası bara değince sayı
+/// da artar. En yüksek puan ve yüzde hiçbir yerde gösterilmez. Ekran
+/// okuyucu toplamı, taşmada "taştı" ekiyle okur.
 ///
 /// [pendingDrop] pozitif olunca [badge] yuvasındaki rozetten bara bir bonus
 /// damlası iner; damla bara değince [onDropLanded] çağrılır (çağıran bonusu
@@ -67,15 +70,17 @@ class IyScoreBar extends StatefulWidget {
     required this.capacity,
     this.pendingDrop,
     this.badge,
+    this.numberAccessory,
     this.onDropLanded,
     this.onFilled,
+    this.onStarLit,
     super.key,
   }) : assert(capacity > 0, 'capacity pozitif olmalı');
 
-  /// Ham puan; sayı olarak yalnızca bu gösterilir.
+  /// Ham puan (eksi olabilir).
   final int rawScore;
 
-  /// Seri bonusu; sayıya eklenmez, altın katman olarak çizilir.
+  /// Seri bonusu; altın katman olarak çizilir ve sayıya (toplam) girer.
   final int streakBonus;
 
   /// Bar kapasitesi (soru sayısı × 100).
@@ -87,11 +92,26 @@ class IyScoreBar extends StatefulWidget {
   /// Satırın sağındaki yuva (seri rozeti); damla buradan kopar.
   final Widget? badge;
 
+  /// Başlık satırının son öğesinin (sayı ya da taşınca "Taştı!" etiketi)
+  /// hemen sağında, araya `header.gap` bırakılarak ve yerleşimi etkilemeden
+  /// çizilen öğe: doğru cevaptaki "+puan" yükselişi. Alt kenarı o öğenin
+  /// alt kenarıyla hizalıdır. Sağda yer yoksa (büyük metin, çok basamak)
+  /// satırın üstüne, sağa yaslı çizilir. Metin ölçeği ve basamak sayısı ne
+  /// olursa olsun sayının, etiketin ve seri rozetinin üstüne binmez. Dokunuş
+  /// almaz.
+  final Widget? numberAccessory;
+
   /// Damla bara değdiğinde.
   final VoidCallback? onDropLanded;
 
   /// Bar kapasiteye ulaştığında ("Doldu!" anı; titreşim ve ses için).
   final VoidCallback? onFilled;
+
+  /// Bir eşik işareti (%30, %60, %80) yandığında, yanan işaret sayısıyla
+  /// (1–3). Dolgu eşiğe vardığı karede çağrılır: ışıltı sesi görselle aynı
+  /// anda gelir. Hareketi azalt açıkken değer değiştiği karenin sonunda
+  /// çağrılır. Bar kurulurken zaten yanık olan işaretler için çağrılmaz.
+  final ValueChanged<int>? onStarLit;
 
   @override
   State<IyScoreBar> createState() => IyScoreBarState();
@@ -301,7 +321,7 @@ class IyScoreBarState extends State<IyScoreBar>
       } else {
         _fillFrom = _fillTo = fillTo;
         _overFrom = _overTo = next.overflowFraction;
-        _litShown.setAll(0, _litFor(_fillTo));
+        _showLit(_litFor(_fillTo), now: false);
       }
       if (!prev.isFull && next.isFull) {
         if (_motionOn) {
@@ -334,6 +354,23 @@ class IyScoreBarState extends State<IyScoreBar>
     });
   }
 
+  /// Yanan işaretleri günceller; yanan sayısı arttıysa [IyScoreBar.onStarLit]
+  /// çağrılır ([now] ise hemen, değilse karenin sonunda).
+  void _showLit(List<bool> lit, {required bool now}) {
+    int count(Iterable<bool> l) => l.where((x) => x).length;
+    final before = count(_litShown);
+    _litShown.setAll(0, lit);
+    final after = count(lit);
+    if (after <= before) return;
+    final callback = widget.onStarLit;
+    if (callback == null) return;
+    if (now) {
+      callback(after);
+    } else {
+      _afterFrame(() => callback(after));
+    }
+  }
+
   /// Hareketi azalt: bütün geçişler ve tek seferlik efektler biter.
   void _settleNow() {
     _fillFrom = _fillTo = _Fill.of(_geometry);
@@ -345,7 +382,7 @@ class IyScoreBarState extends State<IyScoreBar>
     _spillStart = _never;
     _sweepStart = _never;
     _litStart.fillRange(0, _litStart.length, _never);
-    _litShown.setAll(0, _litFor(_fillTo));
+    _showLit(_litFor(_fillTo), now: false);
     if (_fillPending) {
       _fillPending = false;
       _afterFrame(widget.onFilled);
@@ -499,8 +536,8 @@ class IyScoreBarState extends State<IyScoreBar>
         _litStart[i] = now;
         _popCount++;
       }
-      _litShown[i] = lit[i];
     }
+    _showLit(lit, now: true);
     if (_dropActive && _dropMeasured) {
       final t = now - _dropStart;
       if (!_landed && t >= seconds(motion.bonusDropFall)) {
@@ -612,9 +649,12 @@ class IyScoreBarState extends State<IyScoreBar>
       letterSpacing: 0,
     );
 
-    final scoreText = l10n.scoreValue(widget.rawScore);
+    // Karar 9 (2026-12-15): sayı toplamdır (ham + bonus, en az 0); sayı ile
+    // barın dolumu tutar. Toplam [ScoreBarGeometry]'den gelir, burada
+    // hesaplanmaz.
+    final scoreText = l10n.scoreValue(_geometry.total);
     final spoken = _geometry.isOverflowing
-        ? l10n.scoreValueOverflowing(widget.rawScore)
+        ? l10n.scoreValueOverflowing(_geometry.total)
         : scoreText;
     final items = <Widget>[
       if (header.iconSize > 0)
@@ -656,11 +696,18 @@ class IyScoreBarState extends State<IyScoreBar>
               value: spoken,
               child: ExcludeSemantics(
                 // Metin ölçeği büyüdükçe öğeler küçültülmez, alt satıra sarılır.
-                child: Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: header.gap,
-                  runSpacing: iy.spacing.xxs,
-                  children: items,
+                child: _TrailingAccessory(
+                  gap: header.gap,
+                  children: [
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: header.gap,
+                      runSpacing: iy.spacing.xxs,
+                      children: items,
+                    ),
+                    if (widget.numberAccessory != null)
+                      IgnorePointer(child: widget.numberAccessory),
+                  ],
                 ),
               ),
             ),
@@ -727,6 +774,126 @@ class IyScoreBarState extends State<IyScoreBar>
 }
 
 /// "Taştı" etiketi.
+/// Başlık satırı ([Wrap]) ve [IyScoreBar.numberAccessory]: öğe satırın son
+/// öğesinin sağına, sığmazsa satırın üstüne yerleşir. Boyut yalnız satırdır.
+class _TrailingAccessory extends MultiChildRenderObjectWidget {
+  const _TrailingAccessory({required this.gap, required super.children});
+
+  final double gap;
+
+  @override
+  _RenderTrailingAccessory createRenderObject(BuildContext context) =>
+      _RenderTrailingAccessory(gap, Directionality.of(context));
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderTrailingAccessory renderObject,
+  ) {
+    renderObject
+      ..gap = gap
+      ..textDirection = Directionality.of(context);
+  }
+}
+
+class _TrailingParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderTrailingAccessory extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _TrailingParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _TrailingParentData> {
+  _RenderTrailingAccessory(this._gap, this._textDirection);
+
+  double _gap;
+  set gap(double value) {
+    if (value == _gap) return;
+    _gap = value;
+    markNeedsLayout();
+  }
+
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (value == _textDirection) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _TrailingParentData) {
+      child.parentData = _TrailingParentData();
+    }
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      firstChild?.getMinIntrinsicWidth(height) ?? 0;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      firstChild?.getMaxIntrinsicWidth(height) ?? 0;
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      firstChild?.getMinIntrinsicHeight(width) ?? 0;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      firstChild?.getMaxIntrinsicHeight(width) ?? 0;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      firstChild?.getDryLayout(constraints) ?? constraints.smallest;
+
+  @override
+  double? computeDistanceToActualBaseline(TextBaseline baseline) =>
+      firstChild?.getDistanceToActualBaseline(baseline);
+
+  @override
+  void performLayout() {
+    final row = firstChild;
+    if (row == null) {
+      size = constraints.smallest;
+      return;
+    }
+    row.layout(constraints, parentUsesSize: true);
+    size = row.size;
+    final accessory = childAfter(row);
+    if (accessory == null) return;
+    accessory.layout(const BoxConstraints(), parentUsesSize: true);
+    final a = accessory.size;
+
+    // Satırın son öğesinin kutusu (soldan sağa ölçüyle).
+    var last = Rect.fromLTWH(0, 0, 0, size.height);
+    if (row is RenderWrap && row.lastChild != null) {
+      final item = row.lastChild!;
+      final offset = (item.parentData! as BoxParentData).offset;
+      // Torunun boyutu doğrudan okunamaz; Wrap öğeye bu sınırları verir.
+      last = offset & item.getDryLayout(BoxConstraints(maxWidth: size.width));
+    }
+    final rtl = _textDirection == TextDirection.rtl;
+    final end = rtl ? size.width - last.left : last.right;
+    double x, y;
+    if (end + _gap + a.width <= size.width) {
+      x = end + _gap;
+      y = last.bottom - a.height;
+    } else {
+      x = (end - a.width).clamp(0.0, math.max(0.0, size.width - a.width));
+      y = -a.height;
+    }
+    if (rtl) x = size.width - x - a.width;
+    (accessory.parentData! as _TrailingParentData).offset = Offset(x, y);
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      firstChild?.hitTest(result, position: position) ?? false;
+}
+
 class _OverflowTag extends StatelessWidget {
   const _OverflowTag({
     required this.text,

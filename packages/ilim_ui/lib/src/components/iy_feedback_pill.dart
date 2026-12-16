@@ -64,8 +64,8 @@ class _IyFeedbackPillState extends State<IyFeedbackPill>
     }
     _controller.duration = switch (iy.palette) {
       IyPalette.oyun => iy.motion.pop,
-      IyPalette.modern => const Duration(
-        milliseconds: IyDetail.feedbackInModernMs ~/ 1,
+      IyPalette.modern => Duration(
+        milliseconds: IyDetail.feedbackInModernMs.round(),
       ),
       _ => iy.motion.feedbackIn,
     };

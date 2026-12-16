@@ -55,8 +55,14 @@ abstract interface class RoundRepository {
   /// Profilin turları, yeniden eskiye.
   Future<List<FinishedRound>> history(int profileId, {int limit = 50});
 
-  /// Profilin son [rounds] turunda sorulan soru kimlikleri.
-  Future<Set<String>> recentQuestionIds(int profileId, {int rounds = 3});
+  /// Profilin son [rounds] bitmiş turunda sorulan soru kimlikleri, tur
+  /// başına bir küme, yeniden eskiye (0. en yeni; sıra [history] ile aynı).
+  /// Doğru, yanlış ve süresi dolan bütün cevaplar sayılır. Negatif [rounds]
+  /// [RangeError] verir.
+  Future<List<Set<String>>> recentRoundQuestionIds(
+    int profileId, {
+    int rounds = 5,
+  });
 
   /// Profilin bitmiş turlarının bitiş anları (UTC), yeniden eskiye.
   /// [since] verilirse yalnızca o andan sonrakiler. Günlük hedef ve gün

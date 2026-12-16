@@ -16,8 +16,14 @@ const String settingsThisRoundQuery = 'tur';
 /// Profil sekmesi.
 const String profilePath = '/profil';
 
-/// Yarışma (A4'e kadar yer tutucu).
+/// Yarışma ekranı. Yalnızca Başla'ya basılınca (bekleyen tur ayarıyla) açılır.
 const String roundPath = '/tur';
+
+/// Tur sonucu: `/sonuc/<runId>` (A5'e kadar yer tutucu).
+const String resultPath = '/sonuc/:runId';
+
+/// [runId] turunun sonuç konumu.
+String sonucLocation(String runId) => '/sonuc/${Uri.encodeComponent(runId)}';
 
 /// Sıralama (A5'e kadar yer tutucu).
 const String leaderboardPath = '/siralama';

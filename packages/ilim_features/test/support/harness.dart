@@ -18,6 +18,21 @@ import 'fakes.dart';
 /// Golden ve düzen testlerinin sabit anı (akşam: Modern selamı).
 final DateTime testNow = DateTime(2026, 12, 15, 19);
 
+/// Testlerde kurulu sayılan paketin sürümü (tur kaydında `pack_version`).
+const String testPackVersion = '9.9.9';
+
+/// Kurulu sahte paket bildirimi.
+final ContentPackState testPackState = ContentPackState.ready(
+  ContentPackManifest(
+    packVersion: testPackVersion,
+    schemaVersion: contentSchemaVersion,
+    questionCount: 100,
+    sha256: '0' * 64,
+    createdAt: DateTime.utc(2026),
+    dev: false,
+  ),
+);
+
 /// Palet için tema.
 ThemeData themeForPalette(IyPalette palette) => switch (palette) {
   IyPalette.oyun => buildIyTheme(AppTheme.oyun),
@@ -68,6 +83,7 @@ Future<Harness> pumpApp(
   String? initialLocation,
   FakeProfiles? profiles,
   FakeRounds? rounds,
+  RoundRepository? roundRepository,
   FakeQuestions? questions,
   TopicCatalog? catalog,
   FakeDeviceSettings? deviceSettings,
@@ -75,6 +91,7 @@ Future<Harness> pumpApp(
   bool reduceMotion = true,
   bool reduceTransparency = false,
   bool appTheme = false,
+  bool settleFirst = true,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -84,7 +101,10 @@ Future<Harness> pumpApp(
   final container = ProviderContainer(
     overrides: [
       profileRepositoryProvider.overrideWithValue(repo),
-      roundRepositoryProvider.overrideWithValue(rounds ?? FakeRounds()),
+      // [roundRepository] verilirse (ör. kaydı bekleten depo) o kullanılır.
+      roundRepositoryProvider.overrideWithValue(
+        roundRepository ?? rounds ?? FakeRounds(),
+      ),
       questionRepositoryProvider.overrideWithValue(
         questions ?? FakeQuestions(),
       ),
@@ -92,6 +112,8 @@ Future<Harness> pumpApp(
         FakeContent(catalog ?? sampleCatalog()),
       ),
       deviceSettingsRepositoryProvider.overrideWithValue(device),
+      // Tur kaydı paket sürümünü yazar (A4); sahte paket bildirimi.
+      contentPackStateProvider.overrideWithValue(testPackState),
       initialProfileProvider.overrideWithValue(profile),
       clockProvider.overrideWithValue(() => testNow),
       ...overrides,
@@ -142,7 +164,15 @@ Future<Harness> pumpApp(
       ),
     ),
   );
-  await settle(tester);
+  if (settleFirst) {
+    await settle(tester);
+  } else {
+    // Döngüsel animasyon (Cam zemini) varken pumpAndSettle bitmez: yalnız
+    // ilk çerçeveler çizilir.
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
   return Harness._(container, router, repo, device);
 }
 

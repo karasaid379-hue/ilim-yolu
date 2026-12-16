@@ -24,7 +24,7 @@
    - Tam ekran hafif renk parlaması (doğru yeşil, yanlış kırmızı), ham puanın "+91" yükselme animasyonu.
    - **Seri rozeti** (`IyStreakBadge` v3): k ≥ 2'de x2…x6 seri madalyonu (ortada xN, arkada 16 köşeli Nur yıldızı, altında beş basamak noktası); her artışta temaya özgü efekt (Cam: ışık süpürmesi ve halka; Oyun: zıplama, alev, kıvılcım; Modern: sade geçiş); x6'da altın hâle ve dönen ışınlar; seri bozulunca yumuşakça söner. Yüzde yok.
    - **Bonus damlası:** seri bonusu rozetten kopan damla olarak (Cam: nur/su damlası; Oyun: altın damla; Modern: küçük nokta) bara düşer, değdiği yerde halka/sıçrama.
-   - **Puan barı** (`IyScoreBar` v3): kapasite = soru sayısı × 100 ve barın tam boyudur; soru dilimleri, ham puan tema renginde akan parıltılı dolgu, seri bonusu üstte altın katman; %30/%60/%80'de küçük Nur yıldızları. Toplam kapasiteye ulaşınca bar uçtan uca dolar ("Doldu!" anı); tur sürer, sonraki puan ve bonuslar aynı barda soldan ilerleyen taşma katmanında birikir (bar gerilir ve parlar). Sayı olarak yalnızca ham puan; "/ en yüksek" ve yüzde yok.
+   - **Puan barı** (`IyScoreBar` v3): kapasite = soru sayısı × 100 ve barın tam boyudur; soru dilimleri, ham puan tema renginde akan parıltılı dolgu, seri bonusu üstte altın katman; %30/%60/%80'de küçük Nur yıldızları. Toplam kapasiteye ulaşınca bar uçtan uca dolar ("Doldu!" anı); tur sürer, aşan puan bar v4 kuralıyla gösterilir: bar yeniden dolmaz, renk sağ uçtan sola aşan puanla orantılı döner, uçtan yıldızlar saçılır (docs/03 §3). Sayı toplam puandır (ham puan + seri bonusu, en az 0; 2026-12-15 kararı, eski "yalnızca ham puan" kuralının yerine); "/ en yüksek" ve yüzde yok.
    - Tur sonu katmanı: doğru/yanlış/boş, "Sonucu gör", "Tekrar oyna".
    - Hareketi azalt açıkken: damla, titreme ve rozet zıplaması yok; değerler anında güncellenir.
 4. **Kayıt:** Tur bitince `RoundRepository.saveFinished` (tur + cevaplar + outbox, tek işlem; `raw_score`, `streak_bonus`, `score`, `bar_capacity`, `mode`, `source`). Tur yarıda bırakılırsa kaydedilmez.
@@ -39,7 +39,13 @@ Sonuç ekranının ayrıntıları, yanlış tekrarı seçimi ve sıralama (A5), 
 - [ ] `RoundEngine` ve puanlama testleri: Örnek A (ham 694 + seri 21 = 715), Örnek B (768), Örnek C (1.105, taşma), süre doldu, eksi puan, okuma süresi, ara verme, son soru; rahat modda 15. saniyedeki doğru cevap `c × 100`.
 - [ ] Seri rozeti: k = 1…8 için –, x2…x6, x6, x6; bonus 0, 3, 6, 9, 12, 15, 15, 15.
 - [ ] Sahte saatle süre sınırı milisaniye doğruluğunda; okuma süresi puana etki etmiyor.
-- [ ] Aynı tur içinde soru tekrarı yok; "Karışık" konularda hiçbir konu toplamın %40'ını aşmıyor (10+ soruda); karışık zorlukta her zorluk en az %25 (bankada varsa) ve sıralama kolaydan zora.
+- [ ] Sınır testleri: 0 ms doğru → 100; 1 sn tolerans (≤ 1000 ms → 100); 10 sn sınırı (`t = L` kabul, `t = L + 1` süre doldu); süre dolduktan sonraki dokunuşta önce süre dolması işlenir, dokunuş reddedilir; iki şıklı soruda ceza yok (3 şık −50, 4 şık −33).
+- [ ] Okuma evresi: süre `clamp(karakter × 100 ms, 3 sn, 20 sn)` (grapheme sayımı: harekeli Arapça, birleşik emoji, Türkçe İ/ı); "Hazırım" erken geçirir; 1–3 yaş (Ebeveyn Eşliğinde) varsayılan ayarlarıyla (süresiz) okuma evresi görünür.
+- [ ] Ara verme ve devam: arka plan (`hidden`/`paused`) → "Devam Et" katmanı, tur kendiliğinden sürmez; "Devam Et" kalan süreden sürer; `inactive` → sessiz donma, işaret yok.
+- [ ] Kayıt hatası → "Tekrar dene" aynı tur kimliğiyle tek kayıt yazar; yarıda kapanan tur kaydedilmez.
+- [ ] 7. ve 8. art arda doğruda bonus +15 ve rozet x6'da kalır.
+- [ ] Ekrandaki sayı toplam puandır: ham −20 + seri bonusu 15 → 0.
+- [ ] Aynı tur içinde soru tekrarı yok; tur her zaman `n = min(istenen, havuz)` soru alır (kurallar yumuşaktır, sayıyı düşürmez). %40 tavanı konu grubuna ve alt konuya ayrı ayrı uygulanır: uygun birim 3 ve üstüyse birim başına en çok `max(1, ⌊0,4n⌋)`, 2 birimde olabildiğince eşit, 1 birimde bütün sorular o birimden. Karışık zorlukta her zorluğa `⌊n/3⌋` kota, kalan kolaydan başlayarak (n ≥ 6'da havuzda varsa her zorluk en az %25); n = 1…5 dağılımı 1/0/0, 1/1/0, 1/1/1, 2/1/1, 2/2/1; eksik zorluğun payı en yakın zorluğa geçer. Öncelik: zorluk kotası > grup ve alt konu tavanı > tazelik (son 5 tur) > grup dengesi > alt konu dengesi. Sıralama kolaydan zora.
 - [ ] Widget testleri: her şık durumu, geri bildirim, seri rozeti efekt tetiklenmesi, bonus damlasının bara inmesi, taşma hâli, yıldızların yanması; ekranda "/" ile en yüksek puan veya "%" görünmüyor.
 - [ ] Golden testler: geri sayım, soru (boşta), doğru (x3 rozetiyle), yanlış, bar (normal, bonuslu, taşmış), tur sonu × üç tema; hareketi azalt açık.
 - [ ] `offline_smoke_test`: 10 soruluk turu baştan sona oynuyor ve kayıt oluşuyor.
@@ -55,7 +61,7 @@ Sonuç ekranının ayrıntıları, yanlış tekrarı seçimi ve sıralama (A5), 
 Ek not: Önce RoundEngine'i ve puanlama v2 testlerini yaz (test-yazari alt ajanını kullanabilirsin),
 sonra arayüzü. Zaman ölçümünde DateTime.now kullanma; enjekte edilen Clock/Stopwatch kullan.
 Tasarım tuvalindeki Cam-Soru, Oyun-Soru ve Modern-Soru dosyalarındaki zamanlamaları
-(geri bildirim 1,3 sn, okuma 2,5 sn, damla ve rozet animasyonları) başlangıç değeri olarak al ve
+(geri bildirim 1,3 sn, okuma evresi 3–20 sn = karakter × 100 ms (ADR 0017), damla ve rozet animasyonları) başlangıç değeri olarak al ve
 ayarlanabilir sabitler yap. Damla ve taşma efektlerini tek Ticker/AnimationController ile çiz.
 ```
 

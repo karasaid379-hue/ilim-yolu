@@ -64,8 +64,16 @@ class ScoreBarGeometry {
   /// Toplamın kapasiteye oranı (1'i aşabilir; yalnızca eşik ve yıldız için).
   double get ratio => total / capacity;
 
-  /// Ham puan katmanının sağ ucu (0–1).
-  double get rawFraction => (math.max(0, rawScore) / capacity).clamp(0.0, 1.0);
+  /// Görünen ham puan: `min(max(0, ham), toplam)` (karar 11). Görünen ham +
+  /// görünen bonus her zaman [total]'e eşittir; ham −20 + bonus 15 → 0/0,
+  /// ham −40 + bonus 60 → 0/20.
+  int get visibleRaw => math.min(math.max(0, rawScore), total);
+
+  /// Görünen bonus: `toplam − görünen ham` (her zaman ≥ 0).
+  int get visibleBonus => total - visibleRaw;
+
+  /// Ham puan katmanının sağ ucu (0–1): görünen ham puanın kapasiteye oranı.
+  double get rawFraction => (visibleRaw / capacity).clamp(0.0, 1.0);
 
   /// Taban katmanların (ham + bonus) sağ ucu. Toplam kapasitedeyse tam 1.0.
   double get fillFraction => total >= capacity ? 1.0 : total / capacity;

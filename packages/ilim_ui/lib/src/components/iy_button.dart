@@ -28,13 +28,19 @@ enum IyButtonVariant {
 }
 
 /// Düğme boyu. [medium] yalnızca Oyun'un birincil düğmesinde etkilidir
-/// (tuvalde "Başla", "Sonucu gör": 56 dp, köşe 20, derinlik 6).
+/// (tuvalde "Başla", "Sonucu gör": 56 dp, köşe 20, derinlik 6). [compact]
+/// her temada ve her türde etkilidir.
 enum IyButtonSize {
   /// Varsayılan (60 dp).
   large,
 
   /// Orta boy (56 dp).
   medium,
+
+  /// Kısa: dokunma hedefinin alt sınırı kadar (44 dp), yatay iç boşluk
+  /// dar. Turdaki dar yuvaya sığması gereken eylemler için (okuma
+  /// evresinin "Hazırım"ı); metin ölçeği büyüdükçe yine uzar.
+  compact,
 }
 
 /// İlim Yolu düğmesi. Oyun'da 3B derinlik ve basınca kayma vardır.
@@ -50,6 +56,7 @@ class IyButton extends StatelessWidget {
     this.size = IyButtonSize.large,
     this.leading,
     this.semanticLabel,
+    this.semanticHint,
     this.expand = true,
     super.key,
   });
@@ -72,6 +79,9 @@ class IyButton extends StatelessWidget {
   /// Ekran okuyucu etiketi; verilmezse [label].
   final String? semanticLabel;
 
+  /// Ekran okuyucu ipucu (ör. devre dışıyken nedeni).
+  final String? semanticHint;
+
   /// Genişliği doldurur.
   final bool expand;
 
@@ -87,7 +97,10 @@ class IyButton extends StatelessWidget {
     final medium =
         primary && palette == IyPalette.oyun && size == IyButtonSize.medium;
 
-    final height = medium
+    final compact = size == IyButtonSize.compact;
+    final height = compact
+        ? iy.spacing.minTarget
+        : medium
         ? IyDetail.buttonMediumHeight
         : (primary ? comp.buttonHeight : comp.secondaryHeight);
     final radius = medium
@@ -166,7 +179,9 @@ class IyButton extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: text ? iy.spacing.m : iy.spacing.xl,
+            horizontal: text
+                ? iy.spacing.m
+                : (compact ? iy.spacing.l : iy.spacing.xl),
             vertical: iy.spacing.s,
           ),
           child: Center(widthFactor: expand ? null : 1, child: labelRow),
@@ -225,6 +240,7 @@ class IyButton extends StatelessWidget {
     return IyPressable(
       onPressed: onPressed,
       semanticLabel: semanticLabel ?? shown,
+      semanticHint: semanticHint,
       focusRadius: BorderRadius.circular(text ? IyDetail.focusRadius : radius),
       builder: (context, state) {
         final body = face(state);

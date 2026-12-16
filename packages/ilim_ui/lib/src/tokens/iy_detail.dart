@@ -916,4 +916,401 @@ abstract final class IyDetail {
 
   /// Kaydırıcı düğmesinin çapı: Oyun (dp).
   static const double sliderThumbOyun = 28.0;
+
+  // ==== A4 P5: tur bileşenleri (tuval *-Soru.dc.html) ====
+
+  // ---- Tam ekran geri bildirim parlaması (IyScreenFlash) ----
+
+  /// Cam parlamasının tepe anı (tuval `flash` %18).
+  static const double flashPeakCam = 0.18;
+
+  /// Modern parlamasının tepe anı (tuval `fade` %20).
+  static const double flashPeakModern = 0.2;
+
+  /// Cam radyal degradesinin dikey merkezi (`circle at 50% 62%`).
+  static const double flashCenterYCam = 0.62;
+
+  /// Cam radyal degradesinin saydamlaştığı durak (en uzak köşeye oranla).
+  static const double flashStopCam = 0.7;
+
+  /// Cam doğru parlaması.
+  static final Color flashCorrectCam = parseCssColor('rgba(34,197,94,0.36)');
+
+  /// Cam yanlış parlaması.
+  static final Color flashWrongCam = parseCssColor('rgba(220,60,70,0.34)');
+
+  /// Modern iç halkanın kalınlığı (dp).
+  static const double flashRingModern = 4.0;
+
+  /// Modern iç ışımanın bulanıklığı (CSS blur px).
+  static const double flashGlowModern = 60.0;
+
+  /// Modern doğru iç halkası.
+  static final Color flashRingCorrectModern = parseCssColor(
+    'rgba(27,127,83,0.55)',
+  );
+
+  /// Modern doğru iç ışıması.
+  static final Color flashGlowCorrectModern = parseCssColor(
+    'rgba(27,127,83,0.18)',
+  );
+
+  /// Modern yanlış iç halkası.
+  static final Color flashRingWrongModern = parseCssColor(
+    'rgba(192,57,43,0.55)',
+  );
+
+  /// Modern yanlış iç ışıması.
+  static final Color flashGlowWrongModern = parseCssColor(
+    'rgba(192,57,43,0.16)',
+  );
+
+  // ---- "+puan" yükselmesi (IyPointsRise) ----
+
+  /// Yükselmede etiketin tam göründüğü an (tuval `rise` %25).
+  static const double risePeak = 0.25;
+
+  /// Cam: başlangıç kayması (dp, aşağı).
+  static const double riseFromCam = 6.0;
+
+  /// Cam: bitiş kayması (dp, yukarı eksi).
+  static const double riseToCam = -30.0;
+
+  /// Oyun: başlangıç kayması (dp).
+  static const double riseFromOyun = 6.0;
+
+  /// Oyun: bitiş kayması (dp).
+  static const double riseToOyun = -40.0;
+
+  /// Modern: başlangıç kayması (dp).
+  static const double riseFromModern = 4.0;
+
+  /// Modern: bitiş kayması (dp).
+  static const double riseToModern = -24.0;
+
+  /// Oyun: başlangıç ölçeği.
+  static const double riseScaleFromOyun = 0.8;
+
+  /// Oyun: %25'teki ölçek.
+  static const double riseScalePeakOyun = 1.15;
+
+  /// Cam etiket boyutu (dp).
+  static const double riseSizeCam = 18.0;
+
+  /// Oyun etiket boyutu (dp).
+  static const double riseSizeOyun = 26.0;
+
+  /// Modern etiket boyutu (dp).
+  static const double riseSizeModern = 15.0;
+
+  /// Cam gece puan vurgusu: "+puan" yükselmesi ve tur sonu puanı (tuvalde
+  /// ikisi de aynı renk; tek token).
+  static final Color riseColorCamNight = parseCssColor('#B9FFE0');
+
+  /// Oyun etiketinin dış çizgisi (tuval 4 yönlü text-shadow).
+  static final Color riseOutlineOyun = parseCssColor('#0B2545');
+
+  /// Oyun dış çizgi kalınlığı (dp).
+  static const double riseOutlineWidthOyun = 2.0;
+
+  // ---- Okuma evresi hapı (IyReadingPill; tuvalde yalnız Oyun, ADR 0017) ----
+
+  /// Hap köşesi (dp).
+  static const double readingPillRadius = 18.0;
+
+  /// Yatay iç boşluk (dp).
+  static const double readingPillPadX = 18.0;
+
+  /// Oyun 3B alt kenar (dp).
+  static const double readingPillDepthOyun = 4.0;
+
+  /// Çubuk ile "Hazırım" arası (dp; tuvalde yok).
+  static const double readingPillButtonGap = 10.0;
+
+  /// Başlık boyutu (dp).
+  static const double readingTitleSize = 15.0;
+
+  /// Kitap simgesi (dp).
+  static const double readingIconSize = 20.0;
+
+  /// Kitap simgesinin çizgi kalınlığı (24 birimlik).
+  static const double readingIconStroke = 2.4;
+
+  /// Boşalan çubuğun genişliği (dp).
+  static const double readingBarWidth = 140.0;
+
+  /// Boşalan çubuğun kalınlığı (dp).
+  static const double readingBarHeight = 6.0;
+
+  // ---- Soru kartı (IyQuestionCard) ----
+
+  /// Oyun en küçük yükseklik (dp).
+  static const double questionCardMinHeightOyun = 168.0;
+
+  /// Cam en küçük yükseklik (dp).
+  static const double questionCardMinHeightCam = 172.0;
+
+  /// Modern en küçük yükseklik (dp).
+  static const double questionCardMinHeightModern = 150.0;
+
+  /// Oyun kart köşesi (dp).
+  static const double questionCardRadiusOyun = 28.0;
+
+  /// Cam kart köşesi (dp).
+  static const double questionCardRadiusCam = 26.0;
+
+  /// Oyun 3B alt kenar (dp).
+  static const double questionCardDepthOyun = 7.0;
+
+  /// Oyun yatay iç boşluk (dp).
+  static const double questionCardPadXOyun = 18.0;
+
+  /// Etiket satırı ile soru metni arası (dp).
+  static const double questionCardGap = 10.0;
+
+  /// Oyun konu ve zorluk hapı yazı boyutu (dp).
+  static const double questionChipSizeOyun = 13.0;
+
+  /// Cam hap yazı boyutu (dp).
+  static const double questionChipSizeCam = 12.5;
+
+  /// Modern etiket yazı boyutu (dp).
+  static const double questionChipSizeModern = 12.0;
+
+  /// Modern etiket harf aralığı.
+  static const double questionChipTrackingModern = 1.4;
+
+  /// Hap yatay iç boşluğu (dp).
+  static const double questionChipPadX = 11.0;
+
+  /// Cam hap dikey iç boşluğu (dp).
+  static const double questionChipPadYCam = 5.0;
+
+  /// Cam gece hap yazı rengi.
+  static final Color questionChipTextCamNight = parseCssColor('#C9F7F1');
+
+  /// Sesli oku düğmesinin görünen çapı (dp; dokunma hedefi 44).
+  static const double readAloudSize = 40.0;
+
+  /// Sesli oku simgesi (dp).
+  static const double readAloudIconSize = 20.0;
+
+  /// Oyun simge çizgisi.
+  static const double readAloudStrokeOyun = 2.4;
+
+  /// Cam simge çizgisi (tuvalde yok; Cam ses düğmesi).
+  static const double readAloudStrokeCam = 2.0;
+
+  /// Modern simge çizgisi (tuvalde yok; Modern ses düğmesi).
+  static const double readAloudStrokeModern = 1.8;
+
+  /// Oyun 3B alt kenar (dp).
+  static const double readAloudDepthOyun = 3.0;
+
+  /// Modern düğme köşesi (dp).
+  static const double readAloudRadiusModern = 12.0;
+
+  // ---- Tam ekran tur katmanı (IyRoundOverlay) ----
+
+  /// Cam gece örtüsü (tuval tur sonu).
+  static final Color overlayScrimCamNight = parseCssColor('rgba(3,18,32,0.5)');
+
+  /// Cam gündüz örtüsü (tuvalde yok; zemin ortası rengiyle buzlu örtü).
+  static final Color overlayScrimCamDay = parseCssColor(
+    'rgba(214,238,246,0.6)',
+  );
+
+  /// Oyun örtüsü.
+  static final Color overlayScrimOyun = parseCssColor('rgba(11,37,69,0.55)');
+
+  /// Modern örtüsü.
+  static final Color overlayScrimModern = parseCssColor('rgba(15,36,48,0.35)');
+
+  /// Oyun kart dış boşluğu (dp).
+  static const double overlayPadOyun = 22.0;
+
+  /// Oyun kart köşesi (dp).
+  static const double overlayCardRadiusOyun = 30.0;
+
+  /// Cam kart köşesi (dp).
+  static const double overlayCardRadiusCam = 28.0;
+
+  /// Modern alt sayfa üst köşesi (dp).
+  static const double overlaySheetRadiusModern = 28.0;
+
+  /// Oyun 3B alt kenar (dp).
+  static const double overlayCardDepthOyun = 8.0;
+
+  /// Modern alt sayfa üst iç boşluğu (dp).
+  static const double overlaySheetPadTopModern = 28.0;
+
+  /// Modern alt sayfa alt iç boşluğu (dp).
+  static const double overlaySheetPadBottomModern = 30.0;
+
+  /// Oyun ve Cam öğeler arası (dp).
+  static const double overlayGap = 10.0;
+
+  /// Oyun başlık boyutu (dp).
+  static const double overlayTitleSizeOyun = 32.0;
+
+  /// Oyun ara verildi ve kayıt hatası başlığı (dp; tuvalde yok, uzun başlık
+  /// kartın içinde tek satıra sığsın).
+  static const double overlayDialogTitleSizeOyun = 26.0;
+
+  /// Cam başlık boyutu (dp).
+  static const double overlayTitleSizeCam = 26.0;
+
+  /// Modern başlık boyutu (dp; büyük harf).
+  static const double overlayTitleSizeModern = 13.0;
+
+  /// Modern başlık harf aralığı.
+  static const double overlayTitleTrackingModern = 1.4;
+
+  /// Sayılar ve açıklama yazı boyutu (dp).
+  static const double overlayCountsSize = 15.0;
+
+  /// Cam gece sayılar rengi.
+  static final Color overlayCountsCamNight = parseCssColor(
+    'rgba(226,244,255,0.85)',
+  );
+
+  /// Oyun puan boyutu (dp).
+  static const double overlayScoreSizeOyun = 36.0;
+
+  /// Cam puan boyutu (dp).
+  static const double overlayScoreSizeCam = 34.0;
+
+  /// Modern puan boyutu (dp).
+  static const double overlayScoreSizeModern = 40.0;
+
+  /// Cam puan biriminin boyutu (dp).
+  static const double overlayScoreUnitSize = 14.0;
+
+  /// Modern puan biriminin boyutu (dp).
+  static const double overlayScoreUnitSizeModern = 15.0;
+
+  /// Cam gece puan birimi rengi.
+  static final Color overlayScoreUnitCamNight = parseCssColor(
+    'rgba(226,244,255,0.8)',
+  );
+
+  /// Oyun tur sonu yıldızı (dp).
+  static const double overlayStarSizeOyun = 52.0;
+
+  /// Cam tur sonu yıldızı (dp; tuvalde yok).
+  static const double overlayStarSizeCam = 40.0;
+
+  /// Modern tur sonu yıldızı (dp; tuvalde yok).
+  static const double overlayStarSizeModern = 32.0;
+
+  /// Oyun yıldız dış çizgisi (24 birimlik).
+  static const double overlayStarStroke = 1.2;
+
+  /// Oyun sönük yıldız üst rengi.
+  static final Color overlayStarOffTopOyun = parseCssColor('#F2F7FC');
+
+  /// Oyun sönük yıldız alt rengi.
+  static final Color overlayStarOffBottomOyun = parseCssColor('#B9CADC');
+
+  // ---- Yarışma ekranı (Oyun/Cam/Modern-Soru) ----
+
+  /// Modern bölümler arası (dp).
+  static const double roundGapModern = 14.0;
+
+  /// Modern puan barı ile "Soru sonuçları" satırı arası (dp; tuval
+  /// Modern-Soru puan bölümü `gap: 10px`).
+  static const double roundDotsGapModern = 10.0;
+
+  /// "Soru sonuçları" şeridinin yüksekliği (dp; tuval 6 px).
+  static const double resultDotHeight = 6.0;
+
+  /// Yanlış şeridinin ortasındaki kırık (dp; tuvalde yok, renge ek şekil).
+  static const double resultDotBreak = 2.0;
+
+  /// Boş (süre doldu) şeridinin çerçevesi (dp; tuvalde yok, renge ek şekil).
+  static const double resultDotStroke = 1.5;
+
+  /// Oyun: geri bildirim / ipucu / okuma yuvası yüksekliği (dp).
+  static const double roundSlotHeightOyun = 54.0;
+
+  /// Cam yuva yüksekliği (dp).
+  static const double roundSlotHeightCam = 48.0;
+
+  /// Modern yuva yüksekliği (dp).
+  static const double roundSlotHeightModern = 44.0;
+
+  /// Şıklar arası (Cam, Modern; dp).
+  static const double roundAnswerGap = 10.0;
+
+  /// Cam soru sayacı dikey iç boşluğu (dp).
+  static const double roundCounterPadYCam = 7.0;
+
+  /// Oyun soru sayacı yazı boyutu (dp).
+  static const double roundCounterSizeOyun = 19.0;
+
+  /// Cam soru sayacı yazı boyutu (dp).
+  static const double roundCounterSizeCam = 14.0;
+
+  /// Modern soru sayacı yazı boyutu (dp).
+  static const double roundCounterSizeModern = 15.0;
+
+  /// Oyun soru sayacı 3B kalınlığı (dp).
+  static const double roundCounterDepthOyun = 4.0;
+
+  // ---- Tur bilgi alanı (IyRoundInfo; tuvalde yok, türetildi) ----
+
+  /// Bilgi satırı yazı boyutu (Cam, Modern; dp; geri sayım alt yazısıyla
+  /// aynı ölçek).
+  static const double roundInfoTextSize = 13.5;
+
+  /// Oyun bilgi satırı yazı boyutu (dp).
+  static const double roundInfoTextSizeOyun = 14.0;
+
+  /// Bilgi satırının simgesi (dp).
+  static const double roundInfoIconSize = 16.0;
+
+  /// Bilgi simgesinin çizgi kalınlığı (24 birimlik).
+  static const double roundInfoIconStroke = 2.0;
+
+  /// Simge ile metin arası (dp).
+  static const double roundInfoIconGap = 10.0;
+
+  /// Satırlar arası (dp).
+  static const double roundInfoLineGap = 8.0;
+
+  /// Bilgi yüzeyinin yatay iç boşluğu (Oyun, Cam; dp).
+  static const double roundInfoPadX = 16.0;
+
+  /// Bilgi yüzeyinin dikey iç boşluğu (Oyun, Cam; dp).
+  static const double roundInfoPadY = 12.0;
+
+  /// Oyun bilgi kartı köşesi (dp).
+  static const double roundInfoRadiusOyun = 20.0;
+
+  /// Cam bilgi yüzeyi köşesi (dp).
+  static const double roundInfoRadiusCam = 18.0;
+
+  /// Oyun bilgi kartı 3B kalınlığı (dp).
+  static const double roundInfoDepthOyun = 4.0;
+
+  /// Modern bilgi bölümünün üst çizgiden boşluğu (dp; puan bölümüyle aynı).
+  static const double roundInfoPadTopModern = 14.0;
+
+  /// Oyun puan kartı köşesi (dp).
+  static const double roundScoreRadiusOyun = 24.0;
+
+  /// Cam puan kartı köşesi (dp).
+  static const double roundScoreRadiusCam = 22.0;
+
+  /// Oyun puan kartı 3B kalınlığı (dp).
+  static const double roundScoreDepthOyun = 6.0;
+
+  /// Cam puan kartı üst iç boşluğu (dp).
+  static const double roundScorePadTopCam = 14.0;
+
+  /// Puan kartı alt iç boşluğu (dp).
+  static const double roundScorePadBottom = 18.0;
+
+  /// Modern puan bölümünün üst çizgiden boşluğu (dp).
+  static const double roundScorePadTopModern = 14.0;
 }

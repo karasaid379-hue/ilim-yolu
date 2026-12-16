@@ -61,6 +61,7 @@ void main() {
     await tapText(tester, 'Başla');
     expect(find.byType(AssistantSheet), findsNothing);
     expect(app.location, roundPath);
+    expect(find.byType(RoundScreen), findsOneWidget);
     final config = app.container.read(pendingRoundProvider)!;
     expect(config.topics, SelectedTopics({'ilmihal.namaz'}));
     expect(config.questionCount, 20);

@@ -258,7 +258,6 @@ final class IntentResolver {
     final level = rules.contentLevel;
     final all = [...notices];
     TopicSelection topics = TopicSelection.mixed;
-    var topicIds = <String>{};
     if (settings.topics case SelectedTopics(:final ids)) {
       final expanded = <String>{};
       for (final id in ids) {
@@ -295,15 +294,16 @@ final class IntentResolver {
       }
       if (allowed.isEmpty) return NoQuestions(all);
       topics = SelectedTopics(allowed);
-      topicIds = allowed.toSet();
     }
 
+    // Tur kaynağı (`StandardRoundQuestionSource`) aynı kurucuyu kullanır;
+    // böylece burada sayılan, turda gelen soru sayısıdır.
     final available = await _questions.count(
-      QuestionCriteria(
+      QuestionCriteria.forRound(
         level: level,
-        count: settings.count,
+        topics: topics,
         difficulty: settings.difficulty,
-        topicIds: topicIds,
+        count: settings.count,
       ),
     );
     if (available == 0) return NoQuestions(all);
