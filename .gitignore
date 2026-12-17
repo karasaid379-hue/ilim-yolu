@@ -38,3 +38,7 @@ GoogleService-Info.plist
 # İşletim sistemi
 .DS_Store
 Thumbs.db
+
+# Geçici hata ayıklama ve ajan çalışma ağaçları
+.claude/worktrees/
+packages/ilim_features/test/tmpdbg/
