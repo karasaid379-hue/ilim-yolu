@@ -229,6 +229,23 @@ class _OnBackground extends StatelessWidget {
   Widget build(BuildContext context) => CamZeminTextScrim(child: child);
 }
 
+/// Oyun'da içeriği beyaz kartta gösterir; öteki temalarda olduğu gibi bırakır.
+///
+/// Koyu metinli bileşenler (sayaç, sayı) gerçek ekranlarda kart içindedir;
+/// galeride mavi sayfa zeminine konunca okunmaz.
+class _OyunCard extends StatelessWidget {
+  const _OyunCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final iy = IyTheme.of(context);
+    if (iy.palette != IyPalette.oyun) return child;
+    return IySurface(padding: EdgeInsets.all(iy.spacing.m), child: child);
+  }
+}
+
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.child, super.key});
 
@@ -645,20 +662,24 @@ class _ControlsDemoState extends State<_ControlsDemo> {
         ),
         _Case(
           title: l10n.gallerySampleQuestionCount,
-          child: Wrap(
-            spacing: iy.spacing.l,
-            runSpacing: iy.spacing.s,
-            children: [
-              IyStepper(
-                value: _count,
-                min: 10,
-                max: 50,
-                step: 5,
-                onChanged: (v) => setState(() => _count = v),
-              ),
-              IyStepper(value: 10, min: 10, max: 50, onChanged: (_) {}),
-              IyStepper(value: 50, min: 10, max: 50, onChanged: (_) {}),
-            ],
+          // Sayı Oyun'da koyu lacivert; ayar ekranındaki gibi beyaz kartta
+          // durur (mavi sayfa zemininde 4.5:1 olmaz).
+          child: _OyunCard(
+            child: Wrap(
+              spacing: iy.spacing.l,
+              runSpacing: iy.spacing.s,
+              children: [
+                IyStepper(
+                  value: _count,
+                  min: 10,
+                  max: 50,
+                  step: 5,
+                  onChanged: (v) => setState(() => _count = v),
+                ),
+                IyStepper(value: 10, min: 10, max: 50, onChanged: (_) {}),
+                IyStepper(value: 50, min: 10, max: 50, onChanged: (_) {}),
+              ],
+            ),
           ),
         ),
         IyTextField(
@@ -787,13 +808,30 @@ class _ScoreState extends State<_Score> {
   Widget build(BuildContext context) {
     final iy = IyTheme.of(context);
     final l10n = AppLocalizations.of(context);
+    // Puan çubuğu tur ekranındaki gibi kendi yüzeyinde durur: Oyun'da sayı
+    // koyu lacivert olduğundan mavi sayfa zemininde okunmaz (4.5:1).
+    Widget onCard(Widget bar) => iy.palette == IyPalette.oyun
+        ? IySurface(
+            radius: BorderRadius.circular(IyDetail.roundScoreRadiusOyun),
+            depth: IyDetail.roundScoreDepthOyun,
+            padding: EdgeInsets.fromLTRB(
+              iy.spacing.l,
+              iy.spacing.m,
+              iy.spacing.l,
+              IyDetail.roundScorePadBottom,
+            ),
+            child: bar,
+          )
+        : bar;
     Widget bar(String title, int raw, int bonus, {int streak = 4}) => _Case(
       title: title,
-      child: IyScoreBar(
-        rawScore: raw,
-        streakBonus: bonus,
-        capacity: 1000,
-        badge: IyStreakBadge(streak: streak),
+      child: onCard(
+        IyScoreBar(
+          rawScore: raw,
+          streakBonus: bonus,
+          capacity: 1000,
+          badge: IyStreakBadge(streak: streak),
+        ),
       ),
     );
     return Column(
@@ -807,12 +845,14 @@ class _ScoreState extends State<_Score> {
         bar(l10n.galleryStateOverflowBig, 1000, 141, streak: 6),
         _Case(
           title: l10n.galleryStateOverflowLive,
-          child: IyScoreBar(
-            key: ValueKey('live$_run'),
-            rawScore: _liveStart,
-            streakBonus: _liveBonus,
-            capacity: 1000,
-            badge: const IyStreakBadge(streak: 6),
+          child: onCard(
+            IyScoreBar(
+              key: ValueKey('live$_run'),
+              rawScore: _liveStart,
+              streakBonus: _liveBonus,
+              capacity: 1000,
+              badge: const IyStreakBadge(streak: 6),
+            ),
           ),
         ),
         IyButton(
@@ -822,17 +862,19 @@ class _ScoreState extends State<_Score> {
         ),
         _Case(
           title: l10n.galleryStateDrop,
-          child: IyScoreBar(
-            key: ValueKey(_run),
-            rawScore: 300,
-            streakBonus: _bonus,
-            capacity: 1000,
-            pendingDrop: _pending,
-            badge: const IyStreakBadge(streak: 4),
-            onDropLanded: () => setState(() {
-              _bonus += _pending ?? 0;
-              _pending = null;
-            }),
+          child: onCard(
+            IyScoreBar(
+              key: ValueKey(_run),
+              rawScore: 300,
+              streakBonus: _bonus,
+              capacity: 1000,
+              pendingDrop: _pending,
+              badge: const IyStreakBadge(streak: 4),
+              onDropLanded: () => setState(() {
+                _bonus += _pending ?? 0;
+                _pending = null;
+              }),
+            ),
           ),
         ),
         IyButton(

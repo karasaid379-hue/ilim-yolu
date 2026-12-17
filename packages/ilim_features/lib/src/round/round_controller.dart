@@ -20,6 +20,7 @@ import '../data/data_providers.dart';
 import '../session/parent_gate_providers.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
+import '../session/sound_providers.dart';
 import '../stats/stats_providers.dart';
 import 'round_providers.dart';
 
@@ -109,6 +110,9 @@ final class RoundUiState {
     this.readingDuration,
     this.timed = false,
     this.readAloudAvailable = false,
+    this.screenReader = false,
+    this.speaking = false,
+    this.spoken = false,
     this.chosenIndex,
     this.result,
     this.outcome,
@@ -151,8 +155,23 @@ final class RoundUiState {
   /// Süreli mod mu (süresizde süre barı ve saniye yok).
   final bool timed;
 
-  /// Sesli okuma kullanılabilir mi ("Soruyu sesli oku" düğmesi).
+  /// Sesli okuma kullanılabilir mi ("Soruyu sesli oku" düğmesi). Cihazda
+  /// Türkçe, cihaz üstü ses varsa ve (ekran okuyucu açıksa)
+  /// [readAloudButtonWithScreenReader] izin veriyorsa doğrudur. Otomatik okuma
+  /// tercihinden BAĞIMSIZDIR: otomatik okumayı kapatmış biri de soruyu elle
+  /// dinleyebilir.
   final bool readAloudAvailable;
+
+  /// Ekran okuyucu yardımı turun başında açık mıydı (tur boyunca sabit).
+  /// Açıksa okuma evresi süresizdir, "Hazırım" cevap süresini başlatır ve tur
+  /// "Sonraki soru" düğmesiyle ilerler.
+  final bool screenReader;
+
+  /// Soru şu an sesli okunuyor mu (düğme "Okumayı durdur" olur).
+  final bool speaking;
+
+  /// Bu soru en az bir kez sesli okundu mu (düğme "Tekrar dinle" olur).
+  final bool spoken;
 
   /// Seçilen şık (bu soruda); cevaptan önce ve süre dolunca `null`.
   final int? chosenIndex;
@@ -220,6 +239,8 @@ final class RoundUiState {
     Object? readingDuration = _keep,
     bool? timed,
     bool? readAloudAvailable,
+    bool? speaking,
+    bool? spoken,
     Object? chosenIndex = _keep,
     Object? result = _keep,
     Object? outcome = _keep,
@@ -248,6 +269,9 @@ final class RoundUiState {
         : readingDuration as Duration?,
     timed: timed ?? this.timed,
     readAloudAvailable: readAloudAvailable ?? this.readAloudAvailable,
+    screenReader: screenReader,
+    speaking: speaking ?? this.speaking,
+    spoken: spoken ?? this.spoken,
     chosenIndex: identical(chosenIndex, _keep)
         ? this.chosenIndex
         : chosenIndex as int?,
@@ -294,8 +318,15 @@ class RoundController extends Notifier<RoundUiState> {
   );
   static const ReadingTimePolicy _readingPolicy = ReadingTimePolicy();
 
+  /// Kayda yazılan okuma süresinin üst sınırı. Ekran okuyucu yardımında okuma
+  /// evresi süresizdir ve dakikalarca sürebilir; `reading_ms` zaten güvenilmez
+  /// bir alandır (puanı etkilemez, sunucu da ona güvenmez), kayıt 10 dakikada
+  /// kırpılır.
+  static const int maxRecordedReadingMs = 10 * 60 * 1000;
+
   // Bağımlılıklar (build'de bir kez okunur; tur ortasında değişmez).
   late AudioService _audio;
+  late RoundAnnouncer _announcer;
   late HapticService _haptic;
   late QuestionReadAloud _reader;
   late MonotonicElapsed _elapsed;
@@ -314,7 +345,6 @@ class RoundController extends Notifier<RoundUiState> {
   RoundEngine? _engine;
   ScoringPolicy? _policy;
   List<Question> _questions = const [];
-  bool _readAloud = false;
   DateTime? _startedAt;
   final List<RoundAnswerRecord> _records = [];
   FinishedRound? _finished;
@@ -334,9 +364,22 @@ class RoundController extends Notifier<RoundUiState> {
   Duration _readingSuspendedBase = Duration.zero;
   int _currentReadingMs = 0;
 
-  // Sesli okuma.
+  // Sesli okuma ve erişilebilirlik.
+  /// Elle okuma düğmesi: cihazda çalışan Türkçe okuyucu var (ve ekran okuyucu
+  /// kuralı izin veriyor).
+  bool _ttsAvailable = false;
+
+  /// Otomatik okuma: okuyucu var, kullanıcı tercihi (ya da yaş varsayılanı)
+  /// açık ve ekran okuyucu kapalı.
+  bool _autoRead = false;
+
+  /// Ekran okuyucu tur başında açıktı (tur boyunca sabit).
+  bool _screenReader = false;
   bool _speaking = false;
   int _speakGeneration = 0;
+
+  /// Sesli okunmuş en son sorunun sırası (okunmadıysa -1).
+  int _spokenIndex = -1;
 
   /// Süre barının okuması; her karede güncellenir, ekranın geri kalanı
   /// yeniden kurulmaz.
@@ -365,6 +408,7 @@ class RoundController extends Notifier<RoundUiState> {
   RoundUiState build() {
     final generation = ++_generation;
     _audio = ref.read(audioServiceProvider);
+    _announcer = ref.read(roundAnnouncerProvider);
     _haptic = ref.read(hapticServiceProvider);
     _reader = ref.read(questionReadAloudProvider);
     _elapsed = ref.read(monotonicElapsedProvider);
@@ -376,6 +420,8 @@ class RoundController extends Notifier<RoundUiState> {
     ref.onDispose(() {
       _generation++;
       _stopSpeaking();
+      // Ekran kapanırken arka plan sesi yavaşça kısılarak durur.
+      _audio.stopBackground();
       _engine = null;
       timer.dispose();
       reading.dispose();
@@ -435,29 +481,51 @@ class RoundController extends Notifier<RoundUiState> {
       );
       return;
     }
-    var readAloud = false;
+    var capable = false;
     try {
-      readAloud = const ReadAloudPolicy().enabled(await _reader.capabilities());
+      capable = const ReadAloudPolicy().enabled(await _reader.capabilities());
     } on Object catch (error) {
       debugPrint('Sesli okuma yetenekleri okunamadı (${error.runtimeType})');
     }
     if (generation != _generation) return;
-    _start(questions, readAloud: readAloud);
+    _start(questions, readerCapable: capable);
   }
 
-  void _start(List<Question> questions, {required bool readAloud}) {
+  /// Turu kurar. Ekran okuyucu durumu ve okuma tercihi turun BAŞINDA okunur ve
+  /// tur boyunca sabit kalır.
+  ///
+  /// İki koşul birbirine karışmaz:
+  /// - Ekran okuyucu AÇIKSA: `RoundAssist(screenReader: true)` (süresiz okuma
+  ///   evresi, "Hazırım" cevap süresini başlatır, "Sonraki soru" ile ilerler)
+  ///   ve otomatik okuma KAPALI. Cevap modu değişmez.
+  /// - Ekran okuyucu KAPALIYSA: okuma evresi yaş kuralıyla (10 yaş ve altı) ya
+  ///   da otomatik okuma açıksa ([effectiveReadAloudProvider]) açılır.
+  /// Elle okuma düğmesi ikisinden de bağımsızdır.
+  void _start(List<Question> questions, {required bool readerCapable}) {
     final config = _config!;
     final policy = _policy = ScoringPolicy.forPreset(config.agePreset);
+    final screenReader = ref.read(screenReaderActiveProvider);
+    final tts =
+        readerCapable &&
+        (!screenReader || ref.read(readAloudButtonWithScreenReader));
+    final autoRead =
+        tts && !screenReader && ref.read(effectiveReadAloudProvider);
     final engine = _engine = RoundEngine(
       config: config,
       questions: questions,
       policy: policy,
       elapsed: _elapsed,
       timings: _timings,
-      readAloudEnabled: readAloud,
+      readAloudEnabled: autoRead,
+      assist: screenReader
+          ? const RoundAssist(screenReader: true)
+          : RoundAssist.none,
     );
     _questions = questions;
-    _readAloud = readAloud;
+    _screenReader = screenReader;
+    _ttsAvailable = tts;
+    _autoRead = autoRead;
+    _spokenIndex = -1;
     _startedAt = ref.read(clockProvider)();
     _records.clear();
     _finished = null;
@@ -475,13 +543,16 @@ class RoundController extends Notifier<RoundUiState> {
       summary: engine.summary,
       questionCount: questions.length,
       timed: config.timeMode.answerSeconds != null,
-      readAloudAvailable: readAloud,
+      readAloudAvailable: tts,
+      screenReader: screenReader,
       runId: ref.read(runIdGeneratorProvider)(),
       config: config,
       timings: _timings,
       hasReadingPhase: engine.hasReadingPhase,
     );
     _handle(engine.start());
+    // Arka plan sesi geri sayımla başlar; ekran okuyucu açıkken servis çalmaz.
+    _startBackground();
   }
 
   // ---------------------------------------------------------------------
@@ -511,14 +582,35 @@ class RoundController extends Notifier<RoundUiState> {
     if (question == null || choice < 0 || choice >= question.choices.length) {
       return;
     }
+    // Şık seçme tıkı yalnız dokunuş kabul edilebilecekse çalar; sesin kendisi
+    // "Düğme / şık seçme" ayarı açıksa duyulur (varsayılan kapalı).
+    if (engine.state.phase == RoundPhase.asking && !engine.isFrozen) {
+      _play(SoundEvent.answerSelect);
+    }
     _handle(engine.answer(choice));
   }
 
-  /// "Hazırım": okuma evresini bitirir; süren sesli okuma durur.
+  /// "Hazırım": okuma evresini bitirir; süren sesli okuma durur. Ekran okuyucu
+  /// açıkken cevap süresini başlatan tek eylemdir.
   void ready() {
     final engine = _engine;
     if (engine == null || !_running || state.exitConfirmOpen) return;
+    if (engine.state.phase != RoundPhase.reading || engine.isFrozen) return;
+    _play(SoundEvent.buttonTap);
     _handle(engine.ready());
+  }
+
+  /// "Sonraki soru" (ekran okuyucu yardımı): geri bildirimden sonra sonraki
+  /// soruya, son soruysa tur sonuna geçer. Cevap verilmeden (okuma ve cevap
+  /// evresi), ara verilmişken ve ilk çağrıdan sonraki hızlı ikinci çağrıda bir
+  /// şey yapmaz; soru atlanmaz. Ekran okuyucu kapalıyken de güvenlidir: geri
+  /// bildirimi erken bitirir.
+  void advance() {
+    final engine = _engine;
+    if (engine == null || !_running || state.exitConfirmOpen) return;
+    if (engine.state.phase != RoundPhase.feedback || engine.isFrozen) return;
+    _play(SoundEvent.buttonTap);
+    _handle(engine.advance());
   }
 
   /// Bonus damlası bara indi: bonus sayıya girer ("plink").
@@ -575,19 +667,40 @@ class RoundController extends Notifier<RoundUiState> {
         // Arka plandan dönüşte "Devam Et" gösterilir; Vazgeç turu sürdürmez.
         _pausedByExit = false;
         _stopSpeaking();
+        // Ses servisi de kendisi durur (yaşam döngüsü); durum burada da
+        // açıkça yazılır ve ses yalnız "Devam Et" ile yeniden başlar.
+        _audio.stopBackground(fade: _interruptFade);
       case AppLifecycleState.resumed:
         engine.unfreeze();
+        // Ara verilmeden dönüldü (ör. reddedilen çağrı, bildirim çekmecesi):
+        // kesinti ses servisini susturmuş olabilir, ses yeniden başlatılır.
+        // Ara verilmişse tur "Devam Et"i bekler; ses de onunla gelir.
+        if (engine.state.phase != RoundPhase.paused && !state.exitConfirmOpen) {
+          _startBackground();
+        }
     }
     _syncEngine();
   }
 
-  /// "Devam Et": ara verilen tur kalan süreden sürer.
+  /// Uygulama arka plana giderken arka plan sesinin kısılma süresi.
+  static const Duration _interruptFade = Duration(milliseconds: 400);
+
+  void _startBackground() =>
+      _audio.startBackground(screenReader: _screenReader);
+
+  /// "Devam Et": ara verilen tur kalan süreden sürer; kesinti, kulaklık
+  /// çıkarılması ya da arka plana gitme yüzünden durmuş arka plan sesi de
+  /// yeniden başlar (ses servisi kendiliğinden devam etmez).
   void resume() {
     final engine = _engine;
     if (engine == null || !_running || state.exitConfirmOpen) return;
     engine.resume();
     _syncEngine();
     _updateTimer();
+    if (engine.state.phase != RoundPhase.paused) {
+      _play(SoundEvent.buttonTap);
+      _startBackground();
+    }
   }
 
   /// Çıkış onayını açar. Tur sürüyorsa durur (soru gizlenir); Vazgeç
@@ -607,6 +720,7 @@ class RoundController extends Notifier<RoundUiState> {
           exitConfirmOpen: true,
           phase: engine.state.phase,
           frozen: engine.isFrozen,
+          speaking: _speaking,
         );
       case RoundStage.finished:
         state = state._copy(exitConfirmOpen: true);
@@ -635,9 +749,14 @@ class RoundController extends Notifier<RoundUiState> {
   void confirmExit() {
     if (!state.exitConfirmOpen) return;
     _stopSpeaking();
+    _audio.stopBackground();
     _generation++;
     _engine = null;
-    state = state._copy(stage: RoundStage.exited, exitConfirmOpen: false);
+    state = state._copy(
+      stage: RoundStage.exited,
+      exitConfirmOpen: false,
+      speaking: false,
+    );
   }
 
   /// Kayıt hatasından sonra aynı tur kimliğiyle yeniden yazar.
@@ -659,6 +778,7 @@ class RoundController extends Notifier<RoundUiState> {
     }
     final generation = ++_generation;
     _stopSpeaking();
+    _audio.stopBackground();
     _engine = null;
     state = RoundUiState(
       stage: RoundStage.loading,
@@ -669,16 +789,23 @@ class RoundController extends Notifier<RoundUiState> {
     await _load(generation);
   }
 
-  /// "Soruyu sesli oku": soruyu (yeniden) okur. Yetenek yoksa bir şey
-  /// yapmaz.
+  /// "Soruyu sesli oku" / "Tekrar dinle": soruyu (yeniden) okur. Elle
+  /// okuma, otomatik okuma tercihinden BAĞIMSIZDIR; yalnız cihazda okuyucu
+  /// yoksa bir şey yapmaz. Okuma evresindeyken okuma bitince cevap evresi
+  /// başlar; cevap evresinde tekrar dinlemek süreyi DURDURMAZ.
   void speakQuestion() {
     final question = state.question;
-    if (!_readAloud || !_running || question == null) return;
+    if (!_ttsAvailable ||
+        !_running ||
+        question == null ||
+        state.exitConfirmOpen) {
+      return;
+    }
     switch (state.phase) {
       case RoundPhase.reading:
       case RoundPhase.asking:
       case RoundPhase.feedback:
-        _stopSpeaking();
+        _play(SoundEvent.buttonTap);
         _speak(question);
       case RoundPhase.notStarted:
       case RoundPhase.countdown:
@@ -686,6 +813,15 @@ class RoundController extends Notifier<RoundUiState> {
       case RoundPhase.finished:
         return;
     }
+  }
+
+  /// "Okumayı durdur": süren sesli okumayı keser. Evre değişmez: okuma
+  /// evresindeyse "Hazırım" ya da süre bitişi cevap evresini başlatır.
+  void stopReading() {
+    if (!_speaking) return;
+    _play(SoundEvent.buttonTap);
+    _stopSpeaking();
+    _publishSpeaking();
   }
 
   // ---------------------------------------------------------------------
@@ -704,6 +840,8 @@ class RoundController extends Notifier<RoundUiState> {
           _play(step > 1 ? SoundEvent.countdownTick : SoundEvent.countdownLast);
           next = next._copy(countdownStep: step);
         case ReadingStarted(:final index, :final duration):
+          // Başka soruya geçilince önceki okuma iptal edilir.
+          _stopSpeaking();
           _readingStart = _elapsed();
           _readingSuspendedBase = _suspendedTotal;
           _reading.value = 1;
@@ -719,7 +857,7 @@ class RoundController extends Notifier<RoundUiState> {
             result: null,
             outcome: null,
           );
-          if (_readAloud) speak = _questions[index];
+          if (_autoRead) speak = _questions[index];
         case AskingStarted(:final index):
           _currentReadingMs = _readingMs();
           _stopSpeaking();
@@ -738,6 +876,7 @@ class RoundController extends Notifier<RoundUiState> {
           _record(index, outcome);
           final summary = engine.summary;
           _answerSounds(outcome);
+          _announceOutcome(index, outcome);
           next = next._copy(
             chosenIndex: outcome.chosenIndex,
             result: outcome.result,
@@ -760,6 +899,9 @@ class RoundController extends Notifier<RoundUiState> {
         case BarOverflowed():
           _play(SoundEvent.barOverflowed);
         case RoundFinished(:final summary):
+          _stopSpeaking();
+          // Tur bitince arka plan sesi yavaşça kısılarak durur.
+          _audio.stopBackground();
           _play(SoundEvent.roundEnd);
           _finished = _buildFinished(summary);
           next = next._copy(stage: RoundStage.finished, summary: summary);
@@ -769,7 +911,12 @@ class RoundController extends Notifier<RoundUiState> {
           break;
       }
     }
-    state = next._copy(phase: engine.state.phase, frozen: engine.isFrozen);
+    state = next._copy(
+      phase: engine.state.phase,
+      frozen: engine.isFrozen,
+      speaking: _speaking,
+      spoken: _spokenIndex == next.questionIndex,
+    );
     final toSpeak = speak;
     if (toSpeak != null && engine.state.phase == RoundPhase.reading) {
       _speak(toSpeak);
@@ -790,9 +937,26 @@ class RoundController extends Notifier<RoundUiState> {
     }
   }
 
+  /// Olayın sesini ve titreşimini verir. Sesin duyulup duyulmayacağına ses
+  /// servisi karar verir (genel susturma, ana ve alt anahtarlar); titreşim
+  /// ayrı bir tercihtir ve "Sesleri kapat"tan etkilenmez.
   void _play(SoundEvent event) {
+    if (!ref.mounted) return;
     _audio.play(event);
-    _haptic.trigger(event.haptic);
+    if (ref.read(soundPrefsProvider).haptics) _haptic.trigger(event.haptic);
+  }
+
+  /// Sonucu ekran okuyucuya duyurur: "Doğru, +N puan", "Yanlış. Doğru cevap:
+  /// …", "Süre doldu. Doğru cevap: …".
+  void _announceOutcome(int index, QuestionOutcome outcome) {
+    final l10n = ref.read(roundLocalizationsProvider);
+    final question = _questions[index];
+    final answer = question.choices[question.answerIndex];
+    _announcer(switch (outcome.result) {
+      AnswerResult.correct => l10n.roundAnnounceCorrect(outcome.points),
+      AnswerResult.wrong => l10n.roundAnnounceWrong(answer),
+      AnswerResult.timeout => l10n.roundAnnounceTimeUp(answer),
+    });
   }
 
   /// Motorun evresini ve donmasını duruma yansıtır.
@@ -800,7 +964,11 @@ class RoundController extends Notifier<RoundUiState> {
     final engine = _engine;
     if (engine == null) return;
     _syncSuspension();
-    state = state._copy(phase: engine.state.phase, frozen: engine.isFrozen);
+    state = state._copy(
+      phase: engine.state.phase,
+      frozen: engine.isFrozen,
+      speaking: _speaking,
+    );
   }
 
   void _syncSuspension() {
@@ -824,7 +992,8 @@ class RoundController extends Notifier<RoundUiState> {
     _readingStart = null;
     final spent =
         _elapsed() - start - (_suspendedTotal - _readingSuspendedBase);
-    return spent.isNegative ? 0 : spent.inMilliseconds;
+    if (spent.isNegative) return 0;
+    return spent.inMilliseconds.clamp(0, maxRecordedReadingMs);
   }
 
   void _record(int index, QuestionOutcome outcome) {
@@ -922,21 +1091,41 @@ class RoundController extends Notifier<RoundUiState> {
   // Sesli okuma
   // ---------------------------------------------------------------------
 
-  String _speechText(Question question) =>
-      [question.text, ...question.choices].join('\n');
+  /// Okunacak metin: soru, sonra her şık "1. şık: …" kalıbıyla, satır
+  /// satır (okuyucu satırları parça parça okur).
+  String _speechText(Question question) {
+    final l10n = ref.read(roundLocalizationsProvider);
+    return [
+      question.text,
+      for (var i = 0; i < question.choices.length; i++)
+        l10n.roundSpeechChoice(i + 1, question.choices[i]),
+    ].join('\n');
+  }
 
   void _speak(Question question) {
     final engine = _engine;
-    if (!_readAloud || engine == null) return;
-    // Süren bir okuma varsa önce durur: iki okuma üst üste binmez.
-    _stopSpeaking();
+    if (!_ttsAvailable || engine == null) return;
+    // Süren bir okuma varsa önce durur: iki okuma üst üste binmez. Kısma
+    // (duck) kesintisiz sürer.
+    final wasSpeaking = _speaking;
+    if (wasSpeaking) {
+      _speakGeneration++;
+      unawaited(
+        _reader.stop().catchError((Object error) {
+          debugPrint('Sesli okuma durdurulamadı (${error.runtimeType})');
+        }),
+      );
+    }
     final generation = ++_speakGeneration;
     _speaking = true;
+    _spokenIndex = state.questionIndex;
+    // Okuma sürerken arka plan sesi belirgin kısılır.
+    _audio.duck(true);
     // Okuma sürerken okuma evresi en uzun okuma süresine uzar; hap da
-    // uzayan süreyi gösterir.
+    // uzayan süreyi gösterir. Ekran okuyucu yardımında süre sınırı yoktur.
     engine.readAloudStarted();
     _updateTimer();
-    final Future<void> spoken;
+    final Future<ReadAloudResult> spoken;
     try {
       spoken = _reader.speak(
         _speechText(question),
@@ -944,27 +1133,39 @@ class RoundController extends Notifier<RoundUiState> {
         maxDuration: _readingPolicy.maxDuration,
       );
     } on Object catch (error) {
+      // TTS hatası dışarı sızmaz; okuma evresi süre ya da "Hazırım" ile biter.
       debugPrint('Sesli okuma başlamadı (${error.runtimeType})');
       _speaking = false;
-      _handle(engine.readAloudFinished());
+      _audio.duck(false);
+      _publishSpeaking();
       return;
     }
+    _publishSpeaking();
     unawaited(
       spoken.then(
-        (_) => _onSpoken(generation),
+        (result) => _onSpoken(generation, result),
         onError: (Object error) {
           debugPrint('Sesli okuma kesildi (${error.runtimeType})');
-          _onSpoken(generation);
+          _onSpoken(generation, ReadAloudResult.failed);
         },
       ),
     );
   }
 
-  void _onSpoken(int generation) {
-    if (generation != _speakGeneration) return;
+  /// Okuma bitti. Okuma evresini YALNIZ doğal tamamlanma bitirir; iptal,
+  /// hata ve kesintide (ses kesintisi, kulaklığın çıkarılması, motor hatası)
+  /// evre kendiliğinden bitmez: süre ya da "Hazırım" bitirir, cevap süresi
+  /// kullanıcı fark etmeden başlamaz. Ekran okuyucu açıkken motor bitişi yok
+  /// sayar (cevap süresini yalnız "Hazırım" başlatır).
+  void _onSpoken(int generation, ReadAloudResult result) {
+    if (generation != _speakGeneration || !ref.mounted) return;
     _speaking = false;
+    _audio.duck(false);
+    _publishSpeaking();
     final engine = _engine;
-    if (engine == null || !_running) return;
+    if (result != ReadAloudResult.completed || engine == null || !_running) {
+      return;
+    }
     _handle(engine.readAloudFinished());
   }
 
@@ -972,11 +1173,21 @@ class RoundController extends Notifier<RoundUiState> {
     if (!_speaking) return;
     _speaking = false;
     _speakGeneration++;
+    _audio.duck(false);
     unawaited(
       _reader.stop().catchError((Object error) {
         debugPrint('Sesli okuma durdurulamadı (${error.runtimeType})');
       }),
     );
+  }
+
+  /// "Okuyor / okudu" durumunu ekrana yazar (okuma kendi başına başlayıp
+  /// bitince; olay işlerken [_handle] aynı alanları kendisi yazar).
+  void _publishSpeaking() {
+    if (!ref.mounted) return;
+    final spoken = _spokenIndex == state.questionIndex;
+    if (state.speaking == _speaking && state.spoken == spoken) return;
+    state = state._copy(speaking: _speaking, spoken: spoken);
   }
 
   // ---------------------------------------------------------------------

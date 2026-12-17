@@ -16,6 +16,7 @@ import '../common/labels.dart';
 import '../routing/paths.dart';
 import '../session/hooks.dart';
 import '../session/profile_providers.dart';
+import '../session/sound_providers.dart';
 import '../session/theme_providers.dart';
 
 /// Düzenle düğmesinin anahtarı (testler).
@@ -26,6 +27,9 @@ const Key profileAddKey = ValueKey('profil-ekle');
 
 /// Görünüm satırının anahtarı (testler).
 const Key profileAppearanceKey = ValueKey('profil-gorunum');
+
+/// Ses satırının anahtarı (testler).
+const Key profileSoundKey = ValueKey('profil-ses');
 
 /// Geçmiş düğmesinin anahtarı (testler).
 const Key profileHistoryKey = ValueKey('profil-gecmis');
@@ -44,7 +48,7 @@ AvatarId avatarOf(Profile profile) =>
 ///   Vazgeç ya da bekleme) etkin profil değişmez.
 /// - Yeni profil ebeveyn kapısından geçer; geçilirse profil oluşturma
 ///   [ParentGatePassed] yüküyle açılır.
-/// - Görünüm kapısızdır.
+/// - Görünüm ve Ses kapısızdır.
 class ProfileScreen extends ConsumerWidget {
   /// Ekran.
   const ProfileScreen({super.key});
@@ -123,6 +127,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             PageText(l10n.profileAddNote, style: iy.type.caption),
             const _AppearanceLink(),
+            const _SoundLink(),
             IyButton(
               key: profileHistoryKey,
               label: l10n.historyLink,
@@ -259,6 +264,59 @@ class _AppearanceLink extends ConsumerWidget {
             ),
             Expanded(
               child: IlimRowLabel(title: l10n.appearanceTitle, note: summary),
+            ),
+            IyGlyphIcon(
+              IyGlyph.chevronRight,
+              size: IyDetail.profileSmallGlyphSize,
+              color: c.text,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ses sayfasına giden satır: efekt ve arka plan sesi özeti.
+class _SoundLink extends ConsumerWidget {
+  const _SoundLink();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final iy = IyTheme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final c = iy.colors;
+    final prefs = ref.watch(soundPrefsProvider);
+    final background = backgroundSoundLabel(l10n, prefs.background);
+    final summary = prefs.muted
+        ? l10n.soundSettingsSummaryMuted
+        : (prefs.sfxEnabled
+              ? l10n.soundSettingsSummaryEffectsOn(background)
+              : l10n.soundSettingsSummaryEffectsOff(background));
+    return IyPressable(
+      key: profileSoundKey,
+      onPressed: () => context.push(soundPath),
+      semanticLabel: '${l10n.soundSettingsTitle}. ${spokenText(l10n, summary)}',
+      focusRadius: BorderRadius.circular(iy.radii.tile),
+      builder: (context, state) => IySurface(
+        radius: BorderRadius.circular(iy.radii.tile),
+        padding: EdgeInsets.symmetric(
+          horizontal: iy.spacing.l,
+          vertical: iy.spacing.m,
+        ),
+        child: Row(
+          spacing: iy.spacing.m,
+          children: [
+            IyGlyphIcon(
+              IyGlyph.speaker,
+              size: IyDetail.profileRowGlyphSize,
+              color: c.text,
+            ),
+            Expanded(
+              child: IlimRowLabel(
+                title: l10n.soundSettingsTitle,
+                note: summary,
+              ),
             ),
             IyGlyphIcon(
               IyGlyph.chevronRight,

@@ -11,7 +11,7 @@ import 'iy_surface.dart';
 
 /// Konu ve seçenek hapı. Seçiliyken dolgulu (Oyun'da onay işaretli) görünür.
 ///
-/// Yükseklik en az 44 dp'dir; metin ölçeği büyüdükçe uzar. Seçili durum
+/// Yükseklik en az 48 dp'dir; metin ölçeği büyüdükçe uzar. Seçili durum
 /// yalnızca renkle değil, Oyun'da onay işaretiyle, diğerlerinde dolgu/metin
 /// zıtlığıyla da bildirilir ve ekran okuyucuya `selected` olarak iletilir.
 class IyChip extends StatelessWidget {
@@ -69,7 +69,12 @@ class IyChip extends StatelessWidget {
             color: textColor,
             strokeWidth: IyDetail.chipCheckStrokeOyun,
           )
-        : (selected && palette == IyPalette.modern
+        : (selected &&
+                  (palette == IyPalette.modern ||
+                      // Cam'da seçili durum ışıma ve dolguyla anlatılır;
+                      // yüksek kontrastta ışıma kapalı olduğundan onay
+                      // işareti de çizilir (Oyun ve Modern'deki gibi).
+                      (palette.isCam && iy.highContrast))
               ? IyGlyphIcon(
                   IyGlyph.check,
                   size: IyDetail.chipCheckSizeModern,
@@ -135,7 +140,10 @@ class IyChip extends StatelessWidget {
               decoration: BoxDecoration(
                 color: selected ? c.accent : c.surface,
                 borderRadius: radius,
-                border: Border.all(color: selected ? c.accent : c.border),
+                border: Border.all(
+                  color: selected ? c.accent : c.border,
+                  width: iy.hairline,
+                ),
               ),
               child: content,
             );

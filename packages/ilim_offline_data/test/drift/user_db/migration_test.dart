@@ -599,6 +599,201 @@ void main() {
       }
     });
   });
+
+  group('v5 → v6: ses, sesli okuma, titreşim ve yüksek kontrast (A6)', () {
+    const soundColumns = {
+      'sound_muted': '0',
+      'sfx_enabled': '1',
+      'sfx_correct': '1',
+      'sfx_wrong': '1',
+      'sfx_tap': '0',
+      'sfx_streak': '1',
+      'sfx_badge': '1',
+      'sfx_round_end': '1',
+      'sfx_volume': '80',
+      'background_sound': "'off'",
+      'background_volume': '35',
+      'haptics': '1',
+      'instrument_free': '0',
+      'high_contrast': '0',
+    };
+
+    /// v5 şemasında, görünümü özelleştirilmiş iki profil ve bağlı satırlar.
+    Future<UserDatabase> openV5() async {
+      final schema = await verifier.schemaAt(5);
+      addTearDown(schema.close);
+      schema.rawDatabase
+        ..execute(
+          'INSERT INTO profiles (id, name, age, level, theme_mode, avatar_id, '
+          'created_at, last_used_at, cam_appearance, reduce_motion, '
+          'reduce_transparency, text_scale) VALUES '
+          "(1, 'Kukla', 5, 'fidan', 'oyun', 'a', 10, 20, 'day', 1, 1, 1.5), "
+          "(2, 'Ornek', 40, 'yetiskin', 'auto', 'b', 11, 21, 'system', 0, "
+          '0, 1.0)',
+        )
+        ..execute(
+          'INSERT INTO profile_settings (profile_id, mixed, topic_ids_json, '
+          "difficulty, count, mode, penalty, remember) VALUES (1, 1, '[]', "
+          "'medium', 25, 'classic', 0, 1)",
+        )
+        ..execute(
+          'INSERT INTO outbox (profile_id, kind, payload_json, created_at) '
+          "VALUES (1, 'round_finished', '{}', 300)",
+        );
+      final database = UserDatabase(schema.newConnection());
+      addTearDown(database.close);
+      await verifier.migrateAndValidate(database, database.schemaVersion);
+      return database;
+    }
+
+    test('kayıtlı şema sürümü 6 ve güncel sürüm en az 6', () async {
+      final database = UserDatabase(NativeDatabase.memory());
+      addTearDown(database.close);
+
+      expect(GeneratedHelper.versions, contains(6));
+      expect(database.schemaVersion, greaterThanOrEqualTo(6));
+    });
+
+    test('sütun sözleşmesi: tür, boş olmama ve varsayılan', () async {
+      final database = UserDatabase(NativeDatabase.memory());
+      addTearDown(database.close);
+
+      final info = await database
+          .customSelect('PRAGMA table_info(profiles)')
+          .get();
+      final columns = {
+        for (final row in info)
+          row.read<String>('name'): (
+            type: row.read<String>('type').toUpperCase(),
+            notNull: row.read<int>('notnull') == 1,
+            defaultValue: row.readNullable<String>('dflt_value'),
+          ),
+      };
+
+      for (final entry in soundColumns.entries) {
+        final column = columns[entry.key];
+        expect(column, isNotNull, reason: entry.key);
+        expect(column!.notNull, isTrue, reason: '${entry.key} NOT NULL');
+        expect(column.defaultValue, entry.value, reason: entry.key);
+      }
+      for (final name in ['sfx_volume', 'background_volume']) {
+        expect(columns[name]!.type, 'INTEGER', reason: name);
+      }
+      expect(columns['background_sound']!.type, 'TEXT');
+      // read_aloud boş olabilir: NULL yaş varsayılanı demektir.
+      expect(columns['read_aloud']!.notNull, isFalse);
+      expect(columns['read_aloud']!.defaultValue, isNull);
+    });
+
+    test('eski satırlar varsayılanları alır; eski veri korunur', () async {
+      final database = await openV5();
+      final repository = DriftProfileRepository(database);
+
+      final first = (await repository.byId(1))!;
+      final second = (await repository.byId(2))!;
+      for (final profile in [first, second]) {
+        expect(profile.sound, const SoundPrefs());
+        expect(profile.sound.readAloud, isNull);
+        expect(profile.appearance.highContrast, isFalse);
+      }
+      // Eski görünüm tercihleri aynen.
+      expect(first.name, 'Kukla');
+      expect(first.age, 5);
+      expect(first.themeChoice, ThemeChoice.oyun);
+      expect(first.appearance.camAppearance, CamAppearance.day);
+      expect(first.appearance.reduceMotion, isTrue);
+      expect(first.appearance.reduceTransparency, isTrue);
+      expect(first.appearance.textScale, 1.5);
+      expect(second.name, 'Ornek');
+      // Yaş varsayılanı: 5 yaşta açık, 40 yaşta kapalı.
+      expect(SoundRules.effectiveReadAloud(first.sound, first.age), isTrue);
+      expect(SoundRules.effectiveReadAloud(second.sound, second.age), isFalse);
+      // Bağlı satırlar yerinde.
+      expect((await repository.settingsFor(1))!.count, 25);
+      expect(await _count(database, 'outbox'), 1);
+      expect(
+        await database.customSelect('PRAGMA foreign_key_check').get(),
+        isEmpty,
+      );
+      final version = await database
+          .customSelect('PRAGMA user_version')
+          .getSingle();
+      expect(version.data.values.single, database.schemaVersion);
+    });
+
+    test('ham satır: yeni sütunlar sütun varsayılanlarında', () async {
+      final database = await openV5();
+
+      final rows = await database
+          .customSelect('SELECT * FROM profiles ORDER BY id')
+          .get();
+      for (final row in rows) {
+        expect(row.data['sound_muted'], 0);
+        expect(row.data['sfx_enabled'], 1);
+        expect(row.data['sfx_tap'], 0);
+        expect(row.data['sfx_volume'], 80);
+        expect(row.data['background_sound'], 'off');
+        expect(row.data['background_volume'], 35);
+        expect(row.data['read_aloud'], isNull);
+        expect(row.data['haptics'], 1);
+        expect(row.data['instrument_free'], 0);
+        expect(row.data['high_contrast'], 0);
+      }
+    });
+
+    test('göçten sonra tercihler yazılır ve okunur', () async {
+      final database = await openV5();
+      final repository = DriftProfileRepository(database);
+      final first = (await repository.byId(1))!;
+      final tuned = first.copyWith(
+        sound: const SoundPrefs(
+          muted: true,
+          sfxTap: true,
+          background: BackgroundSound.nature,
+          readAloud: false,
+        ),
+        appearance: first.appearance.copyWith(highContrast: true),
+      );
+
+      await repository.update(tuned);
+
+      expect(await repository.byId(1), tuned);
+      // Öteki profil etkilenmez.
+      expect((await repository.byId(2))!.sound, const SoundPrefs());
+    });
+
+    test('v1, v2, v3, v4 ve v5 başlangıçlı zincir v6 varsayılanlarına varır', () async {
+      for (final start in [1, 2, 3, 4, 5]) {
+        final schema = await verifier.schemaAt(start);
+        addTearDown(schema.close);
+        schema.rawDatabase.execute(
+          'INSERT INTO profiles (id, name, age, level, theme_mode, avatar_id, '
+          "created_at, last_used_at) VALUES (1, 'Kukla', 9, 'filiz', 'cam', "
+          "'kiz-cocuk', 10, 20)",
+        );
+        final database = UserDatabase(schema.newConnection());
+        addTearDown(database.close);
+
+        await verifier.migrateAndValidate(database, database.schemaVersion);
+
+        final profile = (await DriftProfileRepository(database).byId(1))!;
+        expect(profile.sound, const SoundPrefs(), reason: 'v$start başlangıç');
+        expect(profile.appearance, const AppearancePrefs(), reason: 'v$start');
+        expect(profile.name, 'Kukla');
+        expect(profile.themeChoice, ThemeChoice.cam);
+        final info = await database
+            .customSelect('PRAGMA table_info(profiles)')
+            .get();
+        final names = {for (final row in info) row.read<String>('name')};
+        expect(
+          names,
+          containsAll([...soundColumns.keys, 'read_aloud']),
+          reason: 'v$start başlangıç',
+        );
+        expect(names, isNot(contains('text_size')), reason: 'v$start');
+      }
+    });
+  });
 }
 
 Future<int> _count(UserDatabase database, String table) async {

@@ -78,6 +78,62 @@ void main() {
     },
   );
 
+  // A6 Parça 5b: Profil > Ses, Görünüm'de yüksek kontrast satırı ve yarışma
+  // ayarlarında ekran okuyucu bilgi satırı. Okuyucu verilmediği için Ses
+  // ekranında Türkçe ses yardım kartı görünür.
+  Future<void> scrollToEnd(WidgetTester tester) async {
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -4000));
+    await settle(tester);
+  }
+
+  screenGoldens('ses', location: soundPath);
+  screenGoldens('ses_alt', location: soundPath, beforeCapture: scrollToEnd);
+  // Efekt sesleri kapalı: alt anahtarlar devre dışı ve soluk; ekran okuyucu
+  // bilgi notu.
+  screenGoldens(
+    'ses_efekt_kapali',
+    location: soundPath,
+    screenReader: true,
+    sound: const SoundPrefs(
+      sfxEnabled: false,
+      sfxTap: true,
+      background: BackgroundSound.nature,
+    ),
+  );
+  // Yüksek kontrast (platform): bir set.
+  screenGoldens(
+    'ses_yuksek_kontrast',
+    location: soundPath,
+    highContrast: true,
+    sound: const SoundPrefs(sfxEnabled: false, muted: true),
+  );
+  screenGoldens(
+    'gorunum_yuksek_kontrast',
+    location: appearancePath,
+    appearance: const AppearancePrefs(highContrast: true),
+    beforeCapture: (tester) async {
+      await tester.scrollUntilVisible(
+        find.byKey(appearanceHighContrastKey),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await settle(tester);
+    },
+  );
+  screenGoldens(
+    'yarisma_ayarlari_ekran_okuyucu',
+    location: settingsPath,
+    screenReader: true,
+    beforeCapture: (tester) async {
+      await tester.scrollUntilVisible(
+        find.byKey(settingsScreenReaderNoteKey),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await settle(tester);
+    },
+  );
+
   // Parça 6: Akıllı Rehber alt sayfası ve kart durumları.
   Future<void> Function(WidgetTester) assistant([String? command]) =>
       (tester) async {
@@ -208,6 +264,7 @@ void _roundGoldens() {
     age: 19,
     penalty: true,
     readAloud: FakeQuestionReadAloud.new,
+    sound: const SoundPrefs(readAloud: true),
     setup: (rig) async {
       await rig.elapse(900); // geri sayım "2"de
     },
@@ -305,6 +362,76 @@ void _roundGoldens() {
     rounds: () => FakeRounds(failSaves: 1),
     setup: (rig) async {
       await rig.playAll(exampleC);
+    },
+  );
+
+  // A6 ses ve erişilebilirlik durumları.
+  // "Sesleri kapat": üst çubuktaki düğme çizgili.
+  roundGoldens(
+    'tur_ses_kapali',
+    sound: const SoundPrefs(muted: true),
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.elapse(2000);
+    },
+  );
+  // Elle okuma düğmesi: okuma evresinde (≤10 yaş) "Soruyu sesli oku"; okurken
+  // "Okumayı durdur".
+  roundGoldens(
+    'tur_sesli_oku',
+    age: reading,
+    readAloud: () => FakeQuestionReadAloud(holdSpeaking: true),
+    setup: (rig) async {
+      while (rig.state.phase == RoundPhase.countdown) {
+        await rig.elapse(100);
+      }
+      await rig.elapse(500);
+    },
+  );
+  roundGoldens(
+    'tur_okunuyor',
+    age: reading,
+    readAloud: () => FakeQuestionReadAloud(holdSpeaking: true),
+    setup: (rig) async {
+      while (rig.state.phase == RoundPhase.countdown) {
+        await rig.elapse(100);
+      }
+      await rig.tester.tap(find.byKey(roundReadAloudKey));
+      await rig.elapse(500);
+    },
+  );
+  // Ekran okuyucu: süresiz okuma evresi (süre barı yok) ve geri bildirimden
+  // sonra "Sonraki soru".
+  roundGoldens(
+    'tur_ekran_okuyucu_okuma',
+    screenReader: true,
+    setup: (rig) async {
+      while (rig.state.phase == RoundPhase.countdown) {
+        await rig.elapse(100);
+      }
+      await rig.elapse(500);
+    },
+  );
+  roundGoldens(
+    'tur_ekran_okuyucu_sonraki',
+    screenReader: true,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.wrongAt(3000);
+      await rig.elapse(1500);
+    },
+  );
+  // Yüksek kontrast: aynı durum, kapalı sesler ve okuma düğmesiyle.
+  roundGoldens(
+    'tur_ekran_okuyucu_sonraki_yuksek_kontrast',
+    screenReader: true,
+    highContrast: true,
+    sound: const SoundPrefs(muted: true),
+    readAloud: FakeQuestionReadAloud.new,
+    setup: (rig) async {
+      await rig.toAsking();
+      await rig.wrongAt(3000);
+      await rig.elapse(1500);
     },
   );
 
@@ -407,6 +534,9 @@ void roundGoldens(
   bool reduceMotion = true,
   bool reduceTransparency = false,
   FakeRounds Function()? rounds,
+  SoundPrefs sound = const SoundPrefs(),
+  bool screenReader = false,
+  bool highContrast = false,
 }) {
   for (final palette in palettes) {
     for (final scale in scales) {
@@ -425,6 +555,9 @@ void roundGoldens(
           reduceMotion: reduceMotion,
           reduceTransparency: reduceTransparency,
           rounds: rounds?.call(),
+          sound: sound,
+          screenReader: screenReader,
+          highContrast: highContrast,
         );
         await setup(rig);
         await expectLater(

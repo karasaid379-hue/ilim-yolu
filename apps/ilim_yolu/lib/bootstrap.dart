@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ilim_audio/ilim_audio.dart';
@@ -8,7 +10,9 @@ import 'package:ilim_offline_data/ilim_offline_data.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'accessibility_channel.dart';
 import 'app_router.dart';
+import 'audio_services.dart';
 import 'data/device_data.dart';
 import 'data_error_app.dart';
 import 'dev_pack_banner.dart';
@@ -31,9 +35,15 @@ typedef OfflineDataFactory = Future<OfflineDataEnvironment> Function();
 ///
 /// [data] verilmezse cihazdaki veritabanları açılır. Açılamazsa modüller
 /// başlatılmadan [DataErrorApp] gösterilir.
+///
+/// [audio] verilmezse gerçek ses, titreşim ve sesli okuma kurulur
+/// ([createDeviceAudio]); testler sahte bir fabrika verir ve ses motoru
+/// başlatılmaz. Kurulum hata verirse uygulama sessiz açılır. Ses yüklemesi
+/// (`preload`) uygulamanın açılmasını BEKLETMEZ.
 Future<void> bootstrap({
   required List<UiFeatureModule> modules,
   OfflineDataFactory? data,
+  AppAudioFactory audio = createDeviceAudio,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   registerIlimUiLicenses();
@@ -63,6 +73,7 @@ Future<void> bootstrap({
       contentPacks: environment.contentPacks,
     ),
   );
+  final services = _startAudio(audio, lastProfile?.sound ?? const SoundPrefs());
   runApp(
     ProviderScope(
       overrides: [
@@ -84,17 +95,43 @@ Future<void> bootstrap({
         contentPackStateProvider.overrideWithValue(
           environment.contentPackState,
         ),
-        // Yarışma sesleri ve titreşim A6'ya kadar sessizdir; sesli okuma
-        // yoktur (Dal 1'de metin okuma paketi yok).
-        audioServiceProvider.overrideWithValue(const SilentAudioService()),
-        hapticServiceProvider.overrideWithValue(const SilentHapticService()),
-        questionReadAloudProvider.overrideWithValue(
-          const NoQuestionReadAloud(),
-        ),
+        // Ses, titreşim ve cihaz üstü sesli okuma. Ses tercihlerini servise
+        // IlimAudioRoot uygular (profil değişince); burada ikinci bir
+        // bağlama yoktur.
+        audioServiceProvider.overrideWithValue(services.audio),
+        hapticServiceProvider.overrideWithValue(services.haptic),
+        questionReadAloudProvider.overrideWithValue(services.readAloud),
+        // iOS "şeffaflığı azalt" (kanal kayıtlı değilse false).
+        platformReduceTransparencyOverride,
       ],
       child: const IlimYoluApp(),
     ),
   );
+}
+
+/// Ses hizmetlerini kurar ve yüklemeyi arka planda başlatır.
+///
+/// Fabrika hata verirse sessiz hizmetler kullanılır. Yükleme hatası
+/// uygulamayı etkilemez: ses servisi hazır olmadan çalmaz (sessiz kalır).
+/// Yalnız hata türü yazılır; ileti dosya yolu taşıyabilir.
+AppAudio _startAudio(AppAudioFactory factory, SoundPrefs initialPrefs) {
+  final AppAudio services;
+  try {
+    services = factory(initialPrefs);
+  } on Object catch (error) {
+    debugPrint('Ses kurulamadı, sessiz çalışılıyor (${error.runtimeType})');
+    return const AppAudio.silent();
+  }
+  unawaited(_preload(services.audio));
+  return services;
+}
+
+Future<void> _preload(AudioService audio) async {
+  try {
+    await audio.preload();
+  } on Object catch (error) {
+    debugPrint('Sesler yüklenemedi (${error.runtimeType})');
+  }
 }
 
 /// Modülleri sırayla başlatır; hata atan modül uygulamaya eklenmez.

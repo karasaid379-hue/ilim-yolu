@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/css_values.dart';
+import 'iy_detail.dart';
 import 'iy_palette.dart';
 
 Color _c(String css) => parseCssColor(css);
@@ -168,6 +169,27 @@ class IyScoreTagLook {
 
   /// Büyük harfle yazılır mı (Türkçe kurallarıyla).
   final bool upper;
+
+  /// Yüksek kontrast türevi için verilen alanları değiştirilmiş kopya.
+  IyScoreTagLook _with({
+    Color? text,
+    List<Color>? fill,
+    Color? border,
+    double? borderWidth,
+  }) => IyScoreTagLook(
+    text: text ?? this.text,
+    fill: fill ?? this.fill,
+    border: border ?? this.border,
+    borderWidth: borderWidth ?? this.borderWidth,
+    shadow: shadow,
+    size: size,
+    weight: weight,
+    font: font,
+    padH: padH,
+    padV: padV,
+    minHeight: minHeight,
+    upper: upper,
+  );
 }
 
 /// Bar gövdesi: iz, katmanlar, dilimler, taşma renk dönüşümü ve ön kenar
@@ -322,6 +344,63 @@ class IyScoreBarLook {
 
   /// Süpürme bandının bar genişliğine oranı ve eğikliği (derece).
   final double sweepWidth, sweepSkew;
+
+  /// Yüksek kontrast türevi için verilen alanları değiştirilmiş kopya.
+  IyScoreBarLook _with({
+    Color? track,
+    Color? trackBorder,
+    double? trackBorderWidth,
+    Color? trackSolid,
+    List<Color>? raw,
+    List<Color>? bonus,
+    Color? slice,
+    Color? trackInset,
+  }) => IyScoreBarLook(
+    height: height,
+    inset: inset,
+    track: track ?? this.track,
+    trackBorder: trackBorder ?? this.trackBorder,
+    trackBorderWidth: trackBorderWidth ?? this.trackBorderWidth,
+    trackInset: trackInset ?? this.trackInset,
+    trackInsetHeight: trackInsetHeight,
+    trackSolid: trackSolid ?? this.trackSolid,
+    raw: raw ?? this.raw,
+    rawStops: rawStops,
+    rawEdge: rawEdge,
+    rawGlow: rawGlow,
+    rawGlowBlur: rawGlowBlur,
+    bonus: bonus ?? this.bonus,
+    bonusStops: bonusStops,
+    bonusEdge: bonusEdge,
+    bonusGlow: bonusGlow,
+    bonusGlowBlur: bonusGlowBlur,
+    edgeHeight: edgeHeight,
+    overflow: overflow,
+    overflowStops: overflowStops,
+    overflowFeather: overflowFeather,
+    overflowEdge: overflowEdge,
+    overflowEdgeWidth: overflowEdgeWidth,
+    pulseMin: pulseMin,
+    pulseMax: pulseMax,
+    pulseBlurMin: pulseBlurMin,
+    pulseBlurMax: pulseBlurMax,
+    leadGlow: leadGlow,
+    leadWidth: leadWidth,
+    leadRest: leadRest,
+    leadSolidWidth: leadSolidWidth,
+    frontEdge: frontEdge,
+    frontEdgeWidth: frontEdgeWidth,
+    highlight: highlight,
+    highlightInset: highlightInset,
+    highlightTop: highlightTop,
+    highlightHeight: highlightHeight,
+    highlightOnFill: highlightOnFill,
+    slice: slice ?? this.slice,
+    sliceWidth: sliceWidth,
+    sweep: sweep,
+    sweepWidth: sweepWidth,
+    sweepSkew: sweepSkew,
+  );
 }
 
 /// Eşik işaretleri (%30/%60/%80; üç işaret): sekiz kollu yıldız (hatem)
@@ -397,6 +476,34 @@ class IyScoreStarLook {
 
   /// Yanarken bir kerelik dönüş (derece).
   final double turnDeg;
+
+  /// Yüksek kontrast türevi için verilen alanları değiştirilmiş kopya.
+  IyScoreStarLook _with({
+    Color? off,
+    Color? offFill,
+    double? offWidth,
+    Color? outline,
+    double? outlineWidth,
+  }) => IyScoreStarLook(
+    size: size,
+    centerY: centerY,
+    off: off ?? this.off,
+    offFill: offFill ?? this.offFill,
+    offWidth: offWidth ?? this.offWidth,
+    on: on,
+    onStops: onStops,
+    outline: outline ?? this.outline,
+    outlineWidth: outlineWidth ?? this.outlineWidth,
+    facet: facet,
+    facetRatio: facetRatio,
+    glow: glow,
+    glowRadius: glowRadius,
+    burst: burst,
+    burstWidth: burstWidth,
+    burstScale: burstScale,
+    popScale: popScale,
+    turnDeg: turnDeg,
+  );
 }
 
 /// Oyun rozetindeki alev (tokens.json `themes.oyun.score.badge.flame`).
@@ -626,6 +733,68 @@ class IyStreakBadgeLook {
 
   /// Artış efekti.
   final IyStreakFxLook? fx;
+
+  /// Yüksek kontrast türevi için verilen alanları değiştirilmiş kopya.
+  IyStreakBadgeLook _with({
+    Color? text,
+    Color? textMax,
+    List<Color>? fill,
+    List<Color>? fillMax,
+    Color? border,
+    Color? borderMax,
+    double? borderWidth,
+    Color? dotOff,
+    Color? insetHighlight,
+  }) => IyStreakBadgeLook(
+    height: height,
+    minWidth: minWidth,
+    padStart: padStart,
+    padEnd: padEnd,
+    gap: gap,
+    textSize: textSize,
+    textWeight: textWeight,
+    font: font,
+    tracking: tracking,
+    text: text ?? this.text,
+    textMax: textMax ?? this.textMax,
+    ladder: ladder,
+    fill: fill ?? this.fill,
+    fillStops: fillStops,
+    fillMax: fillMax ?? this.fillMax,
+    fillMaxStops: fillMaxStops,
+    border: border ?? this.border,
+    borderMax: borderMax ?? this.borderMax,
+    borderWidth: borderWidth ?? this.borderWidth,
+    outline: outline,
+    outlineWidth: outlineWidth,
+    shadow: shadow,
+    insetHighlight: insetHighlight ?? this.insetHighlight,
+    starFrom: starFrom,
+    starTo: starTo,
+    starOpacity: starOpacity,
+    glow: glow,
+    glowBlurMax: glowBlurMax,
+    halo: halo,
+    haloScale: haloScale,
+    haloSpin: haloSpin,
+    maxGlow: maxGlow,
+    maxBlurMin: maxBlurMin,
+    maxBlurMax: maxBlurMax,
+    maxScale: maxScale,
+    maxSpread: maxSpread,
+    maxCycle: maxCycle,
+    pop: pop,
+    popTurn: popTurn,
+    dotSize: dotSize,
+    dotGap: dotGap,
+    dotTop: dotTop,
+    dotOn: dotOn,
+    dotOff: dotOff ?? this.dotOff,
+    dotOutline: dotOutline,
+    dotOutlineWidth: dotOutlineWidth,
+    flame: flame,
+    fx: fx,
+  );
 }
 
 /// Seri bonusunun düşen yıldızı ve iniş patlaması (tokens.json
@@ -726,12 +895,116 @@ class IyScoreLook extends ThemeExtension<IyScoreLook> {
   });
 
   /// Palete göre tokenlar.
-  factory IyScoreLook.forPalette(IyPalette palette) => switch (palette) {
-    IyPalette.oyun => _oyun,
-    IyPalette.camNight => _camNight,
-    IyPalette.camDay => _camDay,
-    IyPalette.modern => _modern,
-  };
+  factory IyScoreLook.forPalette(
+    IyPalette palette, {
+    bool highContrast = false,
+  }) => highContrast
+      ? switch (palette) {
+          IyPalette.oyun => _oyunHc,
+          IyPalette.camNight => _camNightHc,
+          IyPalette.camDay => _camDayHc,
+          IyPalette.modern => _modernHc,
+        }
+      : switch (palette) {
+          IyPalette.oyun => _oyun,
+          IyPalette.camNight => _camNight,
+          IyPalette.camDay => _camDay,
+          IyPalette.modern => _modern,
+        };
+
+  // ---- Yüksek kontrast (tokens.json `highContrast.score`) ----
+  //
+  // Normal paletten türetilir: etiket ve metin ≥ 7:1, iz opak ve 2 dp
+  // çerçeveli, ham puan dolgusu izden ≥ 3:1 ayrışır.
+
+  IyScoreLook _highContrast({
+    required Color labelColor,
+    required Color tagText,
+    required Color tagBorder,
+    required Color track,
+    required Color trackBorder,
+    required List<Color> raw,
+    Color? badgeText,
+    Color? badgeTextMax,
+    List<Color>? badgeFillMax,
+    Color? starOff,
+    Color? dotOff,
+    double? badgeBorderWidth,
+  }) => IyScoreLook(
+    header: header._with(labelColor: labelColor),
+    tag: tag._with(
+      text: tagText,
+      border: tagBorder,
+      borderWidth: IyDetail.highContrastBorderWidth,
+    ),
+    bar: bar._with(
+      track: track,
+      trackInset: _clear,
+      trackSolid: track,
+      trackBorder: trackBorder,
+      trackBorderWidth: IyDetail.highContrastBorderWidth,
+      raw: raw,
+      slice: trackBorder,
+    ),
+    star: starOff == null ? star : star._with(off: starOff),
+    badge: badge._with(
+      text: badgeText,
+      textMax: badgeTextMax,
+      fillMax: badgeFillMax,
+      dotOff: dotOff,
+      borderWidth: badgeBorderWidth,
+    ),
+    drop: drop,
+  );
+
+  static final _oyunHc = _oyun._highContrast(
+    labelColor: _c('#2B4766'),
+    tagText: _c('#061A33'),
+    tagBorder: _c('#061A33'),
+    track: _c('#E8F1FA'),
+    trackBorder: _c('#061A33'),
+    raw: _cs(['#2FB96A', '#0A6030']),
+    badgeText: _c('#061A33'),
+    badgeTextMax: _c('#061A33'),
+    badgeFillMax: _cs(['#FFF6C2', '#FFD23F', '#FFB02E']),
+    dotOff: _c('#8AA0B8'),
+  );
+
+  static final _camNightHc = _camNight._highContrast(
+    labelColor: _c('#D6EAF8'),
+    tagText: _c('#2A1C00'),
+    tagBorder: _c('#FFFFFF'),
+    track: _c('#021016'),
+    trackBorder: _c('#FFFFFF'),
+    raw: _cs(['#9FF7EE', '#4FE0D2', '#2BD4C7']),
+    starOff: _c('#FFFFFF'),
+    dotOff: _c('#7FA3C0'),
+    badgeBorderWidth: IyDetail.highContrastBorderWidth,
+  );
+
+  static final _camDayHc = _camDay._highContrast(
+    labelColor: _c('#243D4F'),
+    tagText: _c('#5A4200'),
+    tagBorder: _c('#8A6100'),
+    track: _c('#FFFFFF'),
+    trackBorder: _c('#0B3C5D'),
+    raw: _cs(['#0A7F8C', '#055560', '#043E45']),
+    starOff: _c('#243D4F'),
+    dotOff: _c('#6A8497'),
+    badgeBorderWidth: IyDetail.highContrastBorderWidth,
+  );
+
+  static final _modernHc = _modern._highContrast(
+    labelColor: _c('#30495A'),
+    tagText: _c('#5A4200'),
+    tagBorder: _c('#8A6100'),
+    track: _c('#E4F1F3'),
+    trackBorder: _c('#3F5864'),
+    raw: _cs(['#075A62', '#075A62']),
+    badgeTextMax: _c('#5A4200'),
+    starOff: _c('#30495A'),
+    dotOff: _c('#8AA0AB'),
+  );
 
   /// Puan satırı.
   final IyScoreHeaderLook header;

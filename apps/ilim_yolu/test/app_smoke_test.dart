@@ -13,7 +13,11 @@ import 'support.dart';
 void main() {
   testWidgets('ilk açılış Türkçe profil oluşturmayla açılır', (tester) async {
     reduceMotion(tester);
-    await bootstrap(modules: const [], data: factoryFor(memoryEnvironment()));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(memoryEnvironment()),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(ProfileCreateScreen), findsOneWidget);
@@ -27,7 +31,11 @@ void main() {
       'ana ekranı açar (K2)', (tester) async {
     reduceMotion(tester);
     final environment = memoryEnvironment();
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byKey(profileNameFieldKey), 'Kukla');
@@ -42,7 +50,11 @@ void main() {
 
     // Uygulama kapatılıp açılır: aynı veritabanı, yeni kök.
     await tester.pumpWidget(const SizedBox());
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
     expect(find.byType(ProfileCreateScreen), findsNothing);
     expect(find.byType(HomeScreen), findsOneWidget);
@@ -53,7 +65,11 @@ void main() {
     reduceMotion(tester);
     final environment = memoryEnvironment();
     await environment.profiles.create(name: 'Kukla', age: 30, avatarId: 'dede');
-    await bootstrap(modules: [FakeModule()], data: factoryFor(environment));
+    await bootstrap(
+      modules: [FakeModule()],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     GoRouter.of(tester.element(find.byType(HomeScreen))).go('/deneme');
@@ -81,7 +97,11 @@ void main() {
         ),
       ),
     );
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     final home = tester.element(find.byType(HomeScreen));
@@ -98,7 +118,11 @@ void main() {
     await environment.deviceSettings.saveVisualQualityPreference(
       VisualQualityPreference.batterySaver,
     );
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(ProfileCreateScreen));
     expect(IyVisualSettings.of(context).quality, VisualQuality.batterySaver);

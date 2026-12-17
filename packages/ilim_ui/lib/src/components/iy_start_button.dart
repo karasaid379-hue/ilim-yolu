@@ -200,7 +200,10 @@ class _IyStartButtonState extends State<IyStartButton>
   /// Alt yazının altındaki kontrast katmanı
   /// ([IyComponents.startSubtitleScrim]); saydamsa katman çizilmez.
   Widget _subtitleScrim(IyTheme iy, Widget text) {
-    final scrim = IyComponents.startSubtitleScrim(iy.palette);
+    final scrim = IyComponents.startSubtitleScrim(
+      iy.palette,
+      highContrast: iy.highContrast,
+    );
     if (scrim.a == 0) return text;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -344,7 +347,7 @@ class _IyStartButtonState extends State<IyStartButton>
         shape: BoxShape.circle,
         border: Border.all(
           color: orb.border,
-          width: IyDetail.startOrbBorderWidth,
+          width: iy.highContrast ? iy.hairline : IyDetail.startOrbBorderWidth,
         ),
         gradient: RadialGradient(
           center: const Alignment(0, -0.44),

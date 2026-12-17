@@ -4,6 +4,7 @@ library;
 
 import 'package:meta/meta.dart';
 
+import 'round_assist.dart';
 import 'round_state.dart';
 import 'round_summary.dart';
 
@@ -33,7 +34,9 @@ final class CountdownStep extends RoundEvent {
 }
 
 /// [index]. sorunun okuma evresi başladı; [duration] sonra (ya da "Hazırım"
-/// veya sesli okuma bitince) cevap evresi başlar.
+/// veya sesli okuma bitince) cevap evresi başlar. Ekran okuyucu yardımında
+/// ([RoundAssist]) evre süresizdir: [duration] yalnız formül süresidir
+/// (bilgi), sınır yoktur ve cevap evresini "Hazırım" başlatır.
 final class ReadingStarted extends RoundEvent {
   /// Olay.
   const ReadingStarted(this.index, this.duration);

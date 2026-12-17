@@ -27,7 +27,7 @@ enum IyNavDestination {
 ///
 /// Oyun'da beyaz 3B kutu, Cam'da buzlu cam, Modern'de üst çizgili düz şerit.
 /// Seçili hedef yalnızca renkle değil, kutu ve ağırlıkla da ayrılır; ekran
-/// okuyucuya `selected` olarak iletilir. Her hedef en az 44 × 44 dp'dir.
+/// okuyucuya `selected` olarak iletilir. Her hedef en az 48 × 48 dp'dir.
 class IyBottomNav extends StatelessWidget {
   /// Çubuk kurar.
   const IyBottomNav({

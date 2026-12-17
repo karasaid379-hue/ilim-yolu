@@ -71,7 +71,7 @@ void main() {
       });
 
       testWidgets(
-        '"Hazırım" düğmesi en az 44 × 44 dp (metin ölçeği 1.0 ve 1.6)',
+        '"Hazırım" düğmesi en az 48 × 48 dp (metin ölçeği 1.0 ve 1.6)',
         (tester) async {
           for (final scale in [1.0, 1.6]) {
             await pumpIy(
@@ -82,13 +82,54 @@ void main() {
               textScale: scale,
             );
             final size = tester.getSize(pressableLabelled('Hazırım'));
-            expect(size.width, greaterThanOrEqualTo(44), reason: '×$scale');
-            expect(size.height, greaterThanOrEqualTo(44), reason: '×$scale');
+            expect(size.width, greaterThanOrEqualTo(48), reason: '×$scale');
+            expect(size.height, greaterThanOrEqualTo(48), reason: '×$scale');
             expect(tester.takeException(), isNull, reason: '×$scale');
           }
           await tester.pumpWidget(const SizedBox());
         },
       );
+
+      testWidgets('sesli okuma düğmesi (aside) "Hazırım"ın yanında, aynı '
+          'satırda; 48 × 48 dp; ×1.6\'da sarılır ve taşmaz', (tester) async {
+        for (final scale in [1.0, 1.6]) {
+          await pumpIy(
+            tester,
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: IyReadingPill(
+                  remaining: _full,
+                  onReady: () {},
+                  aside: IyReadAloudButton(
+                    key: const ValueKey('oku'),
+                    label: 'Soruyu sesli oku',
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+            ),
+            palette: palette,
+            size: _size,
+            textScale: scale,
+          );
+          final aside = tester.getRect(find.byKey(const ValueKey('oku')));
+          final ready = tester.getRect(pressableLabelled('Hazırım'));
+          expect(aside.width, greaterThanOrEqualTo(48), reason: '×$scale');
+          expect(aside.height, greaterThanOrEqualTo(48), reason: '×$scale');
+          if (scale == 1.0) {
+            expect(
+              (aside.center.dy - ready.center.dy).abs(),
+              lessThan(6),
+              reason: 'aynı satır',
+            );
+            expect(aside.left, greaterThanOrEqualTo(ready.right));
+          }
+          expect(aside.right, lessThanOrEqualTo(390 - 20 + 0.5));
+          expect(tester.takeException(), isNull, reason: '×$scale');
+        }
+        await tester.pumpWidget(const SizedBox());
+      });
 
       testWidgets('×1.0: hap ve "Hazırım" tek satırda, turun yuvasına '
           '(Oyun 54 dp) sığar; şıkları aşağı itmez', (tester) async {
@@ -321,15 +362,59 @@ void main() {
           reason: 'çubuk hapın içini kaplar',
         );
         final button = tester.getRect(pressableLabelled('Hazırım'));
-        expect(button.right, closeTo(group.right, 0.5));
-        expect(button.height, greaterThanOrEqualTo(44));
-        expect(
-          button.height,
-          lessThan(group.height + 0.5),
-          reason: 'düğme yuvanın yüksekliğine uzamaz',
-        );
+        expect(button.height, greaterThanOrEqualTo(48));
+        if (scale == 1.0) {
+          // Yan yana: düğme hapın sağında, yuvanın yüksekliğini aşmaz.
+          expect(button.right, closeTo(group.right, 0.5));
+          expect(
+            button.height,
+            lessThan(group.height + 0.5),
+            reason: 'düğme yuvanın yüksekliğine uzamaz',
+          );
+        } else {
+          // ×1.6 (ölçeğe bölünmüş genişlik < ${IyDetail.readingPillStackBelow}):
+          // hap tam satır, düğme altında ortalı (A6: hap üç satıra bölünmesin).
+          expect(button.top, greaterThanOrEqualTo(surface.bottom));
+          expect(button.center.dx, closeTo(group.center.dx, 0.5));
+        }
       });
     }
+
+    // A6 tur B: ×1.6'da (ölçeğe bölünmüş genişlik 350/1.6 ≈ 219 < 240) hap
+    // tam satır olur ve başlık tek satırda kalır; düğmeler alt satıra iner.
+    testWidgets('modern ×1.6 + sesli okuma düğmesi: başlık tek satır, '
+        'düğmeler hapın altında', (tester) async {
+      await pumpIy(
+        tester,
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Center(
+            child: IyReadingPill(
+              remaining: _full,
+              onReady: () {},
+              aside: IyReadAloudButton(
+                key: const ValueKey('oku'),
+                label: 'Soruyu sesli oku',
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+        palette: IyPalette.modern,
+        size: _size,
+        textScale: 1.6,
+      );
+      expect(tester.takeException(), isNull);
+      final title = tester.getRect(findTextCI('Önce soruyu oku'));
+      final oneLine = IyDetail.readingTitleSize * 1.2 * 1.6;
+      expect(title.height, lessThan(oneLine * 1.5), reason: 'tek satır');
+      final surface = tester.getRect(find.byType(IySurface));
+      final ready = tester.getRect(pressableLabelled('Hazırım'));
+      final aside = tester.getRect(find.byKey(const ValueKey('oku')));
+      expect(ready.top, greaterThanOrEqualTo(surface.bottom));
+      expect(aside.top, greaterThanOrEqualTo(surface.bottom));
+      await tester.pumpWidget(const SizedBox());
+    });
 
     for (final palette in [
       IyPalette.oyun,

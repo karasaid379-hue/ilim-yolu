@@ -749,7 +749,7 @@ void main() {
       expect(visual(tester).glassMode, GlassMode.imitation);
     });
 
-    testWidgets('cihazda (yüksek kontrast) açıksa kapatılamaz', (tester) async {
+    testWidgets('cihazda şeffaflığı azalt açıksa kapatılamaz', (tester) async {
       final app = await open(tester, reduceTransparency: true);
       IySwitch control() =>
           tester.widget<IySwitch>(switchOf(appearanceReduceTransparencyKey));
@@ -762,6 +762,144 @@ void main() {
         (await app.profiles.byId(1))!.appearance.reduceTransparency,
         isFalse,
       );
+    });
+  });
+
+  group('yüksek kontrast', () {
+    IySwitch control(WidgetTester tester) =>
+        tester.widget<IySwitch>(switchOf(appearanceHighContrastKey));
+
+    bool themeHighContrast(WidgetTester tester) =>
+        IyTheme.of(screen(tester)).highContrast;
+
+    testWidgets('satır, açıklama ve varsayılan: kapalı, kilitsiz', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.ensureVisible(find.byKey(appearanceHighContrastKey));
+      await tester.pump();
+      expect(find.text('Yüksek kontrast'), findsOneWidget);
+      expect(
+        find.text(
+          'Belirgin kenarlar, koyu renkler; süs desenleri kapanır. '
+          'Şeffaflığı azaltmadan bağımsız çalışır.',
+        ),
+        findsOneWidget,
+      );
+      expect(control(tester).value, isFalse);
+      expect(control(tester).onChanged, isNotNull);
+      expect(find.text('Cihaz ayarı açık'), findsOneWidget, reason: 'hareket');
+      expect(themeHighContrast(tester), isFalse);
+    });
+
+    testWidgets('uygulamadan açılır ve kapanır; profile yazılır', (
+      tester,
+    ) async {
+      final app = await open(tester);
+      await toggle(tester, appearanceHighContrastKey);
+      expect(control(tester).value, isTrue);
+      expect(visual(tester).highContrast, isTrue);
+      expect(themeHighContrast(tester), isTrue);
+      expect((await app.profiles.byId(1))!.appearance.highContrast, isTrue);
+
+      await toggle(tester, appearanceHighContrastKey);
+      expect(control(tester).value, isFalse);
+      expect(themeHighContrast(tester), isFalse);
+      expect((await app.profiles.byId(1))!.appearance.highContrast, isFalse);
+    });
+
+    testWidgets('şeffaflığı azaltmaktan ayrıdır: ikisi birbirini açmaz', (
+      tester,
+    ) async {
+      final app = await open(tester);
+      await toggle(tester, appearanceHighContrastKey);
+      var prefs = (await app.profiles.byId(1))!.appearance;
+      expect(prefs.highContrast, isTrue);
+      expect(prefs.reduceTransparency, isFalse);
+      expect(visual(tester).reduceTransparency, isFalse);
+      expect(visual(tester).glassMode, isNot(GlassMode.opaque));
+      expect(
+        tester
+            .widget<IySwitch>(switchOf(appearanceReduceTransparencyKey))
+            .value,
+        isFalse,
+      );
+
+      await toggle(tester, appearanceHighContrastKey);
+      await toggle(tester, appearanceReduceTransparencyKey);
+      prefs = (await app.profiles.byId(1))!.appearance;
+      expect(prefs.reduceTransparency, isTrue);
+      expect(prefs.highContrast, isFalse);
+      expect(visual(tester).highContrast, isFalse);
+      expect(themeHighContrast(tester), isFalse);
+    });
+
+    testWidgets('cihazda açıksa açık kalır, kapatılamaz; neden okunur', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final app = await pumpApp(
+        tester,
+        profile: sampleProfile(),
+        initialLocation: appearancePath,
+        highContrast: true,
+        reduceMotion: false,
+        deviceSettings: still(),
+      );
+      await tester.ensureVisible(find.byKey(appearanceHighContrastKey));
+      await tester.pump();
+      expect(control(tester).value, isTrue);
+      expect(control(tester).onChanged, isNull);
+      expect(find.text('Cihaz ayarı açık'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'Yüksek kontrast. Cihaz ayarı açık olduğu için burada '
+          'kapatılamaz.',
+        ),
+        findsOneWidget,
+      );
+      expect(themeHighContrast(tester), isTrue);
+      // Şeffaflığı azalt cihazda kapalı: kilitli değil, kapalı.
+      expect(
+        tester
+            .widget<IySwitch>(switchOf(appearanceReduceTransparencyKey))
+            .value,
+        isFalse,
+      );
+
+      await toggle(tester, appearanceHighContrastKey);
+      expect(control(tester).value, isTrue);
+      expect(themeHighContrast(tester), isTrue);
+      expect((await app.profiles.byId(1))!.appearance.highContrast, isFalse);
+      semantics.dispose();
+    });
+
+    for (final palette in IyPalette.values) {
+      testWidgets('${palette.name}: açılınca aynı paletin yüksek kontrastı', (
+        tester,
+      ) async {
+        await open(
+          tester,
+          palette: palette,
+          profile: sampleProfile(age: ageForPalette(palette)),
+        );
+        await toggle(tester, appearanceHighContrastKey);
+        expect(IyTheme.of(screen(tester)).palette, palette);
+        expect(themeHighContrast(tester), isTrue);
+      });
+    }
+
+    testWidgets('profil başınadır ve yeniden açılışta korunur', (tester) async {
+      final other = sampleProfile(id: 2, age: 25, name: 'Nar');
+      final profiles = FakeProfiles(profiles: [sampleProfile(), other]);
+      await open(tester, profiles: profiles);
+      await toggle(tester, appearanceHighContrastKey);
+      expect((await profiles.byId(2))!.appearance.highContrast, isFalse);
+
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, profiles: profiles, profile: await profiles.byId(1));
+      expect(control(tester).value, isTrue);
+      expect(themeHighContrast(tester), isTrue);
     });
   });
 

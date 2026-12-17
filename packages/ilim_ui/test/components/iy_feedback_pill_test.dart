@@ -107,6 +107,29 @@ void main() {
         handle.dispose();
       });
 
+      testWidgets('liveRegion: false iken canlı bölge değildir ama okunur '
+          '(sonucu başka yolla duyuran ekran çift okumayı önler)', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        await pumpIy(
+          tester,
+          const Align(
+            alignment: Alignment.topLeft,
+            child: IyFeedbackPill(
+              kind: IyFeedbackKind.wrong,
+              liveRegion: false,
+            ),
+          ),
+          palette: palette,
+          reduceMotion: true,
+        );
+        final data = semanticsOf(tester, find.byType(IyFeedbackPill));
+        expect(data.flagsCollection.isLiveRegion, isFalse);
+        expect(data.label.toLowerCase(), contains('yanl'));
+        handle.dispose();
+      });
+
       testWidgets('giriş hareketi tek seferlik; hareketi azaltta anlık', (
         tester,
       ) async {

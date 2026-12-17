@@ -30,7 +30,7 @@ Future<void> runGuarded(
   }
 }
 
-/// Yuvarlak simge düğmesi (geri, arama, kupa): 44 dp, temanın yüzeyiyle.
+/// Yuvarlak simge düğmesi (geri, arama, kupa): 48 dp, temanın yüzeyiyle.
 class IlimIconButton extends StatelessWidget {
   /// Düğme.
   const IlimIconButton({
@@ -38,6 +38,8 @@ class IlimIconButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.selected = false,
+    this.crossedOut = false,
+    this.toggled,
     super.key,
   });
 
@@ -53,14 +55,23 @@ class IlimIconButton extends StatelessWidget {
   /// Seçili görünüm (ör. arama açık).
   final bool selected;
 
+  /// Simgenin üstüne çapraz bir çizgi çizilir (ör. sesler kapalı). Anlam
+  /// yalnız çizgiyle verilmez: ekran okuyucu etiketi durumu ve eylemi söyler.
+  final bool crossedOut;
+
+  /// Anahtar gibi davranan düğmede açık/kapalı durumu (`null`: anahtar
+  /// değil). Ekran okuyucuya durum olarak iletilir; etiket eylemi söyler.
+  final bool? toggled;
+
   @override
   Widget build(BuildContext context) {
     final iy = IyTheme.of(context);
     final size = iy.spacing.minTarget;
+    final icon = IyGlyphIcon(glyph, size: 20, color: iy.colors.text);
     return IyPressable(
       onPressed: onPressed,
       semanticLabel: label,
-      toggled: null,
+      toggled: toggled,
       selected: selected ? true : null,
       focusRadius: BorderRadius.circular(size),
       builder: (context, state) => SizedBox.square(
@@ -69,12 +80,47 @@ class IlimIconButton extends StatelessWidget {
           kind: selected ? IySurfaceKind.selected : IySurfaceKind.card,
           radius: BorderRadius.circular(size),
           child: Center(
-            child: IyGlyphIcon(glyph, size: 20, color: iy.colors.text),
+            child: crossedOut
+                ? Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      icon,
+                      CustomPaint(
+                        size: const Size.square(20),
+                        painter: _SlashPainter(color: iy.colors.text),
+                      ),
+                    ],
+                  )
+                : icon,
           ),
         ),
       ),
     );
   }
+}
+
+/// Simgenin üstüne sol üstten sağ alta inen çizgi.
+class _SlashPainter extends CustomPainter {
+  const _SlashPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    final inset = size.width * 0.1;
+    canvas.drawLine(
+      Offset(inset, inset),
+      Offset(size.width - inset, size.height - inset),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SlashPainter old) => old.color != color;
 }
 
 /// Geri düğmesi: önceki sayfa yoksa ana ekrana döner.
@@ -90,7 +136,7 @@ class IlimBackButton extends StatelessWidget {
   );
 }
 
-/// Zemine yazılan metin bağlantısı (Sıfırla, Değiştir): en az 44 dp hedef.
+/// Zemine yazılan metin bağlantısı (Sıfırla, Değiştir): en az 48 dp hedef.
 class IlimTextLink extends StatelessWidget {
   /// Bağlantı.
   const IlimTextLink({

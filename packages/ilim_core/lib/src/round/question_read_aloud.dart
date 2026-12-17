@@ -64,6 +64,22 @@ final class ReadAloudCapabilities {
       '${locales.join(', ')})';
 }
 
+/// Bir okumanın nasıl bittiği. Yalnız [completed] okuma evresini
+/// kendiliğinden bitirir; iptal, hata ve kesintide evre "Hazırım" ya da süre
+/// ile sürer (cevap süresi kullanıcı fark etmeden başlamaz).
+enum ReadAloudResult {
+  /// Metin sonuna kadar doğal olarak okundu.
+  completed,
+
+  /// Okuma durduruldu: [QuestionReadAloud.stop], yeni okuma, en uzun süre,
+  /// ses kesintisi ya da kulaklığın çıkarılması.
+  cancelled,
+
+  /// Okuma başlatılamadı ya da yarıda hata verdi (dil yok, motor hatası);
+  /// ya da okuyucu bu cihazda okuyamıyor.
+  failed,
+}
+
 /// Motordan bağımsız soru okuyucu.
 abstract interface class QuestionReadAloud {
   /// En uzun okuma süresi: okuma evresinin üst sınırı. Okuma bunu aşarsa
@@ -79,8 +95,10 @@ abstract interface class QuestionReadAloud {
   Future<ReadAloudCapabilities> capabilities();
 
   /// [text]'i [locale] dilinde okur; okuma bitince ya da [stop] ile
-  /// durdurulunca tamamlanır. Okuma en çok [maxDuration] sürer.
-  Future<void> speak(
+  /// durdurulunca tamamlanır. Okuma en çok [maxDuration] sürer. Sonuç okumanın
+  /// nasıl bittiğini söyler; hata dışarı sızmaz, [ReadAloudResult.failed]
+  /// döner.
+  Future<ReadAloudResult> speak(
     String text, {
     required String locale,
     Duration maxDuration = maxSpeakDuration,
@@ -103,11 +121,11 @@ final class NoQuestionReadAloud implements QuestionReadAloud {
       ReadAloudCapabilities.none;
 
   @override
-  Future<void> speak(
+  Future<ReadAloudResult> speak(
     String text, {
     required String locale,
     Duration maxDuration = QuestionReadAloud.maxSpeakDuration,
-  }) async {}
+  }) async => ReadAloudResult.failed;
 
   @override
   Future<void> stop() async {}

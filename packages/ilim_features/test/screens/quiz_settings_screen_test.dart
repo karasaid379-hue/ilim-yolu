@@ -21,12 +21,14 @@ void main() {
     FakeProfiles? profiles,
     String location = settingsPath,
     IyPalette palette = IyPalette.camNight,
+    bool screenReader = false,
   }) => pumpApp(
     tester,
     palette: palette,
     profile: sampleProfile(age: age),
     profiles: profiles,
     initialLocation: location,
+    accessibleNavigation: screenReader,
   );
 
   T selectedOf<T>(WidgetTester tester) =>
@@ -279,5 +281,111 @@ void main() {
     await open(tester, age: 9, palette: IyPalette.oyun);
     expect(find.text('Ayarlar'), findsOneWidget);
     expect(find.text('Konular'), findsOneWidget);
+  });
+
+  group('ekran okuyucu ve Süresiz (A6)', () {
+    const sen =
+        'Soruyu dilediğin kadar dinleyebilirsin; cevap süresi seçtiğin '
+        'moda göre başlar. Süresiz mod sıralamaya girmez.';
+    const siz =
+        'Soruyu dilediğiniz kadar dinleyebilirsiniz; cevap süresi seçtiğiniz '
+        'moda göre başlar. Süresiz mod sıralamaya girmez.';
+
+    testWidgets('ekran okuyucu kapalıyken bilgi satırı yok', (tester) async {
+      await open(tester);
+      expect(find.byKey(settingsScreenReaderNoteKey), findsNothing);
+      expect(find.text(sen), findsNothing);
+    });
+
+    testWidgets('ekran okuyucu açıkken bilgi satırı görünür (sen)', (
+      tester,
+    ) async {
+      await open(tester, screenReader: true);
+      expect(find.byKey(settingsScreenReaderNoteKey), findsOneWidget);
+      expect(find.text(sen), findsOneWidget);
+      expect(find.text(siz), findsNothing);
+    });
+
+    testWidgets('Modern: bilgi satırı "siz" dilinde', (tester) async {
+      await open(
+        tester,
+        age: 38,
+        palette: IyPalette.modern,
+        screenReader: true,
+      );
+      expect(find.text(siz), findsOneWidget);
+      expect(find.text(sen), findsNothing);
+    });
+
+    testWidgets('"bu tur için" kipinde de görünür', (tester) async {
+      await open(
+        tester,
+        screenReader: true,
+        location: settingsThisRoundLocation,
+      );
+      expect(find.byKey(settingsScreenReaderNoteKey), findsOneWidget);
+    });
+
+    for (final (age, expected) in [
+      (2, QuizMode.untimed),
+      (5, QuizMode.classic),
+      (19, QuizMode.classic),
+    ]) {
+      testWidgets('ekran okuyucu cevap modunu sessizce değiştirmez '
+          '(yaş $age: $expected)', (tester) async {
+        final app = await open(tester, age: age, screenReader: true);
+        expect(selectedOf<QuizMode>(tester), expected);
+        // "Süresiz önerilir" gibi bir yönlendirme yok.
+        expect(find.textContaining('önerilir'), findsNothing);
+        await tester.tap(find.byKey(settingsSaveKey));
+        await settle(tester);
+        expect(app.profiles.settings[1]!.mode, expected);
+        expect(
+          app.container.read(sessionSettingsProvider).value!.mode,
+          expected,
+        );
+      });
+    }
+
+    // WCAG 2.2.1: süreyi kapatma. Süresiz her yaş bandında ve her profilde
+    // tur başlamadan önce seçilebilir.
+    for (final age in [1, 2, 3, 4, 6, 7, 10, 11, 14, 15, 19, 38, 99]) {
+      for (final screenReader in const [false, true]) {
+        testWidgets('Süresiz seçilebilir ve kaydedilir: yaş $age'
+            '${screenReader ? ', ekran okuyucu açık' : ''}', (tester) async {
+          final app = await open(tester, age: age, screenReader: screenReader);
+          // Önce klasiğe geçilir (1–3 yaşta varsayılan zaten Süresiz).
+          await tapVisible(tester, find.text('10 sn'));
+          expect(selectedOf<QuizMode>(tester), QuizMode.classic);
+          expect(find.text('Sıralamaya girmez'), findsNothing);
+
+          await tapVisible(tester, find.text('Süresiz'));
+          expect(selectedOf<QuizMode>(tester), QuizMode.untimed);
+          // Not her durumda, ekran okuyucudan bağımsız gösterilir.
+          expect(find.text('Sıralamaya girmez'), findsOneWidget);
+          await tester.tap(find.byKey(settingsSaveKey));
+          await settle(tester);
+          expect(app.profiles.settings[1]!.mode, QuizMode.untimed);
+          expect(
+            app.container.read(sessionSettingsProvider).value!.mode,
+            QuizMode.untimed,
+          );
+        });
+      }
+    }
+
+    testWidgets('"bu tur için" kipinde Süresiz seçilebilir', (tester) async {
+      final app = await open(
+        tester,
+        age: 5,
+        screenReader: true,
+        location: settingsThisRoundLocation,
+      );
+      await tapVisible(tester, find.text('Süresiz'));
+      expect(find.text('Sıralamaya girmez'), findsOneWidget);
+      await tester.tap(find.byKey(settingsSaveKey));
+      await settle(tester);
+      expect(app.container.read(roundOverrideProvider)!.mode, QuizMode.untimed);
+    });
   });
 }

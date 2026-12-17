@@ -1,6 +1,9 @@
+import 'dart:ui' show AppLifecycleState;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilim_audio/audio_testing.dart';
 import 'package:ilim_audio/ilim_audio.dart';
+import 'package:ilim_core/ilim_core.dart';
 
 void main() {
   group('SilentAudioService (varsayılan üretim servisi)', () {
@@ -17,6 +20,16 @@ void main() {
       }
       for (final mode in BackgroundMode.values) {
         await service.setBackground(mode);
+      }
+      service
+        ..apply(const SoundPrefs())
+        ..startBackground()
+        ..startBackground(screenReader: true)
+        ..duck(true)
+        ..duck(false)
+        ..stopBackground();
+      for (final state in AppLifecycleState.values) {
+        service.onLifecycle(state);
       }
       await service.dispose();
     });
@@ -85,6 +98,33 @@ void main() {
         expect(audio.background, BackgroundMode.softTone);
         await audio.dispose();
         expect(audio.isDisposed, isTrue);
+      },
+    );
+
+    test(
+      'apply, arka plan, kısma ve yaşam döngüsü çağrıları kaydedilir',
+      () async {
+        final audio = RecordingAudioService();
+        expect(audio.prefs, isNull);
+        expect(audio.backgroundRunning, isFalse);
+        audio
+          ..apply(const SoundPrefs(muted: true))
+          ..startBackground(screenReader: true)
+          ..duck(true)
+          ..onLifecycle(AppLifecycleState.paused)
+          ..onLifecycle(AppLifecycleState.resumed);
+        expect(audio.prefs, const SoundPrefs(muted: true));
+        expect(audio.applyCount, 1);
+        expect(audio.backgroundRunning, isTrue);
+        expect(audio.backgroundStartCount, 1);
+        expect(audio.lastScreenReader, isTrue);
+        expect(audio.ducked, isTrue);
+        expect(audio.lifecycleStates, [
+          AppLifecycleState.paused,
+          AppLifecycleState.resumed,
+        ]);
+        audio.stopBackground();
+        expect(audio.backgroundRunning, isFalse);
       },
     );
 

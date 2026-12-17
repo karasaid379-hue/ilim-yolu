@@ -121,6 +121,7 @@ final class RoundHarness {
     List<Question>? questions,
     RoundConfig? config,
     bool readAloud = false,
+    bool screenReader = false,
     RoundTimings timings = const RoundTimings(),
     ReadingTimePolicy readingPolicy = const ReadingTimePolicy(),
     Duration startAt = Duration.zero,
@@ -143,6 +144,7 @@ final class RoundHarness {
       readingPolicy: readingPolicy,
       elapsed: clock.elapsed,
       readAloudEnabled: readAloud,
+      assist: RoundAssist(screenReader: screenReader),
     );
   }
 
@@ -184,6 +186,8 @@ final class RoundHarness {
 
   List<RoundEvent> readAloudFinished() => _track(engine.readAloudFinished());
 
+  List<RoundEvent> advance() => _track(engine.advance());
+
   List<RoundEvent> pause() => _track(engine.pause());
 
   List<RoundEvent> resume() => _track(engine.resume());
@@ -201,7 +205,8 @@ final class RoundHarness {
   /// Geri sayımı ve (varsa) okuma evresini bitirip cevap evresine geçer.
   ///
   /// [useReady] doğruysa okuma evresi "Hazırım" ile kapatılır, değilse
-  /// okuma süresi sonuna kadar beklenir.
+  /// okuma süresi sonuna kadar beklenir (süresiz okumada, yani ekran okuyucu
+  /// yardımında yalnız "Hazırım" mümkündür).
   List<RoundEvent> enterAsking({bool useReady = true}) {
     final events = <RoundEvent>[];
     if (phase == RoundPhase.notStarted) events.addAll(start());
@@ -232,7 +237,9 @@ final class RoundHarness {
   }
 
   /// Geri bildirimin bitiş anında tick eder (sonraki soru ya da tur sonu).
-  List<RoundEvent> finishFeedback() => tickAtDeadline();
+  /// Ekran okuyucu yardımında geri bildirim süresizdir: `advance()` çağrılır.
+  List<RoundEvent> finishFeedback() =>
+      engine.assist.screenReader ? advance() : tickAtDeadline();
 
   /// Bir adımı baştan sona oynar: cevap evresine gir, cevapla, geri
   /// bildirimi bitir. Bütün olayları sırayla döndürür.

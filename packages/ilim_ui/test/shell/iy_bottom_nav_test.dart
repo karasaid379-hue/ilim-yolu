@@ -29,7 +29,7 @@ void main() {
         expect(find.text('Profil'), findsOneWidget);
       });
 
-      testWidgets('dokunma hedefleri en az 44 dp, seçim bildirilir', (
+      testWidgets('dokunma hedefleri en az 48 dp, seçim bildirilir', (
         tester,
       ) async {
         IyNavDestination? picked;
@@ -93,7 +93,7 @@ void main() {
 
       testWidgets(
         'metin ölçeği 2.0, dar ekranda (312 dp): taşma yok, etiketler tam, '
-        'hedefler 44 dp ve dokunulabilir',
+        'hedefler 48 dp ve dokunulabilir',
         (tester) async {
           IyNavDestination? picked;
           await pumpIy(

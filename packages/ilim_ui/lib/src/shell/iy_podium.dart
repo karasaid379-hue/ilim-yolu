@@ -206,7 +206,11 @@ class _Column extends StatelessWidget {
       // Oyun halkası content-box'tır: çap = içerik + 2 × kenarlık (68 / 58).
       size: oyun ? ringSize + 2 * shell.podiumRingBorder : ringSize,
       borderWidth: shell.podiumRingBorder,
-      borderColor: oyun ? shell.avatarBorder : edge,
+      // Cam gündüzde madalya kenarı koyu çerçeve rengidir (blok için);
+      // halka madalya rengini yüz renginden alır (altın, gümüş, bronz).
+      borderColor: oyun
+          ? shell.avatarBorder
+          : (palette == IyPalette.camDay ? face : edge),
       fillColor: face.withValues(alpha: shell.podiumRingFillAlpha),
       shadows: oyun
           ? [shell.podiumRingShadow]
@@ -244,7 +248,10 @@ class _Column extends StatelessWidget {
       // Sıra numarası renkli camın üstündedir: Cam gecede renkli cam
       // yüzeylerdeki gibi metin katmanı bindirilir (tuval dolgusu korunur,
       // metin kontrastı 4.5:1'e çıkar).
-      final scrim = IyComponents.textScrim(palette);
+      final scrim = IyComponents.textScrim(
+        palette,
+        highContrast: IyTheme.of(context).highContrast,
+      );
       Color solid(Color color) => opaque ? overlayColor(color, c.bgMid) : color;
       Color fill(double alpha) =>
           solid(Color.alphaBlend(scrim, face.withValues(alpha: alpha)));
@@ -259,7 +266,13 @@ class _Column extends StatelessWidget {
           ],
         ),
         border: Border.all(
-          color: solid(face.withValues(alpha: shell.podiumBorderAlpha)),
+          // Cam gündüz: açık blok açık zeminden ayrışmaz (≈1.29:1); koyu
+          // madalya kenarı çerçeve olur (≥ 3:1, A6). Gece: yüz renginden.
+          color: solid(
+            palette == IyPalette.camDay
+                ? edge
+                : face.withValues(alpha: shell.podiumBorderAlpha),
+          ),
         ),
         borderRadius: _baseRadius(shell),
       );

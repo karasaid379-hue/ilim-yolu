@@ -24,7 +24,11 @@ void main() {
     OfflineDataEnvironment environment,
   ) async {
     await tester.pumpWidget(const SizedBox());
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
   }
 

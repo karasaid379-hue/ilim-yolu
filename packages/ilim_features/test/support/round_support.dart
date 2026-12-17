@@ -300,10 +300,16 @@ final class RoundRig {
     FakeQuestions? questions,
     QuestionRepository? questionRepository,
     QuestionReadAloud? readAloud,
+    SoundPrefs sound = const SoundPrefs(),
+    bool screenReader = false,
+    bool readAloudButtonWithScreenReaderFlag = true,
   }) : config =
            config ??
            kuklaConfig(age: age, mode: mode, penalty: penalty, count: count),
-       profile = sampleProfile(id: kuklaProfileId, age: age),
+       profile = sampleProfile(
+         id: kuklaProfileId,
+         age: age,
+       ).copyWith(sound: sound),
        fakeRounds = rounds ?? FakeRounds(),
        fakeQuestions =
            questions ??
@@ -336,6 +342,13 @@ final class RoundRig {
         hapticServiceProvider.overrideWithValue(haptic),
         questionReadAloudProvider.overrideWithValue(this.readAloud),
         runIdGeneratorProvider.overrideWithValue(_nextRunId),
+        roundAnnouncerProvider.overrideWithValue(announcements.add),
+        screenReaderActiveProvider.overrideWith(
+          () => ScreenReaderActive(screenReader),
+        ),
+        readAloudButtonWithScreenReader.overrideWithValue(
+          readAloudButtonWithScreenReaderFlag,
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -370,6 +383,9 @@ final class RoundRig {
 
   /// Verilen titreşimler.
   final RecordingHapticService haptic = RecordingHapticService();
+
+  /// Ekran okuyucuya yapılan duyurular.
+  final List<String> announcements = [];
 
   /// Duvar saati (yalnız kayıt anları ve günlük ilerleme için).
   DateTime wallNow = DateTime(2026, 12, 15, 19);
@@ -490,6 +506,14 @@ final class RoundRig {
 
   /// Geri bildirimi bitirir (sonraki soru ya da tur sonu).
   void endFeedback() => pass(1300);
+
+  /// Geri sayımı bitirir ve okuma evresine girer (okuma evresi yoksa cevap
+  /// evresinde kalır).
+  void enterReading() {
+    while (state.phase == RoundPhase.countdown) {
+      pass(1000);
+    }
+  }
 
   /// Bir adımı baştan sona oynar: cevap evresine gir, cevapla, damla bara
   /// insin, geri bildirimi bitir.
@@ -619,9 +643,15 @@ final class ScreenRig {
     RoundConfig? config,
     bool start = true,
     List<Override> overrides = const [],
+    SoundPrefs sound = const SoundPrefs(),
+    bool screenReader = false,
+    bool highContrast = false,
   }) async {
     final profileAge = age ?? ageForPalette(palette);
-    final profile = sampleProfile(id: kuklaProfileId, age: profileAge);
+    final profile = sampleProfile(
+      id: kuklaProfileId,
+      age: profileAge,
+    ).copyWith(sound: sound);
     final clock = ManualElapsed();
     final audio = RecordingAudioService();
     final haptic = RecordingHapticService();
@@ -631,6 +661,7 @@ final class ScreenRig {
         FakeQuestions.fromList(questionList ?? kuklaQuestions(count));
     final reader = readAloud ?? const NoQuestionReadAloud();
     final issued = <String>[];
+    final announcements = <String>[];
     final app = await pumpApp(
       tester,
       palette: palette,
@@ -642,6 +673,8 @@ final class ScreenRig {
       questions: fakeQuestions,
       reduceMotion: reduceMotion,
       reduceTransparency: reduceTransparency,
+      highContrast: highContrast,
+      accessibleNavigation: screenReader,
       // Hareketli kipte Cam zemini döngüsel çalışır: pumpAndSettle bitmez.
       settleFirst: reduceMotion,
       overrides: [
@@ -649,6 +682,7 @@ final class ScreenRig {
         audioServiceProvider.overrideWithValue(audio),
         hapticServiceProvider.overrideWithValue(haptic),
         questionReadAloudProvider.overrideWithValue(reader),
+        roundAnnouncerProvider.overrideWithValue(announcements.add),
         runIdGeneratorProvider.overrideWithValue(() {
           final id = 'run-${issued.length + 1}';
           issued.add(id);
@@ -676,11 +710,15 @@ final class ScreenRig {
     );
     rig.issuedRunIds.addAll(issued);
     rig._issued = issued;
+    rig.announcements = announcements;
     if (start) await rig.begin();
     return rig;
   }
 
   late List<String> _issued;
+
+  /// Ekran okuyucuya yapılan duyurular.
+  late List<String> announcements;
 
   /// Üretilen tur kimlikleri (güncel).
   List<String> get runIds => List.unmodifiable(_issued);

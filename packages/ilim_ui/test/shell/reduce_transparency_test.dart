@@ -44,10 +44,16 @@ void main() {
           ).where((d) => d.gradient != null && d.border != null).toList();
           expect(bases, hasLength(3));
           for (final d in bases) {
-            final colors = [..._fills(d), (d.border! as Border).top.color];
+            final border = (d.border! as Border).top.color;
+            final colors = [..._fills(d), border];
             for (final color in colors) {
               if (reduce) {
                 expect(color.a, 1.0, reason: 'opak olmalı');
+              } else if (identical(color, border) &&
+                  palette == IyPalette.camDay) {
+                // A6: Cam gündüz kürsü kenarı opak koyu madalya kenarıdır
+                // (açık blok zeminden ≥ 3:1 ayrışsın); dolgu yarı saydam kalır.
+                expect(color.a, 1.0, reason: 'koyu kenar opak');
               } else {
                 expect(color.a, lessThan(1.0), reason: 'yarı saydam kalmalı');
               }

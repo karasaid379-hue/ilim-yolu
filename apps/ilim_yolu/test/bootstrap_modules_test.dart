@@ -13,7 +13,11 @@ void main() {
     final environment = memoryEnvironment();
     final module = FakeModule();
 
-    await bootstrap(modules: [module], data: factoryFor(environment));
+    await bootstrap(
+      modules: [module],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     expect(module.context!.outbox, same(environment.outbox));
@@ -70,6 +74,7 @@ void main() {
       await bootstrap(
         modules: [broken, working],
         data: factoryFor(memoryEnvironment()),
+        audio: silentAudio,
       );
     } finally {
       debugPrint = original;

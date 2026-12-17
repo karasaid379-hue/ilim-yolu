@@ -23,7 +23,7 @@ class UserDatabase extends _$UserDatabase {
   UserDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -142,6 +142,27 @@ class UserDatabase extends _$UserDatabase {
       await m.create(schema.roundsFinished);
       await m.create(schema.roundsProfileScore);
       await m.create(schema.answersQuestionTime);
+    },
+    // v6 (A6): ses, sesli okuma, titreşim ve yüksek kontrast tercihleri.
+    // Yalnız sütun eklenir; eski satırlar sütun varsayılanlarını alır
+    // (SoundPrefs varsayılanları, read_aloud NULL = yaş varsayılanı).
+    from5To6: (m, schema) async {
+      final profiles = schema.profiles;
+      await m.addColumn(profiles, profiles.soundMuted);
+      await m.addColumn(profiles, profiles.sfxEnabled);
+      await m.addColumn(profiles, profiles.sfxCorrect);
+      await m.addColumn(profiles, profiles.sfxWrong);
+      await m.addColumn(profiles, profiles.sfxTap);
+      await m.addColumn(profiles, profiles.sfxStreak);
+      await m.addColumn(profiles, profiles.sfxBadge);
+      await m.addColumn(profiles, profiles.sfxRoundEnd);
+      await m.addColumn(profiles, profiles.sfxVolume);
+      await m.addColumn(profiles, profiles.backgroundSound);
+      await m.addColumn(profiles, profiles.backgroundVolume);
+      await m.addColumn(profiles, profiles.readAloud);
+      await m.addColumn(profiles, profiles.haptics);
+      await m.addColumn(profiles, profiles.instrumentFree);
+      await m.addColumn(profiles, profiles.highContrast);
     },
   );
 }

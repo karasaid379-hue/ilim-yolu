@@ -54,13 +54,13 @@ void main() {
   final slider = find.byKey(const ValueKey('kaydirici'));
 
   for (final palette in IyPalette.values) {
-    testWidgets('dokunma alanı ≥ 44 dp · ${palette.name}', (tester) async {
+    testWidgets('dokunma alanı ≥ 48 dp · ${palette.name}', (tester) async {
       await pumpIy(
         tester,
         const _Host(changes: [], ends: []),
         palette: palette,
       );
-      expect(tester.getSize(slider).height, greaterThanOrEqualTo(44));
+      expect(tester.getSize(slider).height, greaterThanOrEqualTo(48));
     });
   }
 

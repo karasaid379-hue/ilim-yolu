@@ -12,7 +12,7 @@ import '../tokens/iy_palette.dart';
 /// - Sürüklerken ve dokununca [onChanged] her adımda çağrılır; kayıt gibi
 ///   pahalı işler için [onChangeEnd] yalnızca sürükleme ya da dokunuş
 ///   bitince bir kez çağrılır.
-/// - Dokunma alanı en az 44 dp yüksekliktedir.
+/// - Dokunma alanı en az 48 dp yüksekliktedir.
 /// - Ekran okuyucu "kaydırıcı" olarak duyurur; değer [semanticValue] ile
 ///   okunur, artır/azalt eylemleri bir adım ilerletir. Klavyede ok tuşları
 ///   bir adım ilerletir.

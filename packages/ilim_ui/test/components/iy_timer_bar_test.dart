@@ -113,7 +113,7 @@ void main() {
       });
 
       testWidgets(
-        'showSeconds: false iken yan yazı yok; hedef ≥ 44 yükseklik',
+        'showSeconds: false iken yan yazı yok; hedef ≥ 48 yükseklik',
         (tester) async {
           await pumpIy(
             tester,
@@ -123,7 +123,7 @@ void main() {
           expect(find.textContaining('sn'), findsNothing);
           expect(
             tester.getSize(find.byType(IyTimerBar)).height,
-            greaterThanOrEqualTo(44),
+            greaterThanOrEqualTo(48),
           );
         },
       );

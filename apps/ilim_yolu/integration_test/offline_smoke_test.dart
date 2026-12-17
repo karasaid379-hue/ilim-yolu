@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ilim_audio/ilim_audio.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_features/ilim_features.dart';
 import 'package:ilim_l10n/ilim_l10n.dart';
@@ -25,6 +26,12 @@ import 'package:material_ui/material_ui.dart';
 /// sayılar "önce/sonra" farkı olarak ölçülür. Turdan sonra sonuç ekranından
 /// sıralamaya gidilir (A5). Giden kutusu bu girişten
 /// okunamaz; yükü (sürüm 2) cihazsız eşi `test/round_flow_test.dart` doğrular.
+///
+/// Uçak modu (A6): bu test ağsız çalışmalıdır. Ses motoru yalnız uygulamayla
+/// gelen asset'leri yükler, sesli okuma cihaz üstündedir; ikisi de ağ
+/// gerektirmez. Test gerçek giriş noktasındaki GERÇEK ses kurulumunu doğrular
+/// (motor ve metin okuyucu eklentisi); ses açılamazsa bile tur sessiz sürer.
+/// Cihazda uçak modunda koşturulması "açık (cihaz)" maddesidir (PROGRESS).
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -85,6 +92,17 @@ void main() {
       await tapVisible(tester, find.byKey(profileStartKey));
     }
     expect(find.byType(HomeScreen), findsOneWidget);
+
+    // Gerçek giriş noktası gerçek ses kurulumunu kullanır (sahte değil).
+    final audioContainer = ProviderScope.containerOf(ctx(tester));
+    expect(
+      audioContainer.read(audioServiceProvider),
+      isA<EngineAudioService>(),
+    );
+    expect(
+      audioContainer.read(questionReadAloudProvider),
+      isA<FlutterTtsQuestionReadAloud>(),
+    );
 
     // 2. Kayıtlı ayar değişir: mod "Rahat" (soru sayısını etkilemez).
     await tapVisible(tester, find.byKey(homeSettingsKey));

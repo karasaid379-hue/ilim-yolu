@@ -17,3 +17,11 @@ workspace:
 
 dev_dependencies:
   flutter_lints: ^6.0.0
+
+# flutter_soloud derleme kancası: Xiph (Ogg/Vorbis/Opus/FLAC) kitaplıkları
+# derleme sırasında GitHub'dan indirilmesin; efektler WAV, döngüler WAV/MP3
+# olduğundan gerekmez (ADR 0018).
+hooks:
+  user_defines:
+    flutter_soloud:
+      no_xiph_libs: true

@@ -12,6 +12,14 @@ const double kBodyContrast = 4.5;
 /// Büyük metin ve arayüz bileşenleri için asgari kontrast oranı.
 const double kLargeContrast = 3.0;
 
+/// Yüksek kontrastta gövde metni için asgari oran
+/// (tokens.json `highContrast.targets.bodyContrast`).
+const double kHighContrastBody = 7.0;
+
+/// Yüksek kontrastta büyük metin (≥ 18 pt ya da ≥ 14 pt kalın) için asgari
+/// oran (`highContrast.targets.largeTextContrast`).
+const double kHighContrastLarge = 4.5;
+
 double _linear(double c) =>
     c <= 0.03928 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
 

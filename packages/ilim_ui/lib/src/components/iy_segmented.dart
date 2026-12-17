@@ -63,7 +63,7 @@ enum IySegmentedStyle {
 /// Birkaç seçenekten birini seçtiren segmentli kontrol (zorluk, süre).
 ///
 /// Her seçeneğin dokunma alanı kabın iç boşluğunu da kapsar; yükseklik en az
-/// 44 dp'dir. Seçili seçenek `selected` olarak duyurulur.
+/// 48 dp'dir. Seçili seçenek `selected` olarak duyurulur.
 class IySegmented<T> extends StatelessWidget {
   /// Kontrol kurar.
   const IySegmented({
@@ -115,6 +115,20 @@ class IySegmented<T> extends StatelessWidget {
     final compactUnderline =
         modern && style == IySegmentedStyle.underlineCompact;
     final camCompact = palette.isCam && style == IySegmentedStyle.compact;
+    // Yüksek kontrast: seçili seçenek renkle birlikte 2 dp kenarla da ayrılır;
+    // iz de 2 dp kenarlıdır.
+    final hc = iy.highContrast;
+    final selectedBorder = hc
+        ? Border.all(
+            color: comp.segmentedSelectedEdge.a > 0
+                ? comp.segmentedSelectedEdge
+                : c.border,
+            width: iy.hairline,
+          )
+        : null;
+    final trackBorder = hc
+        ? Border.all(color: c.border, width: iy.hairline)
+        : null;
 
     // Görünüme göre ölçüler (tuvalden; tokenlar IyDetail içinde).
     final double segHeight;
@@ -183,7 +197,7 @@ class IySegmented<T> extends StatelessWidget {
     }
     final trackRadius = BorderRadius.circular(trackRadiusValue);
     final segRadius = BorderRadius.circular(segRadiusValue);
-    // Tuvaldaki sıkı sekmeler (32-36 dp) 44 dp'nin altındadır; dokunma hedefi
+    // Tuvaldaki sıkı sekmeler (32-36 dp) 48 dp'nin altındadır; dokunma hedefi
     // erişilebilirlik için en az `minTarget` olur, görünür yüzey tuval
     // boyutunda ortada kalır.
     final designHit = segHeight + 2 * pad;
@@ -211,7 +225,7 @@ class IySegmented<T> extends StatelessWidget {
             // seçili dolgu); gündüzde paletin segment renkleri kullanılır.
             text = isSel
                 ? comp.segmentedSelectedText
-                : (palette == IyPalette.camNight
+                : (palette == IyPalette.camNight && !hc
                       ? IyDetail.segCompactUnselectedCam
                       : comp.segmentedUnselectedText);
           } else if (scope) {
@@ -228,13 +242,18 @@ class IySegmented<T> extends StatelessWidget {
           if (!isSel) {
             deco = null;
           } else if (dark) {
-            deco = BoxDecoration(color: c.text, borderRadius: segRadius);
+            deco = BoxDecoration(
+              color: c.text,
+              borderRadius: segRadius,
+              border: selectedBorder,
+            );
           } else if (camCompact) {
             deco = BoxDecoration(
-              color: palette == IyPalette.camNight
+              color: palette == IyPalette.camNight && !hc
                   ? IyDetail.segCompactSelectedFillCam
                   : comp.segmentedSelectedFill,
               borderRadius: segRadius,
+              border: selectedBorder,
             );
           } else if (underline) {
             deco = BoxDecoration(
@@ -250,6 +269,7 @@ class IySegmented<T> extends StatelessWidget {
             deco = BoxDecoration(
               color: face?.face ?? comp.segmentedSelectedFill,
               borderRadius: segRadius,
+              border: selectedBorder,
               boxShadow: [
                 BoxShadow(
                   color: face?.edge ?? comp.segmentedSelectedEdge,
@@ -261,6 +281,7 @@ class IySegmented<T> extends StatelessWidget {
             deco = BoxDecoration(
               color: comp.segmentedSelectedFill,
               borderRadius: segRadius,
+              border: selectedBorder,
               boxShadow: [comp.segmentedSelectedShadow],
             );
           }
@@ -395,7 +416,12 @@ class IySegmented<T> extends StatelessWidget {
     } else if (underline) {
       track = DecoratedBox(
         decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: iy.colors.modern!.hairline)),
+          border: Border(
+            bottom: BorderSide(
+              color: iy.colors.modern!.hairline,
+              width: iy.hairline,
+            ),
+          ),
         ),
         child: inner,
       );
@@ -407,14 +433,16 @@ class IySegmented<T> extends StatelessWidget {
         decoration: BoxDecoration(
           color: c.surfaceSoft,
           borderRadius: trackRadius,
+          border: trackBorder,
         ),
         child: inner,
       );
     } else if (scope) {
       track = DecoratedBox(
         decoration: BoxDecoration(
-          color: IyDetail.segScopeTrack,
+          color: hc ? comp.segmentedTrack : IyDetail.segScopeTrack,
           borderRadius: trackRadius,
+          border: trackBorder,
         ),
         child: inner,
       );
@@ -423,6 +451,7 @@ class IySegmented<T> extends StatelessWidget {
         decoration: BoxDecoration(
           color: comp.segmentedTrack,
           borderRadius: trackRadius,
+          border: trackBorder,
         ),
         child: inner,
       );

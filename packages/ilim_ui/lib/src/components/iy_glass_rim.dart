@@ -25,8 +25,11 @@ class IyGlassRim {
   });
 
   /// Bir cam tarifinin kenarı ve ışığı.
-  factory IyGlassRim.of(GlassSpec spec) =>
-      IyGlassRim(border: spec.border, sheen: spec.highlight);
+  factory IyGlassRim.of(GlassSpec spec) => IyGlassRim(
+    border: spec.border,
+    width: spec.borderWidth,
+    sheen: spec.highlight,
+  );
 
   /// Çerçeve rengi.
   final Color border;

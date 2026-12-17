@@ -121,7 +121,9 @@ class IyRoundInfo extends StatelessWidget {
       ),
       IyPalette.modern => DecoratedBox(
         decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: c.border)),
+          border: Border(
+            top: BorderSide(color: c.border, width: iy.hairline),
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.only(top: IyDetail.roundInfoPadTopModern),

@@ -87,6 +87,7 @@ class _OpaqueSurfaces extends StatelessWidget {
       quality: visual.quality,
       reduceMotion: visual.reduceMotion,
       reduceTransparency: true,
+      highContrast: visual.highContrast,
       camBrightness: visual.camBrightness,
       child: child,
     );
@@ -94,7 +95,7 @@ class _OpaqueSurfaces extends StatelessWidget {
 }
 
 /// Tek seçimli listenin satırı (tema, görsel kalite, profil): başlık, bir
-/// satırlık açıklama ve seçiliyken onay işareti. En az 44 dp.
+/// satırlık açıklama ve seçiliyken onay işareti. En az 48 dp.
 class IlimChoiceRow extends StatelessWidget {
   /// Seçili ve seçili olmayan satırın ortak çerçeve kalınlığı.
   static const double borderWidth = 2;

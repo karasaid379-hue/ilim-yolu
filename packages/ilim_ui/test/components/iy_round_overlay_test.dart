@@ -459,7 +459,7 @@ void main() {
           });
 
           testWidgets(
-            'düğmeler ≥ 44 × 44 dp (metin ölçeği 1.0 ve 1.6), taşma yok',
+            'düğmeler ≥ 48 × 48 dp (metin ölçeği 1.0 ve 1.6), taşma yok',
             (tester) async {
               for (final scale in [1.0, 1.6]) {
                 await _show(tester, palette, kind, _Calls(), textScale: scale);

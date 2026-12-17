@@ -11,6 +11,7 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 | Avatar seçimi | 1 | Cihaz (Dal 2'de hazır avatar kimliği) | Görünüm | Profil silinene kadar |
 | Tur sonuçları ve cevaplar | 1/2 | Cihaz; Dal 2'de onaylıysa sunucu | İstatistik, sıralama | Sunucuda ham cevaplar 90 gün, haftalık toplamlar 8 hafta |
 | Turun puanlama ayarı (`scoring_version`, `guarantee_percent`, `penalty_enabled`, `streak_step`, `streak_cap`) ve bilgi amaçlı `penalty_points`, `average_response_ms` | 1/2 | Cihaz (`rounds`, şema v4; giden kutusu yükü v2); Dal 2'de onaylıysa sunucu | Sunucunun puanı yaş bandından değil turun kendi ayarından yeniden hesaplaması | Tur sonuçlarıyla aynı |
+| Ses, sesli okuma, titreşim ve kontrast tercihleri (`sound_muted`, `sfx_*`, `sfx_volume`, `background_sound`, `background_volume`, `read_aloud`, `haptics`, `instrument_free`, `high_contrast`) | 1 | Yalnızca cihaz (`user.db`, `profiles`, şema v6); **giden kutusuna girmez, sunucuya gönderilmez** | Arayüz sesi, sesli okuma ve erişilebilirlik tercihleri | Profil silinene kadar |
 | Takma ad | 2 | Sunucu | Herkese açık sıralama | Hesap silinene kadar |
 | Kurulum/hesap kimliği | 2 | Cihaz + sunucu | Tur eşleme, tekilleştirme | Hesap silinene kadar |
 | Ebeveyn onayı kaydı (küresel sıralama) | 2 | Sunucu | Kanıt | Onay geri alınana kadar + yasal süre |
@@ -20,6 +21,8 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, kişi listesi. Yapay zekâ sağlayıcısına ad, yaş, seviye, cevap geçmişi ve hesap kimliği gönderilmez.
 
 **Not (B1 ve B2 çocuk gizliliği denetimi):** Tur kaydında ve giden kutusu yükünde yaş ve seviye yoktur; yalnızca garanti payı `c` (`guarantee_percent`) vardır. Ancak `guarantee_percent = 80` kullanıcının 10 yaş ve altında olduğunu ele verir (11 yaş ve üstünde 60). B1 ve B2 denetimi bu alanın gönderimini ve sunucuda saklanmasını bu bilgiyle değerlendirir. Uygulama bu değeri loglara yazmaz (`ScoringPolicy` ve `FinishedRound` metin çıktısında yoktur).
+
+**A6 ses tercihleri:** `read_aloud` boşsa (NULL) yaş varsayılanı geçerlidir (1–6 yaş açık); yaş bu sütundan çıkarılamaz. Soru metni sesli okumada yalnız cihaz üstünde okunur; metin cihazdan çıkmaz.
 
 **A5 yeni alanları (yalnız cihazda, `user.db`; giden kutusu yükü değişmez):** cevapta `topic_id`, `difficulty`, `answered_at`; turda `local_day` (cihazın yerel günü), `counts_toward_score`, `speed_eligible`; rozette `run_id`, `detail`. "Bu cihaz" sıralamasında profil adları yalnız cihazda görünür.
 

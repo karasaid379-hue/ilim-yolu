@@ -24,7 +24,7 @@ class IyPressState {
 }
 
 /// Bütün dokunulabilir bileşenlerin ortak tabanı: basma durumu, klavye
-/// etkinleştirme, odak halkası, en az 44 × 44 dp hedef ve anlamsal etiket.
+/// etkinleştirme, odak halkası, en az 48 × 48 dp hedef ve anlamsal etiket.
 class IyPressable extends StatefulWidget {
   /// Dokunulabilir alan kurar.
   const IyPressable({
@@ -102,7 +102,12 @@ class _IyPressableState extends State<IyPressable> {
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           borderRadius: widget.focusRadius,
-          border: Border.all(color: ringColor, width: IyDetail.focusRingWidth),
+          border: Border.all(
+            color: ringColor,
+            width: iy.highContrast
+                ? IyDetail.highContrastFocusRingWidth
+                : IyDetail.focusRingWidth,
+          ),
         ),
         child: content,
       );

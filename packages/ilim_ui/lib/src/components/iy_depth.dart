@@ -47,6 +47,13 @@ class IyDepth extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduce = IyVisualSettings.of(context).reduceMotion;
+    final iy = IyTheme.of(context);
+    // Yüksek kontrast: çerçevesiz yüzler 2 dp koyu çerçeve alır.
+    final face = iy.highContrast && decoration.border == null
+        ? decoration.copyWith(
+            border: Border.all(color: iy.colors.border, width: iy.hairline),
+          )
+        : decoration;
     final shift = pressed ? depth * pressFraction : 0.0;
     return Padding(
       padding: EdgeInsets.only(bottom: depth),
@@ -62,16 +69,17 @@ class IyDepth extends StatelessWidget {
                   painter: _OutsideEdgePainter(
                     edge: edge,
                     offset: depth - s,
-                    radius: (decoration.borderRadius ?? BorderRadius.zero)
-                        .resolve(Directionality.of(context)),
+                    radius: (face.borderRadius ?? BorderRadius.zero).resolve(
+                      Directionality.of(context),
+                    ),
                   ),
-                  child: DecoratedBox(decoration: decoration, child: child),
+                  child: DecoratedBox(decoration: face, child: child),
                 )
               : DecoratedBox(
-                  decoration: decoration.copyWith(
+                  decoration: face.copyWith(
                     boxShadow: [
                       BoxShadow(color: edge, offset: Offset(0, depth - s)),
-                      ...?decoration.boxShadow,
+                      ...?face.boxShadow,
                     ],
                   ),
                   child: child,

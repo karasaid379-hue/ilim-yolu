@@ -27,7 +27,7 @@ import 'iy_surface.dart';
 /// Kart soru metnini kırpmaz; uzun metinde uzar. Hadis künyesi bu karta
 /// girmez (A4 karar 7; kaynak A5 açıklama ekranında). Sesli oku düğmesi
 /// yalnızca [onReadAloud] verilince çizilir (cihazda sesli okuma yeteneği
-/// yoksa hiç görünmez); dokunma hedefi en az 44 dp'dir.
+/// yoksa hiç görünmez); dokunma hedefi en az 48 dp'dir.
 class IyQuestionCard extends StatelessWidget {
   /// Kart kurar. [topic] ve [difficulty] ARB'den gelen görünen adlardır.
   const IyQuestionCard({
@@ -133,7 +133,7 @@ class IyQuestionCard extends StatelessWidget {
 
     final readAloud = onReadAloud == null
         ? null
-        : _ReadAloudButton(
+        : IyReadAloudButton(
             onPressed: onReadAloud!,
             label: l10n.questionReadAloud,
           );
@@ -222,12 +222,31 @@ class IyQuestionCard extends StatelessWidget {
   }
 }
 
-/// "Soruyu sesli oku" düğmesi: görünen çap 40 dp, dokunma hedefi 44 dp.
-class _ReadAloudButton extends StatelessWidget {
-  const _ReadAloudButton({required this.onPressed, required this.label});
+/// Sesli okuma düğmesi: görünen çap 40 dp, dokunma hedefi 48 × 48 dp.
+///
+/// Simge yalnızca [speaking] iken dolu durdur karesi olur ve düğmenin zemini
+/// temanın vurgu rengine döner (Oyun turkuaz, Cam vurgu, Modern yumuşak
+/// vurgu; yüksek kontrastta 2 dp çerçeve): okuma sürdüğü yalnız simge
+/// biçimine bağlı kalmaz. Eylemin adı [label]
+/// ile ekran okuyucuya verilir ("Soruyu sesli oku", "Okumayı durdur",
+/// "Tekrar dinle"). Kart başlığında ve tur ekranının okuma yuvasında kullanılır.
+class IyReadAloudButton extends StatelessWidget {
+  /// Düğme kurar.
+  const IyReadAloudButton({
+    required this.onPressed,
+    required this.label,
+    this.speaking = false,
+    super.key,
+  });
 
+  /// Dokunulunca.
   final VoidCallback onPressed;
+
+  /// Ekran okuyucu etiketi (ARB'den gelir).
   final String label;
+
+  /// Şu an okunuyor mu (simge durdura döner).
+  final bool speaking;
 
   @override
   Widget build(BuildContext context) {
@@ -236,25 +255,30 @@ class _ReadAloudButton extends StatelessWidget {
     final c = iy.colors;
     const size = IyDetail.readAloudSize;
     const circle = BorderRadius.all(Radius.circular(size / 2));
+    final glyph = speaking ? IyGlyph.stop : IyGlyph.speaker;
+    // Okunurken zemin vurgu rengine döner; simge onun üstünde ≥ 3:1'dir.
+    final Color restIcon = palette == IyPalette.oyun ? c.bgMid : c.text;
 
     Widget face(IyPressState state) {
       switch (palette) {
         case IyPalette.oyun:
           return IyDepth(
             decoration: BoxDecoration(
-              color: c.surfaceSoft,
+              color: speaking ? c.oyun!.turquoise : c.surfaceSoft,
               borderRadius: circle,
             ),
-            edge: c.oyun!.surfaceSoftShadow,
+            edge: speaking
+                ? c.oyun!.turquoiseShadow
+                : c.oyun!.surfaceSoftShadow,
             depth: IyDetail.readAloudDepthOyun,
             pressed: state.pressed,
             child: SizedBox.square(
               dimension: size,
               child: Center(
                 child: IyGlyphIcon(
-                  IyGlyph.speaker,
+                  glyph,
                   size: IyDetail.readAloudIconSize,
-                  color: c.bgMid,
+                  color: speaking ? c.text : restIcon,
                   strokeWidth: IyDetail.readAloudStrokeOyun,
                 ),
               ),
@@ -263,15 +287,15 @@ class _ReadAloudButton extends StatelessWidget {
         case IyPalette.camNight:
         case IyPalette.camDay:
           return IySurface(
-            kind: IySurfaceKind.soft,
+            kind: speaking ? IySurfaceKind.selected : IySurfaceKind.soft,
             radius: circle,
             child: SizedBox.square(
               dimension: size,
               child: Center(
                 child: IyGlyphIcon(
-                  IyGlyph.speaker,
+                  glyph,
                   size: IyDetail.readAloudIconSize,
-                  color: c.text,
+                  color: speaking ? c.accent : c.text,
                   strokeWidth: IyDetail.readAloudStrokeCam,
                 ),
               ),
@@ -280,19 +304,22 @@ class _ReadAloudButton extends StatelessWidget {
         case IyPalette.modern:
           return DecoratedBox(
             decoration: BoxDecoration(
-              color: c.surface,
+              color: speaking ? c.modern!.accentSoft : c.surface,
               borderRadius: BorderRadius.circular(
                 IyDetail.readAloudRadiusModern,
               ),
-              border: Border.all(color: c.border),
+              border: Border.all(
+                color: speaking ? c.accentStrong : c.border,
+                width: iy.hairline,
+              ),
             ),
             child: SizedBox.square(
               dimension: size,
               child: Center(
                 child: IyGlyphIcon(
-                  IyGlyph.speaker,
+                  glyph,
                   size: IyDetail.readAloudIconSize,
-                  color: c.text,
+                  color: speaking ? c.accentStrong : c.text,
                   strokeWidth: IyDetail.readAloudStrokeModern,
                 ),
               ),
@@ -301,11 +328,14 @@ class _ReadAloudButton extends StatelessWidget {
       }
     }
 
-    return IyPressable(
-      onPressed: onPressed,
-      semanticLabel: label,
-      focusRadius: circle,
-      builder: (context, state) => Center(child: face(state)),
+    return SizedBox.square(
+      dimension: math.max(iy.spacing.minTarget, size),
+      child: IyPressable(
+        onPressed: onPressed,
+        semanticLabel: label,
+        focusRadius: circle,
+        builder: (context, state) => Center(child: face(state)),
+      ),
     );
   }
 }

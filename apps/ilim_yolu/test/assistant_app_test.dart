@@ -18,7 +18,11 @@ void main() {
     final environment = memoryEnvironment();
     await environment.profiles.create(name: 'Kukla', age: 19, avatarId: 'dede');
     await tester.pumpWidget(const SizedBox());
-    await bootstrap(modules: const [], data: factoryFor(environment));
+    await bootstrap(
+      modules: const [],
+      data: factoryFor(environment),
+      audio: silentAudio,
+    );
     await tester.pumpAndSettle();
 
     final container = ProviderScope.containerOf(

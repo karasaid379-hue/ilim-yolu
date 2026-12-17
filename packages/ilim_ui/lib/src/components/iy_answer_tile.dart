@@ -187,7 +187,12 @@ class _IyAnswerTileState extends State<IyAnswerTile>
     final look =
         (state == IyAnswerState.idle || state == IyAnswerState.dim
                 ? base
-                : base.scrimmed(IyComponents.textScrim(palette)))
+                : base.scrimmed(
+                    IyComponents.textScrim(
+                      palette,
+                      highContrast: iy.highContrast,
+                    ),
+                  ))
             .faded(opacity: fade, textOpacity: textFade);
     final result =
         state == IyAnswerState.correct || state == IyAnswerState.wrong;
@@ -257,7 +262,9 @@ class _IyAnswerTileState extends State<IyAnswerTile>
             ? null
             : Border.all(
                 color: keyBorder,
-                width: palette == IyPalette.modern ? 1.5 : 1,
+                width: iy.highContrast
+                    ? iy.hairline
+                    : (palette == IyPalette.modern ? 1.5 : 1),
               ),
       ),
       child: Text(

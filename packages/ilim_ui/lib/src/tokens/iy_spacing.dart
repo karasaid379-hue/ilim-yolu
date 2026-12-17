@@ -15,7 +15,7 @@ class IySpacing extends ThemeExtension<IySpacing> {
     this.xl = 20,
     this.xxl = 24,
     this.xxxl = 32,
-    this.minTarget = 44,
+    this.minTarget = 48,
     this.answerMinHeight = 56,
   });
 

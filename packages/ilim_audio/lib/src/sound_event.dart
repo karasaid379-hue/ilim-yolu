@@ -26,7 +26,8 @@ enum BackgroundMode {
 }
 
 /// Tur içindeki ses olayı. Süre, göreli düzey ve titreşim docs/07 olay
-/// tablosundandır; tablo değişirse bu değerler de değişir.
+/// tablosundandır; tablo değişirse bu değerler de değişir. Olayın hangi ayara
+/// bağlı olduğu `SoundEvent.category` eşlemesindedir.
 enum SoundEvent {
   /// Başlat: yükselen iki nota.
   start(maxMs: 600, gainDb: 0, haptic: HapticKind.light),
@@ -84,7 +85,16 @@ enum SoundEvent {
   starLit(maxMs: 700, gainDb: -5),
 
   /// Tur sonu: kısa tebrik cıngılı.
-  roundEnd(maxMs: 1500, gainDb: 0, haptic: HapticKind.medium);
+  roundEnd(maxMs: 1500, gainDb: 0, haptic: HapticKind.medium),
+
+  /// Düğme dokunuşu: çok hafif tık (kategori varsayılanı kapalı).
+  buttonTap(maxMs: 80, gainDb: -12),
+
+  /// Şık seçme: çok hafif tık (kategori varsayılanı kapalı).
+  answerSelect(maxMs: 100, gainDb: -10),
+
+  /// Rozet kazanma: özel başarı sesi.
+  badgeEarned(maxMs: 1000, gainDb: -2, haptic: HapticKind.medium);
 
   const SoundEvent({
     required this.maxMs,
@@ -130,5 +140,9 @@ enum SoundEvent {
   final HapticKind haptic;
 
   /// Seri merdiveninde temel perdeden kaç perde yukarı (seri dışı 0).
+  ///
+  /// Yalnız ses dosyasını hazırlayanlar içindir: çalma sırasında perde
+  /// kaydırılmaz ve hiçbir şey rastgele değişmez. Her seviyenin kendi sabit
+  /// dosyası vardır.
   final int pitchSteps;
 }

@@ -55,6 +55,9 @@ String profileEditLocation(int id) => '$profilePath/duzenle/$id';
 /// Profil > Görünüm.
 const String appearancePath = '$profilePath/gorunum';
 
+/// Profil > Ses.
+const String soundPath = '$profilePath/ses';
+
 /// Profil > Geçmiş.
 const String historyPath = '$profilePath/gecmis';
 

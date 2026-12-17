@@ -37,6 +37,7 @@ class IyReadingPill extends StatelessWidget {
   const IyReadingPill({
     required this.remaining,
     required this.onReady,
+    this.aside,
     super.key,
   });
 
@@ -53,6 +54,11 @@ class IyReadingPill extends StatelessWidget {
   /// "Hazırım"a dokunulunca.
   final VoidCallback onReady;
 
+  /// "Hazırım"ın yanında, aynı satırda duran ek eylem (turda sesli okuma
+  /// düğmesi); `null` ise yoktur. 48 dp'lik hedefi kendisi taşır. Dar yerde
+  /// ve büyük metinde hap ve düğmeyle birlikte alt satıra sarılır.
+  final Widget? aside;
+
   @override
   Widget build(BuildContext context) {
     final iy = IyTheme.of(context);
@@ -65,6 +71,12 @@ class IyReadingPill extends StatelessWidget {
     // Oyun: iz yumuşak kart rengi, dolgu ve simge sayfa mavisi (tuval).
     final (Color track, Color fill) = switch (palette) {
       IyPalette.oyun => (c.surfaceSoft, c.bgMid),
+      // Yüksek kontrastta çerçeve rengi (iz) dolgudan ayrışmaz; süre
+      // çubuğunun iz/dolgu çifti kullanılır (≥ 3:1).
+      _ when iy.highContrast => (
+        iy.components.timerTrack,
+        iy.components.timerFill,
+      ),
       _ => (c.border, c.accent),
     };
     final Color iconColor = switch (palette) {
@@ -169,14 +181,43 @@ class IyReadingPill extends StatelessWidget {
       expand: false,
     );
     if (stretch) {
-      return Row(
-        children: [
-          Expanded(child: pill),
-          const SizedBox(width: IyDetail.readingPillButtonGap),
-          // Düğmenin dokunma alanı sınırlı yükseklikte büyümesin (Wrap'teki
-          // gibi içeriği kadar).
-          UnconstrainedBox(child: button),
-        ],
+      return LayoutBuilder(
+        builder: (context, box) {
+          // Çok dar yerde ve ×2.0 metinde (ölçeğe bölünmüş genişlik < 240)
+          // hap ile düğmeler yan yana sığmaz: hap tam satır, düğmeler altında.
+          final scale = MediaQuery.textScalerOf(context).scale(1);
+          if (box.maxWidth.isFinite &&
+              box.maxWidth / scale < IyDetail.readingPillStackBelow) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: IyDetail.readingPillButtonGap,
+              children: [
+                pill,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: IyDetail.readingPillButtonGap,
+                  runSpacing: IyDetail.readingPillButtonGap,
+                  children: [button, ?aside],
+                ),
+              ],
+            );
+          }
+          return Row(
+            children: [
+              Expanded(child: pill),
+              const SizedBox(width: IyDetail.readingPillButtonGap),
+              // Düğmenin dokunma alanı sınırlı yükseklikte büyümesin
+              // (Wrap'teki gibi içeriği kadar).
+              UnconstrainedBox(child: button),
+              if (aside != null) ...[
+                const SizedBox(width: IyDetail.readingPillButtonGap),
+                UnconstrainedBox(child: aside),
+              ],
+            ],
+          );
+        },
       );
     }
     return Wrap(
@@ -184,7 +225,19 @@ class IyReadingPill extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: IyDetail.readingPillButtonGap,
       runSpacing: IyDetail.readingPillButtonGap,
-      children: [pill, button],
+      children: [
+        pill,
+        // "Hazırım" ve yanındaki düğme birlikte sarılır (düğme tek başına
+        // alt satırda kalmaz).
+        if (aside == null)
+          button
+        else
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: IyDetail.readingPillButtonGap,
+            children: [button, aside!],
+          ),
+      ],
     );
   }
 }

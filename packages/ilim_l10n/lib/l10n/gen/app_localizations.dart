@@ -229,6 +229,66 @@ abstract class AppLocalizations {
   /// **'Hazırım'**
   String get roundReadyButton;
 
+  /// Tur ekranının üst çubuğundaki düğmenin ekran okuyucu etiketi (sesler açıkken): efekt ve arka plan seslerini birlikte susturur. Sesli okuma ve titreşim bundan etkilenmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesleri kapat'**
+  String get roundSoundMute;
+
+  /// Aynı düğmenin etiketi, sesler kapalıyken: alttaki ses tercihleri aynen geri gelir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesleri aç'**
+  String get roundSoundUnmute;
+
+  /// Soru kartındaki düğmenin etiketi, soru sesli okunurken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okumayı durdur'**
+  String get roundReadAloudStop;
+
+  /// Soru kartındaki düğmenin etiketi, soru bir kez okunduktan sonra (cevap evresinde de kullanılır; süreyi durdurmaz).
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dinle'**
+  String get roundReadAloudReplay;
+
+  /// Ekran okuyucu açıkken geri bildirimden sonra görünen düğme: tur kendiliğinden ilerlemez, bu düğme sonraki soruya geçirir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki soru'**
+  String get roundNextQuestion;
+
+  /// Ekran okuyucu açıkken son sorunun geri bildiriminden sonra görünen düğme: tur sonuna geçirir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Turu bitir'**
+  String get roundFinishRound;
+
+  /// Soru sesli okunurken her şıkkın okunuş kalıbı (ör. '1. şık: ...'). Şıklar soru metninden sonra sırayla okunur.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. şık: {text}'**
+  String roundSpeechChoice(int number, String text);
+
+  /// Doğru cevaptan sonra ekran okuyucuya duyurulan metin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru, +{points} puan'**
+  String roundAnnounceCorrect(int points);
+
+  /// Yanlış cevaptan sonra ekran okuyucuya duyurulan metin; doğru şıkkın metni eklenir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış. Doğru cevap: {answer}'**
+  String roundAnnounceWrong(String answer);
+
+  /// Süre dolunca ekran okuyucuya duyurulan metin; doğru şıkkın metni eklenir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu. Doğru cevap: {answer}'**
+  String roundAnnounceTimeUp(String answer);
+
   /// Soru kartındaki sesli okuma düğmesinin ekran okuyucu etiketi. Düğme yalnız cihazda sesli okuma yeteneği varsa görünür.
   ///
   /// In tr, this message translates to:
@@ -3737,6 +3797,354 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'—'**
   String get homeStatNoRank;
+
+  /// Profil > Ses ekranının başlığı ve Profil ekranındaki satırın adı (A6).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses'**
+  String get soundSettingsTitle;
+
+  /// Profil ekranındaki Ses satırının özeti: genel susturma açıkken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesler kapalı'**
+  String get soundSettingsSummaryMuted;
+
+  /// Profil ekranındaki Ses satırının özeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt sesleri açık · Arka plan: {background}'**
+  String soundSettingsSummaryEffectsOn(String background);
+
+  /// Profil ekranındaki Ses satırının özeti, efekt ana anahtarı kapalıyken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt sesleri kapalı · Arka plan: {background}'**
+  String soundSettingsSummaryEffectsOff(String background);
+
+  /// Ses ekranı: genel susturma anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesleri kapat'**
+  String get soundSettingsMuteTitle;
+
+  /// Genel susturma anahtarının açıklaması (Oyun ve Cam, "sen" dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihlerin silinmez.'**
+  String get soundSettingsMuteNote;
+
+  /// soundSettingsMuteNote'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihleriniz silinmez.'**
+  String get soundSettingsMuteNoteFormal;
+
+  /// Ses ekranı: efekt ana anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt sesleri'**
+  String get soundSettingsEffectsTitle;
+
+  /// Efekt ana anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru, yanlış ve diğer kısa sesler.'**
+  String get soundSettingsEffectsNote;
+
+  /// Efekt ana anahtarı kapalıyken alt anahtarların altında görünen not; alt anahtarlar devre dışıdır ama değerleri korunur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt sesleri kapalı'**
+  String get soundSettingsEffectsOffNote;
+
+  /// Efekt ve arka plan kartlarının başında, "Sesleri kapat" açıkken görünen kısa not. Kartlardaki tercihler düzenlenebilir kalır; yalnız soluk gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesler kapalı'**
+  String get soundSettingsMutedCardNote;
+
+  /// Devre dışı alt anahtarın ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{setting}. Efekt sesleri kapalı olduğu için şu an değiştirilemez.'**
+  String soundSettingsSubDisabledSemantic(String setting);
+
+  /// Alt anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap'**
+  String get soundSettingsCorrectTitle;
+
+  /// Doğru cevap sesinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa ve hoş bir ses.'**
+  String get soundSettingsCorrectNote;
+
+  /// Alt anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış cevap'**
+  String get soundSettingsWrongTitle;
+
+  /// Yanlış cevap sesinin açıklaması; cezalandırıcı değildir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak bir uyarı.'**
+  String get soundSettingsWrongNote;
+
+  /// Alt anahtar başlığı (varsayılan kapalı).
+  ///
+  /// In tr, this message translates to:
+  /// **'Düğme ve şık sesi'**
+  String get soundSettingsTapTitle;
+
+  /// Düğme ve şık seçme sesinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokunuşlarda çok hafif bir tık.'**
+  String get soundSettingsTapNote;
+
+  /// Alt anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri bonusu'**
+  String get soundSettingsStreakTitle;
+
+  /// Seri bonusu sesinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kısa, yükselen bir ses.'**
+  String get soundSettingsStreakNote;
+
+  /// Alt anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozet'**
+  String get soundSettingsBadgeTitle;
+
+  /// Rozet sesinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozet kazanınca özel bir başarı sesi.'**
+  String get soundSettingsBadgeNote;
+
+  /// Alt anahtar başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur sonu'**
+  String get soundSettingsRoundEndTitle;
+
+  /// Tur sonu sesinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur bitince kısa bir kutlama.'**
+  String get soundSettingsRoundEndNote;
+
+  /// Efekt ses düzeyi kaydırıcısının başlığı ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Efekt ses düzeyi'**
+  String get soundSettingsSfxVolumeTitle;
+
+  /// Ses düzeyi kaydırıcısının görünen değeri.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent}'**
+  String soundSettingsVolumeValue(int percent);
+
+  /// Ses düzeyi kaydırıcısının ekran okuyucuda okunan değeri.
+  ///
+  /// In tr, this message translates to:
+  /// **'yüzde {percent}'**
+  String soundSettingsVolumeSpoken(int percent);
+
+  /// Ses ekranı: arka plan sesi seçiminin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka plan sesi'**
+  String get soundSettingsBackgroundTitle;
+
+  /// Arka plan sesi seçeneği.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get soundBackgroundOff;
+
+  /// Arka plan sesi seçeneği.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğa'**
+  String get soundBackgroundNature;
+
+  /// Arka plan sesi seçeneği.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yumuşak ton'**
+  String get soundBackgroundSoftTone;
+
+  /// Arka plan sesi kapalıyken seçili seçeneğin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru çözerken arka planda ses çalmaz.'**
+  String get soundSettingsBackgroundOffNote;
+
+  /// Doğa seçeneğinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı rüzgâr, su ve kuş sesi.'**
+  String get soundSettingsBackgroundNatureNote;
+
+  /// Yumuşak ton seçeneğinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sakin, sentezlenmiş bir ambiyans.'**
+  String get soundSettingsBackgroundSoftToneNote;
+
+  /// Arka plan ses düzeyi kaydırıcısının başlığı ve ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka plan ses düzeyi'**
+  String get soundSettingsBackgroundVolumeTitle;
+
+  /// Arka plan sesinin ne zaman çaldığını söyleyen sabit not.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız soru çözerken çalar; ekran okuyucu açıkken çalmaz.'**
+  String get soundSettingsBackgroundWhenNote;
+
+  /// Ses ekranı: otomatik sesli okuma anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli okuma'**
+  String get soundSettingsReadAloudTitle;
+
+  /// Otomatik sesli okuma anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru ve şıklar kendiliğinden okunur. Soru ekranındaki “Soruyu sesli oku” düğmesi buna bağlı değildir.'**
+  String get soundSettingsReadAloudNote;
+
+  /// Otomatik sesli okuma anahtarının açıklaması (Oyun teması: kısa ve sade).
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru ve şıklar kendiliğinden okunur. Soru ekranındaki düğme bu ayardan bağımsız çalışır.'**
+  String get soundSettingsReadAloudNoteOyun;
+
+  /// Cihazda sesli okuma yeteneği yokken görünen yardım kartının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe ses gerekli'**
+  String get soundSettingsVoiceHelpTitle;
+
+  /// Yardım kartının giriş metni (Oyun ve Cam, "sen" dili ile ortak; ikinci tekil kişi yok).
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli okuma için cihazda Türkçe bir ses yüklü olmalı. Okuma internetsiz çalışır; bu yüzden ses verisinin cihaza indirilmiş olması gerekir.'**
+  String get soundSettingsVoiceHelpIntro;
+
+  /// Android için adım adım yönerge (Oyun ve Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükle.'**
+  String get soundSettingsVoiceHelpAndroid;
+
+  /// Android yönergesinin "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükleyin.'**
+  String get soundSettingsVoiceHelpAndroidFormal;
+
+  /// iOS için adım adım yönerge (Oyun ve Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indir.'**
+  String get soundSettingsVoiceHelpIos;
+
+  /// iOS yönergesinin "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indirin.'**
+  String get soundSettingsVoiceHelpIosFormal;
+
+  /// Android ve iOS dışındaki platformlar için genel yönerge (Oyun ve Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazının metin okuma ayarlarından Türkçe ses verisini yükle.'**
+  String get soundSettingsVoiceHelpOther;
+
+  /// Genel yönergenin "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazınızın metin okuma ayarlarından Türkçe ses verisini yükleyin.'**
+  String get soundSettingsVoiceHelpOtherFormal;
+
+  /// Yardım kartının son notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menü adları cihaza göre değişebilir.'**
+  String get soundSettingsVoiceHelpMenuNote;
+
+  /// Türkçe ses yardım kartının sonunda, yalnız Oyun temasında (çocuk): ses yükleme adımları için bir yetişkinden yardım istenir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir büyüğünden yardım iste.'**
+  String get soundSettingsVoiceHelpOyunAsk;
+
+  /// Ses ekranı: titreşim anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get soundSettingsHapticsTitle;
+
+  /// Titreşim anahtarının açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevaplarda kısa titreşim.'**
+  String get soundSettingsHapticsNote;
+
+  /// Yalnız iOS'ta görünen not.
+  ///
+  /// In tr, this message translates to:
+  /// **'iPhone’un sessiz anahtarı açıkken efektler, arka plan sesi ve sesli okuma duyulmaz.'**
+  String get soundSettingsIosSilentNote;
+
+  /// Ekran okuyucu açıkken görünen bilgi notu (Oyun ve Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsin.'**
+  String get soundSettingsScreenReaderNote;
+
+  /// soundSettingsScreenReaderNote'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsiniz.'**
+  String get soundSettingsScreenReaderNoteFormal;
+
+  /// Görünüm ekranı: yüksek kontrast anahtarının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek kontrast'**
+  String get appearanceHighContrastTitle;
+
+  /// Yüksek kontrast anahtarının açıklaması (kişi eki yok: Oyun, Cam ve Modern "sen"/"siz" dilinde ortak). Doğru ve yanlış her zaman renk, simge ve metinle gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirgin kenarlar, koyu renkler; süs desenleri kapanır. Şeffaflığı azaltmadan bağımsız çalışır.'**
+  String get appearanceHighContrastNote;
+
+  /// Yarışma ayarlarında, ekran okuyucu açıkken görünen bilgi satırı (Oyun ve Cam). Cevap modunu sessizce değiştirmez.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruyu dilediğin kadar dinleyebilirsin; cevap süresi seçtiğin moda göre başlar. Süresiz mod sıralamaya girmez.'**
+  String get settingsScreenReaderNote;
+
+  /// settingsScreenReaderNote'un "siz" dili (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Soruyu dilediğiniz kadar dinleyebilirsiniz; cevap süresi seçtiğiniz moda göre başlar. Süresiz mod sıralamaya girmez.'**
+  String get settingsScreenReaderNoteFormal;
 }
 
 class _AppLocalizationsDelegate

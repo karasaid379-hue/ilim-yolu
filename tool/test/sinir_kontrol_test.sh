@@ -357,6 +357,86 @@ bekle "geçişli: uygulamadan üçüncü taraf dio" 1 "ilim_yolu > b > dio" graf
   "$(paket b transitive '"dio"')" \
   "$(paket dio transitive '')"
 
+# flutter_soloud > http: gerekçeli DAR kenar istisnası (ADR 0018).
+bekle "geçişli: flutter_soloud > http istisnası temiz" 0 "$gecisli_temiz" grafik \
+  "$(paket ilim_yolu root '"ilim_audio"')" \
+  "$(paket ilim_audio root '"flutter_soloud"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: istisna kullanıldığı yazılır" 0 "flutter_soloud > http" grafik \
+  "$(paket ilim_yolu root '"flutter_soloud"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: http başka bir üst paketten gelirse kırmızı" 1 "ilim_audio > b > http" grafik \
+  "$(paket ilim_yolu root '')" \
+  "$(paket ilim_audio root '"flutter_soloud","b"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket b transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: istisna ziyaret sırasından bağımsız (b önce gelse de)" 1 "ilim_audio > b > http" grafik \
+  "$(paket ilim_yolu root '')" \
+  "$(paket ilim_audio root '"b","flutter_soloud"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket b transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: http doğrudan bağımlılıksa kırmızı" 1 "ilim_audio > http" grafik \
+  "$(paket ilim_yolu root '')" \
+  "$(paket ilim_audio root '"flutter_soloud","http"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: istisna yalnız flutter_soloud'a özel" 1 "ilim_audio > x_audio > http" grafik \
+  "$(paket ilim_yolu root '')" \
+  "$(paket ilim_audio root '"x_audio"')" \
+  "$(paket x_audio transitive '"http"')" \
+  "$(paket http transitive '')"
+
+bekle "geçişli: flutter_soloud'dan başka yasaklı paket kırmızı" 1 "flutter_soloud > dio" grafik \
+  "$(paket ilim_yolu root '"flutter_soloud"')" \
+  "$(paket flutter_soloud transitive '"http","dio"')" \
+  "$(paket http transitive '')" \
+  "$(paket dio transitive '')"
+
+bekle "geçişli: istisnalı http'nin altındaki yasaklı paket kırmızı" 1 "flutter_soloud > http > dio" grafik \
+  "$(paket ilim_yolu root '"flutter_soloud"')" \
+  "$(paket flutter_soloud transitive '"http"')" \
+  "$(paket http transitive '"dio"')" \
+  "$(paket dio transitive '')"
+
+# --- Birleşik release manifesti denetimi (tool/manifest_kontrol.sh) ---
+birlesik="$kok/birlesik.xml"
+birlesik_yaz() { printf '%s\n' "$@" > "$birlesik"; }
+birlesik_denetle() { MANIFEST_DOSYASI="$birlesik" bash "$DEPO/tool/manifest_kontrol.sh"; }
+birlesik_temiz="INTERNET ve RECORD_AUDIO yok"
+
+birlesik_yaz '<manifest>' '<uses-permission android:name="android.permission.VIBRATE"/>' '<application/>' '</manifest>'
+bekle "birleşik manifest: izinler temiz" 0 "$birlesik_temiz" birlesik_denetle
+
+birlesik_yaz '<manifest>' '<uses-permission' '  android:name="android.permission.INTERNET"/>' '</manifest>'
+bekle "birleşik manifest: INTERNET (çok satırlı)" 1 "INTERNET izni istiyor" birlesik_denetle
+
+birlesik_yaz '<manifest>' '<uses-permission-sdk-23 android:name="android.permission.INTERNET"/>' '</manifest>'
+bekle "birleşik manifest: uses-permission-sdk-23 INTERNET" 1 "INTERNET izni istiyor" birlesik_denetle
+
+birlesik_yaz '<manifest>' '<uses-permission android:name="android.permission.RECORD_AUDIO"/>' '</manifest>'
+bekle "birleşik manifest: RECORD_AUDIO" 1 "RECORD_AUDIO izni istiyor" birlesik_denetle
+
+birlesik_yaz '<manifest>' '<!-- <uses-permission android:name="android.permission.INTERNET"/> -->' '</manifest>'
+bekle "birleşik manifest: yorumdaki INTERNET sayılmaz" 0 "$birlesik_temiz" birlesik_denetle
+
+birlesik_yaz '<manifest>' '<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>' '</manifest>'
+bekle "birleşik manifest: tools:node=remove ihlal değil" 0 "$birlesik_temiz" birlesik_denetle
+
+rm -f -- "$birlesik"
+bekle "birleşik manifest: dosya yoksa hata" 1 "okunamadı" birlesik_denetle
+
+bekle "birleşik manifest: KAPI_MANIFEST=0 atlar (çıkış 3)" 3 "atlandı" \
+  env KAPI_MANIFEST=0 bash "$DEPO/tool/manifest_kontrol.sh"
+
 # Gerçek depo: geçici bir ihlal dosyası betiği kırmızıya çevirmeli.
 gercek() { env -u SINIR_KOK bash "$BETIK"; }
 if [ -e "$ihlal_dosyasi" ]; then

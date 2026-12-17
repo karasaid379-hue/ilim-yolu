@@ -11,6 +11,7 @@ import '../round/round_summary.dart';
 import '../scoring/scoring_policy.dart';
 import 'appearance.dart';
 import 'settings_policy.dart';
+import 'sound_prefs.dart';
 
 /// Yarışma modu (cevap süresi).
 enum QuizMode {
@@ -66,6 +67,7 @@ final class Profile {
     required this.lastUsedAt,
     this.themeChoice = ThemeChoice.auto,
     this.appearance = const AppearancePrefs(),
+    this.sound = const SoundPrefs(),
   });
 
   /// Yerel kimlik.
@@ -92,6 +94,9 @@ final class Profile {
   /// Görünüm ve erişilebilirlik tercihleri (profil başına).
   final AppearancePrefs appearance;
 
+  /// Ses, sesli okuma ve titreşim tercihleri (profil başına, yalnız cihazda).
+  final SoundPrefs sound;
+
   /// Yaşa karşılık gelen seviye.
   AgeLevel get level => AgeLevel.fromAge(age);
 
@@ -103,6 +108,7 @@ final class Profile {
     DateTime? lastUsedAt,
     ThemeChoice? themeChoice,
     AppearancePrefs? appearance,
+    SoundPrefs? sound,
   }) => Profile(
     id: id,
     name: name ?? this.name,
@@ -112,6 +118,7 @@ final class Profile {
     lastUsedAt: lastUsedAt ?? this.lastUsedAt,
     themeChoice: themeChoice ?? this.themeChoice,
     appearance: appearance ?? this.appearance,
+    sound: sound ?? this.sound,
   );
 
   @override
@@ -125,7 +132,8 @@ final class Profile {
           other.createdAt == createdAt &&
           other.lastUsedAt == lastUsedAt &&
           other.themeChoice == themeChoice &&
-          other.appearance == appearance;
+          other.appearance == appearance &&
+          other.sound == sound;
 
   @override
   int get hashCode => Object.hash(
@@ -137,6 +145,7 @@ final class Profile {
     lastUsedAt,
     themeChoice,
     appearance,
+    sound,
   );
 
   // Ad ve yaş bilerek yazılmaz: loglara kişisel veri düşmesin.

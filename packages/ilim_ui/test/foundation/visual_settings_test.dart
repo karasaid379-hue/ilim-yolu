@@ -7,138 +7,184 @@ import '../helpers/scene.dart';
 
 void main() {
   group('IyVisual.resolve tablosu', () {
-    // kalite, uygulama: hareket, şeffaflık; platform: animasyon, yüksek
-    // karşıtlık → beklenen: hareket, şeffaflık, cam modu.
+    // kalite, uygulama: hareket, şeffaflık, kontrast; platform: animasyon,
+    // yüksek kontrast, şeffaflığı azalt → beklenen: hareket, şeffaflık,
+    // yüksek kontrast, cam modu.
+    //
+    // Yüksek kontrast ile şeffaflığı azalt AYRI özelliklerdir: platformun
+    // `highContrast` bayrağı şeffaflığı azaltmaz (eskiden vekil sayılıyordu).
+    // Şeffaflığı yalnızca uygulama ayarı ya da platformun ayrı şeffaflık
+    // bayrağı (iOS kanalı, A6) opak yapar.
     final rows =
         <
           ({
             VisualQuality q,
             bool appMotion,
             bool appTransp,
+            bool appContrast,
             bool platAnim,
             bool platContrast,
+            bool platTransp,
             bool motion,
             bool transp,
+            bool contrast,
             GlassMode mode,
           })
-        >[
-          (
-            q: VisualQuality.high,
-            appMotion: false,
-            appTransp: false,
-            platAnim: false,
-            platContrast: false,
-            motion: false,
-            transp: false,
-            mode: GlassMode.real,
-          ),
-          (
-            q: VisualQuality.balanced,
-            appMotion: false,
-            appTransp: false,
-            platAnim: false,
-            platContrast: false,
-            motion: false,
-            transp: false,
-            mode: GlassMode.imitation,
-          ),
-          (
-            q: VisualQuality.batterySaver,
-            appMotion: false,
-            appTransp: false,
-            platAnim: false,
-            platContrast: false,
-            motion: false,
-            transp: false,
-            mode: GlassMode.imitation,
-          ),
-          // Hareketi azalt cam modunu değiştirmez.
-          (
-            q: VisualQuality.high,
-            appMotion: true,
-            appTransp: false,
-            platAnim: false,
-            platContrast: false,
-            motion: true,
-            transp: false,
-            mode: GlassMode.real,
-          ),
-          (
-            q: VisualQuality.high,
-            appMotion: false,
-            appTransp: false,
-            platAnim: true,
-            platContrast: false,
-            motion: true,
-            transp: false,
-            mode: GlassMode.real,
-          ),
-          // Şeffaflığı azalt: uygulama ayarı ya da yüksek karşıtlık → opak.
-          (
-            q: VisualQuality.high,
-            appMotion: false,
-            appTransp: true,
-            platAnim: false,
-            platContrast: false,
-            motion: false,
-            transp: true,
-            mode: GlassMode.opaque,
-          ),
-          (
-            q: VisualQuality.high,
-            appMotion: false,
-            appTransp: false,
-            platAnim: false,
-            platContrast: true,
-            motion: false,
-            transp: true,
-            mode: GlassMode.opaque,
-          ),
-          (
-            q: VisualQuality.balanced,
-            appMotion: false,
-            appTransp: true,
-            platAnim: false,
-            platContrast: false,
-            motion: false,
-            transp: true,
-            mode: GlassMode.opaque,
-          ),
-          (
-            q: VisualQuality.batterySaver,
-            appMotion: false,
-            appTransp: false,
-            platAnim: false,
-            platContrast: true,
-            motion: false,
-            transp: true,
-            mode: GlassMode.opaque,
-          ),
-          (
-            q: VisualQuality.batterySaver,
-            appMotion: true,
-            appTransp: true,
-            platAnim: true,
-            platContrast: true,
-            motion: true,
-            transp: true,
-            mode: GlassMode.opaque,
-          ),
-        ];
+        >[];
+    void row(
+      VisualQuality q, {
+      bool appMotion = false,
+      bool appTransp = false,
+      bool appContrast = false,
+      bool platAnim = false,
+      bool platContrast = false,
+      bool platTransp = false,
+      required bool motion,
+      required bool transp,
+      required bool contrast,
+      required GlassMode mode,
+    }) => rows.add((
+      q: q,
+      appMotion: appMotion,
+      appTransp: appTransp,
+      appContrast: appContrast,
+      platAnim: platAnim,
+      platContrast: platContrast,
+      platTransp: platTransp,
+      motion: motion,
+      transp: transp,
+      contrast: contrast,
+      mode: mode,
+    ));
+    // Hiçbir ayar yok.
+    row(
+      VisualQuality.high,
+      motion: false,
+      transp: false,
+      contrast: false,
+      mode: GlassMode.real,
+    );
+    row(
+      VisualQuality.balanced,
+      motion: false,
+      transp: false,
+      contrast: false,
+      mode: GlassMode.imitation,
+    );
+    row(
+      VisualQuality.batterySaver,
+      motion: false,
+      transp: false,
+      contrast: false,
+      mode: GlassMode.imitation,
+    );
+    // Hareketi azalt cam modunu değiştirmez.
+    row(
+      VisualQuality.high,
+      appMotion: true,
+      motion: true,
+      transp: false,
+      contrast: false,
+      mode: GlassMode.real,
+    );
+    row(
+      VisualQuality.high,
+      platAnim: true,
+      motion: true,
+      transp: false,
+      contrast: false,
+      mode: GlassMode.real,
+    );
+    // Şeffaflığı azalt: uygulama ayarı ya da platformun ayrı bayrağı → opak.
+    row(
+      VisualQuality.high,
+      appTransp: true,
+      motion: false,
+      transp: true,
+      contrast: false,
+      mode: GlassMode.opaque,
+    );
+    row(
+      VisualQuality.high,
+      platTransp: true,
+      motion: false,
+      transp: true,
+      contrast: false,
+      mode: GlassMode.opaque,
+    );
+    row(
+      VisualQuality.balanced,
+      appTransp: true,
+      motion: false,
+      transp: true,
+      contrast: false,
+      mode: GlassMode.opaque,
+    );
+    // Yüksek kontrast (platform ya da uygulama) şeffaflığı AZALTMAZ ve cam
+    // modunu değiştirmez.
+    row(
+      VisualQuality.high,
+      platContrast: true,
+      motion: false,
+      transp: false,
+      contrast: true,
+      mode: GlassMode.real,
+    );
+    row(
+      VisualQuality.high,
+      appContrast: true,
+      motion: false,
+      transp: false,
+      contrast: true,
+      mode: GlassMode.real,
+    );
+    row(
+      VisualQuality.batterySaver,
+      platContrast: true,
+      motion: false,
+      transp: false,
+      contrast: true,
+      mode: GlassMode.imitation,
+    );
+    // İkisi birden: birbirini etkilemez.
+    row(
+      VisualQuality.high,
+      appContrast: true,
+      appTransp: true,
+      motion: false,
+      transp: true,
+      contrast: true,
+      mode: GlassMode.opaque,
+    );
+    row(
+      VisualQuality.batterySaver,
+      appMotion: true,
+      appTransp: true,
+      platAnim: true,
+      platContrast: true,
+      motion: true,
+      transp: true,
+      contrast: true,
+      mode: GlassMode.opaque,
+    );
     for (final r in rows) {
       test(
-        '${r.q.name} · uygulama(hareket ${r.appMotion}, şeffaflık ${r.appTransp})'
-        ' · platform(animasyon ${r.platAnim}, karşıtlık ${r.platContrast})',
+        '${r.q.name} · uygulama(hareket ${r.appMotion}, şeffaflık '
+        '${r.appTransp}, kontrast ${r.appContrast}) · platform(animasyon '
+        '${r.platAnim}, kontrast ${r.platContrast}, şeffaflık ${r.platTransp})',
         () {
           final v = IyVisual.resolve(
             quality: r.q,
             appReduceMotion: r.appMotion,
             appReduceTransparency: r.appTransp,
+            appHighContrast: r.appContrast,
             platformDisableAnimations: r.platAnim,
             platformHighContrast: r.platContrast,
+            platformReduceTransparency: r.platTransp,
           );
           expect(v.reduceMotion, r.motion);
           expect(v.reduceTransparency, r.transp);
+          expect(v.highContrast, r.contrast);
           expect(v.glassMode, r.mode);
         },
       );
@@ -186,6 +232,7 @@ void main() {
       expect(seen.camBrightness, Brightness.dark);
       expect(seen.glassMode, GlassMode.imitation);
       expect(seen.reduceMotion, isFalse);
+      expect(seen.highContrast, isFalse);
     });
 
     testWidgets('platformun hareketi azalt bayrağı okunur', (tester) async {
@@ -193,17 +240,35 @@ void main() {
       expect(seen.reduceMotion, isTrue);
     });
 
-    testWidgets('platformun yüksek karşıtlık bayrağı şeffaflığı azaltır', (
-      tester,
-    ) async {
+    testWidgets('platformun yüksek kontrast bayrağı okunur ama şeffaflığı '
+        'azaltmaz', (tester) async {
       await pumpIy(
         tester,
         probe,
-        highContrast: true,
+        platformHighContrast: true,
         quality: VisualQuality.high,
       );
-      expect(seen.reduceTransparency, isTrue);
-      expect(seen.glassMode, GlassMode.opaque);
+      expect(seen.highContrast, isTrue);
+      expect(seen.reduceTransparency, isFalse);
+      expect(seen.glassMode, GlassMode.real);
+    });
+
+    testWidgets('uygulamanın yüksek kontrast ayarı okunur', (tester) async {
+      await pumpIy(tester, probe, highContrast: true);
+      expect(seen.highContrast, isTrue);
+      expect(seen.reduceTransparency, isFalse);
+    });
+
+    testWidgets('yüksek kontrast ayarı değişince alt ağaç yeniden kurulur', (
+      tester,
+    ) async {
+      Widget app(bool on) => MaterialApp(
+        home: IyVisualSettings(highContrast: on, child: probe),
+      );
+      await tester.pumpWidget(app(false));
+      expect(seen.highContrast, isFalse);
+      await tester.pumpWidget(app(true));
+      expect(seen.highContrast, isTrue);
     });
 
     testWidgets('uygulama ayarı değişince alt ağaç yeniden kurulur', (

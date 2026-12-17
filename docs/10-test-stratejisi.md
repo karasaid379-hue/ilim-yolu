@@ -10,12 +10,70 @@
 | Depo | drift `NativeDatabase.memory()` | ≥ %80 | Filtreli soru seçimi (karışık zorluk dahil), tek işlemde tur kaydı, `MistakeRepository` (yanlış veya süresi dolan, sonra doğru cevaplanmayan sorular), göçler |
 | Widget | `flutter_test` | Her ekran ve bileşen | Şık durumları, ayarların sınırları, profil oluşturma, Rehber alt sayfası ve "Yarışman Hazır!" kartı (onaysız tur başlamaz) |
 | Golden | `flutter_test` golden | Her ekran × 3 tema × metin ölçeği 1.0/1.6 | Ana ekran, Cam zemini (gece ve gündüz), soru (canlı, seri ve damla, tam dolum, taşma katmanı), sonuç (cezalı, taşma), yanlış inceleme, sıralama (Puan, En hızlı), geçmiş, rozetler (bu A5 ekranları dört palette: Cam gece ve gündüz ayrı), Rehber kartı (hazır, tekrar turu, anlaşılamadı, reddedildi); referans görüntüler `design/onizleme/` (bar ve seri madalyonu için referans `docs/06-tasarim-sistemi.md` v3; bu ikisinde tuval görüntüleri eskidir) |
-| Küçük ekran ve büyük metin | `flutter_test` yerleşim testi (golden değil) | Profil, ana ekran, ayarlar, Rehber alt sayfası ve kartı | 320×568 ve 360×640 ekranda metin ölçeği 2.0: taşma yok, içerik kaydırılabilir, birincil düğmeler erişilebilir |
-| Erişilebilirlik | `meetsGuideline` | Ana akış ekranları | Kontrast, dokunma hedefi, etiketli hedefler; seri rozeti ve bar taşması ekran okuyucuda metin olarak okunur. `textContrastGuideline` piksel örneklemesinin yanıldığı yerde (ince kenarlıklı hap, filigran üstünde kısa metin) oran tema renklerinden ölçülür |
+| Küçük ekran ve büyük metin | `flutter_test` yerleşim testi (golden değil) | Profil, ana ekran, ayarlar, Ses, Görünüm, Rehber alt sayfası ve kartı, soru (okuma, cevap, geri bildirim, ekran okuyucu "Sonraki soru"), sonuç, yanlış inceleme, geçmiş, sıralama, rozetler | 320×568 ve 360×640 ekranda metin ölçeği 2.0: taşma yok, içerik kaydırılabilir (sayfa sonuna ulaşılır), birincil düğmeler erişilebilir, hedefler ≥ 48 dp (`layout_test.dart`, `result_screen_test.dart`, `board_history_test.dart`) |
+| Erişilebilirlik | `meetsGuideline` | Bütün ekranlar × 4 palet × normal ve yüksek kontrast | Dört yönerge (aşağıdaki "Erişilebilirlik matrisi"); seri rozeti ve bar taşması ekran okuyucuda metin olarak okunur. `textContrastGuideline` piksel örneklemesinin yanıldığı yerde (ince kenarlıklı hap, filigran üstünde kısa metin, gradyan zemin) önce yönerge, geçmezse gerçek metin rengi ve zemin ölçümü, aynı eşikle (`test/support/text_contrast.dart`) |
+| Ses ve metin okuma (A6) | `flutter_test` / `package:test` + sahte portlar | `ilim_audio`, `SoundRules`, depo ve göç | Olay → ayar eşlemesinin tam olması, sıklık sınırı, tek geri bildirim kanalı, susturmada tercihlerin korunması, yaşam döngüsü, kesinti ve kulaklık, eksik dosya uyarısı ve yeniden yükleme olmaması, iOS ambient politikası ve flutter_tts çağrılarının yalnız merkezi politikadan yapılması, Android çevrimdışı Türkçe ses seçimi (tablo testi), TTS yokken/hatada/iptalde davranış, user.db v1 → v6 göç zinciri, ağdan yükleme API'si ve `package:http` yasağı (`dependency_rules_test`). Gerçek motor, gerçek TTS ve gecikme birim testte DEĞİL, cihazda ölçülür |
 | Entegrasyon | `integration_test` | Çevrimdışı tam akış | Profil → ayar → tur → sonuç → sıralama (uçak modunda); Rehber komutu → kart → Başla → tur (uçak modunda) |
 | Sunucu (Dal 2) | Serverpod test araçları + Docker PostgreSQL | Uç noktaların tamamı | Idempotency, yeniden puanlama, sıralama SQL'i (zorluk hücreleri, "tümü" yok; süresiz ve tekrar turları hariç) |
 | Sözleşme (Dal 2) | Paylaşılan test vektörleri | Puan formülü, niyet şeması | Uygulama ve sunucu aynı puanı üretir; `niyet.schema.json` iki tarafta aynı sonucu verir |
 | Yapay zekâ (Dal 2) | `FakeLlmProvider` + kayıtlı cevaplar | `AssistantEndpoint.parseQuizIntent`, `LlmIntentParser` | Geçersiz JSON, şema dışı konu, zaman aşımı (~4 sn) ve sağlayıcı yokken kurala dönüş; açık sayı/zorluk/mod sözcüklerinde kuralların önceliği; sağlayıcıya giden metinde ad, yaş ve iletişim bilgisi bulunmaması |
+
+## Erişilebilirlik matrisi (A6)
+
+Matris: ekran × palet (Oyun, Cam gece, Cam gündüz, Modern) × {normal, yüksek kontrast} için dört yönerge: `textContrastGuideline`, `androidTapTargetGuideline` (48 dp), `iOSTapTargetGuideline` (44 dp), `labeledTapTargetGuideline`. Her hücre tek bir testte sınanır; golden gerektirmez ve Linux kapısında da koşar. `packages/ilim_features/test/screens/a11y_guidelines_test.dart` dosyasının başlığı hücre → test haritasıdır.
+
+| Ekran | Normal | Yüksek kontrast |
+|---|---|---|
+| Ana ekran, Profil, Görünüm, Ses, Yarışma ayarları, Profil düzenleme ve oluşturma (ekran okuyucu varyantları ve kaydırılan dilimler dahil) | `tap_target_guidelines_test.dart` | `tap_target_guidelines_test.dart` |
+| Soru: okuma evresi (okuma düğmesiyle) | `round_sound_screen_test.dart` | `round_sound_screen_test.dart` |
+| Soru: ekran okuyucu, geri bildirim ve "Sonraki soru" | `round_sound_screen_test.dart` | `round_sound_screen_test.dart` |
+| Soru: cevap evresi | `round_screen_test.dart` | `a11y_guidelines_test.dart` |
+| Soru: okuma evresi (ekran okuyucu) ve cevap evresi (ekran okuyucu) | `a11y_guidelines_test.dart` | `a11y_guidelines_test.dart` |
+| Soru: geri bildirim (doğru, yanlış) | `a11y_guidelines_test.dart` | `a11y_guidelines_test.dart` |
+| Sonuç (cezalı, taşma), yanlış inceleme, geçmiş, sıralama (Puan, En hızlı), rozetler | `stats_golden_test.dart` | `a11y_guidelines_test.dart` |
+
+- **Yüksek kontrast** ayrı bir palettir (platform `MediaQuery.highContrast` VEYA profildeki uygulama anahtarı); şeffaflığı azaltmaktan bağımsızdır. Token düzeyi: gövde metni ≥ 7:1, büyük metin ≥ 4.5:1, kenar ≥ 3:1 (`ilim_ui/test/tokens/high_contrast_test.dart`, `high_contrast_widgets_test.dart`); ekran düzeyi: yukarıdaki matris.
+- **Ölçek 2.0** yerleşim testleri küçük ekran satırında yukarıdadır; ayrıca "En büyük" yazı boyutu (Görünüm) ve cihaz ölçeği iki ayrı yoldan 2.0 verir ve ikisi de sınanır.
+- **Ses ve TTS testleri:** `ilim_audio/test` (`engine_audio_service_test`, `audio_session_policy_test`, `flutter_tts_read_aloud_test`, `tts_voice_selection_test`, `sound_category_test`, `dependency_rules_test`), `ilim_core/test` (`sound_prefs_test`, `read_aloud_test`, `round_engine_assist_test`), `ilim_offline_data/test` (v1 → v6 göçü), `ilim_features/test` (`sound_screen_test`, `round_sound_screen_test`, `round_access_test`, `audio_root_test`, `high_contrast_root_test`).
+- **Bilinen normal mod kontrast açıkları** (tasarım kararı bekliyor; `PROGRESS.md`): Oyun'da desen üstünde küçük beyaz metin (~3,9:1), süre çubuğunun izi, Modern uyarı ikonu, Cam gündüz podyumunda 2. sıra. Matris bunları gizlemez; yüksek kontrast paleti bu açıkları kapatır.
+
+## Erişilebilirlik kontrol listesi
+
+Otomatik testle karşılananlar işaretlidir (test adıyla); cihaz gerektirenler "açık (cihaz)" olarak kalır ve `docs/arastirma/a6-ses-cihaz-olcumleri.md` ile kapatılır.
+
+- [x] Dokunma hedefi ≥ 48 dp, etiketli hedefler, metin kontrastı: matris (yukarıda), dört palet, normal ve yüksek kontrast.
+- [x] Tüm etkileşimli öğelerde Türkçe `Semantics` etiketi: `labeledTapTargetGuideline` (matris); şık, süre ve puan ekran okuyucuda metin: `round_screen_test` "şık etiketi, süre ve puan ekran okuyucuda metin olarak okunur".
+- [x] Doğru/yanlış sonucu ekran okuyucuya duyurulur, hap iki kez okunmaz: `round_sound_screen_test` "sonuç duyurulur; geri bildirim hapı canlı bölge değildir".
+- [x] Ekran okuyucu açıkken okuma süresizdir, "Hazırım" cevap süresini başlatır, "Sonraki soru" ile ilerlenir, çift dokunuşta tek soru ilerler, cevapsız atlama olmaz: `round_engine_assist_test`, `round_access_test`, `round_sound_screen_test`.
+- [x] Ekran okuyucu açıkken cevap modu değişmez ve klasik tur sıralamaya girer; Süresiz seçilince sıralama notu: `round_access_test`, `quiz_settings_screen_test`.
+- [x] Renk körlüğü: doğru/yanlış ikon + metin + renk (yüksek kontrastta da): `ilim_ui` `high_contrast_widgets_test` ("doğru ve yanlış renk + ikon + metinle verilir"), `iy_feedback_pill_test`; ekran hücreleri `a11y_guidelines_test` (geri bildirim).
+- [x] Metin ölçeği 1.6'ya kadar taşma yok, 2.0'da kaydırılabilir (320×568 ve 360×640): `layout_test`, `result_screen_test`, `board_history_test`, `round_screen_test`.
+- [x] Hareketi azalt, şeffaflığı azalt ve yüksek kontrast uygulama içi anahtarları ve platform ayarıyla VEYA: `appearance_screen_test`, `high_contrast_root_test`, `ilim_ui` `visual_settings_test`.
+- [x] Süre modları (10/20 sn, süresiz) WCAG 2.2.1: Süresiz mod her yaşta tur başlamadan seçilebilir (`quiz_settings_screen_test`).
+- [x] Arka plan sesi ekran okuyucu açıkken çalmaz, sesli okuma kendiliğinden başlamaz: `round_access_test` (arka plan sesi grubu), `audio_root_test`, `sound_screen_test` (ekran okuyucu notu).
+- [ ] **açık (cihaz):** TalkBack ve VoiceOver ile tam tur ve Rehber akışı (odak sırası, duyurular, odak taşıma).
+- [ ] **açık (cihaz):** ekran okuyucu + elle TTS düğmesi çakışması; ekran okuyucu + arka plan sesi.
+- [ ] **açık (cihaz):** iOS "şeffaflığı azalt" kanalı (`MethodChannel`; Windows'ta derlenemez).
+- [ ] **açık (cihaz):** gerçek cihazda 2.0 yazı ölçeği (sistem ayarı).
+
+## Cihazda yapılacaklar (A6)
+
+Birim ve widget testiyle kanıtlanamayanlar; sonuçlar `docs/arastirma/a6-ses-cihaz-olcumleri.md` tablosuna yazılır, yapılamayanlar `PROGRESS.md`'de "açık (cihaz)" kalır.
+
+1. Android TalkBack ile tam tur; iOS VoiceOver ile tam tur.
+2. Ekran okuyucu + elle TTS düğmesi çakışması (çakışma önlenemezse `readAloudButtonWithScreenReader` = `false`, ADR 0017 Ek).
+3. Ekran okuyucu + arka plan sesi (çalmamalı).
+4. iOS sessiz anahtarı: efektler, arka plan sesi ve sesli okuma susmalı.
+5. Uçak modunda TTS (çevrimdışı Türkçe ses).
+6. Türkçe ses yokken davranış: düğme gizli, Ses ekranında yardım kartı.
+7. Kulaklığı çıkarma: arka plan sesi ve TTS durur, kendiliğinden sürmez.
+8. Telefon görüşmesi kesintisi (Android ve iOS).
+9. Başka uygulamanın müziğiyle birlikte çalma (karışmalı, onu kesmemeli).
+10. 2.0 yazı ölçeği (sistem ayarı) ile tam tur.
+11. flutter_soloud ve audio_session dinleyicilerinin çakışması.
+12. `no_xiph_libs` kapalıyken Android derlemesi ve çalışması.
+13. MP3 arka plan döngüsü dikişi (tık/boşluk).
+14. Ses gecikmesi < 50 ms (cihaz başına tablo; yöntem şablonda).
 
 ## Kurallar
 
@@ -33,5 +91,5 @@
 3. Tur: geri sayım, okuma evresi (8 yaş; süre soru uzunluğuna göre 3–20 sn, "Hazırım" ile erken geçiş), doğru/yanlış/süre doldu, seri rozeti x2–x6 (yüzde yok), bonus damlası, bar taşması; tur içinde sayı toplam puan, en yüksek puan ve yüzde görünmüyor; arka plana alıp geri dönme ("Devam Et"), bildirim paneli veya kontrol merkezi açıp kapama (sessiz donma, "Devam Et" yok).
 4. Sonuç ve sıralama: ham puan → seri bonusu → toplam sırası, "Bar taştı!", puan aktarımı, en hızlı uygunluğu; süresiz ve tekrar turları sıralamada yok.
 5. Akıllı Rehber (uçak modunda; yazarak ve mikrofonla): "Bana namazdan 20 soru sor", "Zor seviyede 30 soru", "Yanlışlarımı tekrar et", "namazı kaçırırsam günah mı?", "asdfgh" → doğru kart; [Değiştir] kayıtlı ayarları değiştirmiyor; 9 yaş profilinde "Risale-i Nur" isteği seviye uyarısıyla "Bediüzzaman'ın hayatı"na dönüyor.
-6. Erişilebilirlik: TalkBack/VoiceOver ile tam tur ve Rehber akışı; metin ölçeği en büyük; hareketi azalt (zemin durur, damla ve taşma anlık); şeffaflığı azalt.
-7. Ses: sessiz anahtarı (iOS), arka plan sesi kapalı varsayılan, enstrümansız mod; seri sesleri x2–x6 yükselen perde.
+6. Erişilebilirlik: TalkBack/VoiceOver ile tam tur ve Rehber akışı (ekran okuyucuda okuma evresi süresiz, "Hazırım", "Sonraki soru"); metin ölçeği en büyük; hareketi azalt (zemin durur, damla ve taşma anlık); şeffaflığı azalt; yüksek kontrast (Görünüm anahtarı ve sistem ayarı).
+7. Ses: sessiz anahtarı (iOS), arka plan sesi kapalı varsayılan; seri sesleri x2–x6 yükselen perde (sabit dosyalar, perde oynaması yok); "Sesleri kapat" ve geri açınca tercihlerin korunması; sesli okuma (otomatik ve elle), kulaklık ve telefon görüşmesi. Enstrümansız mod arayüzde yoktur (karar bekliyor). Tam liste: "Cihazda yapılacaklar (A6)".

@@ -59,6 +59,9 @@ void main() {
         'barOverflowed',
         'starLit',
         'roundEnd',
+        'buttonTap',
+        'answerSelect',
+        'badgeEarned',
       });
     });
 
@@ -100,6 +103,9 @@ void main() {
       SoundEvent.barOverflowed: 'Bar taştı (tur içinde bir kez)',
       SoundEvent.starLit: 'Yıldız yandı',
       SoundEvent.roundEnd: 'Tur sonu',
+      SoundEvent.buttonTap: 'Düğme dokunuşu',
+      SoundEvent.answerSelect: 'Şık seçme',
+      SoundEvent.badgeEarned: 'Rozet kazanma',
     };
 
     test(

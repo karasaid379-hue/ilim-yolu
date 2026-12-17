@@ -23,25 +23,36 @@ class IyVisual {
     required this.reduceMotion,
     required this.reduceTransparency,
     required this.camBrightness,
+    this.highContrast = false,
   });
 
   /// Uygulama ayarı ile platform bayraklarını birleştirir.
   ///
   /// - hareketi azalt = uygulama ayarı veya platform `disableAnimations`;
-  /// - şeffaflığı azalt = uygulama ayarı veya platform `highContrast`
-  ///   (platformda ayrı bir "şeffaflığı azalt" bayrağı yoktur; iOS kanalı A6'da).
+  /// - şeffaflığı azalt = uygulama ayarı veya [platformReduceTransparency];
+  /// - yüksek kontrast = uygulama ayarı veya platform `highContrast`.
+  ///
+  /// Yüksek kontrast ile şeffaflığı azalt **ayrı** özelliklerdir: platformun
+  /// yüksek kontrast bayrağı şeffaflığı azaltmaz (Cam yüksek kontrastta zaten
+  /// palet değeri olarak neredeyse opak dolgu kullanır). Platformda ayrı bir
+  /// "şeffaflığı azalt" bayrağı Flutter'da yoktur; iOS için ayrı bir platform
+  /// kanalı bağlanınca [platformReduceTransparency] ile verilir (varsayılan
+  /// kapalı).
   factory IyVisual.resolve({
     required VisualQuality quality,
     required bool appReduceMotion,
     required bool appReduceTransparency,
     required bool platformDisableAnimations,
     required bool platformHighContrast,
+    bool appHighContrast = false,
+    bool platformReduceTransparency = false,
     Brightness camBrightness = Brightness.dark,
   }) => IyVisual(
     quality: quality,
     reduceMotion: appReduceMotion || platformDisableAnimations,
-    reduceTransparency: appReduceTransparency || platformHighContrast,
+    reduceTransparency: appReduceTransparency || platformReduceTransparency,
     camBrightness: camBrightness,
+    highContrast: appHighContrast || platformHighContrast,
   );
 
   /// Görsel kalite.
@@ -55,6 +66,12 @@ class IyVisual {
 
   /// Cam temasının gece ya da gündüz oluşu.
   final Brightness camBrightness;
+
+  /// Yüksek kontrast açık mı (uygulama ayarı veya platform). Temanın
+  /// ([IyColors.highContrast]) aynı değerle kurulması uygulamanın
+  /// sorumluluğudur; bu bayrak yalnızca tema dışı kararlar içindir (ör. Cam
+  /// zemininin sade çizilmesi).
+  final bool highContrast;
 
   /// Cam yüzeylerin çizim yolu.
   ///
@@ -82,11 +99,17 @@ class IyVisual {
       other.quality == quality &&
       other.reduceMotion == reduceMotion &&
       other.reduceTransparency == reduceTransparency &&
-      other.camBrightness == camBrightness;
+      other.camBrightness == camBrightness &&
+      other.highContrast == highContrast;
 
   @override
-  int get hashCode =>
-      Object.hash(quality, reduceMotion, reduceTransparency, camBrightness);
+  int get hashCode => Object.hash(
+    quality,
+    reduceMotion,
+    reduceTransparency,
+    camBrightness,
+    highContrast,
+  );
 }
 
 /// Uygulama düzeyindeki görsel ayarları ağaca taşır (kökte bir kez sarılır).
@@ -102,6 +125,7 @@ class IyVisualSettings extends InheritedWidget {
     this.reduceMotion = false,
     this.reduceTransparency = false,
     this.camBrightness = Brightness.dark,
+    this.highContrast = false,
     super.key,
   });
 
@@ -117,6 +141,9 @@ class IyVisualSettings extends InheritedWidget {
   /// Cam teması gece ya da gündüz.
   final Brightness camBrightness;
 
+  /// "Yüksek kontrast" uygulama ayarı (platform ayarıyla VEYA'lanır).
+  final bool highContrast;
+
   /// Çözülmüş değer; platform bayraklarını (`MediaQuery`) da hesaba katar.
   static IyVisual of(BuildContext context) {
     final settings = context
@@ -125,6 +152,7 @@ class IyVisualSettings extends InheritedWidget {
       quality: settings?.quality ?? VisualQuality.balanced,
       appReduceMotion: settings?.reduceMotion ?? false,
       appReduceTransparency: settings?.reduceTransparency ?? false,
+      appHighContrast: settings?.highContrast ?? false,
       platformDisableAnimations:
           MediaQuery.maybeDisableAnimationsOf(context) ?? false,
       platformHighContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
@@ -137,5 +165,6 @@ class IyVisualSettings extends InheritedWidget {
       quality != oldWidget.quality ||
       reduceMotion != oldWidget.reduceMotion ||
       reduceTransparency != oldWidget.reduceTransparency ||
-      camBrightness != oldWidget.camBrightness;
+      camBrightness != oldWidget.camBrightness ||
+      highContrast != oldWidget.highContrast;
 }

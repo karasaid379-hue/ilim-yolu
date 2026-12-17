@@ -129,6 +129,59 @@
   "@roundReadyButton": {
     "description": "Okuma evresini erken bitirip cevap evresine geçiren düğme."
   },
+  "roundSoundMute": "Sesleri kapat",
+  "@roundSoundMute": {
+    "description": "Tur ekranının üst çubuğundaki düğmenin ekran okuyucu etiketi (sesler açıkken): efekt ve arka plan seslerini birlikte susturur. Sesli okuma ve titreşim bundan etkilenmez."
+  },
+  "roundSoundUnmute": "Sesleri aç",
+  "@roundSoundUnmute": {
+    "description": "Aynı düğmenin etiketi, sesler kapalıyken: alttaki ses tercihleri aynen geri gelir."
+  },
+  "roundReadAloudStop": "Okumayı durdur",
+  "@roundReadAloudStop": {
+    "description": "Soru kartındaki düğmenin etiketi, soru sesli okunurken."
+  },
+  "roundReadAloudReplay": "Tekrar dinle",
+  "@roundReadAloudReplay": {
+    "description": "Soru kartındaki düğmenin etiketi, soru bir kez okunduktan sonra (cevap evresinde de kullanılır; süreyi durdurmaz)."
+  },
+  "roundNextQuestion": "Sonraki soru",
+  "@roundNextQuestion": {
+    "description": "Ekran okuyucu açıkken geri bildirimden sonra görünen düğme: tur kendiliğinden ilerlemez, bu düğme sonraki soruya geçirir."
+  },
+  "roundFinishRound": "Turu bitir",
+  "@roundFinishRound": {
+    "description": "Ekran okuyucu açıkken son sorunun geri bildiriminden sonra görünen düğme: tur sonuna geçirir."
+  },
+  "roundSpeechChoice": "{number}. şık: {text}",
+  "@roundSpeechChoice": {
+    "description": "Soru sesli okunurken her şıkkın okunuş kalıbı (ör. '1. şık: ...'). Şıklar soru metninden sonra sırayla okunur.",
+    "placeholders": {
+      "number": {"type": "int"},
+      "text": {"type": "String"}
+    }
+  },
+  "roundAnnounceCorrect": "Doğru, +{points} puan",
+  "@roundAnnounceCorrect": {
+    "description": "Doğru cevaptan sonra ekran okuyucuya duyurulan metin.",
+    "placeholders": {
+      "points": {"type": "int"}
+    }
+  },
+  "roundAnnounceWrong": "Yanlış. Doğru cevap: {answer}",
+  "@roundAnnounceWrong": {
+    "description": "Yanlış cevaptan sonra ekran okuyucuya duyurulan metin; doğru şıkkın metni eklenir.",
+    "placeholders": {
+      "answer": {"type": "String"}
+    }
+  },
+  "roundAnnounceTimeUp": "Süre doldu. Doğru cevap: {answer}",
+  "@roundAnnounceTimeUp": {
+    "description": "Süre dolunca ekran okuyucuya duyurulan metin; doğru şıkkın metni eklenir.",
+    "placeholders": {
+      "answer": {"type": "String"}
+    }
+  },
   "questionReadAloud": "Soruyu sesli oku",
   "@questionReadAloud": {
     "description": "Soru kartındaki sesli okuma düğmesinin ekran okuyucu etiketi. Düğme yalnız cihazda sesli okuma yeteneği varsa görünür."
@@ -2616,5 +2669,121 @@
   "homeStatRankUnit": "cihazda sıra",
   "@homeStatRankUnit": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
   "homeStatNoRank": "—",
-  "@homeStatNoRank": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."}
+  "@homeStatNoRank": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "soundSettingsTitle": "Ses",
+  "@soundSettingsTitle": {"description": "Profil > Ses ekranının başlığı ve Profil ekranındaki satırın adı (A6)."},
+  "soundSettingsSummaryMuted": "Sesler kapalı",
+  "@soundSettingsSummaryMuted": {"description": "Profil ekranındaki Ses satırının özeti: genel susturma açıkken."},
+  "soundSettingsSummaryEffectsOn": "Efekt sesleri açık · Arka plan: {background}",
+  "@soundSettingsSummaryEffectsOn": {"description": "Profil ekranındaki Ses satırının özeti.", "placeholders": {"background": {"type": "String"}}},
+  "soundSettingsSummaryEffectsOff": "Efekt sesleri kapalı · Arka plan: {background}",
+  "@soundSettingsSummaryEffectsOff": {"description": "Profil ekranındaki Ses satırının özeti, efekt ana anahtarı kapalıyken.", "placeholders": {"background": {"type": "String"}}},
+  "soundSettingsMuteTitle": "Sesleri kapat",
+  "@soundSettingsMuteTitle": {"description": "Ses ekranı: genel susturma anahtarının başlığı."},
+  "soundSettingsMuteNote": "Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihlerin silinmez.",
+  "@soundSettingsMuteNote": {"description": "Genel susturma anahtarının açıklaması (Oyun ve Cam, \"sen\" dili)."},
+  "soundSettingsMuteNoteFormal": "Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihleriniz silinmez.",
+  "@soundSettingsMuteNoteFormal": {"description": "soundSettingsMuteNote'un \"siz\" dili (Modern)."},
+  "soundSettingsEffectsTitle": "Efekt sesleri",
+  "@soundSettingsEffectsTitle": {"description": "Ses ekranı: efekt ana anahtarının başlığı."},
+  "soundSettingsEffectsNote": "Doğru, yanlış ve diğer kısa sesler.",
+  "@soundSettingsEffectsNote": {"description": "Efekt ana anahtarının açıklaması."},
+  "soundSettingsEffectsOffNote": "Efekt sesleri kapalı",
+  "@soundSettingsEffectsOffNote": {"description": "Efekt ana anahtarı kapalıyken alt anahtarların altında görünen not; alt anahtarlar devre dışıdır ama değerleri korunur."},
+  "soundSettingsMutedCardNote": "Sesler kapalı",
+  "@soundSettingsMutedCardNote": {"description": "Efekt ve arka plan kartlarının başında, \"Sesleri kapat\" açıkken görünen kısa not. Kartlardaki tercihler düzenlenebilir kalır; yalnız soluk gösterilir."},
+  "soundSettingsSubDisabledSemantic": "{setting}. Efekt sesleri kapalı olduğu için şu an değiştirilemez.",
+  "@soundSettingsSubDisabledSemantic": {"description": "Devre dışı alt anahtarın ekran okuyucu etiketi.", "placeholders": {"setting": {"type": "String"}}},
+  "soundSettingsCorrectTitle": "Doğru cevap",
+  "@soundSettingsCorrectTitle": {"description": "Alt anahtar başlığı."},
+  "soundSettingsCorrectNote": "Kısa ve hoş bir ses.",
+  "@soundSettingsCorrectNote": {"description": "Doğru cevap sesinin açıklaması."},
+  "soundSettingsWrongTitle": "Yanlış cevap",
+  "@soundSettingsWrongTitle": {"description": "Alt anahtar başlığı."},
+  "soundSettingsWrongNote": "Yumuşak bir uyarı.",
+  "@soundSettingsWrongNote": {"description": "Yanlış cevap sesinin açıklaması; cezalandırıcı değildir."},
+  "soundSettingsTapTitle": "Düğme ve şık sesi",
+  "@soundSettingsTapTitle": {"description": "Alt anahtar başlığı (varsayılan kapalı)."},
+  "soundSettingsTapNote": "Dokunuşlarda çok hafif bir tık.",
+  "@soundSettingsTapNote": {"description": "Düğme ve şık seçme sesinin açıklaması."},
+  "soundSettingsStreakTitle": "Seri bonusu",
+  "@soundSettingsStreakTitle": {"description": "Alt anahtar başlığı."},
+  "soundSettingsStreakNote": "Kısa, yükselen bir ses.",
+  "@soundSettingsStreakNote": {"description": "Seri bonusu sesinin açıklaması."},
+  "soundSettingsBadgeTitle": "Rozet",
+  "@soundSettingsBadgeTitle": {"description": "Alt anahtar başlığı."},
+  "soundSettingsBadgeNote": "Rozet kazanınca özel bir başarı sesi.",
+  "@soundSettingsBadgeNote": {"description": "Rozet sesinin açıklaması."},
+  "soundSettingsRoundEndTitle": "Tur sonu",
+  "@soundSettingsRoundEndTitle": {"description": "Alt anahtar başlığı."},
+  "soundSettingsRoundEndNote": "Tur bitince kısa bir kutlama.",
+  "@soundSettingsRoundEndNote": {"description": "Tur sonu sesinin açıklaması."},
+  "soundSettingsSfxVolumeTitle": "Efekt ses düzeyi",
+  "@soundSettingsSfxVolumeTitle": {"description": "Efekt ses düzeyi kaydırıcısının başlığı ve ekran okuyucu etiketi."},
+  "soundSettingsVolumeValue": "%{percent}",
+  "@soundSettingsVolumeValue": {"description": "Ses düzeyi kaydırıcısının görünen değeri.", "placeholders": {"percent": {"type": "int"}}},
+  "soundSettingsVolumeSpoken": "yüzde {percent}",
+  "@soundSettingsVolumeSpoken": {"description": "Ses düzeyi kaydırıcısının ekran okuyucuda okunan değeri.", "placeholders": {"percent": {"type": "int"}}},
+  "soundSettingsBackgroundTitle": "Arka plan sesi",
+  "@soundSettingsBackgroundTitle": {"description": "Ses ekranı: arka plan sesi seçiminin başlığı."},
+  "soundBackgroundOff": "Kapalı",
+  "@soundBackgroundOff": {"description": "Arka plan sesi seçeneği."},
+  "soundBackgroundNature": "Doğa",
+  "@soundBackgroundNature": {"description": "Arka plan sesi seçeneği."},
+  "soundBackgroundSoftTone": "Yumuşak ton",
+  "@soundBackgroundSoftTone": {"description": "Arka plan sesi seçeneği."},
+  "soundSettingsBackgroundOffNote": "Soru çözerken arka planda ses çalmaz.",
+  "@soundSettingsBackgroundOffNote": {"description": "Arka plan sesi kapalıyken seçili seçeneğin açıklaması."},
+  "soundSettingsBackgroundNatureNote": "Kayıtlı rüzgâr, su ve kuş sesi.",
+  "@soundSettingsBackgroundNatureNote": {"description": "Doğa seçeneğinin açıklaması."},
+  "soundSettingsBackgroundSoftToneNote": "Sakin, sentezlenmiş bir ambiyans.",
+  "@soundSettingsBackgroundSoftToneNote": {"description": "Yumuşak ton seçeneğinin açıklaması."},
+  "soundSettingsBackgroundVolumeTitle": "Arka plan ses düzeyi",
+  "@soundSettingsBackgroundVolumeTitle": {"description": "Arka plan ses düzeyi kaydırıcısının başlığı ve ekran okuyucu etiketi."},
+  "soundSettingsBackgroundWhenNote": "Yalnız soru çözerken çalar; ekran okuyucu açıkken çalmaz.",
+  "@soundSettingsBackgroundWhenNote": {"description": "Arka plan sesinin ne zaman çaldığını söyleyen sabit not."},
+  "soundSettingsReadAloudTitle": "Sesli okuma",
+  "@soundSettingsReadAloudTitle": {"description": "Ses ekranı: otomatik sesli okuma anahtarının başlığı."},
+  "soundSettingsReadAloudNote": "Soru ve şıklar kendiliğinden okunur. Soru ekranındaki “Soruyu sesli oku” düğmesi buna bağlı değildir.",
+  "@soundSettingsReadAloudNote": {"description": "Otomatik sesli okuma anahtarının açıklaması."},
+  "soundSettingsReadAloudNoteOyun": "Soru ve şıklar kendiliğinden okunur. Soru ekranındaki düğme bu ayardan bağımsız çalışır.",
+  "@soundSettingsReadAloudNoteOyun": {"description": "Otomatik sesli okuma anahtarının açıklaması (Oyun teması: kısa ve sade)."},
+  "soundSettingsVoiceHelpTitle": "Türkçe ses gerekli",
+  "@soundSettingsVoiceHelpTitle": {"description": "Cihazda sesli okuma yeteneği yokken görünen yardım kartının başlığı."},
+  "soundSettingsVoiceHelpIntro": "Sesli okuma için cihazda Türkçe bir ses yüklü olmalı. Okuma internetsiz çalışır; bu yüzden ses verisinin cihaza indirilmiş olması gerekir.",
+  "@soundSettingsVoiceHelpIntro": {"description": "Yardım kartının giriş metni (Oyun ve Cam, \"sen\" dili ile ortak; ikinci tekil kişi yok)."},
+  "soundSettingsVoiceHelpAndroid": "Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükle.",
+  "@soundSettingsVoiceHelpAndroid": {"description": "Android için adım adım yönerge (Oyun ve Cam)."},
+  "soundSettingsVoiceHelpAndroidFormal": "Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükleyin.",
+  "@soundSettingsVoiceHelpAndroidFormal": {"description": "Android yönergesinin \"siz\" dili (Modern)."},
+  "soundSettingsVoiceHelpIos": "Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indir.",
+  "@soundSettingsVoiceHelpIos": {"description": "iOS için adım adım yönerge (Oyun ve Cam)."},
+  "soundSettingsVoiceHelpIosFormal": "Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indirin.",
+  "@soundSettingsVoiceHelpIosFormal": {"description": "iOS yönergesinin \"siz\" dili (Modern)."},
+  "soundSettingsVoiceHelpOther": "Cihazının metin okuma ayarlarından Türkçe ses verisini yükle.",
+  "@soundSettingsVoiceHelpOther": {"description": "Android ve iOS dışındaki platformlar için genel yönerge (Oyun ve Cam)."},
+  "soundSettingsVoiceHelpOtherFormal": "Cihazınızın metin okuma ayarlarından Türkçe ses verisini yükleyin.",
+  "@soundSettingsVoiceHelpOtherFormal": {"description": "Genel yönergenin \"siz\" dili (Modern)."},
+  "soundSettingsVoiceHelpMenuNote": "Menü adları cihaza göre değişebilir.",
+  "@soundSettingsVoiceHelpMenuNote": {"description": "Yardım kartının son notu."},
+  "soundSettingsVoiceHelpOyunAsk": "Bir büyüğünden yardım iste.",
+  "@soundSettingsVoiceHelpOyunAsk": {"description": "Türkçe ses yardım kartının sonunda, yalnız Oyun temasında (çocuk): ses yükleme adımları için bir yetişkinden yardım istenir."},
+  "soundSettingsHapticsTitle": "Titreşim",
+  "@soundSettingsHapticsTitle": {"description": "Ses ekranı: titreşim anahtarının başlığı."},
+  "soundSettingsHapticsNote": "Cevaplarda kısa titreşim.",
+  "@soundSettingsHapticsNote": {"description": "Titreşim anahtarının açıklaması."},
+  "soundSettingsIosSilentNote": "iPhone’un sessiz anahtarı açıkken efektler, arka plan sesi ve sesli okuma duyulmaz.",
+  "@soundSettingsIosSilentNote": {"description": "Yalnız iOS'ta görünen not."},
+  "soundSettingsScreenReaderNote": "Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsin.",
+  "@soundSettingsScreenReaderNote": {"description": "Ekran okuyucu açıkken görünen bilgi notu (Oyun ve Cam)."},
+  "soundSettingsScreenReaderNoteFormal": "Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsiniz.",
+  "@soundSettingsScreenReaderNoteFormal": {"description": "soundSettingsScreenReaderNote'un \"siz\" dili (Modern)."},
+  "appearanceHighContrastTitle": "Yüksek kontrast",
+  "@appearanceHighContrastTitle": {"description": "Görünüm ekranı: yüksek kontrast anahtarının başlığı."},
+  "appearanceHighContrastNote": "Belirgin kenarlar, koyu renkler; süs desenleri kapanır. Şeffaflığı azaltmadan bağımsız çalışır.",
+  "@appearanceHighContrastNote": {"description": "Yüksek kontrast anahtarının açıklaması (kişi eki yok: Oyun, Cam ve Modern \"sen\"/\"siz\" dilinde ortak). Doğru ve yanlış her zaman renk, simge ve metinle gösterilir."},
+  "settingsScreenReaderNote": "Soruyu dilediğin kadar dinleyebilirsin; cevap süresi seçtiğin moda göre başlar. Süresiz mod sıralamaya girmez.",
+  "@settingsScreenReaderNote": {"description": "Yarışma ayarlarında, ekran okuyucu açıkken görünen bilgi satırı (Oyun ve Cam). Cevap modunu sessizce değiştirmez."},
+  "settingsScreenReaderNoteFormal": "Soruyu dilediğiniz kadar dinleyebilirsiniz; cevap süresi seçtiğiniz moda göre başlar. Süresiz mod sıralamaya girmez.",
+  "@settingsScreenReaderNoteFormal": {"description": "settingsScreenReaderNote'un \"siz\" dili (Modern)."}
 }

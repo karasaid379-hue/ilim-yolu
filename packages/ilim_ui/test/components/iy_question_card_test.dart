@@ -116,7 +116,7 @@ void main() {
         handle.dispose();
       });
 
-      testWidgets('sesli oku düğmesi ≥ 44 × 44 dp, dokununca bir kez çağrılır, '
+      testWidgets('sesli oku düğmesi ≥ 48 × 48 dp, dokununca bir kez çağrılır, '
           'düğme olarak okunur', (tester) async {
         final handle = tester.ensureSemantics();
         var taps = 0;
@@ -129,8 +129,8 @@ void main() {
             textScale: scale,
           );
           final size = tester.getSize(find.byType(IyPressable));
-          expect(size.width, greaterThanOrEqualTo(44), reason: '×$scale');
-          expect(size.height, greaterThanOrEqualTo(44), reason: '×$scale');
+          expect(size.width, greaterThanOrEqualTo(48), reason: '×$scale');
+          expect(size.height, greaterThanOrEqualTo(48), reason: '×$scale');
         }
         final data = tester
             .getSemantics(find.bySemanticsLabel('Soruyu sesli oku'))
@@ -346,6 +346,105 @@ void main() {
       expect(find.byType(BackdropFilter), findsNothing, reason: palette.name);
     }
   });
+
+  // A6 tur B: sesli oku düğmesi üç durumda (okunmadı, okunuyor) ve ses
+  // simgeleri ayrışır.
+  group('IyReadAloudButton durumları', () {
+    Finder glyphOf(IyGlyph g) =>
+        find.byWidgetPredicate((w) => w is IyGlyphIcon && w.glyph == g);
+
+    for (final palette in IyPalette.values) {
+      testWidgets('okunuyor: durdur karesi ve vurgu zemini · '
+          '${palette.name}', (tester) async {
+        Widget button({required bool speaking}) => IyReadAloudButton(
+          label: 'Soruyu sesli oku',
+          onPressed: () {},
+          speaking: speaking,
+        );
+        await pumpIy(
+          tester,
+          button(speaking: false),
+          palette: palette,
+          reduceMotion: true,
+        );
+        expect(glyphOf(IyGlyph.speaker), findsOneWidget);
+        expect(glyphOf(IyGlyph.stop), findsNothing);
+        final iy = IyTheme.of(tester.element(find.byType(IyReadAloudButton)));
+        Color? restFill() {
+          for (final box in tester.widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(IyReadAloudButton),
+              matching: find.byType(DecoratedBox),
+            ),
+          )) {
+            final d = box.decoration;
+            if (d is BoxDecoration && d.color != null && d.color!.a > 0) {
+              return d.color;
+            }
+          }
+          return null;
+        }
+
+        final rest = restFill();
+
+        await pumpIy(
+          tester,
+          button(speaking: true),
+          palette: palette,
+          reduceMotion: true,
+        );
+        expect(glyphOf(IyGlyph.stop), findsOneWidget);
+        expect(glyphOf(IyGlyph.speaker), findsNothing);
+        // Oyun ve Modern düz dolgu taşır; Cam'da vurgu cam türüyle gelir
+        // (selected). Düz dolgu olanlarda zemin değişir.
+        if (palette == IyPalette.oyun) {
+          expect(restFill(), iy.colors.oyun!.turquoise);
+          expect(restFill(), isNot(rest));
+        } else if (palette == IyPalette.modern) {
+          expect(restFill(), iy.colors.modern!.accentSoft);
+          expect(restFill(), isNot(rest));
+        }
+        // Simge, vurgu zemininin üstünde ≥ 3:1 (arayüz simgesi).
+        final glyph = tester.widget<IyGlyphIcon>(glyphOf(IyGlyph.stop));
+        final fill = restFill() ?? iy.colors.bgMid;
+        if (palette == IyPalette.oyun || palette == IyPalette.modern) {
+          expect(
+            contrastRatio(glyph.color, fill),
+            greaterThanOrEqualTo(3),
+            reason: palette.name,
+          );
+        }
+      });
+    }
+
+    testWidgets('durdur karesi dolu ve belirgin; iki dalgalı hoparlör üst '
+        'çubuk içindir', (tester) async {
+      expect(IyGlyph.stop.filled, isTrue);
+      expect(IyGlyph.stop.paths.single, 'M7 7h10v10H7z');
+      expect(IyGlyph.speaker.paths.length, 2, reason: 'gövde + tek dalga');
+      expect(IyGlyph.speakerWaves.paths.length, 3, reason: 'gövde + iki dalga');
+    });
+  });
+
+  goldenMatrix(
+    'iy_question_card/read_aloud_states',
+    (context) => IyScene(
+      children: [
+        Row(
+          spacing: 16,
+          children: [
+            IyReadAloudButton(label: 'Soruyu sesli oku', onPressed: () {}),
+            IyReadAloudButton(
+              label: 'Okumayı durdur',
+              onPressed: () {},
+              speaking: true,
+            ),
+          ],
+        ),
+      ],
+    ),
+    size: const Size(390, 140),
+  );
 
   goldenMatrix(
     'iy_question_card/with_read_aloud',

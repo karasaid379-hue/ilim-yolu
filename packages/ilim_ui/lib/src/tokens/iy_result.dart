@@ -81,13 +81,23 @@ final class IyResultLook {
     required this.medal,
   });
 
-  /// Paletin görünümü.
-  factory IyResultLook.of(IyPalette palette) => switch (palette) {
-    IyPalette.oyun => _oyun,
-    IyPalette.camNight => _camNight,
-    IyPalette.camDay => _camDay,
-    IyPalette.modern => _modern,
-  };
+  /// Paletin görünümü. [highContrast] doğruysa yüksek kontrast karşılığı döner:
+  /// metin ≥ 7:1, bantlar opak, çerçeveler koyu ve belirgin; doğru ve yanlış
+  /// renkle birlikte simge ve metinle verilir (widget tarafı).
+  factory IyResultLook.of(IyPalette palette, {bool highContrast = false}) =>
+      highContrast
+      ? switch (palette) {
+          IyPalette.oyun => _oyunHc,
+          IyPalette.camNight => _camNightHc,
+          IyPalette.camDay => _camDayHc,
+          IyPalette.modern => _modernHc,
+        }
+      : switch (palette) {
+          IyPalette.oyun => _oyun,
+          IyPalette.camNight => _camNight,
+          IyPalette.camDay => _camDay,
+          IyPalette.modern => _modern,
+        };
 
   /// Yüzey ya da zemin üstündeki doğru, yanlış, süre ve bonus metni.
   final Color correctInk, wrongInk, lateInk, bonusInk;
@@ -257,6 +267,112 @@ final class IyResultLook {
       discEdge: _c('#B07F00'),
       ink: _c('#6B4F00'),
       ribbon: _c('#0E7C86'),
+    ),
+  );
+
+  // ---- Yüksek kontrast (tokens.json `highContrast.result`) ----
+
+  static final _oyunHc = IyResultLook._(
+    correctInk: _c('#06401F'),
+    wrongInk: _c('#8E1018'),
+    lateInk: _c('#061A33'),
+    bonusInk: _c('#061A33'),
+    correctMark: _c('#0A6030'),
+    wrongMark: _c('#A01520'),
+    lateMark: _c('#8A6100'),
+    streakMark: _c('#B85A00'),
+    timeMark: _c('#0A3A78'),
+    correctDot: IyReviewDot(_c('#0A6030'), _c('#06401F'), _c('#FFFFFF')),
+    wrongDot: IyReviewDot(_c('#A01520'), _c('#6B0D15'), _c('#FFFFFF')),
+    lateDot: IyReviewDot(_c('#FFCF3D'), _c('#8A6100'), _c('#061A33')),
+    correctBand: IyReviewBand(_c('#E3F5EA'), _c('#0A6030'), _c('#06401F')),
+    wrongBand: IyReviewBand(_c('#FDECEE'), _c('#A01520'), _c('#7A0E16')),
+    lateBand: IyReviewBand(_c('#FFF3C9'), _c('#8A6100'), _c('#061A33')),
+    medal: IyMedalLook(
+      rim: [_c('#FFCF3D'), _c('#FFCF3D')],
+      rimEdge: _c('#061A33'),
+      disc: _c('#FFF7C9'),
+      discEdge: _c('#061A33'),
+      ink: _c('#061A33'),
+      ribbon: _c('#A01520'),
+    ),
+  );
+
+  static final _camNightHc = IyResultLook._(
+    correctInk: _c('#FFFFFF'),
+    wrongInk: _c('#FFFFFF'),
+    lateInk: _c('#FFF3C4'),
+    bonusInk: _c('#FFE7A3'),
+    correctMark: _c('#A6F7C4'),
+    wrongMark: _c('#FFB8BE'),
+    lateMark: _c('#FFD84A'),
+    streakMark: _c('#FFE08A'),
+    timeMark: _c('#8FD8FF'),
+    correctDot: IyReviewDot(_c('#0B5C34'), _c('#A6F7C4'), _c('#FFFFFF')),
+    wrongDot: IyReviewDot(_c('#8F1522'), _c('#FFB8BE'), _c('#FFFFFF')),
+    lateDot: IyReviewDot(_c('#FFD84A'), _c('#FFFFFF'), _c('#021016')),
+    correctBand: IyReviewBand(_c('#0B5C34'), _c('#A6F7C4'), _c('#FFFFFF')),
+    wrongBand: IyReviewBand(_c('#8F1522'), _c('#FFB8BE'), _c('#FFFFFF')),
+    lateBand: IyReviewBand(_c('#5C4600'), _c('#FFD84A'), _c('#FFFFFF')),
+    medal: IyMedalLook(
+      rim: _goldRim,
+      rimEdge: _c('#FFFFFF'),
+      disc: _c('#07304D'),
+      discEdge: _c('#FFFFFF'),
+      ink: _c('#FFE7A3'),
+      ribbon: null,
+    ),
+  );
+
+  static final _camDayHc = IyResultLook._(
+    correctInk: _c('#08532F'),
+    wrongInk: _c('#92190B'),
+    lateInk: _c('#5A4200'),
+    bonusInk: _c('#5A4200'),
+    correctMark: _c('#08532F'),
+    wrongMark: _c('#92190B'),
+    lateMark: _c('#8A6100'),
+    streakMark: _c('#8A6100'),
+    timeMark: _c('#163F7A'),
+    correctDot: IyReviewDot(_c('#CFEFDD'), _c('#08532F'), _c('#08532F')),
+    wrongDot: IyReviewDot(_c('#FAD7D2'), _c('#92190B'), _c('#92190B')),
+    lateDot: IyReviewDot(_c('#FFE9A8'), _c('#8A6100'), _c('#5A4200')),
+    correctBand: IyReviewBand(_c('#CFEFDD'), _c('#08532F'), _c('#08532F')),
+    wrongBand: IyReviewBand(_c('#FAD7D2'), _c('#92190B'), _c('#7A1409')),
+    lateBand: IyReviewBand(_c('#FFE9A8'), _c('#8A6100'), _c('#5A4200')),
+    medal: IyMedalLook(
+      rim: _goldRim,
+      rimEdge: _c('#5A4200'),
+      disc: _c('#FFFFFF'),
+      discEdge: _c('#5A4200'),
+      ink: _c('#5A4200'),
+      ribbon: null,
+    ),
+  );
+
+  static final _modernHc = IyResultLook._(
+    correctInk: _c('#064A28'),
+    wrongInk: _c('#8A170C'),
+    lateInk: _c('#5A4200'),
+    bonusInk: _c('#5A4200'),
+    correctMark: _c('#0A6038'),
+    wrongMark: _c('#A31F12'),
+    lateMark: _c('#8A6100'),
+    streakMark: _c('#8A6100'),
+    timeMark: _c('#075A62'),
+    correctDot: IyReviewDot(_c('#FFFFFF'), _c('#0A6038'), _c('#064A28')),
+    wrongDot: IyReviewDot(_c('#FFFFFF'), _c('#A31F12'), _c('#8A170C')),
+    lateDot: IyReviewDot(_c('#FFFFFF'), _c('#8A6100'), _c('#5A4200')),
+    correctBand: IyReviewBand(_c('#E6F5EC'), _c('#0A6038'), _c('#064A28')),
+    wrongBand: IyReviewBand(_c('#FCEBE9'), _c('#A31F12'), _c('#8A170C')),
+    lateBand: IyReviewBand(_c('#FDF3D2'), _c('#8A6100'), _c('#5A4200')),
+    medal: IyMedalLook(
+      rim: [_c('#FFFFFF'), _c('#FFFFFF')],
+      rimEdge: _c('#5A4200'),
+      disc: _c('#FFFFFF'),
+      discEdge: _c('#5A4200'),
+      ink: _c('#5A4200'),
+      ribbon: _c('#075A62'),
     ),
   );
 }

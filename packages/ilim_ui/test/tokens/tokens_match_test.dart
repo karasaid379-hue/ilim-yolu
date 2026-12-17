@@ -218,6 +218,8 @@ void main() {
     'shared.detail.profileCardAvatarSize': IyDetail.profileCardAvatarSize,
     'shared.detail.profileRowAvatarSize': IyDetail.profileRowAvatarSize,
     'shared.detail.profileRowGlyphSize': IyDetail.profileRowGlyphSize,
+    'shared.detail.noteGlyphSize': IyDetail.noteGlyphSize,
+    'shared.detail.mutedSettingOpacity': IyDetail.mutedSettingOpacity,
     'shared.detail.profileSmallGlyphSize': IyDetail.profileSmallGlyphSize,
     'shared.detail.leaderMeAvatarBorderModern':
         IyDetail.leaderMeAvatarBorderModern,
@@ -477,6 +479,7 @@ void main() {
     'shared.detail.readingPillPadX': IyDetail.readingPillPadX,
     'shared.detail.readingPillDepthOyun': IyDetail.readingPillDepthOyun,
     'shared.detail.readingPillButtonGap': IyDetail.readingPillButtonGap,
+    'shared.detail.readingPillStackBelow': IyDetail.readingPillStackBelow,
     'shared.detail.readingTitleSize': IyDetail.readingTitleSize,
     'shared.detail.readingIconSize': IyDetail.readingIconSize,
     'shared.detail.readingIconStroke': IyDetail.readingIconStroke,
@@ -1755,6 +1758,95 @@ void main() {
         IyShellLook.forPalette(IyPalette.camDay),
       ).entries.where((e) => leaves.containsKey(e.key)),
     );
+
+  // highContrast (tuvalde yok, türetildi; docs/06 §5).
+  mapped.addAll({
+    'highContrast.targets.bodyContrast': kHighContrastBody,
+    'highContrast.targets.largeTextContrast': kHighContrastLarge,
+    'highContrast.targets.uiContrast': kLargeContrast,
+    'highContrast.targets.borderWidth': IyDetail.highContrastBorderWidth,
+    'highContrast.targets.focusRingWidth': IyDetail.highContrastFocusRingWidth,
+  });
+  for (final (name, palette) in [
+    ('oyun', IyPalette.oyun),
+    ('camGece', IyPalette.camNight),
+    ('camGunduz', IyPalette.camDay),
+    ('modern', IyPalette.modern),
+  ]) {
+    final p = 'highContrast.themes.$name';
+    final c = IyColors.forPalette(palette, highContrast: true);
+    final g = IyGlass.forPalette(palette, highContrast: true);
+    final k = IyComponents.forPalette(palette, highContrast: true);
+    mapped.addAll({
+      '$p.color.bgTop': c.bgTop,
+      '$p.color.bgMid': c.bgMid,
+      '$p.color.bgBottom': c.bgBottom,
+      '$p.color.surface': c.surface,
+      '$p.color.surfaceSoft': c.surfaceSoft,
+      '$p.color.border': c.border,
+      '$p.color.text': c.text,
+      '$p.color.textMuted': c.textMuted,
+      '$p.color.onBackground': c.onBackground,
+      '$p.color.accent': c.accent,
+      '$p.color.accentStrong': c.accentStrong,
+      '$p.color.onAccent': c.onAccent,
+      '$p.color.gold': c.gold,
+      '$p.color.success': c.success,
+      '$p.color.successBorder': c.successBorder,
+      '$p.color.error': c.error,
+      '$p.color.errorBorder': c.errorBorder,
+      '$p.color.warning': c.warning,
+      '$p.color.scoreLiquid': c.scoreLiquid,
+      '$p.color.scoreBonus': c.scoreBonus,
+      '$p.color.overflowGlow': c.overflowGlow,
+    });
+    if (palette.isCam) {
+      for (final (n, spec) in [
+        ('surface', g.surface),
+        ('subtle', g.subtle),
+        ('tinted', g.tinted),
+        ('selected', g.selected),
+      ]) {
+        mapped.addAll({
+          '$p.glass.$n.fillTop': spec.fillTop,
+          '$p.glass.$n.fillBottom': spec.fillBottom,
+          '$p.glass.$n.border': spec.border,
+          '$p.glass.$n.borderWidth': spec.borderWidth,
+        });
+      }
+    }
+    void look(String path, IyTileLook l) => mapped.addAll({
+      '$path.fill': l.fill,
+      '$path.text': l.text,
+      '$path.border': l.border,
+      '$path.borderWidth': l.borderWidth,
+    });
+    look('$p.component.answer.idle', k.answerIdle);
+    look('$p.component.answer.correct', k.answerCorrect);
+    look('$p.component.answer.reveal', k.answerReveal);
+    look('$p.component.answer.wrong', k.answerWrong);
+    look('$p.component.answer.dim', k.answerDim);
+    look('$p.component.feedback.correct', k.feedbackCorrect);
+    look('$p.component.feedback.wrong', k.feedbackWrong);
+    look('$p.component.feedback.late', k.feedbackLate);
+    mapped.addAll({
+      '$p.component.timer.track': k.timerTrack,
+      '$p.component.timer.fill': k.timerFill,
+      '$p.component.timer.lowFill': k.timerLowFill,
+      '$p.component.field.fill': k.fieldFill,
+      '$p.component.field.border': k.fieldBorder,
+      '$p.component.field.focusBorder': k.fieldFocusBorder,
+      '$p.component.field.borderWidth': k.fieldBorderWidth,
+      '$p.component.switch.onTrack': k.switchOnTrack,
+      '$p.component.switch.onEdge': k.switchOnEdge,
+      '$p.component.switch.offTrack': k.switchOffTrack,
+      '$p.component.switch.offEdge': k.switchOffEdge,
+      '$p.component.segmented.track': k.segmentedTrack,
+      '$p.component.segmented.selectedFill': k.segmentedSelectedFill,
+      '$p.component.segmented.selectedText': k.segmentedSelectedText,
+      '$p.component.segmented.unselectedText': k.segmentedUnselectedText,
+    });
+  }
 
   bool same(Object? jsonValue, Object? dartValue) {
     if (jsonValue is String) {

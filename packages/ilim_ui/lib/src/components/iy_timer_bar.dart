@@ -142,7 +142,7 @@ class _IyTimerBarState extends State<IyTimerBar> {
       bar = IyGlassPane(
         fillTop: comp.timerTrack,
         fillBottom: comp.timerTrack,
-        rim: IyGlassRim(border: subtle.border, sheen: subtle.highlight),
+        rim: IyGlassRim.of(subtle),
         radius: radius,
         child: inner,
       );
@@ -152,10 +152,20 @@ class _IyTimerBarState extends State<IyTimerBar> {
         child: IyInsetShadow(
           shadows: [if (oyun) IyDetail.timerTrackInsetOyun],
           radius: radius,
-          child: DecoratedBox(
+          child: Container(
             decoration: BoxDecoration(
               color: comp.timerTrack,
               borderRadius: radius,
+              // Yüksek kontrast: iz kenarı 2 dp (dolgu/iz çifti ve iz/zemin
+              // sınırı ≥ 3:1). Oyun'da çubuk koyu lacivert zeminde durur;
+              // yüzey kenarı (#061A33) zeminden ayrışmaz (≈1.4:1), bu yüzden
+              // kenar zemin üstü beyazdır (onBackground).
+              border: iy.highContrast
+                  ? Border.all(
+                      color: oyun ? iy.colors.onBackground : iy.colors.border,
+                      width: iy.hairline,
+                    )
+                  : null,
             ),
             child: inner,
           ),
@@ -223,7 +233,7 @@ class _IyTimerBarState extends State<IyTimerBar> {
         : null;
 
     // Çubuk ve sayı tek anlamsal düğümdür; sayı ayrıca okunmaz. Satır yalnızca
-    // gösterimdir (etkileşimsiz), bu yüzden 44 dp hedef şartı aranmaz.
+    // gösterimdir (etkileşimsiz), bu yüzden 48 dp hedef şartı aranmaz.
     return Semantics(
       container: true,
       label: l10n.timerRemainingLabel,

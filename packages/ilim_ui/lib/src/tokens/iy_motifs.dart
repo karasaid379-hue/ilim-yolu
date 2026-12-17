@@ -89,12 +89,14 @@ abstract final class IyOyunDesenTokens {
   /// Hatem (8 köşeli yıldız) dış yarıçapı.
   static const double radius = 13;
 
-  /// Çizgi rengi ve kalınlığı.
-  static const Color stroke = Color(0x21FFFFFF);
+  /// Çizgi rengi ve kalınlığı. Tuvalde alfa .13 (0x21); A6'da .08 (0x14):
+  /// desen çizgisinin üstündeki küçük beyaz metin ≥ 4.5:1 kalsın.
+  static const Color stroke = Color(0x14FFFFFF);
   static const double strokeWidth = 1.6;
 
-  /// Nokta rengi ve yarıçapları.
-  static const Color dot = Color(0x29FFFFFF);
+  /// Nokta rengi ve yarıçapları. Tuvalde alfa .16 (0x29); A6'da ≈.106
+  /// (0x1B), çizgiyle aynı gerekçe.
+  static const Color dot = Color(0x1BFFFFFF);
   static const double dotRadius = 1.6;
   static const double centerDotRadius = 2;
 }

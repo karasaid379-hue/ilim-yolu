@@ -102,11 +102,31 @@ enum IyGlyph {
     'M15.5 9C17.306 10.593 17.306 13.407 15.5 15',
   ]),
 
+  /// Hoparlör ve iki ses dalgası: üst çubuktaki "Sesleri kapat" (Oyun-Soru
+  /// üst çubuk; tek dalgalı [speaker] okuma düğmesidir, ikisi ayrışsın).
+  /// Yaylar (`a4 4 0 0 1 0 6`, `a7.5 7.5 0 0 1 0 11`) eşdeğer kübik eğrilerle
+  /// yazıldı.
+  speakerWaves([
+    'M4 9.5h3.5L12 5.5v13l-4.5-4H4z',
+    'M15.5 9C17.306 10.593 17.306 13.407 15.5 15',
+    'M18 6.5C21.207 9.475 21.207 14.525 18 17.5',
+  ]),
+
+  /// Durdur (dolu kare): "Okumayı durdur" (sesli okuma sürerken). 24'lük
+  /// kutuda 10 birim; ince çizgi karesinden (8 birim) daha belirgindir.
+  stop(['M7 7h10v10H7z'], filled: true),
+
   /// Açık kitap: "Önce soruyu oku" (Oyun-Soru okuma evresi).
   book([
     'M12 6.5c-2-1.3-5-1.8-8-1.3v12c3-.5 6 0 8 1.3 2-1.3 5-1.8 8-1.3v-12'
         'c-3-.5-6 0-8 1.3z',
     'M12 6.5v12',
+  ]),
+
+  /// Kilit (cihaz ayarıyla kilitlenmiş anahtar; yalnız yüksek kontrastta).
+  lock([
+    'M8.5 11V8.5C8.5 6.567 10.067 5 12 5S15.5 6.567 15.5 8.5V11',
+    'M6.5 11h11v8.5h-11z',
   ]),
 
   /// Ekle (yeni profil).

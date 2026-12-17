@@ -136,6 +136,183 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
     $customConstraints: 'NOT NULL DEFAULT 1.0',
     defaultValue: const CustomExpression('1.0'),
   );
+  static const VerificationMeta _soundMutedMeta = const VerificationMeta(
+    'soundMuted',
+  );
+  late final GeneratedColumn<bool> soundMuted = GeneratedColumn<bool>(
+    'sound_muted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _sfxEnabledMeta = const VerificationMeta(
+    'sfxEnabled',
+  );
+  late final GeneratedColumn<bool> sfxEnabled = GeneratedColumn<bool>(
+    'sfx_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxCorrectMeta = const VerificationMeta(
+    'sfxCorrect',
+  );
+  late final GeneratedColumn<bool> sfxCorrect = GeneratedColumn<bool>(
+    'sfx_correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxWrongMeta = const VerificationMeta(
+    'sfxWrong',
+  );
+  late final GeneratedColumn<bool> sfxWrong = GeneratedColumn<bool>(
+    'sfx_wrong',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxTapMeta = const VerificationMeta('sfxTap');
+  late final GeneratedColumn<bool> sfxTap = GeneratedColumn<bool>(
+    'sfx_tap',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _sfxStreakMeta = const VerificationMeta(
+    'sfxStreak',
+  );
+  late final GeneratedColumn<bool> sfxStreak = GeneratedColumn<bool>(
+    'sfx_streak',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxBadgeMeta = const VerificationMeta(
+    'sfxBadge',
+  );
+  late final GeneratedColumn<bool> sfxBadge = GeneratedColumn<bool>(
+    'sfx_badge',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxRoundEndMeta = const VerificationMeta(
+    'sfxRoundEnd',
+  );
+  late final GeneratedColumn<bool> sfxRoundEnd = GeneratedColumn<bool>(
+    'sfx_round_end',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _sfxVolumeMeta = const VerificationMeta(
+    'sfxVolume',
+  );
+  late final GeneratedColumn<int> sfxVolume = GeneratedColumn<int>(
+    'sfx_volume',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 80',
+    defaultValue: const CustomExpression('80'),
+  );
+  static const VerificationMeta _backgroundSoundMeta = const VerificationMeta(
+    'backgroundSound',
+  );
+  late final GeneratedColumn<String> backgroundSound = GeneratedColumn<String>(
+    'background_sound',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'off\'',
+    defaultValue: const CustomExpression('\'off\''),
+  );
+  static const VerificationMeta _backgroundVolumeMeta = const VerificationMeta(
+    'backgroundVolume',
+  );
+  late final GeneratedColumn<int> backgroundVolume = GeneratedColumn<int>(
+    'background_volume',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 35',
+    defaultValue: const CustomExpression('35'),
+  );
+  static const VerificationMeta _readAloudMeta = const VerificationMeta(
+    'readAloud',
+  );
+  late final GeneratedColumn<bool> readAloud = GeneratedColumn<bool>(
+    'read_aloud',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
+  static const VerificationMeta _hapticsMeta = const VerificationMeta(
+    'haptics',
+  );
+  late final GeneratedColumn<bool> haptics = GeneratedColumn<bool>(
+    'haptics',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1',
+    defaultValue: const CustomExpression('1'),
+  );
+  static const VerificationMeta _instrumentFreeMeta = const VerificationMeta(
+    'instrumentFree',
+  );
+  late final GeneratedColumn<bool> instrumentFree = GeneratedColumn<bool>(
+    'instrument_free',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _highContrastMeta = const VerificationMeta(
+    'highContrast',
+  );
+  late final GeneratedColumn<bool> highContrast = GeneratedColumn<bool>(
+    'high_contrast',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -150,6 +327,21 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
     reduceMotion,
     reduceTransparency,
     textScale,
+    soundMuted,
+    sfxEnabled,
+    sfxCorrect,
+    sfxWrong,
+    sfxTap,
+    sfxStreak,
+    sfxBadge,
+    sfxRoundEnd,
+    sfxVolume,
+    backgroundSound,
+    backgroundVolume,
+    readAloud,
+    haptics,
+    instrumentFree,
+    highContrast,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -258,6 +450,111 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
         textScale.isAcceptableOrUnknown(data['text_scale']!, _textScaleMeta),
       );
     }
+    if (data.containsKey('sound_muted')) {
+      context.handle(
+        _soundMutedMeta,
+        soundMuted.isAcceptableOrUnknown(data['sound_muted']!, _soundMutedMeta),
+      );
+    }
+    if (data.containsKey('sfx_enabled')) {
+      context.handle(
+        _sfxEnabledMeta,
+        sfxEnabled.isAcceptableOrUnknown(data['sfx_enabled']!, _sfxEnabledMeta),
+      );
+    }
+    if (data.containsKey('sfx_correct')) {
+      context.handle(
+        _sfxCorrectMeta,
+        sfxCorrect.isAcceptableOrUnknown(data['sfx_correct']!, _sfxCorrectMeta),
+      );
+    }
+    if (data.containsKey('sfx_wrong')) {
+      context.handle(
+        _sfxWrongMeta,
+        sfxWrong.isAcceptableOrUnknown(data['sfx_wrong']!, _sfxWrongMeta),
+      );
+    }
+    if (data.containsKey('sfx_tap')) {
+      context.handle(
+        _sfxTapMeta,
+        sfxTap.isAcceptableOrUnknown(data['sfx_tap']!, _sfxTapMeta),
+      );
+    }
+    if (data.containsKey('sfx_streak')) {
+      context.handle(
+        _sfxStreakMeta,
+        sfxStreak.isAcceptableOrUnknown(data['sfx_streak']!, _sfxStreakMeta),
+      );
+    }
+    if (data.containsKey('sfx_badge')) {
+      context.handle(
+        _sfxBadgeMeta,
+        sfxBadge.isAcceptableOrUnknown(data['sfx_badge']!, _sfxBadgeMeta),
+      );
+    }
+    if (data.containsKey('sfx_round_end')) {
+      context.handle(
+        _sfxRoundEndMeta,
+        sfxRoundEnd.isAcceptableOrUnknown(
+          data['sfx_round_end']!,
+          _sfxRoundEndMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sfx_volume')) {
+      context.handle(
+        _sfxVolumeMeta,
+        sfxVolume.isAcceptableOrUnknown(data['sfx_volume']!, _sfxVolumeMeta),
+      );
+    }
+    if (data.containsKey('background_sound')) {
+      context.handle(
+        _backgroundSoundMeta,
+        backgroundSound.isAcceptableOrUnknown(
+          data['background_sound']!,
+          _backgroundSoundMeta,
+        ),
+      );
+    }
+    if (data.containsKey('background_volume')) {
+      context.handle(
+        _backgroundVolumeMeta,
+        backgroundVolume.isAcceptableOrUnknown(
+          data['background_volume']!,
+          _backgroundVolumeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('read_aloud')) {
+      context.handle(
+        _readAloudMeta,
+        readAloud.isAcceptableOrUnknown(data['read_aloud']!, _readAloudMeta),
+      );
+    }
+    if (data.containsKey('haptics')) {
+      context.handle(
+        _hapticsMeta,
+        haptics.isAcceptableOrUnknown(data['haptics']!, _hapticsMeta),
+      );
+    }
+    if (data.containsKey('instrument_free')) {
+      context.handle(
+        _instrumentFreeMeta,
+        instrumentFree.isAcceptableOrUnknown(
+          data['instrument_free']!,
+          _instrumentFreeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('high_contrast')) {
+      context.handle(
+        _highContrastMeta,
+        highContrast.isAcceptableOrUnknown(
+          data['high_contrast']!,
+          _highContrastMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -315,6 +612,66 @@ class Profiles extends Table with TableInfo<Profiles, ProfileRow> {
         DriftSqlType.double,
         data['${effectivePrefix}text_scale'],
       )!,
+      soundMuted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sound_muted'],
+      )!,
+      sfxEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_enabled'],
+      )!,
+      sfxCorrect: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_correct'],
+      )!,
+      sfxWrong: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_wrong'],
+      )!,
+      sfxTap: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_tap'],
+      )!,
+      sfxStreak: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_streak'],
+      )!,
+      sfxBadge: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_badge'],
+      )!,
+      sfxRoundEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sfx_round_end'],
+      )!,
+      sfxVolume: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sfx_volume'],
+      )!,
+      backgroundSound: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}background_sound'],
+      )!,
+      backgroundVolume: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}background_volume'],
+      )!,
+      readAloud: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}read_aloud'],
+      ),
+      haptics: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}haptics'],
+      )!,
+      instrumentFree: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}instrument_free'],
+      )!,
+      highContrast: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}high_contrast'],
+      )!,
     );
   }
 
@@ -350,6 +707,42 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
   /// Yazı boyutu çarpanı 1.0–2.0, 0.1 adım (şema v3; v2'deki text_size
   /// adının yerine).
   final double textScale;
+
+  /// Ses, sesli okuma ve titreşim tercihleri (şema v6, A6). Yalnız cihazda
+  /// kalır, giden kutusuna girmez. Varsayılanlar göçte eski satırlara da
+  /// uygulanır (ALTER TABLE ADD COLUMN) ve SoundPrefs varsayılanlarıdır.
+  /// sound_muted: genel susturma; efekt ana anahtarından (sfx_enabled)
+  /// ayrıdır ve alttaki tercihlerin hiçbirini silmez.
+  final bool soundMuted;
+  final bool sfxEnabled;
+  final bool sfxCorrect;
+  final bool sfxWrong;
+
+  /// Düğme ve şık seçme sesi: varsayılan kapalı.
+  final bool sfxTap;
+  final bool sfxStreak;
+  final bool sfxBadge;
+  final bool sfxRoundEnd;
+
+  /// Efekt ses düzeyi, 0–100.
+  final int sfxVolume;
+
+  /// BackgroundSound saklama adı: off / nature / soft_tone. Bilinmeyen
+  /// değer okunurken off sayılır.
+  final String backgroundSound;
+
+  /// Arka plan ses düzeyi, 0–100.
+  final int backgroundVolume;
+
+  /// Otomatik sesli okuma; NULL = yaş varsayılanı (1–6 yaş açık).
+  final bool? readAloud;
+  final bool haptics;
+
+  /// Enstrümansız mod: ertelenmiş özellik, yalnız veri alanı.
+  final bool instrumentFree;
+
+  /// "Yüksek kontrast" uygulama tercihi; platform ayarıyla VEYA'lanır.
+  final bool highContrast;
   const ProfileRow({
     required this.id,
     required this.name,
@@ -363,6 +756,21 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     required this.reduceMotion,
     required this.reduceTransparency,
     required this.textScale,
+    required this.soundMuted,
+    required this.sfxEnabled,
+    required this.sfxCorrect,
+    required this.sfxWrong,
+    required this.sfxTap,
+    required this.sfxStreak,
+    required this.sfxBadge,
+    required this.sfxRoundEnd,
+    required this.sfxVolume,
+    required this.backgroundSound,
+    required this.backgroundVolume,
+    this.readAloud,
+    required this.haptics,
+    required this.instrumentFree,
+    required this.highContrast,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -379,6 +787,23 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     map['reduce_motion'] = Variable<bool>(reduceMotion);
     map['reduce_transparency'] = Variable<bool>(reduceTransparency);
     map['text_scale'] = Variable<double>(textScale);
+    map['sound_muted'] = Variable<bool>(soundMuted);
+    map['sfx_enabled'] = Variable<bool>(sfxEnabled);
+    map['sfx_correct'] = Variable<bool>(sfxCorrect);
+    map['sfx_wrong'] = Variable<bool>(sfxWrong);
+    map['sfx_tap'] = Variable<bool>(sfxTap);
+    map['sfx_streak'] = Variable<bool>(sfxStreak);
+    map['sfx_badge'] = Variable<bool>(sfxBadge);
+    map['sfx_round_end'] = Variable<bool>(sfxRoundEnd);
+    map['sfx_volume'] = Variable<int>(sfxVolume);
+    map['background_sound'] = Variable<String>(backgroundSound);
+    map['background_volume'] = Variable<int>(backgroundVolume);
+    if (!nullToAbsent || readAloud != null) {
+      map['read_aloud'] = Variable<bool>(readAloud);
+    }
+    map['haptics'] = Variable<bool>(haptics);
+    map['instrument_free'] = Variable<bool>(instrumentFree);
+    map['high_contrast'] = Variable<bool>(highContrast);
     return map;
   }
 
@@ -396,6 +821,23 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       reduceMotion: Value(reduceMotion),
       reduceTransparency: Value(reduceTransparency),
       textScale: Value(textScale),
+      soundMuted: Value(soundMuted),
+      sfxEnabled: Value(sfxEnabled),
+      sfxCorrect: Value(sfxCorrect),
+      sfxWrong: Value(sfxWrong),
+      sfxTap: Value(sfxTap),
+      sfxStreak: Value(sfxStreak),
+      sfxBadge: Value(sfxBadge),
+      sfxRoundEnd: Value(sfxRoundEnd),
+      sfxVolume: Value(sfxVolume),
+      backgroundSound: Value(backgroundSound),
+      backgroundVolume: Value(backgroundVolume),
+      readAloud: readAloud == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readAloud),
+      haptics: Value(haptics),
+      instrumentFree: Value(instrumentFree),
+      highContrast: Value(highContrast),
     );
   }
 
@@ -419,6 +861,21 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
         json['reduce_transparency'],
       ),
       textScale: serializer.fromJson<double>(json['text_scale']),
+      soundMuted: serializer.fromJson<bool>(json['sound_muted']),
+      sfxEnabled: serializer.fromJson<bool>(json['sfx_enabled']),
+      sfxCorrect: serializer.fromJson<bool>(json['sfx_correct']),
+      sfxWrong: serializer.fromJson<bool>(json['sfx_wrong']),
+      sfxTap: serializer.fromJson<bool>(json['sfx_tap']),
+      sfxStreak: serializer.fromJson<bool>(json['sfx_streak']),
+      sfxBadge: serializer.fromJson<bool>(json['sfx_badge']),
+      sfxRoundEnd: serializer.fromJson<bool>(json['sfx_round_end']),
+      sfxVolume: serializer.fromJson<int>(json['sfx_volume']),
+      backgroundSound: serializer.fromJson<String>(json['background_sound']),
+      backgroundVolume: serializer.fromJson<int>(json['background_volume']),
+      readAloud: serializer.fromJson<bool?>(json['read_aloud']),
+      haptics: serializer.fromJson<bool>(json['haptics']),
+      instrumentFree: serializer.fromJson<bool>(json['instrument_free']),
+      highContrast: serializer.fromJson<bool>(json['high_contrast']),
     );
   }
   @override
@@ -437,6 +894,21 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
       'reduce_motion': serializer.toJson<bool>(reduceMotion),
       'reduce_transparency': serializer.toJson<bool>(reduceTransparency),
       'text_scale': serializer.toJson<double>(textScale),
+      'sound_muted': serializer.toJson<bool>(soundMuted),
+      'sfx_enabled': serializer.toJson<bool>(sfxEnabled),
+      'sfx_correct': serializer.toJson<bool>(sfxCorrect),
+      'sfx_wrong': serializer.toJson<bool>(sfxWrong),
+      'sfx_tap': serializer.toJson<bool>(sfxTap),
+      'sfx_streak': serializer.toJson<bool>(sfxStreak),
+      'sfx_badge': serializer.toJson<bool>(sfxBadge),
+      'sfx_round_end': serializer.toJson<bool>(sfxRoundEnd),
+      'sfx_volume': serializer.toJson<int>(sfxVolume),
+      'background_sound': serializer.toJson<String>(backgroundSound),
+      'background_volume': serializer.toJson<int>(backgroundVolume),
+      'read_aloud': serializer.toJson<bool?>(readAloud),
+      'haptics': serializer.toJson<bool>(haptics),
+      'instrument_free': serializer.toJson<bool>(instrumentFree),
+      'high_contrast': serializer.toJson<bool>(highContrast),
     };
   }
 
@@ -453,6 +925,21 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     bool? reduceMotion,
     bool? reduceTransparency,
     double? textScale,
+    bool? soundMuted,
+    bool? sfxEnabled,
+    bool? sfxCorrect,
+    bool? sfxWrong,
+    bool? sfxTap,
+    bool? sfxStreak,
+    bool? sfxBadge,
+    bool? sfxRoundEnd,
+    int? sfxVolume,
+    String? backgroundSound,
+    int? backgroundVolume,
+    Value<bool?> readAloud = const Value.absent(),
+    bool? haptics,
+    bool? instrumentFree,
+    bool? highContrast,
   }) => ProfileRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -466,6 +953,21 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     reduceMotion: reduceMotion ?? this.reduceMotion,
     reduceTransparency: reduceTransparency ?? this.reduceTransparency,
     textScale: textScale ?? this.textScale,
+    soundMuted: soundMuted ?? this.soundMuted,
+    sfxEnabled: sfxEnabled ?? this.sfxEnabled,
+    sfxCorrect: sfxCorrect ?? this.sfxCorrect,
+    sfxWrong: sfxWrong ?? this.sfxWrong,
+    sfxTap: sfxTap ?? this.sfxTap,
+    sfxStreak: sfxStreak ?? this.sfxStreak,
+    sfxBadge: sfxBadge ?? this.sfxBadge,
+    sfxRoundEnd: sfxRoundEnd ?? this.sfxRoundEnd,
+    sfxVolume: sfxVolume ?? this.sfxVolume,
+    backgroundSound: backgroundSound ?? this.backgroundSound,
+    backgroundVolume: backgroundVolume ?? this.backgroundVolume,
+    readAloud: readAloud.present ? readAloud.value : this.readAloud,
+    haptics: haptics ?? this.haptics,
+    instrumentFree: instrumentFree ?? this.instrumentFree,
+    highContrast: highContrast ?? this.highContrast,
   );
   ProfileRow copyWithCompanion(ProfilesCompanion data) {
     return ProfileRow(
@@ -489,6 +991,37 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           ? data.reduceTransparency.value
           : this.reduceTransparency,
       textScale: data.textScale.present ? data.textScale.value : this.textScale,
+      soundMuted: data.soundMuted.present
+          ? data.soundMuted.value
+          : this.soundMuted,
+      sfxEnabled: data.sfxEnabled.present
+          ? data.sfxEnabled.value
+          : this.sfxEnabled,
+      sfxCorrect: data.sfxCorrect.present
+          ? data.sfxCorrect.value
+          : this.sfxCorrect,
+      sfxWrong: data.sfxWrong.present ? data.sfxWrong.value : this.sfxWrong,
+      sfxTap: data.sfxTap.present ? data.sfxTap.value : this.sfxTap,
+      sfxStreak: data.sfxStreak.present ? data.sfxStreak.value : this.sfxStreak,
+      sfxBadge: data.sfxBadge.present ? data.sfxBadge.value : this.sfxBadge,
+      sfxRoundEnd: data.sfxRoundEnd.present
+          ? data.sfxRoundEnd.value
+          : this.sfxRoundEnd,
+      sfxVolume: data.sfxVolume.present ? data.sfxVolume.value : this.sfxVolume,
+      backgroundSound: data.backgroundSound.present
+          ? data.backgroundSound.value
+          : this.backgroundSound,
+      backgroundVolume: data.backgroundVolume.present
+          ? data.backgroundVolume.value
+          : this.backgroundVolume,
+      readAloud: data.readAloud.present ? data.readAloud.value : this.readAloud,
+      haptics: data.haptics.present ? data.haptics.value : this.haptics,
+      instrumentFree: data.instrumentFree.present
+          ? data.instrumentFree.value
+          : this.instrumentFree,
+      highContrast: data.highContrast.present
+          ? data.highContrast.value
+          : this.highContrast,
     );
   }
 
@@ -506,13 +1039,28 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           ..write('camAppearance: $camAppearance, ')
           ..write('reduceMotion: $reduceMotion, ')
           ..write('reduceTransparency: $reduceTransparency, ')
-          ..write('textScale: $textScale')
+          ..write('textScale: $textScale, ')
+          ..write('soundMuted: $soundMuted, ')
+          ..write('sfxEnabled: $sfxEnabled, ')
+          ..write('sfxCorrect: $sfxCorrect, ')
+          ..write('sfxWrong: $sfxWrong, ')
+          ..write('sfxTap: $sfxTap, ')
+          ..write('sfxStreak: $sfxStreak, ')
+          ..write('sfxBadge: $sfxBadge, ')
+          ..write('sfxRoundEnd: $sfxRoundEnd, ')
+          ..write('sfxVolume: $sfxVolume, ')
+          ..write('backgroundSound: $backgroundSound, ')
+          ..write('backgroundVolume: $backgroundVolume, ')
+          ..write('readAloud: $readAloud, ')
+          ..write('haptics: $haptics, ')
+          ..write('instrumentFree: $instrumentFree, ')
+          ..write('highContrast: $highContrast')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     name,
     age,
@@ -525,7 +1073,22 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
     reduceMotion,
     reduceTransparency,
     textScale,
-  );
+    soundMuted,
+    sfxEnabled,
+    sfxCorrect,
+    sfxWrong,
+    sfxTap,
+    sfxStreak,
+    sfxBadge,
+    sfxRoundEnd,
+    sfxVolume,
+    backgroundSound,
+    backgroundVolume,
+    readAloud,
+    haptics,
+    instrumentFree,
+    highContrast,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -541,7 +1104,22 @@ class ProfileRow extends DataClass implements Insertable<ProfileRow> {
           other.camAppearance == this.camAppearance &&
           other.reduceMotion == this.reduceMotion &&
           other.reduceTransparency == this.reduceTransparency &&
-          other.textScale == this.textScale);
+          other.textScale == this.textScale &&
+          other.soundMuted == this.soundMuted &&
+          other.sfxEnabled == this.sfxEnabled &&
+          other.sfxCorrect == this.sfxCorrect &&
+          other.sfxWrong == this.sfxWrong &&
+          other.sfxTap == this.sfxTap &&
+          other.sfxStreak == this.sfxStreak &&
+          other.sfxBadge == this.sfxBadge &&
+          other.sfxRoundEnd == this.sfxRoundEnd &&
+          other.sfxVolume == this.sfxVolume &&
+          other.backgroundSound == this.backgroundSound &&
+          other.backgroundVolume == this.backgroundVolume &&
+          other.readAloud == this.readAloud &&
+          other.haptics == this.haptics &&
+          other.instrumentFree == this.instrumentFree &&
+          other.highContrast == this.highContrast);
 }
 
 class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
@@ -557,6 +1135,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
   final Value<bool> reduceMotion;
   final Value<bool> reduceTransparency;
   final Value<double> textScale;
+  final Value<bool> soundMuted;
+  final Value<bool> sfxEnabled;
+  final Value<bool> sfxCorrect;
+  final Value<bool> sfxWrong;
+  final Value<bool> sfxTap;
+  final Value<bool> sfxStreak;
+  final Value<bool> sfxBadge;
+  final Value<bool> sfxRoundEnd;
+  final Value<int> sfxVolume;
+  final Value<String> backgroundSound;
+  final Value<int> backgroundVolume;
+  final Value<bool?> readAloud;
+  final Value<bool> haptics;
+  final Value<bool> instrumentFree;
+  final Value<bool> highContrast;
   const ProfilesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
@@ -570,6 +1163,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     this.reduceMotion = const Value.absent(),
     this.reduceTransparency = const Value.absent(),
     this.textScale = const Value.absent(),
+    this.soundMuted = const Value.absent(),
+    this.sfxEnabled = const Value.absent(),
+    this.sfxCorrect = const Value.absent(),
+    this.sfxWrong = const Value.absent(),
+    this.sfxTap = const Value.absent(),
+    this.sfxStreak = const Value.absent(),
+    this.sfxBadge = const Value.absent(),
+    this.sfxRoundEnd = const Value.absent(),
+    this.sfxVolume = const Value.absent(),
+    this.backgroundSound = const Value.absent(),
+    this.backgroundVolume = const Value.absent(),
+    this.readAloud = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.instrumentFree = const Value.absent(),
+    this.highContrast = const Value.absent(),
   });
   ProfilesCompanion.insert({
     this.id = const Value.absent(),
@@ -584,6 +1192,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     this.reduceMotion = const Value.absent(),
     this.reduceTransparency = const Value.absent(),
     this.textScale = const Value.absent(),
+    this.soundMuted = const Value.absent(),
+    this.sfxEnabled = const Value.absent(),
+    this.sfxCorrect = const Value.absent(),
+    this.sfxWrong = const Value.absent(),
+    this.sfxTap = const Value.absent(),
+    this.sfxStreak = const Value.absent(),
+    this.sfxBadge = const Value.absent(),
+    this.sfxRoundEnd = const Value.absent(),
+    this.sfxVolume = const Value.absent(),
+    this.backgroundSound = const Value.absent(),
+    this.backgroundVolume = const Value.absent(),
+    this.readAloud = const Value.absent(),
+    this.haptics = const Value.absent(),
+    this.instrumentFree = const Value.absent(),
+    this.highContrast = const Value.absent(),
   }) : name = Value(name),
        age = Value(age),
        level = Value(level),
@@ -604,6 +1227,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Expression<bool>? reduceMotion,
     Expression<bool>? reduceTransparency,
     Expression<double>? textScale,
+    Expression<bool>? soundMuted,
+    Expression<bool>? sfxEnabled,
+    Expression<bool>? sfxCorrect,
+    Expression<bool>? sfxWrong,
+    Expression<bool>? sfxTap,
+    Expression<bool>? sfxStreak,
+    Expression<bool>? sfxBadge,
+    Expression<bool>? sfxRoundEnd,
+    Expression<int>? sfxVolume,
+    Expression<String>? backgroundSound,
+    Expression<int>? backgroundVolume,
+    Expression<bool>? readAloud,
+    Expression<bool>? haptics,
+    Expression<bool>? instrumentFree,
+    Expression<bool>? highContrast,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -618,6 +1256,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
       if (reduceMotion != null) 'reduce_motion': reduceMotion,
       if (reduceTransparency != null) 'reduce_transparency': reduceTransparency,
       if (textScale != null) 'text_scale': textScale,
+      if (soundMuted != null) 'sound_muted': soundMuted,
+      if (sfxEnabled != null) 'sfx_enabled': sfxEnabled,
+      if (sfxCorrect != null) 'sfx_correct': sfxCorrect,
+      if (sfxWrong != null) 'sfx_wrong': sfxWrong,
+      if (sfxTap != null) 'sfx_tap': sfxTap,
+      if (sfxStreak != null) 'sfx_streak': sfxStreak,
+      if (sfxBadge != null) 'sfx_badge': sfxBadge,
+      if (sfxRoundEnd != null) 'sfx_round_end': sfxRoundEnd,
+      if (sfxVolume != null) 'sfx_volume': sfxVolume,
+      if (backgroundSound != null) 'background_sound': backgroundSound,
+      if (backgroundVolume != null) 'background_volume': backgroundVolume,
+      if (readAloud != null) 'read_aloud': readAloud,
+      if (haptics != null) 'haptics': haptics,
+      if (instrumentFree != null) 'instrument_free': instrumentFree,
+      if (highContrast != null) 'high_contrast': highContrast,
     });
   }
 
@@ -634,6 +1287,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     Value<bool>? reduceMotion,
     Value<bool>? reduceTransparency,
     Value<double>? textScale,
+    Value<bool>? soundMuted,
+    Value<bool>? sfxEnabled,
+    Value<bool>? sfxCorrect,
+    Value<bool>? sfxWrong,
+    Value<bool>? sfxTap,
+    Value<bool>? sfxStreak,
+    Value<bool>? sfxBadge,
+    Value<bool>? sfxRoundEnd,
+    Value<int>? sfxVolume,
+    Value<String>? backgroundSound,
+    Value<int>? backgroundVolume,
+    Value<bool?>? readAloud,
+    Value<bool>? haptics,
+    Value<bool>? instrumentFree,
+    Value<bool>? highContrast,
   }) {
     return ProfilesCompanion(
       id: id ?? this.id,
@@ -648,6 +1316,21 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
       reduceMotion: reduceMotion ?? this.reduceMotion,
       reduceTransparency: reduceTransparency ?? this.reduceTransparency,
       textScale: textScale ?? this.textScale,
+      soundMuted: soundMuted ?? this.soundMuted,
+      sfxEnabled: sfxEnabled ?? this.sfxEnabled,
+      sfxCorrect: sfxCorrect ?? this.sfxCorrect,
+      sfxWrong: sfxWrong ?? this.sfxWrong,
+      sfxTap: sfxTap ?? this.sfxTap,
+      sfxStreak: sfxStreak ?? this.sfxStreak,
+      sfxBadge: sfxBadge ?? this.sfxBadge,
+      sfxRoundEnd: sfxRoundEnd ?? this.sfxRoundEnd,
+      sfxVolume: sfxVolume ?? this.sfxVolume,
+      backgroundSound: backgroundSound ?? this.backgroundSound,
+      backgroundVolume: backgroundVolume ?? this.backgroundVolume,
+      readAloud: readAloud ?? this.readAloud,
+      haptics: haptics ?? this.haptics,
+      instrumentFree: instrumentFree ?? this.instrumentFree,
+      highContrast: highContrast ?? this.highContrast,
     );
   }
 
@@ -690,6 +1373,51 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
     if (textScale.present) {
       map['text_scale'] = Variable<double>(textScale.value);
     }
+    if (soundMuted.present) {
+      map['sound_muted'] = Variable<bool>(soundMuted.value);
+    }
+    if (sfxEnabled.present) {
+      map['sfx_enabled'] = Variable<bool>(sfxEnabled.value);
+    }
+    if (sfxCorrect.present) {
+      map['sfx_correct'] = Variable<bool>(sfxCorrect.value);
+    }
+    if (sfxWrong.present) {
+      map['sfx_wrong'] = Variable<bool>(sfxWrong.value);
+    }
+    if (sfxTap.present) {
+      map['sfx_tap'] = Variable<bool>(sfxTap.value);
+    }
+    if (sfxStreak.present) {
+      map['sfx_streak'] = Variable<bool>(sfxStreak.value);
+    }
+    if (sfxBadge.present) {
+      map['sfx_badge'] = Variable<bool>(sfxBadge.value);
+    }
+    if (sfxRoundEnd.present) {
+      map['sfx_round_end'] = Variable<bool>(sfxRoundEnd.value);
+    }
+    if (sfxVolume.present) {
+      map['sfx_volume'] = Variable<int>(sfxVolume.value);
+    }
+    if (backgroundSound.present) {
+      map['background_sound'] = Variable<String>(backgroundSound.value);
+    }
+    if (backgroundVolume.present) {
+      map['background_volume'] = Variable<int>(backgroundVolume.value);
+    }
+    if (readAloud.present) {
+      map['read_aloud'] = Variable<bool>(readAloud.value);
+    }
+    if (haptics.present) {
+      map['haptics'] = Variable<bool>(haptics.value);
+    }
+    if (instrumentFree.present) {
+      map['instrument_free'] = Variable<bool>(instrumentFree.value);
+    }
+    if (highContrast.present) {
+      map['high_contrast'] = Variable<bool>(highContrast.value);
+    }
     return map;
   }
 
@@ -707,7 +1435,22 @@ class ProfilesCompanion extends UpdateCompanion<ProfileRow> {
           ..write('camAppearance: $camAppearance, ')
           ..write('reduceMotion: $reduceMotion, ')
           ..write('reduceTransparency: $reduceTransparency, ')
-          ..write('textScale: $textScale')
+          ..write('textScale: $textScale, ')
+          ..write('soundMuted: $soundMuted, ')
+          ..write('sfxEnabled: $sfxEnabled, ')
+          ..write('sfxCorrect: $sfxCorrect, ')
+          ..write('sfxWrong: $sfxWrong, ')
+          ..write('sfxTap: $sfxTap, ')
+          ..write('sfxStreak: $sfxStreak, ')
+          ..write('sfxBadge: $sfxBadge, ')
+          ..write('sfxRoundEnd: $sfxRoundEnd, ')
+          ..write('sfxVolume: $sfxVolume, ')
+          ..write('backgroundSound: $backgroundSound, ')
+          ..write('backgroundVolume: $backgroundVolume, ')
+          ..write('readAloud: $readAloud, ')
+          ..write('haptics: $haptics, ')
+          ..write('instrumentFree: $instrumentFree, ')
+          ..write('highContrast: $highContrast')
           ..write(')'))
         .toString();
   }
@@ -4584,6 +5327,21 @@ typedef $ProfilesCreateCompanionBuilder = ProfilesCompanion Function({
   Value<bool> reduceMotion,
   Value<bool> reduceTransparency,
   Value<double> textScale,
+  Value<bool> soundMuted,
+  Value<bool> sfxEnabled,
+  Value<bool> sfxCorrect,
+  Value<bool> sfxWrong,
+  Value<bool> sfxTap,
+  Value<bool> sfxStreak,
+  Value<bool> sfxBadge,
+  Value<bool> sfxRoundEnd,
+  Value<int> sfxVolume,
+  Value<String> backgroundSound,
+  Value<int> backgroundVolume,
+  Value<bool?> readAloud,
+  Value<bool> haptics,
+  Value<bool> instrumentFree,
+  Value<bool> highContrast,
 });
 typedef $ProfilesUpdateCompanionBuilder = ProfilesCompanion Function({
   Value<int> id,
@@ -4598,6 +5356,21 @@ typedef $ProfilesUpdateCompanionBuilder = ProfilesCompanion Function({
   Value<bool> reduceMotion,
   Value<bool> reduceTransparency,
   Value<double> textScale,
+  Value<bool> soundMuted,
+  Value<bool> sfxEnabled,
+  Value<bool> sfxCorrect,
+  Value<bool> sfxWrong,
+  Value<bool> sfxTap,
+  Value<bool> sfxStreak,
+  Value<bool> sfxBadge,
+  Value<bool> sfxRoundEnd,
+  Value<int> sfxVolume,
+  Value<String> backgroundSound,
+  Value<int> backgroundVolume,
+  Value<bool?> readAloud,
+  Value<bool> haptics,
+  Value<bool> instrumentFree,
+  Value<bool> highContrast,
 });
 
 final class $ProfilesReferences
@@ -4747,6 +5520,81 @@ class $ProfilesFilterComposer extends Composer<_$UserDatabase, Profiles> {
 
   ColumnFilters<double> get textScale => $composableBuilder(
     column: $table.textScale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get soundMuted => $composableBuilder(
+    column: $table.soundMuted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxEnabled => $composableBuilder(
+    column: $table.sfxEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxCorrect => $composableBuilder(
+    column: $table.sfxCorrect,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxWrong => $composableBuilder(
+    column: $table.sfxWrong,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxTap => $composableBuilder(
+    column: $table.sfxTap,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxStreak => $composableBuilder(
+    column: $table.sfxStreak,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxBadge => $composableBuilder(
+    column: $table.sfxBadge,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sfxRoundEnd => $composableBuilder(
+    column: $table.sfxRoundEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sfxVolume => $composableBuilder(
+    column: $table.sfxVolume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get backgroundVolume => $composableBuilder(
+    column: $table.backgroundVolume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get readAloud => $composableBuilder(
+    column: $table.readAloud,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get haptics => $composableBuilder(
+    column: $table.haptics,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get instrumentFree => $composableBuilder(
+    column: $table.instrumentFree,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get highContrast => $composableBuilder(
+    column: $table.highContrast,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4918,6 +5766,81 @@ class $ProfilesOrderingComposer extends Composer<_$UserDatabase, Profiles> {
     column: $table.textScale,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get soundMuted => $composableBuilder(
+    column: $table.soundMuted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxEnabled => $composableBuilder(
+    column: $table.sfxEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxCorrect => $composableBuilder(
+    column: $table.sfxCorrect,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxWrong => $composableBuilder(
+    column: $table.sfxWrong,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxTap => $composableBuilder(
+    column: $table.sfxTap,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxStreak => $composableBuilder(
+    column: $table.sfxStreak,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxBadge => $composableBuilder(
+    column: $table.sfxBadge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sfxRoundEnd => $composableBuilder(
+    column: $table.sfxRoundEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sfxVolume => $composableBuilder(
+    column: $table.sfxVolume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get backgroundVolume => $composableBuilder(
+    column: $table.backgroundVolume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get readAloud => $composableBuilder(
+    column: $table.readAloud,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get haptics => $composableBuilder(
+    column: $table.haptics,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get instrumentFree => $composableBuilder(
+    column: $table.instrumentFree,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get highContrast => $composableBuilder(
+    column: $table.highContrast,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $ProfilesAnnotationComposer extends Composer<_$UserDatabase, Profiles> {
@@ -4971,6 +5894,67 @@ class $ProfilesAnnotationComposer extends Composer<_$UserDatabase, Profiles> {
 
   GeneratedColumn<double> get textScale =>
       $composableBuilder(column: $table.textScale, builder: (column) => column);
+
+  GeneratedColumn<bool> get soundMuted => $composableBuilder(
+    column: $table.soundMuted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sfxEnabled => $composableBuilder(
+    column: $table.sfxEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sfxCorrect => $composableBuilder(
+    column: $table.sfxCorrect,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sfxWrong =>
+      $composableBuilder(column: $table.sfxWrong, builder: (column) => column);
+
+  GeneratedColumn<bool> get sfxTap =>
+      $composableBuilder(column: $table.sfxTap, builder: (column) => column);
+
+  GeneratedColumn<bool> get sfxStreak =>
+      $composableBuilder(column: $table.sfxStreak, builder: (column) => column);
+
+  GeneratedColumn<bool> get sfxBadge =>
+      $composableBuilder(column: $table.sfxBadge, builder: (column) => column);
+
+  GeneratedColumn<bool> get sfxRoundEnd => $composableBuilder(
+    column: $table.sfxRoundEnd,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sfxVolume =>
+      $composableBuilder(column: $table.sfxVolume, builder: (column) => column);
+
+  GeneratedColumn<String> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get backgroundVolume => $composableBuilder(
+    column: $table.backgroundVolume,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get readAloud =>
+      $composableBuilder(column: $table.readAloud, builder: (column) => column);
+
+  GeneratedColumn<bool> get haptics =>
+      $composableBuilder(column: $table.haptics, builder: (column) => column);
+
+  GeneratedColumn<bool> get instrumentFree => $composableBuilder(
+    column: $table.instrumentFree,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get highContrast => $composableBuilder(
+    column: $table.highContrast,
+    builder: (column) => column,
+  );
 
   Expression<T> profileSettingsRefs<T extends Object>(
     Expression<T> Function($ProfileSettingsAnnotationComposer a) f,
@@ -5118,6 +6102,21 @@ class $ProfilesTableManager
                 Value<bool> reduceMotion = const Value.absent(),
                 Value<bool> reduceTransparency = const Value.absent(),
                 Value<double> textScale = const Value.absent(),
+                Value<bool> soundMuted = const Value.absent(),
+                Value<bool> sfxEnabled = const Value.absent(),
+                Value<bool> sfxCorrect = const Value.absent(),
+                Value<bool> sfxWrong = const Value.absent(),
+                Value<bool> sfxTap = const Value.absent(),
+                Value<bool> sfxStreak = const Value.absent(),
+                Value<bool> sfxBadge = const Value.absent(),
+                Value<bool> sfxRoundEnd = const Value.absent(),
+                Value<int> sfxVolume = const Value.absent(),
+                Value<String> backgroundSound = const Value.absent(),
+                Value<int> backgroundVolume = const Value.absent(),
+                Value<bool?> readAloud = const Value.absent(),
+                Value<bool> haptics = const Value.absent(),
+                Value<bool> instrumentFree = const Value.absent(),
+                Value<bool> highContrast = const Value.absent(),
               }) => ProfilesCompanion(
                 id: id,
                 name: name,
@@ -5131,6 +6130,21 @@ class $ProfilesTableManager
                 reduceMotion: reduceMotion,
                 reduceTransparency: reduceTransparency,
                 textScale: textScale,
+                soundMuted: soundMuted,
+                sfxEnabled: sfxEnabled,
+                sfxCorrect: sfxCorrect,
+                sfxWrong: sfxWrong,
+                sfxTap: sfxTap,
+                sfxStreak: sfxStreak,
+                sfxBadge: sfxBadge,
+                sfxRoundEnd: sfxRoundEnd,
+                sfxVolume: sfxVolume,
+                backgroundSound: backgroundSound,
+                backgroundVolume: backgroundVolume,
+                readAloud: readAloud,
+                haptics: haptics,
+                instrumentFree: instrumentFree,
+                highContrast: highContrast,
               ),
           createCompanionCallback:
               ({
@@ -5146,6 +6160,21 @@ class $ProfilesTableManager
                 Value<bool> reduceMotion = const Value.absent(),
                 Value<bool> reduceTransparency = const Value.absent(),
                 Value<double> textScale = const Value.absent(),
+                Value<bool> soundMuted = const Value.absent(),
+                Value<bool> sfxEnabled = const Value.absent(),
+                Value<bool> sfxCorrect = const Value.absent(),
+                Value<bool> sfxWrong = const Value.absent(),
+                Value<bool> sfxTap = const Value.absent(),
+                Value<bool> sfxStreak = const Value.absent(),
+                Value<bool> sfxBadge = const Value.absent(),
+                Value<bool> sfxRoundEnd = const Value.absent(),
+                Value<int> sfxVolume = const Value.absent(),
+                Value<String> backgroundSound = const Value.absent(),
+                Value<int> backgroundVolume = const Value.absent(),
+                Value<bool?> readAloud = const Value.absent(),
+                Value<bool> haptics = const Value.absent(),
+                Value<bool> instrumentFree = const Value.absent(),
+                Value<bool> highContrast = const Value.absent(),
               }) => ProfilesCompanion.insert(
                 id: id,
                 name: name,
@@ -5159,6 +6188,21 @@ class $ProfilesTableManager
                 reduceMotion: reduceMotion,
                 reduceTransparency: reduceTransparency,
                 textScale: textScale,
+                soundMuted: soundMuted,
+                sfxEnabled: sfxEnabled,
+                sfxCorrect: sfxCorrect,
+                sfxWrong: sfxWrong,
+                sfxTap: sfxTap,
+                sfxStreak: sfxStreak,
+                sfxBadge: sfxBadge,
+                sfxRoundEnd: sfxRoundEnd,
+                sfxVolume: sfxVolume,
+                backgroundSound: backgroundSound,
+                backgroundVolume: backgroundVolume,
+                readAloud: readAloud,
+                haptics: haptics,
+                instrumentFree: instrumentFree,
+                highContrast: highContrast,
               ),
           withReferenceMapper: (p0) => p0
               .map(

@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ilim_audio/audio_testing.dart';
 import 'package:ilim_core/ilim_core.dart';
+import 'package:ilim_core/round_testing.dart';
 import 'package:ilim_features/ilim_features.dart';
 import 'package:ilim_offline_data/ilim_offline_data.dart';
 import 'package:ilim_yolu/app_router.dart';
+import 'package:ilim_yolu/audio_services.dart';
 import 'package:ilim_yolu/bootstrap.dart';
 
 /// Test sonunda kapanan bellek içi veri ortamı.
@@ -65,4 +68,38 @@ void reduceMotion(WidgetTester tester) {
     return router;
   });
   return (router: container.read(provider), container: container);
+}
+
+/// Sessiz ses kurulumu: gerçek ses motoru ve metin okuma hiç kurulmaz.
+AppAudio silentAudio(SoundPrefs initialPrefs) => const AppAudio.silent();
+
+/// Kaydeden sahte ses kurulumu: çalınan sesler, titreşimler ve okunan
+/// metinler incelenebilir. Gerçek eklentilere dokunmaz.
+final class FakeAudioKit {
+  /// Kurulum. [readAloud] verilmezse Türkçe sesi olan sahte okuyucu gelir;
+  /// gerçek `FlutterTtsQuestionReadAloud`'u sahte portla vermek de olur.
+  FakeAudioKit({QuestionReadAloud? readAloud})
+    : readAloud = readAloud ?? FakeQuestionReadAloud();
+
+  /// Çalınan sesler.
+  final RecordingAudioService audio = RecordingAudioService();
+
+  /// Verilen titreşimler.
+  final RecordingHapticService haptic = RecordingHapticService();
+
+  /// Soru okuyucu.
+  final QuestionReadAloud readAloud;
+
+  /// [readAloud] sahte okuyucuysa kayıtları (okunan metinler, bitirme).
+  FakeQuestionReadAloud get fake => readAloud as FakeQuestionReadAloud;
+
+  /// `bootstrap(audio: kit.factory)`; açılıştaki tercihleri [initialPrefs]'e
+  /// yazar.
+  AppAudioFactory get factory => (prefs) {
+    initialPrefs = prefs;
+    return AppAudio(audio: audio, haptic: haptic, readAloud: readAloud);
+  };
+
+  /// Fabrikaya verilen açılış tercihleri (fabrika çağrılmadıysa `null`).
+  SoundPrefs? initialPrefs;
 }

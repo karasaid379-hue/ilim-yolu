@@ -70,7 +70,11 @@ void main() {
         selected: 3,
         onChanged: (_) {},
       );
-      await pumpIy(tester, Column(children: [segmented()]), palette: palette);
+      await pumpIy(
+        tester,
+        Column(children: [SizedBox(width: 300, child: segmented())]),
+        palette: palette,
+      );
       final normalHeight = tester.getSize(find.byType(IySegmented<int>)).height;
       final normalFont = tester
           .widget<Text>(find.text('Karışık'))
@@ -79,7 +83,7 @@ void main() {
 
       await pumpIy(
         tester,
-        Column(children: [segmented()]),
+        Column(children: [SizedBox(width: 300, child: segmented())]),
         palette: palette,
         textScale: 2,
       );
@@ -106,7 +110,7 @@ void main() {
 
   for (final palette in allPalettes) {
     group('IyChip · ${palette.name}', () {
-      testWidgets('dokununca tersini bildirir, hedef ≥ 44, seçili duyurulur', (
+      testWidgets('dokununca tersini bildirir, hedef ≥ 48, seçili duyurulur', (
         tester,
       ) async {
         final handle = tester.ensureSemantics();
@@ -147,7 +151,7 @@ void main() {
         handle.dispose();
       });
 
-      testWidgets('metin ölçeği 1.6: uzun etiket taşmaz, en az 44 dp', (
+      testWidgets('metin ölçeği 1.6: uzun etiket taşmaz, en az 48 dp', (
         tester,
       ) async {
         await pumpIy(
@@ -169,13 +173,13 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(
           tester.getSize(find.byType(IyChip)).height,
-          greaterThanOrEqualTo(44),
+          greaterThanOrEqualTo(48),
         );
       });
     });
 
     group('IySegmented · ${palette.name}', () {
-      testWidgets('seçim değişir; her seçeneğin hedefi ≥ 44', (tester) async {
+      testWidgets('seçim değişir; her seçeneğin hedefi ≥ 48', (tester) async {
         int? picked;
         await pumpIy(
           tester,
@@ -227,7 +231,7 @@ void main() {
     });
 
     group('IySwitch · ${palette.name}', () {
-      testWidgets('açılıp kapanır, hedef ≥ 44, toggled duyurulur', (
+      testWidgets('açılıp kapanır, hedef ≥ 48, toggled duyurulur', (
         tester,
       ) async {
         final handle = tester.ensureSemantics();
@@ -353,7 +357,7 @@ void main() {
         expect(value, 50);
       });
 
-      testWidgets('düğmeler 44 × 44 ve etiketli', (tester) async {
+      testWidgets('düğmeler 48 × 48 ve etiketli', (tester) async {
         final handle = tester.ensureSemantics();
         await pumpIy(
           tester,

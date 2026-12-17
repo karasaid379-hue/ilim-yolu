@@ -3,6 +3,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
 import '../foundation/css_values.dart';
+import 'iy_detail.dart';
 import 'iy_palette.dart';
 
 Color _c(String css) => parseCssColor(css);
@@ -18,6 +19,7 @@ class GlassSpec {
     required this.blur,
     required this.saturate,
     this.highlight,
+    this.borderWidth = IyDetail.glassRimWidth,
   });
 
   /// Üst ve alt dolgu rengi (degrade).
@@ -35,6 +37,9 @@ class GlassSpec {
   /// Üst kenar parıltısı.
   final Color? highlight;
 
+  /// Çerçeve kalınlığı (dp); yüksek kontrastta 2.
+  final double borderWidth;
+
   /// Değerler arası geçiş.
   static GlassSpec lerp(GlassSpec a, GlassSpec b, double t) => GlassSpec(
     fillTop: Color.lerp(a.fillTop, b.fillTop, t)!,
@@ -43,6 +48,7 @@ class GlassSpec {
     blur: lerpDouble(a.blur, b.blur, t)!,
     saturate: lerpDouble(a.saturate, b.saturate, t)!,
     highlight: Color.lerp(a.highlight, b.highlight, t),
+    borderWidth: lerpDouble(a.borderWidth, b.borderWidth, t)!,
   );
 }
 
@@ -136,8 +142,11 @@ class IyGlass extends ThemeExtension<IyGlass> {
     this.realUnderlay = const Color(0x00000000),
   });
 
-  /// Palete göre cam tarifleri.
-  factory IyGlass.forPalette(IyPalette palette) {
+  /// Palete göre cam tarifleri. [highContrast] doğruysa yüzeyler neredeyse
+  /// opaktır (palet değeri; "şeffaflığı azalt"tan bağımsız), kenarlar 2 dp'dir
+  /// ve gerçek ya da taklit bulanıklık için ek koyu katman gerekmez.
+  factory IyGlass.forPalette(IyPalette palette, {bool highContrast = false}) {
+    if (highContrast) return _highContrast(palette);
     switch (palette) {
       case IyPalette.camNight:
         return IyGlass(
@@ -256,11 +265,90 @@ class IyGlass extends ThemeExtension<IyGlass> {
     }
   }
 
+  static IyGlass _highContrast(IyPalette palette) {
+    const w = 2.0;
+    switch (palette) {
+      case IyPalette.camNight:
+        final border = _c('#FFFFFF');
+        GlassSpec spec(String top, String bottom, {double blur = 22}) =>
+            GlassSpec(
+              fillTop: _c(top),
+              fillBottom: _c(bottom),
+              border: border,
+              blur: blur,
+              saturate: 1,
+              borderWidth: w,
+            );
+        return IyGlass(
+          surface: spec('rgba(16,56,96,0.96)', 'rgba(12,48,84,0.96)'),
+          subtle: spec('rgba(12,46,76,0.96)', 'rgba(12,46,76,0.96)', blur: 16),
+          tinted: spec('rgba(10,98,96,0.97)', 'rgba(8,84,84,0.97)'),
+          selected: spec('rgba(12,110,106,0.97)', 'rgba(10,96,94,0.97)'),
+          orb: OrbSpec(
+            stops: [
+              _c('rgba(8,96,94,0.97)'),
+              _c('rgba(8,96,94,0.97)'),
+              _c('rgba(8,70,88,0.97)'),
+              _c('rgba(10,56,96,0.97)'),
+              _c('rgba(8,40,76,0.97)'),
+            ],
+            border: border,
+          ),
+        );
+      case IyPalette.camDay:
+        final border = _c('#0B3C5D');
+        GlassSpec spec(String top, String bottom, {double blur = 22}) =>
+            GlassSpec(
+              fillTop: _c(top),
+              fillBottom: _c(bottom),
+              border: border,
+              blur: blur,
+              saturate: 1,
+              borderWidth: w,
+            );
+        return IyGlass(
+          surface: spec('rgba(255,255,255,0.97)', 'rgba(250,253,255,0.97)'),
+          subtle: spec(
+            'rgba(240,249,253,0.97)',
+            'rgba(240,249,253,0.97)',
+            blur: 16,
+          ),
+          tinted: spec('rgba(165,232,226,0.97)', 'rgba(140,220,214,0.97)'),
+          selected: spec('rgba(165,232,226,0.97)', 'rgba(150,224,218,0.97)'),
+          orb: OrbSpec(
+            stops: [
+              _c('rgba(255,255,255,0.97)'),
+              _c('rgba(214,246,243,0.97)'),
+              _c('rgba(165,232,226,0.97)'),
+              _c('rgba(140,220,214,0.97)'),
+              _c('rgba(120,206,202,0.97)'),
+            ],
+            border: border,
+          ),
+        );
+      case IyPalette.oyun:
+        return IyGlass.flat(
+          fill: _c('#FFFFFF'),
+          softFill: _c('#E8F1FA'),
+          border: _c('#061A33'),
+          borderWidth: w,
+        );
+      case IyPalette.modern:
+        return IyGlass.flat(
+          fill: _c('#FFFFFF'),
+          softFill: _c('#E4F1F3'),
+          border: _c('#3F5864'),
+          borderWidth: w,
+        );
+    }
+  }
+
   /// Bulanıklıksız, opak yüzeyler (Oyun, Modern, şeffaflığı azalt).
   factory IyGlass.flat({
     required Color fill,
     required Color softFill,
     required Color border,
+    double borderWidth = IyDetail.glassRimWidth,
   }) {
     GlassSpec spec(Color c) => GlassSpec(
       fillTop: c,
@@ -268,6 +356,7 @@ class IyGlass extends ThemeExtension<IyGlass> {
       border: border,
       blur: 0,
       saturate: 1,
+      borderWidth: borderWidth,
     );
     return IyGlass(
       surface: spec(fill),

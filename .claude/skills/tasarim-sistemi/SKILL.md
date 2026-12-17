@@ -24,7 +24,7 @@ Tema `AppTheme` enum'u ile seçilir; ekran mantığı ortaktır, yalnızca `Them
 ## Kurallar
 
 1. **Kontrast:** metin en az 4.5:1 (büyük metin 3:1). Cam üstündeki metin yalnızca koyu zeminde beyazdır; doğru/yanlış renkleri tek başına bilgi taşımaz, ikon ve metinle birlikte kullanılır.
-2. **Dokunma hedefi:** en az 44×44 dp; şıklar en az 56 dp yükseklik.
+2. **Dokunma hedefi:** en az 48×48 dp (tuvalden bilinçli sapma: Android kılavuzu; tuvalde 44–46 dp; CLAUDE.md'deki "en az 44" ile uyumlu); görünür boyut küçükse yalnız dokunma alanı genişler; şıklar en az 56 dp yükseklik.
 3. **Cam performansı:** Gerçek `BackdropFilter` yalnız Yüksek kalitededir ve `BackdropGroup` + `BackdropFilter.grouped` ile (`IyGlassScope`) çizilir; Yüksek azami kalitedir, bulanıklık bütçesi yoktur (kullanıcı kararı 2026-12-15), her üst düzey cam tuvaldeki kendi değeriyle (`IyGlassBackdrop`) bulanır, iç içe cam ikinci bulanıklık çizmez. Zayıf cihazları "Otomatik" kalite (varsayılan; Cam'da ve cam opak değilken kare sürelerine göre Yüksek / Dengeli / Pil dostu; inilince 7 günlük kalıcı tavan) korur. Cam bileşenlerin ağacı kaliteden bağımsızdır: kalite değişince yalnızca arka katman değişir, içerideki durum (odak) sıfırlanmaz. Dengeli ve Pil dostu'nda bulanıklık taklittir; Pil dostu'nda zemin animasyonu durur. Ayrıntı: `docs/06-tasarim-sistemi.md` §IySurface.
 4. **Hareket:** `MediaQuery.disableAnimations` / platform "hareketi azalt" açıksa döngüsel animasyonlar durur, geçişler anlık olur. Soru sırasında zemin animasyonu yavaşlar (dikkat dağıtmasın).
 5. **Şeffaflığı azalt:** açıksa Cam teması opak yüzeylere geçer (Modern renklerine yakın).

@@ -39,7 +39,7 @@ Yazılı Akıllı Rehber her bantta açıktır. Sesli komut için her yaşta yal
 | Konular | Karışık veya seçili alt konular (gruplar: İlmihal, İman, Risale-i Nur, Kur'an-Hadis, Siyer-Ahlak; arama) | Karışık (ilk kullanımda ve "hatırla" kapalıyken) |
 | Zorluk | Kolay / Orta / Zor / Karışık (her soru en fazla 100 puan; zorluk puanı değiştirmez) | Orta |
 | Soru sayısı | 10–50, 5'er adım | 10 |
-| Süre (mod) | Klasik 10 sn / Rahat 20 sn / Süresiz | Klasik 10 sn (1–3 yaşta Süresiz) |
+| Süre (mod) | Klasik 10 sn / Rahat 20 sn / Süresiz (her yaşta seçilebilir; Süresiz seçilince "Sıralamaya girmez" notu) | Klasik 10 sn (1–3 yaşta Süresiz) |
 | Yanlışa eksi puan | Aç/Kapa (13 yaş altında gizli) | Kapalı |
 | Bu ayarları hatırla | Aç/Kapa | Açık |
 
@@ -84,20 +84,38 @@ Tur içinde aynı soru iki kez gelmez. Küçük turlarda Karışık zorluğun da
 | Durum | Süre | Ne olur |
 |---|---|---|
 | Geri sayım | 3 sn | 3-2-1 animasyonu, kısa "tık" sesleri. Puan barı yoktur; yerinde turun ayarına göre en çok üç satırlık bilgi: süre ve puan kuralı, okuma evresi varsa "Önce soruyu oku…", eksi puan açıksa ceza, değilse seri bonusu (`IyRoundInfo`) |
-| Okuma (≤ 10 yaş veya sesli okuma açık) | `clamp(karakter × 100 ms, 3 sn, 20 sn)`; "Hazırım" ya da sesli okumanın bitişiyle erken biter | Soru ve şıklar görünür ama dokunulamaz, "Önce soruyu oku", boşalan çubuk ve "Hazırım" |
+| Okuma (≤ 10 yaş, otomatik sesli okuma açık ya da ekran okuyucu açık) | `clamp(karakter × 100 ms, 3 sn, 20 sn)`; "Hazırım" ya da sesli okumanın bitişiyle erken biter. Ekran okuyucu açıkken süresiz | Soru ve şıklar görünür ama dokunulamaz, "Önce soruyu oku", boşalan çubuk ve "Hazırım" |
 | Soru | 10 sn (rahatta 20 sn, süresizde sınırsız) | Üstte süre barı ve saniye; %30'un altında renk değişir. Süresizde süre barı ve saniye yoktur |
 | Geri bildirim | 1,3 sn | Doğru: yeşil şık + "Doğru!" + ham puan artışı ("+91"); yanlış: kırmızı şık + "Yanlış", doğru şık yeşil çerçeveyle; süre doldu: "Süre doldu" |
 | Seri | geri bildirimle birlikte | k ≥ 2 ise seri rozeti x2…x6 efektle büyür; seri bonusu rozetten kopan bir damla olarak puan barına düşer |
-| Sonraki | – | Toplam puan sayısı artar; bar dolar, yıldızlar yanar |
+| Sonraki | – | Toplam puan sayısı artar; bar dolar, yıldızlar yanar. Ekran okuyucu açıkken "Sonraki soru" düğmesiyle ilerlenir |
 | Tur sonu | – | Tur sonu katmanı → Sonuç ekranı (`/sonuc/:runId`) |
 
 ### Okuma evresi
 
 - **Süre:** `clamp(karakter × 100 ms, 3 sn, 20 sn)` (`ReadingTimePolicy`). Sayıma soru metni ve bütün şıklar girer; boşluklar sayılmaz. Karakter Unicode grapheme kümesidir: Arapça harekeler, birleşik emojiler ve birleştirici işaretler ayrı sayılmaz.
-- **Kime:** 10 yaş ve altında (1–3 yaş dahil) her soruda, her modda (süresiz dahil). 11 yaş ve üstünde yalnızca sesli okuma açıkken. A4'te sesli okuma motoru yoktur (`NoQuestionReadAloud`); bu yüzden 11 yaş ve üstünde okuma evresi açılmaz.
+- **Kime:** 10 yaş ve altında (1–3 yaş dahil) her soruda, her modda (süresiz dahil). 11 yaş ve üstünde yalnızca otomatik sesli okuma açıkken. **Ekran okuyucu açıkken** her yaşta (aşağıda). Cihazda Türkçe cihaz üstü ses yoksa sesli okuma kullanılamaz ve 11+ yaşta okuma evresi açılmaz.
 - **Bitiş:** "Hazırım"a dokununca, sesli okuma bitince ya da süre dolunca cevap evresi başlar. Sesli okuma başlarsa evre en çok 20 sn sürer; okuma 20 sn'yi aşarsa ses durdurulur.
 - Okuma evresinde puan saati çalışmaz; okuma süresi puanı etkilemez (cevapta `reading_ms` olarak ayrıca saklanır).
-- Gerekçe ve sesli okuma kuralları: ADR 0017.
+- **`reading_ms` kırpılır:** ekran okuyucu açıkken okuma evresi süresizdir ve dakikalarca sürebilir; kayda `reading_ms` en çok 10 dakika (600.000 ms) yazılır (`RoundController.maxRecordedReadingMs`). Alan zaten güvenilmez sayılır: puanı etkilemez, B2 sunucusu ona güvenmez (`docs/03`).
+- Gerekçe ve sesli okuma kuralları: ADR 0017 (ve "Ek (A6)").
+
+### Sesli okuma ve ekran okuyucu (A6)
+
+**Sesli okuma tercihi (Profil > Ses) yalnız OTOMATİK okumadır.** 1–6 yaşta varsayılan açık, diğer yaşlarda kapalıdır; kullanıcı değiştirince kalıcıdır. **Elle okuma** ("Soruyu sesli oku", okurken "Okumayı durdur", okuduktan sonra "Tekrar dinle") bu tercihten bağımsızdır: otomatik okumayı kapatmış bir kullanıcı da soruyu dilediği an dinleyebilir. Düğme okuma evresinde "Hazırım"ın yanında, diğer evrelerde yuvanın ortasındadır; yalnız Türkçe cihaz üstü ses yoksa gizlenir (Ses ekranında yükleme yardımı gösterilir). Cevap evresinde tekrar dinlemek süreyi **durdurmaz**; başka soruya geçilince önceki okuma iptal edilir; TTS hatası dışarı sızmaz, okuma evresi süre ya da "Hazırım" ile biter.
+
+| Ekran okuyucu | Otomatik okuma | Okuma evresi | Elle okuma düğmesi |
+|---|---|---|---|
+| Kapalı | Açık (1–6 yaşta varsayılan; 7+ yaşta kullanıcı açar) | Açılır: soru ve şıklar sırayla okunur; okuma bitince ya da "Hazırım" ile cevap süresi başlar | Var |
+| Kapalı | Kapalı (7+ yaşta varsayılan) | Yalnız yaş kuralı gerektiriyorsa (≤ 10 yaş) açılır; 11+ yaşta açılmaz | Var |
+| **Açık** | Kapalı (tercih açık olsa bile) | **Her yaşta açılır ve SÜRESİZdir**; "Hazırım" cevap süresini başlatır | Var (TalkBack/VoiceOver ile çakışması cihazda doğrulanır; `readAloudButtonWithScreenReader`) |
+
+Ekran okuyucu açıkken (`MediaQuery.accessibleNavigation`, tur başında okunur, tur boyunca sabit):
+- **Cevap modu değişmez.** Klasik 10 sn, Rahat 20 sn ya da Süresiz; seçilen mod "Hazırım"dan sonra işler. Okuma evresi puana ve sıralamaya etki etmez; klasik ve rahat tur sıralamaya girmeye devam eder.
+- **Süresiz not:** Süresiz mod bütün yaşlarda tur başlamadan seçilebilir (WCAG 2.2.1). Süresiz seçilince "Süresiz mod sıralamaya girmez" notu her durumda görünür; ekran okuyucu açıkken yarışma ayarlarında ayrıca bilgi satırı vardır ("Soruyu dilediğin kadar dinleyebilirsin; cevap süresi seçtiğin moda göre başlar."). Sessiz mod değişikliği ya da "Süresiz önerilir" yönlendirmesi yoktur.
+- **Geri bildirimden sonra kendiliğinden geçiş yoktur:** sonuç duyurulur ("Doğru, +N puan", "Yanlış. Doğru cevap: …", "Süre doldu. Doğru cevap: …") ve "Sonraki soru" (son soruda "Turu bitir") görünür; ilk dokunuştan sonra kilitlenir. Sonraki soruya geçilince erişilebilirlik odağı yeni sorunun kartına taşınır.
+- **Arka plan sesi çalmaz**; otomatik TTS başlamaz.
+- Turdaki "Sesleri kapat" düğmesi efekt ve arka plan sesini susturur, tercihleri silmez; sesli okuma ve titreşim etkilenmez.
 
 Puan gösterimi (ayrıntı: `docs/03-puanlama-ve-siralama.md` §3):
 - Ekrandaki sayı **toplam puandır** (ham puan + seri bonusu, en az 0). "/ en yüksek puan" ve yüzde yoktur.

@@ -11,6 +11,18 @@ import 'dart:io';
 const _app = 'ilim_yolu';
 final _dal2 = RegExp(r'^(ilim_online_[a-z0-9_]+|ilim_server[a-z0-9_]*)$');
 
+/// Gerekçeli, DAR kenar istisnaları ("üst > alt"). Yalnız bu tam kenar, yasaklı
+/// paket kuralının dışında tutulur; aynı paket başka bir yoldan gelirse
+/// (başka bir üst paket ya da doğrudan bağımlılık) hata sürer.
+///
+/// flutter_soloud > http (ADR 0018): flutter_soloud 5.6.0 `http`'i yalnız ağdan
+/// ses yükleyen bir API (`SoLoud.loadUrl`) için kullanır. İlim Yolu o API'yi
+/// çağırmaz (`packages/ilim_audio/test/dependency_rules_test.dart` denetler);
+/// Android arm64 release AOT çıktısında `package:http` bulunmadığı ve birleşik
+/// release manifestinde INTERNET izni olmadığı doğrulandı. flutter_soloud
+/// sürümü yükseltilirken bu denetimler ADR 0018'deki adımla yinelenir.
+const _allowedEdges = <String>{'flutter_soloud>http'};
+
 Future<void> main() async {
   final listFile = File.fromUri(Platform.script.resolve('yasak_paketler.txt'));
   final patterns = listFile
@@ -47,6 +59,7 @@ Future<void> main() async {
   }
 
   final violations = <String>{};
+  final usedExceptions = <String>{};
   for (final member in members) {
     final paths = <String, String>{member: member};
     final queue = <String>[member];
@@ -56,6 +69,21 @@ Future<void> main() async {
         if (paths.containsKey(next)) continue;
         final isDal2 = _dal2.hasMatch(next);
         if (isDal2 && member == _app) continue;
+        if (_allowedEdges.contains('$current>$next')) {
+          // `next` ziyaret edilmiş sayılmaz: başka bir yoldan gelirse yine
+          // ihlaldir. Alt ağacı ise denetlenir.
+          usedExceptions.add('$current > $next');
+          for (final child in dependencies[next] ?? const <String>[]) {
+            if (paths.containsKey(child)) continue;
+            paths[child] = '${paths[current]} > $next > $child';
+            if (forbidden.hasMatch(child) || _dal2.hasMatch(child)) {
+              violations.add(paths[child]!);
+            } else {
+              queue.add(child);
+            }
+          }
+          continue;
+        }
         paths[next] = '${paths[current]} > $next';
         if (isDal2 || forbidden.hasMatch(next)) {
           violations.add(paths[next]!);
@@ -67,6 +95,11 @@ Future<void> main() async {
   }
 
   if (violations.isEmpty) {
+    for (final edge in usedExceptions) {
+      stdout.writeln(
+        'NOT: gerekçeli kenar istisnası kullanıldı: $edge (ADR 0018)',
+      );
+    }
     stdout.writeln('Geçişli sınır kontrolü: temiz');
     return;
   }

@@ -15,6 +15,7 @@ import '../profile/appearance_screen.dart';
 import '../profile/profile_create_screen.dart';
 import '../profile/profile_edit_screen.dart';
 import '../profile/profile_screen.dart';
+import '../profile/sound_screen.dart';
 import '../round/round_screen.dart';
 import '../session/hooks.dart';
 import '../session/profile_providers.dart';
@@ -52,6 +53,7 @@ List<RouteBase> ilimRoutes() => [
         path: 'gorunum',
         builder: (context, state) => const AppearanceScreen(),
       ),
+      GoRoute(path: 'ses', builder: (context, state) => const SoundScreen()),
       GoRoute(
         path: 'gecmis',
         builder: (context, state) => const HistoryScreen(),

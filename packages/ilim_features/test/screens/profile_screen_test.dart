@@ -373,6 +373,29 @@ void main() {
     expect(find.byType(AppearanceScreen), findsOneWidget);
   });
 
+  testWidgets('Ses satırı özet gösterir ve Ses sayfasını açar', (tester) async {
+    final app = await open(tester);
+    expect(find.text('Efekt sesleri açık · Arka plan: Kapalı'), findsOneWidget);
+    await tapKey(tester, profileSoundKey);
+    expect(app.location, soundPath);
+    expect(find.byType(SoundScreen), findsOneWidget);
+  });
+
+  testWidgets('Ses satırı özeti: sesler kapalı, efektler kapalı, arka plan', (
+    tester,
+  ) async {
+    final app = await open(tester);
+    final sound = app.container.read(soundPrefsProvider.notifier);
+    await sound.update(
+      (p) => p.copyWith(sfxEnabled: false, background: BackgroundSound.nature),
+    );
+    await tester.pump();
+    expect(find.text('Efekt sesleri kapalı · Arka plan: Doğa'), findsOneWidget);
+    await sound.setMuted(muted: true);
+    await tester.pump();
+    expect(find.text('Sesler kapalı'), findsOneWidget);
+  });
+
   testWidgets('alt menüden ana ekrana dönülür', (tester) async {
     final app = await open(tester);
     await tester.tap(find.text('Ana sayfa'));
@@ -380,12 +403,12 @@ void main() {
     expect(app.location, homePath);
   });
 
-  testWidgets('dokunma hedefleri en az 44 dp', (tester) async {
+  testWidgets('dokunma hedefleri en az 48 dp', (tester) async {
     await open(tester);
     for (final element in find.byType(IyPressable).hitTestable().evaluate()) {
       final size = (element.renderObject! as RenderBox).size;
-      expect(size.width, greaterThanOrEqualTo(44), reason: '$element');
-      expect(size.height, greaterThanOrEqualTo(44), reason: '$element');
+      expect(size.width, greaterThanOrEqualTo(48), reason: '$element');
+      expect(size.height, greaterThanOrEqualTo(48), reason: '$element');
     }
   });
 }

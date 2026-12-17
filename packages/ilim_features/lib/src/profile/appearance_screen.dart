@@ -1,5 +1,6 @@
-/// Profil > Görünüm: tema, Cam görünümü, yazı boyutu, hareketi ve
-/// şeffaflığı azalt (profil başına) ve görsel kalite (cihaz düzeyi).
+/// Profil > Görünüm: tema, Cam görünümü, yazı boyutu, hareketi azalt,
+/// şeffaflığı azalt ve yüksek kontrast (profil başına) ve görsel kalite
+/// (cihaz düzeyi).
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import '../common/controls.dart';
 import '../common/ilim_dialog.dart';
 import '../common/ilim_page.dart';
 import '../common/labels.dart';
+import '../common/settings_widgets.dart';
 import '../session/appearance_root.dart';
 import '../session/profile_providers.dart';
 import '../session/theme_providers.dart';
@@ -46,6 +48,9 @@ const Key appearanceReduceMotionKey = ValueKey('gorunum-hareket');
 /// "Şeffaflığı azalt" anahtarı (testler).
 const Key appearanceReduceTransparencyKey = ValueKey('gorunum-seffaflik');
 
+/// "Yüksek kontrast" anahtarı (testler).
+const Key appearanceHighContrastKey = ValueKey('gorunum-kontrast');
+
 /// Yazı boyutu önizlemesi (testler).
 const Key appearanceTextPreviewKey = ValueKey('gorunum-yazi-onizleme');
 
@@ -58,8 +63,9 @@ const Key appearanceTextPreviewKey = ValueKey('gorunum-yazi-onizleme');
 /// - Yazı boyutu: 1.0–2.0 arası kaydırıcı (0,1 adım). Sürüklerken önizleme
 ///   anında değişir; kayıt sürükleme bitince yapılır. Etkin ölçek cihazın
 ///   ölçeğiyle büyüğüdür (en çok 2.0).
-/// - Hareketi azalt, şeffaflığı azalt: cihazda açıksa açık kalır,
-///   kapatılamaz.
+/// - Hareketi azalt, şeffaflığı azalt, yüksek kontrast: cihazda açıksa açık
+///   kalır, kapatılamaz. Yüksek kontrast şeffaflığı azaltmaktan ayrıdır
+///   (ayrı palet; renk, simge ve metin birlikte, belirgin kenarlar).
 /// - Görsel kalite: Otomatik / Yüksek / Dengeli / Pil dostu; cihaz ayarıdır
 ///   (`app_meta`), bütün profiller için geçerlidir. Otomatik'te açıklama o
 ///   anki kademeyi söyler.
@@ -117,7 +123,7 @@ class AppearanceScreen extends ConsumerWidget {
               title: l10n.appearanceTitle,
               back: const IlimBackButton(),
             ),
-            _Section(
+            SettingsSection(
               title: l10n.appearanceTheme,
               note: l10n.appearanceThemeNote,
               children: [
@@ -142,11 +148,11 @@ class AppearanceScreen extends ConsumerWidget {
                         .save(profile.copyWith(themeChoice: choice)),
                   ),
                 ),
-                _Note(themeNote),
+                SettingsNote(themeNote),
               ],
             ),
             if (showCam)
-              _Section(
+              SettingsSection(
                 title: l10n.appearanceCam,
                 children: [
                   IySegmented<CamAppearance>(
@@ -165,11 +171,11 @@ class AppearanceScreen extends ConsumerWidget {
                         save(prefs.copyWith(camAppearance: value)),
                   ),
                   if (prefs.camAppearance == CamAppearance.system)
-                    _Note(l10n.camAppearanceSystemNote(camNow)),
+                    SettingsNote(l10n.camAppearanceSystemNote(camNow)),
                 ],
               ),
             _TextSizeSection(prefs: prefs),
-            _Section(
+            SettingsSection(
               title: l10n.appearanceAccessibility,
               note: l10n.appearanceAccessibilityNote,
               children: [
@@ -191,9 +197,18 @@ class AppearanceScreen extends ConsumerWidget {
                   onChanged: (value) =>
                       save(prefs.copyWith(reduceTransparency: value)),
                 ),
+                _AccessibilitySwitch(
+                  key: appearanceHighContrastKey,
+                  title: l10n.appearanceHighContrastTitle,
+                  note: l10n.appearanceHighContrastNote,
+                  value: prefs.highContrast,
+                  platformOn: platform.highContrast,
+                  onChanged: (value) =>
+                      save(prefs.copyWith(highContrast: value)),
+                ),
               ],
             ),
-            _Section(
+            SettingsSection(
               title: l10n.appearanceQuality,
               note: l10n.appearanceQualityNote,
               children: [
@@ -216,7 +231,7 @@ class AppearanceScreen extends ConsumerWidget {
                         .set(value),
                   ),
                 ),
-                _Note(
+                SettingsNote(
                   qualityNote(
                     l10n,
                     preference,
@@ -228,55 +243,6 @@ class AppearanceScreen extends ConsumerWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Başlık, isteğe bağlı kısa not ve denetimlerden oluşan kart.
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children, this.note});
-
-  final String title;
-  final String? note;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final iy = IyTheme.of(context);
-    return IySurface(
-      padding: EdgeInsets.all(iy.spacing.l),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: iy.spacing.s,
-        children: [
-          Semantics(
-            header: true,
-            child: IlimRowLabel(title: title, note: note),
-          ),
-          ...children,
-        ],
-      ),
-    );
-  }
-}
-
-/// Seçili seçeneğin tek satırlık açıklaması.
-class _Note extends StatelessWidget {
-  const _Note(this.text, {this.spoken});
-
-  final String text;
-  final String? spoken;
-
-  @override
-  Widget build(BuildContext context) {
-    final iy = IyTheme.of(context);
-    return Semantics(
-      label: spoken ?? spokenText(AppLocalizations.of(context), text),
-      excludeSemantics: true,
-      child: Text(
-        text,
-        style: iy.type.caption.copyWith(color: iy.colors.textMuted),
       ),
     );
   }
@@ -327,17 +293,17 @@ class _TextSizeSectionState extends ConsumerState<_TextSizeSection> {
     final deviceLarger =
         platformScale > AppearanceRules.normalizeTextScale(value);
     final note = deviceLarger
-        ? _Note(
+        ? SettingsNote(
             l10n.appearanceTextScaleDevice(_percent(effective)),
             spoken: l10n.appearanceTextScaleDeviceSpoken(_percent(effective)),
           )
-        : _Note(
+        : SettingsNote(
             formal
                 ? l10n.appearanceTextSizeNoteFormal
                 : l10n.appearanceTextSizeNote,
           );
 
-    return _Section(
+    return SettingsSection(
       title: l10n.appearanceTextSize,
       children: [
         Row(
@@ -468,6 +434,7 @@ class _AccessibilitySwitch extends StatelessWidget {
         IySwitch(
           value: platformOn || value,
           onChanged: platformOn ? null : onChanged,
+          locked: platformOn,
           semanticLabel: platformOn
               ? l10n.appearanceLockedSemantic(title)
               : title,

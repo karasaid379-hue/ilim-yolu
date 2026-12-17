@@ -24,3 +24,7 @@ flutter_soloud. Efektler açılışta önceden yüklenir; `AudioService` arayüz
 
 - Ses kapalıyken veya motor başlatılamazsa uygulama sessiz çalışmaya devam eder (hata ekranı yok).
 - Ses varlıkları < 2 MB; lisanslar `design/LISANSLAR.md`.
+
+## Not (A6, 2026-12-17)
+
+Uygulama ayrıntıları ve değişen noktalar ADR 0018'dedir: ses oturumunun tek sahibi `AudioSessionManager`'dır (iOS'ta flutter_soloud oturumu etkinleştirmez ve kategori ayarlamaz, bu yüzden ambient'i yönetici ayarlar; Android'de ses odağı istenmez); flutter_soloud'un `http` bağımlılığı için dar bir geçişli denetim istisnası vardır; ses biçimleri WAV/MP3'tür (Xiph kitaplıkları kapalı). Ses varlıkları hedefi: efektler < 1 MB, toplam < 2 MB.

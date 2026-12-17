@@ -9,6 +9,7 @@ void main() {
       expect(prefs.textScale, 1.0);
       expect(prefs.reduceMotion, isFalse);
       expect(prefs.reduceTransparency, isFalse);
+      expect(prefs.highContrast, isFalse);
     });
 
     test('değer eşitliği ve copyWith', () {
@@ -20,8 +21,14 @@ void main() {
         textScale: 1.3,
         reduceMotion: true,
         reduceTransparency: true,
+        highContrast: true,
       );
       expect(changed, isNot(base));
+      expect(changed.highContrast, isTrue);
+      expect(changed.hashCode, isNot(base.hashCode));
+      expect(base.copyWith(highContrast: true), isNot(base));
+      expect(changed.copyWith(highContrast: false).reduceMotion, isTrue);
+      expect(changed.toString(), contains('contrast: true'));
       expect(changed.camAppearance, CamAppearance.day);
       expect(changed.textScale, 1.3);
       expect(changed.reduceMotion, isTrue);
@@ -71,6 +78,34 @@ void main() {
           );
         }
       }
+    });
+
+    test('yüksek kontrast: platform VEYA uygulama, şeffaflıktan bağımsız', () {
+      for (final platform in [false, true]) {
+        for (final app in [false, true]) {
+          expect(
+            AppearanceRules.highContrast(platform: platform, app: app),
+            platform || app,
+          );
+        }
+      }
+      // Şeffaflığı azaltmak yüksek kontrastı açmaz ve tersi.
+      const onlyTransparency = AppearancePrefs(reduceTransparency: true);
+      expect(
+        AppearanceRules.highContrast(
+          platform: false,
+          app: onlyTransparency.highContrast,
+        ),
+        isFalse,
+      );
+      const onlyContrast = AppearancePrefs(highContrast: true);
+      expect(
+        AppearanceRules.reduceTransparency(
+          platform: false,
+          app: onlyContrast.reduceTransparency,
+        ),
+        isFalse,
+      );
     });
   });
 }

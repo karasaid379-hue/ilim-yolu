@@ -21,6 +21,7 @@
 | [0015](0015-niyet-semasi-v3.md) | Akıllı Rehber niyet şeması v3 | Kabul |
 | [0016](0016-sesli-komut.md) | Sesli komut: Dal 1'de paket yok, Dal 2'de gömülü motor | Kabul |
 | [0017](0017-okuma-suresi-ve-sesli-okuma.md) | Okuma süresi (uzunluğa bağlı, 3–20 sn) ve sesli okuma | Kabul |
+| [0018](0018-ses-eklentileri.md) | Ses, ses oturumu ve metin okuma eklentileri; `flutter_soloud > http` dar istisnası | Kabul |
 
 Sonraki kayıtlar (aşamalarda yazılacak): barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
 

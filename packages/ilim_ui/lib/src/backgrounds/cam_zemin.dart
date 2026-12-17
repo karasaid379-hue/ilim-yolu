@@ -150,7 +150,10 @@ class _CamZeminState extends State<CamZemin> {
     final visual = IyVisualSettings.of(context);
     final at = widget.at;
     final previous = _mode;
-    if (visual.reduceTransparency) {
+    // Şeffaflığı azalt ve yüksek kontrast (ayrı özellikler) sade, düz degrade
+    // zemini seçer: yüksek kontrastta metin desenli zeminin üstünde değil
+    // düz renkte durur.
+    if (visual.reduceTransparency || visual.highContrast) {
       _mode = _Mode.flat;
     } else if (visual.quality == VisualQuality.batterySaver) {
       _mode = _Mode.image;

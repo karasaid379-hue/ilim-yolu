@@ -14,6 +14,8 @@
 /// yalnız bir olay olunca yeniden kurulur.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +31,7 @@ import '../common/ilim_page.dart';
 import '../common/labels.dart';
 import '../routing/paths.dart';
 import '../session/round_providers.dart';
+import '../session/sound_providers.dart';
 import '../stats/stats_providers.dart';
 import 'round_controller.dart';
 
@@ -43,6 +46,20 @@ const Key roundExitCancelKey = ValueKey('tur-cikis-vazgec');
 
 /// "Tur başlatılamadı" ekranındaki "Ana sayfaya dön".
 const Key roundBackHomeKey = ValueKey('tur-ana-ekran');
+
+/// Üst çubuktaki "Sesleri kapat / Sesleri aç" düğmesi.
+const Key roundSoundToggleKey = ValueKey('tur-ses');
+
+/// Okuma yuvasındaki (okuma hapının yanındaki) "Soruyu sesli oku / Okumayı durdur / Tekrar
+/// dinle" düğmesi.
+const Key roundReadAloudKey = ValueKey('tur-oku');
+
+/// Ekran okuyucu açıkken geri bildirimden sonra görünen "Sonraki soru".
+const Key roundNextKey = ValueKey('tur-sonraki');
+
+/// Soru kartını saran odak düğümünün anahtarı (ekran okuyucu açıkken yeni
+/// soruda erişilebilirlik odağı buraya taşınır).
+const Key roundQuestionFocusKey = ValueKey('tur-soru-odak');
 
 /// Soru sırasında Cam zemininin hızı (dikkat dağıtmasın).
 const double _questionBackgroundSpeed = 0.5;
@@ -422,6 +439,9 @@ class _QuestionView extends ConsumerWidget {
             s.phase == RoundPhase.asking ||
             s.phase == RoundPhase.feedback ||
             s.phase == RoundPhase.finished);
+    // Ekran okuyucu açıkken okuma evresi süresizdir: süre barı çizilmez
+    // (yeri tutulur; cevap evresine geçerken yerleşim oynamaz).
+    final hideTimer = s.screenReader && s.phase == RoundPhase.reading;
 
     final question = s.question;
     final countdown = s.countdownStep != null || question == null;
@@ -443,18 +463,26 @@ class _QuestionView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: gap,
           children: [
-            IyQuestionCard(
-              topic: topic,
-              difficulty: difficultyLabel(l10n, question.difficulty),
-              text: question.text,
-              onReadAloud: s.readAloudAvailable
-                  ? controller.speakQuestion
-                  : null,
+            _QuestionFocus(
+              key: ValueKey('soru-odak-${s.runId}-${s.questionIndex}'),
+              enabled: s.screenReader,
+              child: IyQuestionCard(
+                topic: topic,
+                difficulty: difficultyLabel(l10n, question.difficulty),
+                text: question.text,
+              ),
             ),
             _Slot(
               state: s,
               remaining: controller.readingRemaining,
               onReady: controller.ready,
+              readAloud:
+                  s.readAloudAvailable &&
+                      (s.phase == RoundPhase.reading ||
+                          s.phase == RoundPhase.asking ||
+                          s.phase == RoundPhase.feedback)
+                  ? _ReadAloudControl(state: s, controller: controller)
+                  : null,
             ),
             _Answers(state: s, onAnswer: controller.answer),
           ],
@@ -469,40 +497,63 @@ class _QuestionView extends ConsumerWidget {
         gutter,
         iy.spacing.xxl,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: gap,
-        children: [
-          _TopBar(state: s, onExit: controller.requestExit),
-          if (showTimer)
-            ValueListenableBuilder<RoundTimerReading>(
-              valueListenable: controller.timer,
-              builder: (context, reading, _) => IyTimerBar(
-                fraction: reading.fraction,
-                secondsLeft: reading.secondsLeft,
+      child: LayoutBuilder(
+        builder: (context, box) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: gap,
+          children: [
+            _TopBar(state: s, onExit: controller.requestExit),
+            if (showTimer)
+              Visibility(
+                visible: !hideTimer,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: ValueListenableBuilder<RoundTimerReading>(
+                  valueListenable: controller.timer,
+                  builder: (context, reading, _) => IyTimerBar(
+                    fraction: reading.fraction,
+                    secondsLeft: reading.secondsLeft,
+                  ),
+                ),
               ),
-            ),
-          Expanded(child: middle),
-          // Geri sayımda puan barı yoktur; yerinde tur bilgisi durur.
-          if (countdown)
-            _RoundInfoCard(state: s)
-          else
-            _ScoreCard(state: s, controller: controller),
-        ],
+            Expanded(child: middle),
+            // Ekran okuyucu açıkken tur kendiliğinden ilerlemez: geri
+            // bildirimden sonra "Sonraki soru" görünür (kaydırmadan ulaşılsın
+            // diye içerikle birlikte kaymaz).
+            if (s.screenReader && s.phase == RoundPhase.feedback)
+              _NextQuestionButton(
+                key: ValueKey('sonraki-${s.runId}-${s.questionIndex}'),
+                last: s.questionIndex >= s.questionCount - 1,
+                onPressed: controller.advance,
+              ),
+            // Geri sayımda puan barı yoktur; yerinde tur bilgisi durur. Küçük
+            // ekranda ve ×2.0 metinde kart sayacı ezmesin diye yüksekliği
+            // sınırlıdır ve gerekirse kendi içinde kayar (normal ölçülerde
+            // içeriği kadardır).
+            if (countdown)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.55),
+                child: SingleChildScrollView(child: _RoundInfoCard(state: s)),
+              )
+            else
+              _ScoreCard(state: s, controller: controller),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Çıkış düğmesi ve soru sayacı.
-class _TopBar extends StatelessWidget {
+/// Çıkış düğmesi, soru sayacı ve "Sesleri kapat" düğmesi.
+class _TopBar extends ConsumerWidget {
   const _TopBar({required this.state, required this.onExit});
 
   final RoundUiState state;
   final VoidCallback onExit;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final iy = IyTheme.of(context);
     final c = iy.colors;
     final palette = iy.palette;
@@ -579,9 +630,143 @@ class _TopBar extends StatelessWidget {
             child: Semantics(container: true, liveRegion: true, child: counter),
           ),
         ),
-        // Sayacı ortalamak için çıkış düğmesi kadar boşluk.
-        SizedBox.square(dimension: iy.spacing.minTarget),
+        // Tuvalde Oyun 46, Cam ve Modern 44 dp; hedef 48 dp (`minTarget`).
+        const _SoundToggle(key: roundSoundToggleKey),
       ],
+    );
+  }
+}
+
+/// "Sesleri kapat / Sesleri aç": efekt ve arka plan seslerini birlikte
+/// susturur; alttaki ses tercihlerini silmez, geri açılınca aynen döner. Sesli
+/// okuma ve titreşim bundan etkilenmez. Etiket eylemi ve durumu söyler.
+class _SoundToggle extends ConsumerWidget {
+  const _SoundToggle({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final muted = ref.watch(soundPrefsProvider.select((p) => p.muted));
+    return IlimIconButton(
+      // İki dalgalı hoparlör (tuval üst çubuk); okuma düğmesi tek dalgalıdır.
+      glyph: IyGlyph.speakerWaves,
+      label: muted ? l10n.roundSoundUnmute : l10n.roundSoundMute,
+      crossedOut: muted,
+      toggled: !muted,
+      onPressed: () => runGuarded(
+        context,
+        () => ref.read(soundPrefsProvider.notifier).setMuted(muted: !muted),
+      ),
+    );
+  }
+}
+
+/// Okuma yuvasındaki sesli okuma düğmesi ("Hazırım"ın yanında): okurken
+/// "Okumayı durdur" (simge durdur), bir kez okunduktan sonra "Tekrar dinle",
+/// okunmadıysa "Soruyu sesli oku". Otomatik okuma tercihinden bağımsızdır;
+/// cevap evresinde tekrar dinlemek süreyi durdurmaz. Etiket yalnızca ekran
+/// okuyucuya verilir (simge düğmesi); hedef 48 × 48 dp.
+class _ReadAloudControl extends StatelessWidget {
+  const _ReadAloudControl({required this.state, required this.controller});
+
+  final RoundUiState state;
+  final RoundController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final (label, onPressed) = state.speaking
+        ? (l10n.roundReadAloudStop, controller.stopReading)
+        : state.spoken
+        ? (l10n.roundReadAloudReplay, controller.speakQuestion)
+        : (l10n.questionReadAloud, controller.speakQuestion);
+    return IyReadAloudButton(
+      key: roundReadAloudKey,
+      label: label,
+      onPressed: onPressed,
+      speaking: state.speaking,
+    );
+  }
+}
+
+/// Soru kartını saran odak düğümü. [enabled] iken (ekran okuyucu açık) soru
+/// ekrana geldiğinde erişilebilirlik odağı bu karta taşınır: kullanıcı
+/// sonraki soruyu baştan okur.
+class _QuestionFocus extends StatefulWidget {
+  const _QuestionFocus({required this.enabled, required this.child, super.key});
+
+  final bool enabled;
+  final Widget child;
+
+  @override
+  State<_QuestionFocus> createState() => _QuestionFocusState();
+}
+
+class _QuestionFocusState extends State<_QuestionFocus> {
+  final FocusNode _node = FocusNode(debugLabel: 'tur-soru');
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.enabled) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _node.requestFocus();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.enabled) return widget.child;
+    return Focus(
+      key: roundQuestionFocusKey,
+      focusNode: _node,
+      skipTraversal: true,
+      child: Semantics(container: true, child: widget.child),
+    );
+  }
+}
+
+/// "Sonraki soru" / "Turu bitir" (ekran okuyucu yardımı). İlk dokunuştan sonra
+/// kilitlenir: hızlı çift dokunuş iki soru atlamaz (motor da ikinci çağrıyı
+/// yok sayar).
+class _NextQuestionButton extends StatefulWidget {
+  const _NextQuestionButton({
+    required this.last,
+    required this.onPressed,
+    super.key,
+  });
+
+  final bool last;
+  final VoidCallback onPressed;
+
+  @override
+  State<_NextQuestionButton> createState() => _NextQuestionButtonState();
+}
+
+class _NextQuestionButtonState extends State<_NextQuestionButton> {
+  bool _locked = false;
+
+  void _press() {
+    if (_locked) return;
+    setState(() => _locked = true);
+    widget.onPressed();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return IyButton(
+      key: roundNextKey,
+      label: widget.last ? l10n.roundFinishRound : l10n.roundNextQuestion,
+      onPressed: _locked ? null : _press,
+      size: IyButtonSize.medium,
     );
   }
 }
@@ -663,11 +848,16 @@ class _Slot extends StatelessWidget {
     required this.state,
     required this.remaining,
     required this.onReady,
+    this.readAloud,
   });
 
   final RoundUiState state;
   final ValueListenable<double> remaining;
   final VoidCallback onReady;
+
+  /// Sesli okuma düğmesi (yetenek varsa); okuma evresinde hapın yanında,
+  /// "Hazırım" ile aynı satırda; diğer evrelerde yuvanın ortasında.
+  final Widget? readAloud;
 
   /// Yer tutucu hapın dolu çubuğu.
   static const Animation<double> _full = AlwaysStoppedAnimation<double>(1);
@@ -688,6 +878,7 @@ class _Slot extends StatelessWidget {
           key: ValueKey('okuma-${s.runId}-${s.questionIndex}'),
           remaining: remaining,
           onReady: onReady,
+          aside: readAloud,
         );
       case RoundPhase.feedback:
         if (outcome != null) {
@@ -701,6 +892,9 @@ class _Slot extends StatelessWidget {
             points: outcome.result == AnswerResult.correct
                 ? outcome.points
                 : null,
+            // Sonucu denetleyici duyurur ("Yanlış. Doğru cevap: …"); hap
+            // ikinci kez okunmasın.
+            liveRegion: false,
           );
         }
       case RoundPhase.notStarted:
@@ -719,11 +913,24 @@ class _Slot extends StatelessWidget {
     // Her temada ortalı (Modern'de de: kullanıcı kararı 2026-12-16; okuma
     // hapı Modern'de yuvanın genişliğini doldurur).
     const alignment = AlignmentDirectional.center;
+    // Okuma dışındaki evrelerde düğme, geri bildirim hapının yanında (ya da
+    // tek başına) yuvanın ortasında durur.
+    final Widget? beside = reading
+        ? child
+        : (readAloud == null
+              ? child
+              : Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: IyDetail.readingPillButtonGap,
+                  runSpacing: IyDetail.readingPillButtonGap,
+                  children: [?child, readAloud!],
+                ));
     final Widget slot;
     if (!s.hasReadingPhase) {
       slot = Align(
         alignment: alignment,
-        child: child ?? const SizedBox.shrink(),
+        child: beside ?? const SizedBox.shrink(),
       );
     } else {
       slot = IndexedStack(
@@ -733,12 +940,25 @@ class _Slot extends StatelessWidget {
           if (reading)
             child!
           else
-            const IyReadingPill(
-              key: ValueKey('okuma-yer-tutucu'),
+            // Yer tutucu okuma hapıyla aynı yerleşimi kurar: sesli okuma
+            // düğmesi varsa onun yerini görünmez bir kutu tutar. Aksi hâlde
+            // dar yerde (Cam, 390 dp) okumada "Hazırım + düğme" ikinci satıra
+            // sarılıp yuva 108 dp olur, cevap evresinde ≈54 dp kalır ve şıklar
+            // zıplardı.
+            IyReadingPill(
+              key: const ValueKey('okuma-yer-tutucu'),
               remaining: _full,
               onReady: _noop,
+              aside: readAloud == null
+                  ? null
+                  : SizedBox.square(
+                      dimension: math.max(
+                        IyTheme.of(context).spacing.minTarget,
+                        IyDetail.readAloudSize,
+                      ),
+                    ),
             ),
-          if (!reading) child ?? const SizedBox.shrink(),
+          if (!reading) beside ?? const SizedBox.shrink(),
         ],
       );
     }

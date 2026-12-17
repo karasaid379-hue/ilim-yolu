@@ -6,6 +6,7 @@ import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'audio_root.dart';
 import 'auto_quality_monitor.dart';
 import 'theme_providers.dart';
 
@@ -32,6 +33,7 @@ class PlatformAccessibility extends InheritedWidget {
     required this.reduceMotion,
     required this.reduceTransparency,
     required super.child,
+    this.highContrast = false,
     this.textScaler = TextScaler.noScaling,
     super.key,
   });
@@ -43,15 +45,21 @@ class PlatformAccessibility extends InheritedWidget {
   /// Platformda "hareketi azalt" (animasyonları kapat) açık mı.
   final bool reduceMotion;
 
-  /// Platformda şeffaflığı azaltan ayar (yüksek kontrast) açık mı.
+  /// Platformda şeffaflığı azaltan ayar açık mı ([platformReduceTransparencyProvider];
+  /// Android'de böyle bir ayar yoktur). Yüksek kontrast değildir.
   final bool reduceTransparency;
+
+  /// Platformda yüksek kontrast (Android "yüksek kontrastlı metin", iOS
+  /// "kontrastı artır") açık mı. "Şeffaflığı azalt"tan ayrıdır.
+  final bool highContrast;
 
   /// Ağaçtaki değer; yoksa platform `MediaQuery`'den okunur.
   static PlatformAccessibility of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<PlatformAccessibility>() ??
       PlatformAccessibility(
         reduceMotion: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
-        reduceTransparency: MediaQuery.maybeHighContrastOf(context) ?? false,
+        reduceTransparency: false,
+        highContrast: MediaQuery.maybeHighContrastOf(context) ?? false,
         textScaler:
             MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling,
         child: const SizedBox.shrink(),
@@ -61,19 +69,36 @@ class PlatformAccessibility extends InheritedWidget {
   bool updateShouldNotify(PlatformAccessibility oldWidget) =>
       reduceMotion != oldWidget.reduceMotion ||
       reduceTransparency != oldWidget.reduceTransparency ||
+      highContrast != oldWidget.highContrast ||
       textScaler != oldWidget.textScaler;
 }
+
+/// Platformun "şeffaflığı azalt" ayarı. Android'de böyle bir ayar yoktur ve
+/// platform yüksek kontrastı buraya GİRMEZ (ayrı özelliktir, bkz.
+/// [IlimAppearanceRoot]); iOS'ta uygulama katmanı bu sağlayıcıyı platform
+/// kanalıyla besler (`apps/ilim_yolu/lib/accessibility_channel.dart`,
+/// `platformReduceTransparencyOverride`). Testler değiştirebilir.
+final platformReduceTransparencyProvider = Provider<bool>((ref) => false);
 
 /// Uygulamanın kökünde bir kez sarılır (`MaterialApp.builder`).
 ///
 /// - Metin ölçeği: platform ile profilin yazı boyutunun büyüğü (en çok 2.0).
 /// - Hareketi azalt: platform VEYA profil; `MediaQuery.disableAnimations`
 ///   ve [IyVisualSettings] (zemin, döngüler, geçişler).
-/// - Şeffaflığı azalt: platform (yüksek kontrast) VEYA profil; cam yüzeyler
-///   opak.
+/// - Şeffaflığı azalt: platform ([platformReduceTransparencyProvider]) VEYA
+///   profil; cam yüzeyler opak. Platformun yüksek kontrastı bunu AÇMAZ.
+/// - Yüksek kontrast: platform (`MediaQuery.highContrast`) VEYA profil
+///   ([AppearancePrefs.highContrast]); "şeffaflığı azalt"tan bağımsız,
+///   ayrı bir palettir ([IyVisual.highContrast]). `MaterialApp` temayı
+///   `MediaQuery`'yi bilmeden kurduğu için etkin değer açıksa ve tema henüz
+///   yüksek kontrast değilse, kök altına aynı paletin yüksek kontrast
+///   teması konur.
 /// - Cam gece/gündüz: profilin tercihi, "Cihaza uy" ise platform.
 /// - Görsel kalite: cihaz ayarı; "Otomatik"te kademe kare sürelerinden
 ///   seçilir ([AutoQualityMonitor]).
+///
+/// - Ses: ses tercihleri, yaşam döngüsü ve ekran okuyucu durumu
+///   ([IlimAudioRoot], bu kökün içinde kurulur).
 ///
 /// Uygulama tercihi platformun erişilebilirlik ayarını hiçbir zaman
 /// zayıflatmaz.
@@ -89,26 +114,47 @@ class IlimAppearanceRoot extends ConsumerWidget {
     final platform = MediaQuery.of(context);
     final prefs = ref.watch(appearancePrefsProvider);
     final quality = ref.watch(visualQualityProvider);
+    final highContrast = AppearanceRules.highContrast(
+      platform: platform.highContrast,
+      app: prefs.highContrast,
+    );
+    final platformReduceTransparency = ref.watch(
+      platformReduceTransparencyProvider,
+    );
     final reduceMotion = AppearanceRules.reduceMotion(
       platform: platform.disableAnimations,
       app: prefs.reduceMotion,
     );
+    Widget body = IyVisualSettings(
+      quality: quality,
+      reduceMotion: prefs.reduceMotion,
+      // Platformun şeffaflığı azaltması uygulama değeriyle VEYA'lanır;
+      // platformun yüksek kontrastı ise `MediaQuery` üzerinden
+      // `IyVisualSettings.of` içinde birleşir (aşağıda `platform` korunur).
+      reduceTransparency:
+          prefs.reduceTransparency || platformReduceTransparency,
+      highContrast: prefs.highContrast,
+      camBrightness: ref.watch(camBrightnessProvider),
+      child: AutoQualityMonitor(child: IlimAudioRoot(child: child)),
+    );
+    final colors = Theme.of(context).extension<IyColors>();
+    if (highContrast && colors != null && !colors.highContrast) {
+      body = Theme(
+        data: buildIyThemeForPalette(colors.palette, highContrast: true),
+        child: body,
+      );
+    }
     return PlatformAccessibility(
       reduceMotion: platform.disableAnimations,
-      reduceTransparency: platform.highContrast,
+      reduceTransparency: platformReduceTransparency,
+      highContrast: platform.highContrast,
       textScaler: platform.textScaler,
       child: MediaQuery(
         data: platform.copyWith(
           textScaler: effectiveTextScaler(platform.textScaler, prefs.textScale),
           disableAnimations: reduceMotion,
         ),
-        child: IyVisualSettings(
-          quality: quality,
-          reduceMotion: prefs.reduceMotion,
-          reduceTransparency: prefs.reduceTransparency,
-          camBrightness: ref.watch(camBrightnessProvider),
-          child: AutoQualityMonitor(child: child),
-        ),
+        child: body,
       ),
     );
   }

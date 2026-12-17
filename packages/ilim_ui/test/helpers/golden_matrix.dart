@@ -19,15 +19,19 @@ Iterable<GoldenCell> goldenCells() sync* {
   }
 }
 
-/// Palet için tema.
-ThemeData themeForPalette(IyPalette palette) => switch (palette) {
-  IyPalette.oyun => buildIyTheme(AppTheme.oyun),
-  IyPalette.camNight => buildIyTheme(AppTheme.cam),
+/// Palet için tema; [highContrast] doğruysa yüksek kontrast karşılığı.
+ThemeData themeForPalette(
+  IyPalette palette, {
+  bool highContrast = false,
+}) => switch (palette) {
+  IyPalette.oyun => buildIyTheme(AppTheme.oyun, highContrast: highContrast),
+  IyPalette.camNight => buildIyTheme(AppTheme.cam, highContrast: highContrast),
   IyPalette.camDay => buildIyTheme(
     AppTheme.cam,
     camBrightness: Brightness.light,
+    highContrast: highContrast,
   ),
-  IyPalette.modern => buildIyTheme(AppTheme.modern),
+  IyPalette.modern => buildIyTheme(AppTheme.modern, highContrast: highContrast),
 };
 
 /// [builder]'ı her hücrede çizer ve `goldens/<name>/<palet>_<ölçek>.png`
@@ -40,6 +44,7 @@ void goldenMatrix(
   Future<void> Function(WidgetTester tester)? beforeCapture,
   bool reduceMotion = true,
   bool reduceTransparency = false,
+  bool highContrast = false,
   VisualQuality quality = VisualQuality.balanced,
   List<IyPalette> palettes = IyPalette.values,
 }) {
@@ -54,7 +59,7 @@ void goldenMatrix(
       await tester.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: themeForPalette(cell.palette),
+          theme: themeForPalette(cell.palette, highContrast: highContrast),
           locale: const Locale('tr'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -67,6 +72,7 @@ void goldenMatrix(
             quality: quality,
             reduceMotion: reduceMotion,
             reduceTransparency: reduceTransparency,
+            highContrast: highContrast,
             camBrightness: cell.palette == IyPalette.camDay
                 ? Brightness.light
                 : Brightness.dark,

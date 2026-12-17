@@ -37,7 +37,7 @@ enum IyButtonSize {
   /// Orta boy (56 dp).
   medium,
 
-  /// Kısa: dokunma hedefinin alt sınırı kadar (44 dp), yatay iç boşluk
+  /// Kısa: dokunma hedefinin alt sınırı kadar (48 dp), yatay iç boşluk
   /// dar. Turdaki dar yuvaya sığması gereken eylemler için (okuma
   /// evresinin "Hazırım"ı); metin ölçeği büyüdükçe yine uzar.
   compact,
@@ -45,7 +45,7 @@ enum IyButtonSize {
 
 /// İlim Yolu düğmesi. Oyun'da 3B derinlik ve basınca kayma vardır.
 ///
-/// Dokunma hedefi en az 44 × 44 dp'dir; metin ölçeği büyüdükçe düğme uzar.
+/// Dokunma hedefi en az 48 × 48 dp'dir; metin ölçeği büyüdükçe düğme uzar.
 /// Oyun'un birincil düğmesinde etiket Türkçe kurallarıyla büyük harfe çevrilir.
 class IyButton extends StatelessWidget {
   /// Düğme kurar. [onPressed] `null` ise düğme devre dışıdır.
@@ -230,7 +230,9 @@ class IyButton extends StatelessWidget {
                   ? (state.pressed ? c.accentStrong : c.accent)
                   : c.surface,
               borderRadius: borderRadius,
-              border: primary ? null : Border.all(color: c.border),
+              border: primary && !iy.highContrast
+                  ? null
+                  : Border.all(color: c.border, width: iy.hairline),
             ),
             child: content,
           );

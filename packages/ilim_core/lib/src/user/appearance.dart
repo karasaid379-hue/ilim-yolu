@@ -28,6 +28,7 @@ final class AppearancePrefs {
     this.textScale = AppearanceRules.minTextScale,
     this.reduceMotion = false,
     this.reduceTransparency = false,
+    this.highContrast = false,
   });
 
   /// Cam gece/gündüz.
@@ -43,17 +44,23 @@ final class AppearancePrefs {
   /// "Şeffaflığı azalt" uygulama tercihi.
   final bool reduceTransparency;
 
+  /// "Yüksek kontrast" uygulama tercihi (platform ayarıyla VEYA'lanır;
+  /// [AppearanceRules.highContrast]). "Şeffaflığı azalt"tan ayrı bir ayardır.
+  final bool highContrast;
+
   /// Verilen alanları değiştirilmiş kopya.
   AppearancePrefs copyWith({
     CamAppearance? camAppearance,
     double? textScale,
     bool? reduceMotion,
     bool? reduceTransparency,
+    bool? highContrast,
   }) => AppearancePrefs(
     camAppearance: camAppearance ?? this.camAppearance,
     textScale: textScale ?? this.textScale,
     reduceMotion: reduceMotion ?? this.reduceMotion,
     reduceTransparency: reduceTransparency ?? this.reduceTransparency,
+    highContrast: highContrast ?? this.highContrast,
   );
 
   @override
@@ -63,16 +70,23 @@ final class AppearancePrefs {
           other.camAppearance == camAppearance &&
           other.textScale == textScale &&
           other.reduceMotion == reduceMotion &&
-          other.reduceTransparency == reduceTransparency;
+          other.reduceTransparency == reduceTransparency &&
+          other.highContrast == highContrast;
 
   @override
-  int get hashCode =>
-      Object.hash(camAppearance, textScale, reduceMotion, reduceTransparency);
+  int get hashCode => Object.hash(
+    camAppearance,
+    textScale,
+    reduceMotion,
+    reduceTransparency,
+    highContrast,
+  );
 
   @override
   String toString() =>
       'AppearancePrefs(${camAppearance.name}, ×$textScale, '
-      'motion: $reduceMotion, transparency: $reduceTransparency)';
+      'motion: $reduceMotion, transparency: $reduceTransparency, '
+      'contrast: $highContrast)';
 }
 
 /// Uygulama tercihini platform ayarıyla birleştirme kuralları
@@ -110,5 +124,10 @@ abstract final class AppearanceRules {
 
   /// Etkin "şeffaflığı azalt": platform VEYA uygulama.
   static bool reduceTransparency({required bool platform, required bool app}) =>
+      platform || app;
+
+  /// Etkin "yüksek kontrast": platform VEYA uygulama. "Şeffaflığı azalt"tan
+  /// bağımsızdır.
+  static bool highContrast({required bool platform, required bool app}) =>
       platform || app;
 }

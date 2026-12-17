@@ -269,6 +269,23 @@ List<TextContrast> measureTextContrast(WidgetTester tester, Finder root) {
   return results;
 }
 
+/// Oyun geri sayımının rakamı ([style] rakam boyutunda) için altın yıldızın
+/// rengi; başka metinler için `null`.
+Color? _countdownDisc(Element element, TextStyle style) {
+  final iy = IyTheme.of(element);
+  if (iy.palette != IyPalette.oyun) return null;
+  if (style.fontSize != iy.components.countdownNumberSize) return null;
+  var inside = false;
+  element.visitAncestorElements((a) {
+    if (a.widget is IyCountdown) {
+      inside = true;
+      return false;
+    }
+    return true;
+  });
+  return inside ? iy.colors.oyun!.goldMid : null;
+}
+
 void _measure(Element element, RichText widget, List<TextContrast> out) {
   final render = element.renderObject;
   if (render is! RenderParagraph || !render.hasSize || render.size.isEmpty) {
@@ -293,10 +310,16 @@ void _measure(Element element, RichText widget, List<TextContrast> out) {
   _visitRuns(widget.text, const TextStyle(), (style) {
     final color = style.color ?? style.foreground?.color;
     if (color == null) return;
+    // Oyun geri sayım rakamı özel çizilen altın yıldızın üstündedir
+    // (`CustomPaint` görülmez); yıldızın rengi adım olarak eklenir.
+    final disc = _countdownDisc(element, style);
+    final runSteps = disc == null
+        ? steps
+        : [_FillStep('IyCountdown > altın yıldız', (_) => disc), ...steps];
     TextContrast? worst;
     for (final base in [c.bgTop, c.bgMid, c.bgBottom]) {
       for (final point in points) {
-        final (fg, bg) = _composite(steps, 0, base, color, point);
+        final (fg, bg) = _composite(runSteps, 0, base, color, point);
         final ratio = contrastRatio(fg, bg);
         if (worst == null || ratio < worst.ratio) {
           worst = TextContrast(
@@ -305,7 +328,7 @@ void _measure(Element element, RichText widget, List<TextContrast> out) {
             large: _isLarge(style, widget.textScaler),
             foreground: fg,
             background: bg,
-            surface: surface,
+            surface: disc == null ? surface : 'IyCountdown > altın yıldız',
           );
         }
       }

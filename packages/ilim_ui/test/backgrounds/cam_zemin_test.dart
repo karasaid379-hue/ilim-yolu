@@ -214,11 +214,22 @@ void main() {
       expect(debugCamZeminActiveTimers, 0);
     });
 
-    testWidgets('platform yüksek kontrast da düz degradeye geçirir', (
+    // Yüksek kontrast "şeffaflığı azalt"tan ayrı bir özelliktir; ama sade
+    // zemin yüksek kontrast paletinin parçasıdır (metin, desenli zeminin
+    // üstünde değil düz renkte durur). Platform ve uygulama bayrağı aynı
+    // sonucu verir.
+    testWidgets('platform yüksek kontrast sade zemin çizer', (tester) async {
+      await pumpIy(tester, const CamZemin(), platformHighContrast: true);
+      expect(_painter(tester).layers, NurOrguLayers.gradientOnly);
+      expect(debugCamZeminActiveTimers, 0);
+    });
+
+    testWidgets('uygulamanın yüksek kontrast ayarı sade zemin çizer', (
       tester,
     ) async {
       await pumpIy(tester, const CamZemin(), highContrast: true);
       expect(_painter(tester).layers, NurOrguLayers.gradientOnly);
+      expect(debugCamZeminActiveTimers, 0);
     });
 
     for (final (palette, asset) in [

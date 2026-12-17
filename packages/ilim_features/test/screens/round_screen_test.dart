@@ -599,16 +599,18 @@ void main() {
     testWidgets('sesli okuma yeteneği varsa soru kartında "Soruyu sesli oku" '
         've 11+ yaşta okuma evresi açılır', (tester) async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = await ScreenRig.open(tester, age: 12, readAloud: reader);
+      final rig = await ScreenRig.open(
+        tester,
+        age: 12,
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       while (rig.state.phase == RoundPhase.countdown) {
         await rig.elapse(100);
       }
       expect(rig.state.phase, RoundPhase.reading);
       expect(find.byType(IyReadingPill), findsOneWidget);
-      expect(
-        tester.widget<IyQuestionCard>(find.byType(IyQuestionCard)).onReadAloud,
-        isNotNull,
-      );
+      expect(find.byKey(roundReadAloudKey), findsOneWidget);
       expect(reader.speakCalls, hasLength(1));
       reader.finish();
       await tester.pump();
@@ -1177,14 +1179,16 @@ void main() {
 
   group('erişilebilirlik', () {
     for (final palette in IyPalette.values) {
-      testWidgets('${palette.name}: dokunma hedefleri en az 44 dp ve '
-          'etiketli', (tester) async {
+      testWidgets('${palette.name}: dokunma hedefleri en az 48 dp, etiketli '
+          've kontrastlı', (tester) async {
         final handle = tester.ensureSemantics();
         final rig = await ScreenRig.open(tester, palette: palette);
         await rig.toAsking();
 
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
         handle.dispose();
       });
     }
@@ -1208,36 +1212,65 @@ void main() {
   });
   group('A4 inceleme düzeltmeleri', () {
     // D1: okumadan cevaba geçerken soru kartı ve şıklar yerinden oynamaz.
+    // Sesli okuma AÇIKKEN de: Cam'da (390 dp) okumada "Hazırım + düğme" ikinci
+    // satıra sarılır; yer tutucu hap da aynı düğme boşluğunu taşımalıdır.
     for (final palette in IyPalette.values) {
       for (final scale in const [1.0, 1.6]) {
-        testWidgets('${palette.name} ×$scale: okuma → cevap geçişinde soru '
-            'kartı ve ilk şık aynı yerde', (tester) async {
-          final rig = await ScreenRig.open(
-            tester,
-            palette: palette,
-            age: 9,
-            textScale: scale,
-          );
-          while (rig.state.phase == RoundPhase.countdown) {
-            await rig.elapse(100);
-          }
-          await tester.pump();
-          expect(rig.state.phase, RoundPhase.reading);
-          final card = tester.getTopLeft(find.byType(IyQuestionCard));
-          final tile = tester.getTopLeft(find.byType(IyAnswerTile).first);
-          expect(find.byType(IyTimerBar), findsOneWidget);
+        for (final readAloud in const [false, true]) {
+          testWidgets('${palette.name} ×$scale sesli okuma '
+              '${readAloud ? 'açık' : 'kapalı'}: okuma → cevap geçişinde '
+              'soru kartı ve ilk şık aynı yerde', (tester) async {
+            final rig = await ScreenRig.open(
+              tester,
+              palette: palette,
+              age: 9,
+              textScale: scale,
+              readAloud: readAloud ? FakeQuestionReadAloud() : null,
+            );
+            while (rig.state.phase == RoundPhase.countdown) {
+              await rig.elapse(100);
+            }
+            await tester.pump();
+            expect(rig.state.phase, RoundPhase.reading);
+            expect(
+              find.byKey(roundReadAloudKey),
+              readAloud ? findsOneWidget : findsNothing,
+            );
+            final card = tester.getTopLeft(find.byType(IyQuestionCard));
+            final tile = tester.getTopLeft(find.byType(IyAnswerTile).first);
+            expect(find.byType(IyTimerBar), findsOneWidget);
 
-          rig.controller.ready();
-          await tester.pump();
-          await tester.pump();
-          expect(rig.state.phase, RoundPhase.asking);
-          expect(tester.getTopLeft(find.byType(IyQuestionCard)).dy, card.dy);
-          expect(
-            tester.getTopLeft(find.byType(IyAnswerTile).first).dy,
-            tile.dy,
-            reason: 'şıklar zıplamaz',
-          );
-        });
+            rig.controller.ready();
+            await tester.pump();
+            await tester.pump();
+            expect(rig.state.phase, RoundPhase.asking);
+            expect(tester.getTopLeft(find.byType(IyQuestionCard)).dy, card.dy);
+            expect(
+              tester.getTopLeft(find.byType(IyAnswerTile).first).dy,
+              tile.dy,
+              reason: 'şıklar zıplamaz (asking)',
+            );
+
+            // Geri bildirim evresi de aynı yuvayı kullanır (seçilen şık
+            // doğruda hafifçe büyür; karşılaştırma seçilmeyen şıkladır).
+            final other = rig.correctChoice == 3 ? 2 : 3;
+            final otherTile = tester.getTopLeft(
+              find.byType(IyAnswerTile).at(other),
+            );
+            rig.controller.answer(rig.correctChoice);
+            await tester.pump();
+            await tester.pump();
+            expect(rig.state.phase, RoundPhase.feedback);
+            // Oyun'da geri bildirim hapı yuvadan 1 dp yüksektir (A4'ten kalan,
+            // bu düzeltmenin kapsamı dışında; rapora yazıldı); öteki
+            // temalarda yerleşim aynıdır.
+            expect(
+              tester.getTopLeft(find.byType(IyAnswerTile).at(other)).dy,
+              closeTo(otherTile.dy, palette == IyPalette.oyun ? 1.0 : 0.0),
+              reason: 'şıklar zıplamaz (feedback)',
+            );
+          });
+        }
       }
     }
 
@@ -1641,6 +1674,7 @@ void main() {
             mode: c.mode,
             penalty: c.penalty,
             readAloud: c.readAloud ? FakeQuestionReadAloud() : null,
+            sound: SoundPrefs(readAloud: c.readAloud),
           );
           expect(rig.state.phase, RoundPhase.countdown);
           expect(rig.state.hasReadingPhase, c.lines.contains(reading));
@@ -1676,6 +1710,7 @@ void main() {
               age: 19,
               penalty: true,
               readAloud: FakeQuestionReadAloud(),
+              sound: const SoundPrefs(readAloud: true),
               textScale: scale,
               size: size,
             );

@@ -57,7 +57,7 @@ void main() {
     expect(t.palette, IyPalette.oyun);
     expect(t.colors.oyun, isNotNull);
     expect(t.colors.cam, isNull);
-    expect(t.spacing.minTarget, 44);
+    expect(t.spacing.minTarget, 48);
   });
 
   test('copyWith ve lerp', () {
@@ -109,7 +109,7 @@ void main() {
 
   test('dokunma hedefi ve şık yüksekliği tokenları', () {
     const sp = IySpacing();
-    expect(sp.minTarget, greaterThanOrEqualTo(44));
+    expect(sp.minTarget, greaterThanOrEqualTo(48));
     expect(sp.answerMinHeight, greaterThanOrEqualTo(56));
   });
 }

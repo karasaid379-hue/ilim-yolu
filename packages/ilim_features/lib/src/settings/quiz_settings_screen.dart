@@ -15,6 +15,7 @@ import '../common/labels.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
 import '../session/settings_providers.dart';
+import '../session/sound_providers.dart';
 
 /// Ayarlar ekranı.
 ///
@@ -154,6 +155,7 @@ class _QuizSettingsScreenState extends ConsumerState<QuizSettingsScreen> {
                 draft: draft,
                 rules: rules,
                 showRemember: !widget.thisRoundOnly,
+                screenReader: ref.watch(screenReaderActiveProvider),
                 onChanged: (next) => setState(() => _draft = next),
               ),
             ),
@@ -173,6 +175,9 @@ class _QuizSettingsScreenState extends ConsumerState<QuizSettingsScreen> {
     );
   }
 }
+
+/// Ekran okuyucu açıkken görünen bilgi satırının anahtarı (testler).
+const Key settingsScreenReaderNoteKey = ValueKey('ayarlar-ekran-okuyucu');
 
 /// Kaydet düğmesinin anahtarı (testler).
 const Key settingsSaveKey = ValueKey('ayarlar-kaydet');
@@ -440,12 +445,17 @@ class _OptionsSection extends StatelessWidget {
     required this.draft,
     required this.rules,
     required this.showRemember,
+    required this.screenReader,
     required this.onChanged,
   });
 
   final ProfileSettings draft;
   final AgeRules rules;
   final bool showRemember;
+
+  /// Ekran okuyucu açık mı: cevap süresi ve sıralama bilgisi gösterilir. Cevap
+  /// modu bundan etkilenmez (sessizce değişmez, yönlendirme yapılmaz).
+  final bool screenReader;
   final ValueChanged<ProfileSettings> onChanged;
 
   @override
@@ -537,6 +547,23 @@ class _OptionsSection extends StatelessWidget {
             ),
           ),
         ),
+        if (screenReader)
+          Row(
+            key: settingsScreenReaderNoteKey,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: iy.spacing.s,
+            children: [
+              IyGlyphIcon(IyGlyph.info, size: 18, color: c.text),
+              Expanded(
+                child: Text(
+                  isFormal(context)
+                      ? l10n.settingsScreenReaderNoteFormal
+                      : l10n.settingsScreenReaderNote,
+                  style: iy.type.caption.copyWith(color: c.text),
+                ),
+              ),
+            ],
+          ),
         if (rules.readingPhase)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

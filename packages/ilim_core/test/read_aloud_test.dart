@@ -112,12 +112,18 @@ void main() {
       expect(const ReadAloudPolicy().enabled(caps), isFalse);
     });
 
-    test('speak ve stop hiçbir şey yapmaz ve hata atmaz', () async {
-      await reader.speak('Kukla soru metni', locale: readAloudLocaleTr);
-      await reader.speak('', locale: 'en-US', maxDuration: Duration.zero);
-      await reader.stop();
-      await reader.stop();
-    });
+    test(
+      'speak ve stop hiçbir şey yapmaz ve hata atmaz; sonuç "hata"',
+      () async {
+        expect(
+          await reader.speak('Kukla soru metni', locale: readAloudLocaleTr),
+          ReadAloudResult.failed,
+        );
+        await reader.speak('', locale: 'en-US', maxDuration: Duration.zero);
+        await reader.stop();
+        await reader.stop();
+      },
+    );
 
     test('QuestionReadAloud arayüzünü uygular', () {
       const QuestionReadAloud asInterface = NoQuestionReadAloud();
@@ -211,6 +217,35 @@ void main() {
       expect(reader.stopCalls, 1);
       expect(reader.isSpeaking, isFalse);
     });
+
+    test(
+      'sonuç: doğal bitiş "tamamlandı", stop "iptal", elle verilen sonuç',
+      () async {
+        final reader = FakeQuestionReadAloud(holdSpeaking: true);
+        final natural = reader.speak('bir', locale: readAloudLocaleTr);
+        reader.finish();
+        expect(await natural, ReadAloudResult.completed);
+
+        final stopped = reader.speak('iki', locale: readAloudLocaleTr);
+        await reader.stop();
+        expect(await stopped, ReadAloudResult.cancelled);
+
+        final failed = reader.speak('üç', locale: readAloudLocaleTr);
+        reader.finish(ReadAloudResult.failed);
+        expect(await failed, ReadAloudResult.failed);
+
+        reader.holdSpeaking = false;
+        expect(
+          await reader.speak('dört', locale: readAloudLocaleTr),
+          ReadAloudResult.completed,
+        );
+        reader.immediateResult = ReadAloudResult.failed;
+        expect(
+          await reader.speak('beş', locale: readAloudLocaleTr),
+          ReadAloudResult.failed,
+        );
+      },
+    );
 
     test('konuşma yokken finish ve stop zararsızdır', () async {
       final reader = FakeQuestionReadAloud();

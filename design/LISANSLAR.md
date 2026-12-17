@@ -29,13 +29,35 @@ OFL metni her yazı tipiyle birlikte `packages/ilim_ui/assets/fonts/<Aile>/OFL.t
 
 DiceBear kütüphanesinin ve Avataaars stilinin güncel lisans sayfasını yayından önce tekrar kontrol edin.
 
-## Sesler (A6'da doldurulacak)
+## Sesler (dosyalar bekleniyor)
 
-| Olay | Dosya | Kaynak | Lisans | Atıf gerekli mi? |
-|---|---|---|---|---|
-| Başlat | – | Kenney veya ChipTone | CC0 | Hayır |
-| Doğru / Yanlış / Süre doldu | – | – | – | – |
-| Arka plan: Doğa | – | Freesound (yalnızca CC0 veya CC BY) | – | CC BY ise evet |
+Ses dosyaları `packages/ilim_audio/assets/sounds/` altına konur; adlar, süreler ve hazırlama kuralları aynı klasördeki `OKU-BENI.md`'dedir. **Şu an hiçbir ses dosyası yoktur**: her satır "bekliyor" durumundadır ve dosya konurken kaynak, lisans ve atıf bilgisi doldurulur. Uygulama dosya yokken sessiz çalışır.
+
+İzin verilen lisanslar: CC0 (Kenney, ChipTone) ve CC0 / atıflı CC BY (Freesound). **NC (ticari olmayan) lisanslı ses ve BBC ses efektleri kullanılmaz.** Atıflı bir ses eklenirse atıf metni "Künye ve lisanslar" ekranına da eklenir.
+
+| Dosya | Olay | Kaynak | Lisans | Atıf gerekli mi? | Durum |
+|---|---|---|---|---|---|
+| `start.wav` | Başlat | – | – | – | bekliyor |
+| `countdown_tick.wav` | Geri sayım 3, 2 | – | – | – | bekliyor |
+| `countdown_last.wav` | Geri sayım 1 | – | – | – | bekliyor |
+| `correct.wav` | Doğru | – | – | – | bekliyor |
+| `wrong.wav` | Yanlış | – | – | – | bekliyor |
+| `time_up.wav` | Süre doldu | – | – | – | bekliyor |
+| `streak_x2.wav` | Seri x2 | – | – | – | bekliyor |
+| `streak_x3.wav` | Seri x3 | – | – | – | bekliyor |
+| `streak_x4.wav` | Seri x4 | – | – | – | bekliyor |
+| `streak_x5.wav` | Seri x5 | – | – | – | bekliyor |
+| `streak_x6.wav` | Seri x6 | – | – | – | bekliyor |
+| `bonus_drop_landed.wav` | Bonus damlası bara indi | – | – | – | bekliyor |
+| `bar_filled.wav` | Bar doldu | – | – | – | bekliyor |
+| `bar_overflowed.wav` | Bar taştı | – | – | – | bekliyor |
+| `star_lit.wav` | Yıldız yandı | – | – | – | bekliyor |
+| `round_end.wav` | Tur sonu | – | – | – | bekliyor |
+| `button_tap.wav` | Düğme dokunuşu | – | – | – | bekliyor |
+| `answer_select.wav` | Şık seçme | – | – | – | bekliyor |
+| `badge_earned.wav` | Rozet kazanma | – | – | – | bekliyor |
+| `background_nature` (`.mp3` ya da `.wav`) | Arka plan: Doğa | Kayıtlı doğa sesi (Freesound: yalnız CC0 veya CC BY) | – | CC BY ise evet | bekliyor |
+| `background_soft_tone` (`.mp3` ya da `.wav`) | Arka plan: Yumuşak ton | Sentezle üretilen ambiyans (projeye özgü ya da CC0) | – | – | bekliyor |
 
 ## İçerik kaynakları
 

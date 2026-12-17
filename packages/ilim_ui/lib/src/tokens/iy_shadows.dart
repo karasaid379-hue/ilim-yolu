@@ -28,7 +28,20 @@ class IyShadows extends ThemeExtension<IyShadows> {
   });
 
   /// Palete göre gölgeler.
-  factory IyShadows.forPalette(IyPalette palette) => switch (palette) {
+  ///
+  /// [highContrast] açıkken parlama ve altlık kapalıdır (docs/06 §5): Cam'da
+  /// kart gölgesi ve renkli ışıma boş döner; yüzeyi 2 dp çerçeve ayırır.
+  factory IyShadows.forPalette(IyPalette palette, {bool highContrast = false}) {
+    final base = _forPalette(palette);
+    if (!highContrast) return base;
+    return base.copyWith(
+      card: const [],
+      tintedGlow: const [],
+      orbGlow: const [],
+    );
+  }
+
+  static IyShadows _forPalette(IyPalette palette) => switch (palette) {
     IyPalette.oyun => const IyShadows(
       card: [],
       sheet: [],

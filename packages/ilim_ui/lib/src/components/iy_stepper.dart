@@ -10,7 +10,7 @@ import 'iy_surface.dart';
 
 /// Sayı ayarlayıcı: eksilt, değer, artır (soru sayısı gibi).
 ///
-/// Düğmeler 44 × 44 dp'dir. Sınırda ilgili düğme devre dışı kalır. Değer,
+/// Düğmeler 48 × 48 dp'dir. Sınırda ilgili düğme devre dışı kalır. Değer,
 /// [min] ile [max] arasında [step] kadar değişir.
 class IyStepper extends StatelessWidget {
   /// Ayarlayıcı kurar.
@@ -166,7 +166,7 @@ class IyStepper extends StatelessWidget {
     if (palette != IyPalette.modern) return row;
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border.all(color: iy.colors.border),
+        border: Border.all(color: iy.colors.border, width: iy.hairline),
         borderRadius: BorderRadius.circular(comp.segmentedTrackRadius),
       ),
       child: row,

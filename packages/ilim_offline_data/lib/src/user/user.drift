@@ -24,7 +24,35 @@ CREATE TABLE profiles (
     reduce_transparency BOOLEAN NOT NULL DEFAULT 0,
     -- Yazı boyutu çarpanı 1.0–2.0, 0.1 adım (şema v3; v2'deki text_size
     -- adının yerine).
-    text_scale REAL NOT NULL DEFAULT 1.0
+    text_scale REAL NOT NULL DEFAULT 1.0,
+    -- Ses, sesli okuma ve titreşim tercihleri (şema v6, A6). Yalnız cihazda
+    -- kalır, giden kutusuna girmez. Varsayılanlar göçte eski satırlara da
+    -- uygulanır (ALTER TABLE ADD COLUMN) ve SoundPrefs varsayılanlarıdır.
+    -- sound_muted: genel susturma; efekt ana anahtarından (sfx_enabled)
+    -- ayrıdır ve alttaki tercihlerin hiçbirini silmez.
+    sound_muted BOOLEAN NOT NULL DEFAULT 0,
+    sfx_enabled BOOLEAN NOT NULL DEFAULT 1,
+    sfx_correct BOOLEAN NOT NULL DEFAULT 1,
+    sfx_wrong BOOLEAN NOT NULL DEFAULT 1,
+    -- Düğme ve şık seçme sesi: varsayılan kapalı.
+    sfx_tap BOOLEAN NOT NULL DEFAULT 0,
+    sfx_streak BOOLEAN NOT NULL DEFAULT 1,
+    sfx_badge BOOLEAN NOT NULL DEFAULT 1,
+    sfx_round_end BOOLEAN NOT NULL DEFAULT 1,
+    -- Efekt ses düzeyi, 0–100.
+    sfx_volume INTEGER NOT NULL DEFAULT 80,
+    -- BackgroundSound saklama adı: off / nature / soft_tone. Bilinmeyen
+    -- değer okunurken off sayılır.
+    background_sound TEXT NOT NULL DEFAULT 'off',
+    -- Arka plan ses düzeyi, 0–100.
+    background_volume INTEGER NOT NULL DEFAULT 35,
+    -- Otomatik sesli okuma; NULL = yaş varsayılanı (1–6 yaş açık).
+    read_aloud BOOLEAN NULL,
+    haptics BOOLEAN NOT NULL DEFAULT 1,
+    -- Enstrümansız mod: ertelenmiş özellik, yalnız veri alanı.
+    instrument_free BOOLEAN NOT NULL DEFAULT 0,
+    -- "Yüksek kontrast" uygulama tercihi; platform ayarıyla VEYA'lanır.
+    high_contrast BOOLEAN NOT NULL DEFAULT 0
 ) AS ProfileRow;
 
 CREATE TABLE profile_settings (

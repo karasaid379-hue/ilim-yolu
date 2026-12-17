@@ -197,7 +197,7 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       });
 
-      testWidgets('kapat düğmesi çalışır ve dokunma hedefleri ≥ 44 dp', (
+      testWidgets('kapat düğmesi çalışır ve dokunma hedefleri ≥ 48 dp', (
         tester,
       ) async {
         var closed = 0;

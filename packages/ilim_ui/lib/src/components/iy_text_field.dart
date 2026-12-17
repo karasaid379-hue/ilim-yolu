@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -159,6 +161,14 @@ class _IyTextFieldState extends State<IyTextField> {
     final labelGap = palette == IyPalette.modern
         ? IyDetail.fieldLabelGapModern
         : iy.spacing.xs;
+    // Giriş alanının kendisi (erişilebilirlik düğümü) alanın iç yüksekliğini
+    // doldurur ve en az `minTarget` yüksekliktedir; böylece dokunma hedefi
+    // çizilen çerçeveden küçük kalmaz. Cam alanın çerçevesi yerleşime girmez.
+    final borderTotal = palette.isCam ? 0.0 : 2 * comp.fieldBorderWidth;
+    final fieldMin = math.max(
+      comp.fieldHeight,
+      iy.spacing.minTarget + borderTotal,
+    );
     final input = Semantics(
       label: widget.label,
       textField: true,
@@ -178,10 +188,12 @@ class _IyTextFieldState extends State<IyTextField> {
               ? <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly]
               : null,
           textAlign: numeric ? TextAlign.center : TextAlign.start,
+          textAlignVertical: TextAlignVertical.center,
           style: textStyle,
           cursorColor: comp.fieldFocusBorder,
           decoration: InputDecoration(
             isCollapsed: true,
+            constraints: BoxConstraints(minHeight: fieldMin - borderTotal),
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
@@ -215,7 +227,10 @@ class _IyTextFieldState extends State<IyTextField> {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: radius,
-                      border: Border.all(color: border),
+                      border: Border.all(
+                        color: border,
+                        width: comp.fieldBorderWidth,
+                      ),
                     ),
                   ),
                 ),
@@ -244,7 +259,7 @@ class _IyTextFieldState extends State<IyTextField> {
         ),
         // Yükseklik çerçeve dahil (border-box): sayı alanı 52 dp.
         ConstrainedBox(
-          constraints: BoxConstraints(minHeight: comp.fieldHeight),
+          constraints: BoxConstraints(minHeight: fieldMin),
           child: field,
         ),
       ],

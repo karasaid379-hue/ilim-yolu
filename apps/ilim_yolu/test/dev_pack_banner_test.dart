@@ -17,6 +17,7 @@ Future<void> _open(WidgetTester tester, ContentPackState state) async {
   await bootstrap(
     modules: const [],
     data: factoryFor(memoryEnvironment(contentPackState: state)),
+    audio: silentAudio,
   );
   await tester.pumpAndSettle();
 }

@@ -68,8 +68,12 @@ final class FakeProfiles implements ProfileRepository {
     return profile;
   }
 
+  /// `true` iken `update` hata atar (yazma hatası testleri).
+  bool failUpdates = false;
+
   @override
   Future<void> update(Profile profile) async {
+    if (failUpdates) throw StateError('sahte yazma hatası');
     updates.add(profile);
     // Gerçek depo gibi: son kullanım anı yalnızca markUsed ile değişir.
     final old = _profiles[profile.id];

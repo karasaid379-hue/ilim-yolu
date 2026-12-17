@@ -30,18 +30,30 @@ enum IyFeedbackKind {
 /// ("Doğru! +97", "Yanlış", "Süre doldu").
 ///
 /// Anlam yalnızca renkle verilmez: simge ve metin birlikte gelir. Yükseklik en
-/// az 44 dp'dir (Oyun'da 50). Ekran okuyucuya canlı bölge olarak duyurulur.
-/// Giriş hareketi ("pop" ya da "slide") tek seferliktir ve "hareketi azalt"
+/// az 44 dp'dir (Oyun'da 50). Ekran okuyucuya varsayılan olarak canlı bölge
+/// olarak duyurulur; sonucu kendisi duyuran ekran (tur ekranı) [liveRegion]'ı
+/// kapatır, böylece aynı sonuç iki kez okunmaz. Giriş hareketi ("pop" ya da "slide") tek seferliktir ve "hareketi azalt"
 /// açıkken yoktur.
 class IyFeedbackPill extends StatefulWidget {
   /// Hap kurar. [points] yalnızca [IyFeedbackKind.correct] için gösterilir.
-  const IyFeedbackPill({required this.kind, this.points, super.key});
+  const IyFeedbackPill({
+    required this.kind,
+    this.points,
+    this.liveRegion = true,
+    super.key,
+  });
 
   /// Tür.
   final IyFeedbackKind kind;
 
   /// Kazanılan puan.
   final int? points;
+
+  /// Hap ekran okuyucuya canlı bölge olarak duyurulsun mu. Sonuç başka yolla
+  /// duyuruluyorsa (tur ekranı `SemanticsService` ile, doğru şıkkı da
+  /// söyleyerek) `false` verilir; hap yine okunabilir ama kendiliğinden
+  /// duyurulmaz.
+  final bool liveRegion;
 
   @override
   State<IyFeedbackPill> createState() => _IyFeedbackPillState();
@@ -90,7 +102,9 @@ class _IyFeedbackPillState extends State<IyFeedbackPill>
     final l10n = AppLocalizations.of(context);
     final comp = iy.components;
     final palette = iy.palette;
-    final look = _look(comp).scrimmed(IyComponents.textScrim(palette));
+    final look = _look(
+      comp,
+    ).scrimmed(IyComponents.textScrim(palette, highContrast: iy.highContrast));
 
     var text = switch (widget.kind) {
       IyFeedbackKind.correct =>
@@ -201,7 +215,7 @@ class _IyFeedbackPillState extends State<IyFeedbackPill>
     }
 
     return Semantics(
-      liveRegion: true,
+      liveRegion: widget.liveRegion,
       container: true,
       label: text,
       child: ExcludeSemantics(

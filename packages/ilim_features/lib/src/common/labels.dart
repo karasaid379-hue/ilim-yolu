@@ -58,6 +58,14 @@ String spokenText(AppLocalizations l10n, String text) {
   return result;
 }
 
+/// Arka plan sesi seçeneğinin adı.
+String backgroundSoundLabel(AppLocalizations l10n, BackgroundSound value) =>
+    switch (value) {
+      BackgroundSound.off => l10n.soundBackgroundOff,
+      BackgroundSound.nature => l10n.soundBackgroundNature,
+      BackgroundSound.softTone => l10n.soundBackgroundSoftTone,
+    };
+
 /// Tema adı.
 String themeLabel(AppLocalizations l10n, AppTheme theme) => switch (theme) {
   AppTheme.oyun => l10n.themeNameOyun,

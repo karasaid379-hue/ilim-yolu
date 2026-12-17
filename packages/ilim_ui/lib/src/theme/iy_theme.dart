@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../foundation/contrast.dart';
 import '../tokens/iy_colors.dart';
 import '../tokens/iy_components.dart';
+import '../tokens/iy_detail.dart';
 import '../tokens/iy_glass.dart';
 import '../tokens/iy_motion.dart';
 import '../tokens/iy_palette.dart';
 import '../tokens/iy_radii.dart';
+import '../tokens/iy_result.dart';
 import '../tokens/iy_score.dart';
 import '../tokens/iy_shadows.dart';
 import '../tokens/iy_shell.dart';
@@ -83,9 +85,20 @@ class IyTheme {
   /// Hangi palet.
   IyPalette get palette => colors.palette;
 
+  /// Yüksek kontrast paleti mi ([IyColors.highContrast]).
+  bool get highContrast => colors.highContrast;
+
+  /// Arayüz kenarlarının kalınlığı (dp): 1, yüksek kontrastta 2.
+  double get hairline => highContrast ? IyDetail.highContrastBorderWidth : 1;
+
   /// Kabuk bileşenlerinin (avatar, alt gezinme, sıralama, Akıllı Rehber)
   /// ölçü ve renkleri.
-  IyShellLook get shell => IyShellLook.forPalette(palette);
+  IyShellLook get shell =>
+      IyShellLook.forPalette(palette, highContrast: highContrast);
+
+  /// Sonuç, inceleme ve rozet görünümü.
+  IyResultLook get result =>
+      IyResultLook.of(palette, highContrast: highContrast);
 }
 
 /// [theme] ve Cam için [camBrightness] değerinden paleti seçer. Cam dışı
@@ -100,16 +113,37 @@ IyPalette paletteFor(
     camBrightness == Brightness.dark ? IyPalette.camNight : IyPalette.camDay,
 };
 
+/// Doğrudan [palette] için [buildIyTheme] ile aynı temayı kurar. Kök bileşen,
+/// platformun yüksek kontrast ayarı ağaçta ancak `MaterialApp`'ın altında
+/// bilinebildiği için, geçerli temanın yüksek kontrast karşılığını bununla
+/// verir.
+ThemeData buildIyThemeForPalette(
+  IyPalette palette, {
+  bool highContrast = false,
+}) => switch (palette) {
+  IyPalette.oyun => buildIyTheme(AppTheme.oyun, highContrast: highContrast),
+  IyPalette.camNight => buildIyTheme(AppTheme.cam, highContrast: highContrast),
+  IyPalette.camDay => buildIyTheme(
+    AppTheme.cam,
+    camBrightness: Brightness.light,
+    highContrast: highContrast,
+  ),
+  IyPalette.modern => buildIyTheme(AppTheme.modern, highContrast: highContrast),
+};
+
 /// Seçilen temanın [ThemeData] değerini token uzantılarıyla kurar.
 ///
 /// Cam teması için [camBrightness] gece (`dark`, varsayılan) ya da gündüz
-/// (`light`) paletini seçer.
+/// (`light`) paletini seçer. [highContrast] doğruysa dört paletin yüksek
+/// kontrast karşılığı kurulur (gövde metni ≥ 7:1, büyük metin ≥ 4.5:1,
+/// kenarlar ≥ 3:1 ve 2 dp); "şeffaflığı azalt"tan bağımsızdır.
 ThemeData buildIyTheme(
   AppTheme theme, {
   Brightness camBrightness = Brightness.dark,
+  bool highContrast = false,
 }) {
   final palette = paletteFor(theme, camBrightness: camBrightness);
-  final colors = IyColors.forPalette(palette);
+  final colors = IyColors.forPalette(palette, highContrast: highContrast);
   final type = IyType.forPalette(palette);
   final brightness = palette.isDark ? Brightness.dark : Brightness.light;
 
@@ -177,11 +211,11 @@ ThemeData buildIyTheme(
       const IySpacing(),
       IyRadii.forPalette(palette),
       type,
-      IyShadows.forPalette(palette),
-      IyGlass.forPalette(palette),
+      IyShadows.forPalette(palette, highContrast: highContrast),
+      IyGlass.forPalette(palette, highContrast: highContrast),
       const IyMotion(),
-      IyComponents.forPalette(palette),
-      IyScoreLook.forPalette(palette),
+      IyComponents.forPalette(palette, highContrast: highContrast),
+      IyScoreLook.forPalette(palette, highContrast: highContrast),
     ],
   );
 }

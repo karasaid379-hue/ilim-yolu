@@ -176,6 +176,30 @@ void main() {
     });
   });
 
+  group('AgeRules.readAloudDefault: 1–6 yaş açık', () {
+    test('bütün yaşlar', () {
+      for (var age = AgeRules.minAge; age <= AgeRules.maxAge; age++) {
+        final rules = AgeRules.forAge(age);
+        expect(rules.readAloudDefault, age <= 6, reason: 'yaş $age');
+        expect(
+          rules.readAloudDefault,
+          rules.band == AgeBand.guided || rules.band == AgeBand.fidan,
+        );
+      }
+    });
+
+    test('bant sınırları', () {
+      expect(AgeRules.forAge(1).readAloudDefault, isTrue);
+      expect(AgeRules.forAge(3).readAloudDefault, isTrue);
+      expect(AgeRules.forAge(4).readAloudDefault, isTrue);
+      expect(AgeRules.forAge(6).readAloudDefault, isTrue);
+      expect(AgeRules.forAge(7).readAloudDefault, isFalse);
+      expect(AgeRules.forAge(10).readAloudDefault, isFalse);
+      expect(AgeRules.forAge(11).readAloudDefault, isFalse);
+      expect(AgeRules.forAge(15).readAloudDefault, isFalse);
+    });
+  });
+
   group('AgeBand', () {
     test('Ebeveyn Eşliğinde bandı Fidan sorularını kullanır', () {
       expect(AgeBand.guided.contentLevel, AgeLevel.fidan);

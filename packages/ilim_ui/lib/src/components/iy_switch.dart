@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../foundation/iy_glyph.dart';
 import '../foundation/iy_visual_settings.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_glass.dart';
@@ -12,16 +13,25 @@ import 'iy_surface.dart';
 /// Açma/kapama anahtarı.
 ///
 /// Yol 56 × 34 (Oyun), 54 × 32 (Cam) ya da 50 × 30 (Modern) boyutundadır;
-/// dokunma alanı en az 44 dp yüksekliğe tamamlanır. Durum yalnızca renkle
+/// dokunma alanı en az 48 dp yüksekliğe tamamlanır. Durum yalnızca renkle
 /// değil, düğmenin konumuyla da anlaşılır ve `toggled` olarak duyurulur.
+///
+/// [locked] cihaz ayarının anahtarı kilitlediğini söyler ([onChanged] `null`
+/// ile birlikte kullanılır). Normalde devre dışı gibi %50 solukta çizilir;
+/// yüksek kontrastta soluk çizim 2 dp kenarı ve 3:1 oranı bozacağından tam
+/// opaklıkta kalır ve düğmenin üstünde küçük bir kilit durumu bildirir.
 class IySwitch extends StatelessWidget {
   /// Anahtar kurar. [onChanged] `null` ise devre dışıdır.
   const IySwitch({
     required this.value,
     required this.onChanged,
     required this.semanticLabel,
+    this.locked = false,
     super.key,
   });
+
+  /// Cihaz ayarı yüzünden kilitli mi (yüksek kontrastta kilit simgesi).
+  final bool locked;
 
   /// Açık mı.
   final bool value;
@@ -68,9 +78,9 @@ class IySwitch extends StatelessWidget {
             ),
           );
         } else {
-          final border = palette == IyPalette.modern
+          final border = palette == IyPalette.modern && !iy.highContrast
               ? null
-              : Border.all(color: edge);
+              : Border.all(color: edge, width: iy.hairline);
           final fill = DecoratedBox(
             decoration: BoxDecoration(
               color: track,
@@ -89,8 +99,9 @@ class IySwitch extends StatelessWidget {
                 )
               : fill;
         }
+        final lockedHc = locked && iy.highContrast;
         return Opacity(
-          opacity: state.enabled ? 1 : 0.5,
+          opacity: state.enabled || lockedHc ? 1 : 0.5,
           child: SizedBox(
             height: hit,
             width: math.max(w, iy.spacing.minTarget),
@@ -119,6 +130,16 @@ class IySwitch extends StatelessWidget {
                           ),
                           boxShadow: [comp.switchKnobShadow],
                         ),
+                        child: lockedHc
+                            ? Center(
+                                child: IyGlyphIcon(
+                                  IyGlyph.lock,
+                                  size: knob * 0.62,
+                                  color: iy.colors.text,
+                                  strokeWidth: 2.6,
+                                ),
+                              )
+                            : null,
                       ),
                     ),
                   ],

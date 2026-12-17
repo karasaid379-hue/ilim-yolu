@@ -487,6 +487,9 @@ class _IySurfaceState extends State<IySurface> {
           decoration: BoxDecoration(
             color: fill,
             borderRadius: radius,
+            border: iy.highContrast
+                ? Border.all(color: iy.colors.border, width: iy.hairline)
+                : null,
             boxShadow: [BoxShadow(color: edge, offset: Offset(0, depth))],
           ),
           child: padded,
@@ -506,7 +509,7 @@ class _IySurfaceState extends State<IySurface> {
       decoration: BoxDecoration(
         color: fill,
         borderRadius: radius,
-        border: Border.all(color: border),
+        border: Border.all(color: border, width: iy.hairline),
       ),
       child: padded,
     );
@@ -526,7 +529,7 @@ class _IySurfaceState extends State<IySurface> {
     final scrim =
         widget.kind == IySurfaceKind.tinted ||
             widget.kind == IySurfaceKind.selected
-        ? IyComponents.textScrim(iy.palette)
+        ? IyComponents.textScrim(iy.palette, highContrast: iy.highContrast)
         : Colors.transparent;
 
     // Gerçek bulanıklık: kapsam yoksa, yüzey başka bir yüzeyin içindeyse

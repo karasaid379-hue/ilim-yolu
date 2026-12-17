@@ -140,17 +140,29 @@ void main() {
       expect(blurPasses(tester), 0);
     });
 
-    testWidgets('platformun yüksek karşıtlığı da bulanıklığı kapatır', (
+    // Yüksek kontrast "şeffaflığı azalt"tan ayrıdır: platformun yüksek
+    // kontrast bayrağı camı opak kipe geçirmez, bulanıklık kaliteye göre
+    // sürer. Cam yüzeylerin opaklığı yüksek kontrast paletinin değeridir
+    // (`high_contrast_test`).
+    testWidgets('platformun yüksek kontrastı şeffaflığı azaltmaz', (
       tester,
     ) async {
       await pumpIy(
         tester,
         tenSurfaces(),
         quality: VisualQuality.high,
-        highContrast: true,
         size: const Size(390, 1400),
       );
-      expect(blurPasses(tester), 0);
+      final normal = blurPasses(tester);
+      expect(normal, greaterThan(0));
+      await pumpIy(
+        tester,
+        tenSurfaces(),
+        quality: VisualQuality.high,
+        platformHighContrast: true,
+        size: const Size(390, 1400),
+      );
+      expect(blurPasses(tester), normal);
     });
 
     testWidgets('kapsam yoksa gerçek bulanıklık da yok', (tester) async {

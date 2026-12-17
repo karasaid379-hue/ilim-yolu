@@ -6,7 +6,7 @@ import 'package:ilim_ui/ilim_ui.dart';
 const allPalettes = IyPalette.values;
 
 /// [finder] ile bulunan her [IyPressable] en az [min] × [min] dp'dir.
-void expectMinTarget(WidgetTester tester, {double min = 44, Finder? within}) {
+void expectMinTarget(WidgetTester tester, {double min = 48, Finder? within}) {
   final finder = within == null
       ? find.byType(IyPressable)
       : find.descendant(of: within, matching: find.byType(IyPressable));

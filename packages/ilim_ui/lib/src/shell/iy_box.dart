@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../components/iy_depth.dart';
 import '../components/iy_surface.dart';
+import '../theme/iy_theme.dart';
 import '../tokens/iy_shell.dart';
 
 /// [IyBoxLook] ile çizilen kutu: Cam'da [IySurface], diğerlerinde düz dolgu,
@@ -72,6 +73,8 @@ class IyBox extends StatelessWidget {
       );
     }
     // Saydam kutu yüzey değildir; içeriği sayfa zemini bağlamında kalır.
+    final iy = IyTheme.of(context);
+    final highContrast = iy.highContrast;
     final filled = look.fill.a > 0 || look.fillEnd.a > 0;
     final onSurface = content == null || !filled
         ? content
@@ -89,9 +92,16 @@ class IyBox extends StatelessWidget {
               colors: [look.fill, look.fillEnd],
             ),
       borderRadius: look.borderRadius,
-      border: look.borderWidth > 0
-          ? Border.all(color: look.border, width: look.borderWidth)
-          : null,
+      border: highContrast && filled
+          ? Border.all(
+              color: iy.colors.border,
+              width: look.borderWidth > iy.hairline
+                  ? look.borderWidth
+                  : iy.hairline,
+            )
+          : (look.borderWidth > 0
+                ? Border.all(color: look.border, width: look.borderWidth)
+                : null),
     );
     if (look.edgeDepth > 0) {
       return IyDepth(

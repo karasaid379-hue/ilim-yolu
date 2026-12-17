@@ -185,6 +185,42 @@ class IyOyunColors {
     ],
   );
 
+  /// Yüksek kontrast Oyun renkleri (tokens.json `highContrast.themes.oyun`).
+  /// Dolgular, üstündeki koyu metin (`#061A33`) ≥ 7:1 olacak kadar açılır;
+  /// doğru ve yanlış dolguları beyaz metin ≥ 7:1 olacak kadar koyulur; 3B alt
+  /// kenarlar koyu lacivertir.
+  static final highContrast = IyOyunColors(
+    surfaceShadow: _c('#0B2545'),
+    surfaceSoftShadow: _c('#0B2545'),
+    green: _c('#52DB82'),
+    greenShadow: _c('#0A6030'),
+    yellow: _c('#FFCF3D'),
+    yellowShadow: _c('#8A6100'),
+    turquoise: _c('#2FD3C9'),
+    turquoiseShadow: _c('#0A6F69'),
+    pink: _c('#FFA8C2'),
+    pinkShadow: _c('#A8335C'),
+    blue: _c('#8CC6FA'),
+    orange: _c('#FF9F45'),
+    purple: _c('#C2ADF8'),
+    purpleShadow: _c('#4B2FA0'),
+    correct: _c('#0A6030'),
+    correctShadow: _c('#06401F'),
+    wrong: _c('#A01520'),
+    wrongShadow: _c('#6B0D15'),
+    goldTop: _c('#FFF7C9'),
+    goldMid: _c('#FFD23F'),
+    goldBottom: _c('#F08A00'),
+    timerLow: _c('#FF8A75'),
+    streakLadder: [
+      _c('#FFCF3D'),
+      _c('#FF9F45'),
+      _c('#FFA8C2'),
+      _c('#C2ADF8'),
+      _c('#FFD23F'),
+    ],
+  );
+
   /// Değerler arası geçiş.
   static IyOyunColors lerp(IyOyunColors a, IyOyunColors b, double t) {
     Color l(Color x, Color y) => Color.lerp(x, y, t)!;
@@ -244,6 +280,15 @@ class IyModernColors {
     successSoft: _c('#E3F3EA'),
     errorSoft: _c('#FBE9E7'),
     warningSoft: _c('#FDF2D3'),
+  );
+
+  /// Yüksek kontrast Modern renkleri: yumuşak zeminler çok açık, çizgi koyu.
+  static final highContrast = IyModernColors(
+    hairline: _c('#3F5864'),
+    accentSoft: _c('#E4F1F3'),
+    successSoft: _c('#EEF8F2'),
+    errorSoft: _c('#FEF3F2'),
+    warningSoft: _c('#FDF3D2'),
   );
 
   /// Değerler arası geçiş.
@@ -311,6 +356,7 @@ class IyColors extends ThemeExtension<IyColors> {
     required this.scoreLiquid,
     required this.scoreBonus,
     required this.overflowGlow,
+    this.highContrast = false,
     this.cam,
     this.oyun,
     this.modern,
@@ -349,6 +395,11 @@ class IyColors extends ThemeExtension<IyColors> {
   /// Puan çubuğu sıvısı, bonus katmanı ve taşma ışıması.
   final Color scoreLiquid, scoreBonus, overflowGlow;
 
+  /// Yüksek kontrast paleti mi (gövde metni ≥ 7:1, büyük metin ≥ 4.5:1,
+  /// arayüz kenarları ≥ 3:1 ve 2 dp). "Şeffaflığı azalt"tan bağımsızdır.
+  /// Bileşenler kenar kalınlığını, ikonları ve dolguları bununla seçer.
+  final bool highContrast;
+
   /// Cam'a özgü renkler (yalnızca Cam paletlerinde).
   final IyCamColors? cam;
 
@@ -358,20 +409,31 @@ class IyColors extends ThemeExtension<IyColors> {
   /// Modern'e özgü renkler (yalnızca Modern paletinde).
   final IyModernColors? modern;
 
-  /// Palete göre hazır renkler.
-  factory IyColors.forPalette(IyPalette palette) => switch (palette) {
-    IyPalette.oyun => _oyun,
-    IyPalette.camNight => _camNight,
-    IyPalette.camDay => _camDay,
-    IyPalette.modern => _modern,
-  };
+  /// Palete göre hazır renkler. [highContrast] doğruysa dört paletin yüksek
+  /// kontrast karşılığı döner (palet değeri yine aynıdır: [palette]).
+  factory IyColors.forPalette(IyPalette palette, {bool highContrast = false}) =>
+      highContrast
+      ? switch (palette) {
+          IyPalette.oyun => _oyunHc,
+          IyPalette.camNight => _camNightHc,
+          IyPalette.camDay => _camDayHc,
+          IyPalette.modern => _modernHc,
+        }
+      : switch (palette) {
+          IyPalette.oyun => _oyun,
+          IyPalette.camNight => _camNight,
+          IyPalette.camDay => _camDay,
+          IyPalette.modern => _modern,
+        };
 
   static final _oyun = IyColors(
     palette: IyPalette.oyun,
     brand: IyBrandColors.standard,
-    bgTop: _c('#1673C9'),
-    bgMid: _c('#1673C9'),
-    bgBottom: _c('#1673C9'),
+    // Tuvalde #1673C9; A6'da #1568BB (normal mod kontrast düzeltmesi: küçük
+    // beyaz metin desen çizgisinin üstünde de ≥ 4.5:1; docs/06 §1).
+    bgTop: _c('#1568BB'),
+    bgMid: _c('#1568BB'),
+    bgBottom: _c('#1568BB'),
     surface: _c('#FFFFFF'),
     surfaceSoft: _c('#EEF6FD'),
     border: _c('#C9DEF0'),
@@ -467,11 +529,132 @@ class IyColors extends ThemeExtension<IyColors> {
     successBorder: _c('#197A4F'),
     error: _c('#C0392B'),
     errorBorder: _c('#C0392B'),
-    warning: _c('#E0A100'),
+    // Tuvalde #E0A100 (beyaz üstünde 2.27:1); A6: #8A6100 (5.54:1).
+    warning: _c('#8A6100'),
     scoreLiquid: _c('#0E7C86'),
     scoreBonus: _c('#E0A100'),
     overflowGlow: _c('#E0A100'),
     modern: IyModernColors.standard,
+  );
+
+  // ---- Yüksek kontrast (tokens.json `highContrast`; tuvalde yok, türetildi) ----
+
+  /// Oyun: koyu lacivert zemin üstünde beyaz metin (11:1), beyaz kart üstünde
+  /// koyu lacivert metin; kenar koyu lacivert, 2 dp.
+  static final _oyunHc = IyColors(
+    palette: IyPalette.oyun,
+    brand: IyBrandColors.standard,
+    bgTop: _c('#0A3A78'),
+    bgMid: _c('#0A3A78'),
+    bgBottom: _c('#0A3A78'),
+    surface: _c('#FFFFFF'),
+    surfaceSoft: _c('#E8F1FA'),
+    border: _c('#061A33'),
+    text: _c('#061A33'),
+    textMuted: _c('#2B4766'),
+    onBackground: _c('#FFFFFF'),
+    accent: _c('#2FD3C9'),
+    accentStrong: _c('#075A55'),
+    onAccent: _c('#061A33'),
+    gold: _c('#FFD23F'),
+    success: _c('#0A6030'),
+    successBorder: _c('#06401F'),
+    error: _c('#A01520'),
+    errorBorder: _c('#6B0D15'),
+    warning: _c('#FFCF3D'),
+    scoreLiquid: _c('#52DB82'),
+    scoreBonus: _c('#FFD23F'),
+    overflowGlow: _c('#FF9F45'),
+    highContrast: true,
+    oyun: IyOyunColors.highContrast,
+  );
+
+  /// Cam gece: koyu zemin, opak koyu cam, beyaz metin (≥ 11:1) ve beyaz kenar.
+  static final _camNightHc = IyColors(
+    palette: IyPalette.camNight,
+    brand: IyBrandColors.standard,
+    bgTop: _c('#07304D'),
+    bgMid: _c('#05223B'),
+    bgBottom: _c('#03131F'),
+    surface: _c('rgba(16,56,96,0.96)'),
+    surfaceSoft: _c('rgba(12,46,76,0.96)'),
+    border: _c('#FFFFFF'),
+    text: _c('#FFFFFF'),
+    textMuted: _c('#D6EAF8'),
+    onBackground: _c('#FFFFFF'),
+    accent: _c('#8FF0E6'),
+    accentStrong: _c('#4FE0D2'),
+    onAccent: _c('#021016'),
+    gold: _c('#FFE08A'),
+    success: _c('#0B5C34'),
+    successBorder: _c('#A6F7C4'),
+    error: _c('#8F1522'),
+    errorBorder: _c('#FFB8BE'),
+    warning: _c('#FFD84A'),
+    scoreLiquid: _c('#4FE0D2'),
+    scoreBonus: _c('#FFE08A'),
+    overflowGlow: _c('#FFE7A3'),
+    highContrast: true,
+    cam: IyCamColors.night,
+  );
+
+  /// Cam gündüz: çok açık zemin, opak beyaz cam, koyu lacivert metin (≥ 15:1),
+  /// koyu mavi kenar.
+  static final _camDayHc = IyColors(
+    palette: IyPalette.camDay,
+    brand: IyBrandColors.standard,
+    bgTop: _c('#F7FCFE'),
+    bgMid: _c('#EDF7FB'),
+    bgBottom: _c('#E3F2F8'),
+    surface: _c('rgba(255,255,255,0.97)'),
+    surfaceSoft: _c('rgba(240,249,253,0.97)'),
+    border: _c('#0B3C5D'),
+    text: _c('#031420'),
+    textMuted: _c('#243D4F'),
+    onBackground: _c('#031420'),
+    accent: _c('#055560'),
+    accentStrong: _c('#043E45'),
+    onAccent: _c('#FFFFFF'),
+    gold: _c('#5A4200'),
+    success: _c('#08532F'),
+    successBorder: _c('#08532F'),
+    error: _c('#92190B'),
+    errorBorder: _c('#92190B'),
+    warning: _c('#8A6100'),
+    scoreLiquid: _c('#055560'),
+    scoreBonus: _c('#8A6100'),
+    overflowGlow: _c('#8A6100'),
+    highContrast: true,
+    cam: IyCamColors.day,
+  );
+
+  /// Modern: beyaz zemin ve kart, çok koyu metin (≥ 9:1), koyu çizgi (2 dp).
+  static final _modernHc = IyColors(
+    palette: IyPalette.modern,
+    brand: IyBrandColors.standard,
+    bgTop: _c('#FFFFFF'),
+    bgMid: _c('#FFFFFF'),
+    bgBottom: _c('#FFFFFF'),
+    surface: _c('#FFFFFF'),
+    surfaceSoft: _c('#E4F1F3'),
+    border: _c('#3F5864'),
+    text: _c('#08161D'),
+    textMuted: _c('#30495A'),
+    onBackground: _c('#08161D'),
+    accent: _c('#075A62'),
+    accentStrong: _c('#04464C'),
+    onAccent: _c('#FFFFFF'),
+    gold: _c('#5A4200'),
+    success: _c('#0A6038'),
+    successBorder: _c('#0A6038'),
+    error: _c('#961B0F'),
+    errorBorder: _c('#961B0F'),
+    warning: _c('#8A6100'),
+    scoreLiquid: _c('#075A62'),
+    scoreBonus: _c('#8A6100'),
+    overflowGlow: _c('#8A6100'),
+    highContrast: true,
+    modern: IyModernColors.highContrast,
   );
 
   @override
@@ -521,6 +704,7 @@ class IyColors extends ThemeExtension<IyColors> {
     scoreLiquid: scoreLiquid ?? this.scoreLiquid,
     scoreBonus: scoreBonus ?? this.scoreBonus,
     overflowGlow: overflowGlow ?? this.overflowGlow,
+    highContrast: highContrast,
     cam: cam,
     oyun: oyun,
     modern: modern,
@@ -555,6 +739,7 @@ class IyColors extends ThemeExtension<IyColors> {
       scoreLiquid: l(scoreLiquid, other.scoreLiquid),
       scoreBonus: l(scoreBonus, other.scoreBonus),
       overflowGlow: l(overflowGlow, other.overflowGlow),
+      highContrast: near ? highContrast : other.highContrast,
       cam: cam != null && other.cam != null
           ? IyCamColors.lerp(cam!, other.cam!, t)
           : (near ? cam : other.cam),

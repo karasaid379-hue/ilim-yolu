@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # İlim Yolu kalite kapıları. Bütün adımları çalıştırır, sonunda özet verir.
 # Herhangi bir adım başarısızsa 1 ile çıkar. Entegrasyon testi için: KAPI_ENTEGRASYON=1 bash tool/kapi.sh
+# Birleşik release manifesti (INTERNET yok) denetimi Android SDK varsa çalışır (yavaş:
+# release derlemesi); KAPI_MANIFEST=1 zorunlu çalıştırır, KAPI_MANIFEST=0 atlar.
 # Windows: Git Bash ile bash tool/kapi.sh
 # sqlite3 build hook'u, yolda ASCII dışı büyük harf (ör. İ) varsa derlenemez.
 # Hem deponun kendisi hem pub önbelleği ASCII bir yolda olmalıdır. Windows
@@ -73,6 +75,17 @@ done
 adim "Sınır" bash tool/sinir_kontrol.sh
 adim "Sınır (geçişli)" bash -c "set -o pipefail; dart pub deps --json | dart tool/sinir_gecisli.dart"
 adim "Sınır öz testi" bash tool/test/sinir_kontrol_test.sh
+
+# Birleşik release manifesti: eklenti manifestleri birleştikten sonra INTERNET
+# (ve RECORD_AUDIO) izni olmamalı. Çıkış 3: atlandı (SDK yok ya da KAPI_MANIFEST=0).
+echo "== Birleşik manifest (INTERNET yok)"
+bash tool/manifest_kontrol.sh
+durum=$?
+case "$durum" in
+  0) ekle "✅ Birleşik manifest (INTERNET yok)" ;;
+  3) atla "Birleşik manifest (INTERNET yok)" "Android SDK yok ya da KAPI_MANIFEST=0; KAPI_MANIFEST=1 zorlar" ;;
+  *) ekle "❌ Birleşik manifest (INTERNET yok)"; sonuc=1 ;;
+esac
 
 adim "İçerik" bash tool/icerik_kontrol.sh
 adim "SVG üretimi" bash tool/svg_kontrol.sh

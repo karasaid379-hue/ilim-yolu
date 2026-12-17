@@ -20,7 +20,7 @@
       "xxxl": 32
     },
     "touch": {
-      "minTarget": 44,
+      "minTarget": 48,
       "answerMinHeight": 56
     },
     "motion": {
@@ -194,9 +194,9 @@
       "oyunDesen": {
         "tile": 64,
         "radius": 13,
-        "stroke": "rgba(255,255,255,0.13)",
+        "stroke": "rgba(255,255,255,0.08)",
         "strokeWidth": 1.6,
-        "dot": "rgba(255,255,255,0.16)",
+        "dot": "rgba(255,255,255,0.106)",
         "dotRadius": 1.6,
         "centerDotRadius": 2
       },
@@ -290,6 +290,8 @@
       "profileCardAvatarSize": 64,
       "profileRowAvatarSize": 40,
       "profileRowGlyphSize": 22,
+      "noteGlyphSize": 18,
+      "mutedSettingOpacity": 0.6,
       "profileSmallGlyphSize": 20,
       "leaderMeAvatarBorderModern": "#B9DFE2",
       "pickerSelectedScale": 1.06,
@@ -544,6 +546,7 @@
       "readingPillPadX": 18,
       "readingPillDepthOyun": 4,
       "readingPillButtonGap": 10,
+      "readingPillStackBelow": 240,
       "readingTitleSize": 15,
       "readingIconSize": 20,
       "readingIconStroke": 2.4,
@@ -781,7 +784,7 @@
         "buttonLabelSize": 17,
         "secondaryHeight": 48,
         "secondaryRadius": 16,
-        "chipHeight": 44,
+        "chipHeight": 48,
         "chipLabelSize": 14,
         "chipDepth": 0,
         "segmentedHeight": 38,
@@ -794,7 +797,7 @@
         "switchWidth": 54,
         "switchHeight": 32,
         "switchKnob": 24,
-        "stepperButton": 44,
+        "stepperButton": 48,
         "stepperValueWidth": 42,
         "stepperValueSize": 22,
         "fieldHeight": 50,
@@ -1558,7 +1561,10 @@
           "readyBadgeIcon": "#0B2545",
           "rulingIconColor": "#6B4F00",
           "reportLink": "#0A5A61",
-          "thanksText": "#0A5A61"
+          "thanksText": "#0A5A61",
+          "medal1Edge": "#627C90",
+          "medal2Edge": "#627C90",
+          "medal3Edge": "#627C90"
         },
         "$aciklama": "Kullanıcı kararı 2026-12-14: glassHighlight (.38 → .90) ve glassSubtleHighlight (yok → .75): gündüz camının açık dolgusunda gece ışık değerleri görünmüyordu; ışık yalnız renkli camda seçildiği için düğmelerin bir kısmında üstte çizgi var, bir kısmında yok gibi duruyordu."
       },
@@ -1998,7 +2004,7 @@
           "edgeDepth": 0,
           "radius": 22
         },
-        "iconButtonSize": 44,
+        "iconButtonSize": 48,
         "iconButtonGlyph": 16,
         "iconButtonStroke": 2.2,
         "headIconBox": {
@@ -2077,7 +2083,7 @@
           "edgeDepth": 0,
           "radius": 21
         },
-        "sendSize": 42,
+        "sendSize": 48,
         "sendGlyph": 18,
         "sendIcon": "#FFFFFF",
         "chipBox": {
@@ -2191,7 +2197,7 @@
           "edgeDepth": 0,
           "radius": 14
         },
-        "triesMinHeight": 46,
+        "triesMinHeight": 48,
         "triesSize": 14,
         "triesWeight": 600,
         "rulingIconBox": {
@@ -2219,7 +2225,7 @@
         "body": "Nunito"
       },
       "color": {
-        "bg": "#1673C9",
+        "bg": "#1568BB",
         "surface": "#FFFFFF",
         "surfaceShadow": "#C9DEF0",
         "surfaceSoft": "#EEF6FD",
@@ -2264,7 +2270,7 @@
         "buttonLabelSize": 24,
         "secondaryHeight": 52,
         "secondaryRadius": 18,
-        "chipHeight": 44,
+        "chipHeight": 48,
         "chipLabelSize": 14.5,
         "chipDepth": 4,
         "segmentedHeight": 40,
@@ -2277,7 +2283,7 @@
         "switchWidth": 56,
         "switchHeight": 34,
         "switchKnob": 26,
-        "stepperButton": 44,
+        "stepperButton": 48,
         "stepperValueWidth": 40,
         "stepperValueSize": 28,
         "fieldHeight": 52,
@@ -2324,7 +2330,7 @@
         "segmentedSelectedEdge": "#1A9F97",
         "segmentedSelectedText": "#0B2545",
         "segmentedUnselectedText": "#4A6584",
-        "timerTrack": "rgba(255,255,255,0.30)",
+        "timerTrack": "rgba(4,34,74,0.45)",
         "timerFill": "#FFCF3D",
         "timerFillEnd": "#FFCF3D",
         "timerLowFill": "#FF6B57",
@@ -2933,7 +2939,7 @@
           "edgeDepth": 4,
           "radius": 14
         },
-        "iconButtonSize": 44,
+        "iconButtonSize": 48,
         "iconButtonGlyph": 18,
         "iconButtonStroke": 3,
         "headIconBox": {
@@ -3012,7 +3018,7 @@
           "edgeDepth": 4,
           "radius": 15
         },
-        "sendSize": 44,
+        "sendSize": 48,
         "sendGlyph": 20,
         "sendIcon": "#0B2545",
         "chipBox": {
@@ -3126,7 +3132,7 @@
           "edgeDepth": 4,
           "radius": 16
         },
-        "triesMinHeight": 46,
+        "triesMinHeight": 48,
         "triesSize": 14.5,
         "triesWeight": 800,
         "rulingIconBox": {
@@ -3168,7 +3174,7 @@
         "successSoft": "#E3F3EA",
         "error": "#C0392B",
         "errorSoft": "#FBE9E7",
-        "warning": "#E0A100",
+        "warning": "#8A6100",
         "warningSoft": "#FDF2D3",
         "scoreLiquid": "#0E7C86",
         "scoreBonus": "#E0A100",
@@ -3180,7 +3186,7 @@
         "buttonLabelSize": 17,
         "secondaryHeight": 50,
         "secondaryRadius": 16,
-        "chipHeight": 44,
+        "chipHeight": 48,
         "chipLabelSize": 14,
         "chipDepth": 0,
         "segmentedHeight": 38,
@@ -3193,7 +3199,7 @@
         "switchWidth": 50,
         "switchHeight": 30,
         "switchKnob": 24,
-        "stepperButton": 44,
+        "stepperButton": 48,
         "stepperValueWidth": 40,
         "stepperValueSize": 18,
         "fieldHeight": 52,
@@ -3243,8 +3249,8 @@
         "timerTrack": "#E3ECEF",
         "timerFill": "#0E7C86",
         "timerFillEnd": "#0E7C86",
-        "timerLowFill": "#E0A100",
-        "timerLowFillEnd": "#E0A100",
+        "timerLowFill": "#8A6100",
+        "timerLowFillEnd": "#8A6100",
         "timerGlow": "rgba(0,0,0,0.00)",
         "timerLowGlow": "rgba(0,0,0,0.00)",
         "startHighlight": "#1C97A0",
@@ -3787,7 +3793,7 @@
           "edgeDepth": 0,
           "radius": 14
         },
-        "iconButtonSize": 44,
+        "iconButtonSize": 48,
         "iconButtonGlyph": 16,
         "iconButtonStroke": 1.9,
         "headIconBox": {
@@ -3866,7 +3872,7 @@
           "edgeDepth": 0,
           "radius": 21
         },
-        "sendSize": 42,
+        "sendSize": 48,
         "sendGlyph": 18,
         "sendIcon": "#FFFFFF",
         "chipBox": {
@@ -3980,7 +3986,7 @@
           "edgeDepth": 0,
           "radius": 12
         },
-        "triesMinHeight": 46,
+        "triesMinHeight": 48,
         "triesSize": 14,
         "triesWeight": 600,
         "rulingIconBox": {
@@ -3999,6 +4005,478 @@
         "reportWeight": 400,
         "reportLink": "#0E7C86",
         "thanksText": "#1B7F53"
+      }
+    }
+  },
+  "highContrast": {
+    "$aciklama": "Yüksek kontrast paleti (A6). Tuvalde YOK; erişilebilirlik hedeflerinden türetildi, tasarım onayı bekliyor (docs/06 §5). Yüksek kontrast, 'şeffaflığı azalt'tan ayrı bir özelliktir; platform highContrast VEYA profil anahtarı. Burada ana renkler, cam yüzeyler ve bileşen durumları listelenir; kabuk, puan ve sonuç türevleri (metin ve çizgi renkleri) kodda IyShellLook, IyScoreLook ve IyResultLook içindedir ve highContrast kontrast testleriyle doğrulanır.",
+    "targets": {
+      "bodyContrast": 7,
+      "largeTextContrast": 4.5,
+      "uiContrast": 3,
+      "borderWidth": 2,
+      "focusRingWidth": 3
+    },
+    "themes": {
+      "oyun": {
+        "color": {
+          "bgTop": "#0A3A78",
+          "bgMid": "#0A3A78",
+          "bgBottom": "#0A3A78",
+          "surface": "#FFFFFF",
+          "surfaceSoft": "#E8F1FA",
+          "border": "#061A33",
+          "text": "#061A33",
+          "textMuted": "#2B4766",
+          "onBackground": "#FFFFFF",
+          "accent": "#2FD3C9",
+          "accentStrong": "#075A55",
+          "onAccent": "#061A33",
+          "gold": "#FFD23F",
+          "success": "#0A6030",
+          "successBorder": "#06401F",
+          "error": "#A01520",
+          "errorBorder": "#6B0D15",
+          "warning": "#FFCF3D",
+          "scoreLiquid": "#52DB82",
+          "scoreBonus": "#FFD23F",
+          "overflowGlow": "#FF9F45"
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "#FFFFFF",
+              "text": "#061A33",
+              "border": "#061A33",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "#0A6030",
+              "text": "#FFFFFF",
+              "border": "#06401F",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "#E3F9EA",
+              "text": "#061A33",
+              "border": "#0A6030",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "#A01520",
+              "text": "#FFFFFF",
+              "border": "#6B0D15",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "#E8F1FA",
+              "text": "#2B4766",
+              "border": "#5B7391",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "#0A6030",
+              "text": "#FFFFFF",
+              "border": "#06401F",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "#A01520",
+              "text": "#FFFFFF",
+              "border": "#6B0D15",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FFCF3D",
+              "text": "#061A33",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#04224A",
+            "fill": "#FFCF3D",
+            "lowFill": "#FF8A75"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#061A33",
+            "focusBorder": "#0A3A78",
+            "borderWidth": 3
+          },
+          "switch": {
+            "onTrack": "#0A6030",
+            "onEdge": "#06401F",
+            "offTrack": "#5B7391",
+            "offEdge": "#061A33"
+          },
+          "segmented": {
+            "track": "#E8F1FA",
+            "selectedFill": "#2FD3C9",
+            "selectedText": "#061A33",
+            "unselectedText": "#2B4766"
+          }
+        }
+      },
+      "camGece": {
+        "color": {
+          "bgTop": "#07304D",
+          "bgMid": "#05223B",
+          "bgBottom": "#03131F",
+          "surface": "rgba(16,56,96,0.96)",
+          "surfaceSoft": "rgba(12,46,76,0.96)",
+          "border": "#FFFFFF",
+          "text": "#FFFFFF",
+          "textMuted": "#D6EAF8",
+          "onBackground": "#FFFFFF",
+          "accent": "#8FF0E6",
+          "accentStrong": "#4FE0D2",
+          "onAccent": "#021016",
+          "gold": "#FFE08A",
+          "success": "#0B5C34",
+          "successBorder": "#A6F7C4",
+          "error": "#8F1522",
+          "errorBorder": "#FFB8BE",
+          "warning": "#FFD84A",
+          "scoreLiquid": "#4FE0D2",
+          "scoreBonus": "#FFE08A",
+          "overflowGlow": "#FFE7A3"
+        },
+        "glass": {
+          "surface": {
+            "fillTop": "rgba(16,56,96,0.96)",
+            "fillBottom": "rgba(12,48,84,0.96)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "subtle": {
+            "fillTop": "rgba(12,46,76,0.96)",
+            "fillBottom": "rgba(12,46,76,0.96)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "tinted": {
+            "fillTop": "rgba(10,98,96,0.97)",
+            "fillBottom": "rgba(8,84,84,0.97)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "selected": {
+            "fillTop": "rgba(12,110,106,0.97)",
+            "fillBottom": "rgba(10,96,94,0.97)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          }
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "rgba(16,56,96,0.97)",
+              "text": "#FFFFFF",
+              "border": "#FFFFFF",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "rgba(11,92,52,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "rgba(5,34,59,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "rgba(143,21,34,0.98)",
+              "text": "#FFFFFF",
+              "border": "#FFB8BE",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "rgba(8,30,52,0.98)",
+              "text": "#C9DCEB",
+              "border": "#7FA3C0",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "rgba(11,92,52,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "rgba(143,21,34,0.98)",
+              "text": "#FFFFFF",
+              "border": "#FFB8BE",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FFD84A",
+              "text": "#021016",
+              "border": "#FFFFFF",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#021016",
+            "fill": "#8FF0E6",
+            "lowFill": "#FFD84A"
+          },
+          "field": {
+            "fill": "rgba(5,34,59,0.97)",
+            "border": "#FFFFFF",
+            "focusBorder": "#8FF0E6",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#0A7A74",
+            "onEdge": "#FFFFFF",
+            "offTrack": "#3A5F80",
+            "offEdge": "#FFFFFF"
+          },
+          "segmented": {
+            "track": "rgba(5,34,59,0.97)",
+            "selectedFill": "#FFFFFF",
+            "selectedText": "#021016",
+            "unselectedText": "#FFFFFF"
+          }
+        }
+      },
+      "camGunduz": {
+        "color": {
+          "bgTop": "#F7FCFE",
+          "bgMid": "#EDF7FB",
+          "bgBottom": "#E3F2F8",
+          "surface": "rgba(255,255,255,0.97)",
+          "surfaceSoft": "rgba(240,249,253,0.97)",
+          "border": "#0B3C5D",
+          "text": "#031420",
+          "textMuted": "#243D4F",
+          "onBackground": "#031420",
+          "accent": "#055560",
+          "accentStrong": "#043E45",
+          "onAccent": "#FFFFFF",
+          "gold": "#5A4200",
+          "success": "#08532F",
+          "successBorder": "#08532F",
+          "error": "#92190B",
+          "errorBorder": "#92190B",
+          "warning": "#8A6100",
+          "scoreLiquid": "#055560",
+          "scoreBonus": "#8A6100",
+          "overflowGlow": "#8A6100"
+        },
+        "glass": {
+          "surface": {
+            "fillTop": "rgba(255,255,255,0.97)",
+            "fillBottom": "rgba(250,253,255,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "subtle": {
+            "fillTop": "rgba(240,249,253,0.97)",
+            "fillBottom": "rgba(240,249,253,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "tinted": {
+            "fillTop": "rgba(165,232,226,0.97)",
+            "fillBottom": "rgba(140,220,214,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "selected": {
+            "fillTop": "rgba(165,232,226,0.97)",
+            "fillBottom": "rgba(150,224,218,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          }
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "rgba(255,255,255,0.98)",
+              "text": "#031420",
+              "border": "#0B3C5D",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "rgba(207,239,221,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "rgba(255,255,255,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "rgba(250,215,210,0.98)",
+              "text": "#031420",
+              "border": "#92190B",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "rgba(232,241,245,0.98)",
+              "text": "#243D4F",
+              "border": "#6A8497",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "rgba(207,239,221,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "rgba(250,215,210,0.98)",
+              "text": "#031420",
+              "border": "#92190B",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "rgba(255,233,168,0.98)",
+              "text": "#031420",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#FFFFFF",
+            "fill": "#055560",
+            "lowFill": "#92190B"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#0B3C5D",
+            "focusBorder": "#055560",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#055560",
+            "onEdge": "#043E45",
+            "offTrack": "#6A8497",
+            "offEdge": "#0B3C5D"
+          },
+          "segmented": {
+            "track": "#E3F0F7",
+            "selectedFill": "#043E45",
+            "selectedText": "#FFFFFF",
+            "unselectedText": "#031420"
+          }
+        }
+      },
+      "modern": {
+        "color": {
+          "bgTop": "#FFFFFF",
+          "bgMid": "#FFFFFF",
+          "bgBottom": "#FFFFFF",
+          "surface": "#FFFFFF",
+          "surfaceSoft": "#E4F1F3",
+          "border": "#3F5864",
+          "text": "#08161D",
+          "textMuted": "#30495A",
+          "onBackground": "#08161D",
+          "accent": "#075A62",
+          "accentStrong": "#04464C",
+          "onAccent": "#FFFFFF",
+          "gold": "#5A4200",
+          "success": "#0A6038",
+          "successBorder": "#0A6038",
+          "error": "#961B0F",
+          "errorBorder": "#961B0F",
+          "warning": "#8A6100",
+          "scoreLiquid": "#075A62",
+          "scoreBonus": "#8A6100",
+          "overflowGlow": "#8A6100"
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "#FFFFFF",
+              "text": "#08161D",
+              "border": "#3F5864",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "#0A6038",
+              "text": "#FFFFFF",
+              "border": "#0A6038",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "#E6F5EC",
+              "text": "#08161D",
+              "border": "#0A6038",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "#A31F12",
+              "text": "#FFFFFF",
+              "border": "#A31F12",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "#F1F5F6",
+              "text": "#30495A",
+              "border": "#8399A5",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "#E6F5EC",
+              "text": "#064A28",
+              "border": "#0A6038",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "#FCEBE9",
+              "text": "#8A170C",
+              "border": "#A31F12",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FDF3D2",
+              "text": "#5A4200",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#E4F1F3",
+            "fill": "#075A62",
+            "lowFill": "#8A6100"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#3F5864",
+            "focusBorder": "#075A62",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#075A62",
+            "onEdge": "#04464C",
+            "offTrack": "#6B8290",
+            "offEdge": "#3F5864"
+          },
+          "segmented": {
+            "track": "#E4F1F3",
+            "selectedFill": "#FFFFFF",
+            "selectedText": "#04464C",
+            "unselectedText": "#30495A"
+          }
+        }
       }
     }
   }

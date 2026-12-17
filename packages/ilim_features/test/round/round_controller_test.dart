@@ -192,7 +192,9 @@ void main() {
       rig.haptic.clear();
 
       rig.correctAt(500);
-      expect(rig.audio.events, [SoundEvent.correct]);
+      // Şık seçme tıkı denetleyiciden gelir; çalıp çalmayacağına ses servisi
+      // "Düğme / şık seçme" ayarına (varsayılan kapalı) bakarak karar verir.
+      expect(rig.audio.events, [SoundEvent.answerSelect, SoundEvent.correct]);
       expect(rig.haptic.played, [HapticKind.light]);
       expect(rig.state.result, AnswerResult.correct);
       rig
@@ -203,7 +205,7 @@ void main() {
       rig.audio.clear();
       rig.haptic.clear();
       rig.wrongAt(500);
-      expect(rig.audio.events, [SoundEvent.wrong]);
+      expect(rig.audio.events, [SoundEvent.answerSelect, SoundEvent.wrong]);
       expect(rig.haptic.played, isEmpty);
       expect(rig.state.result, AnswerResult.wrong);
       rig
@@ -239,7 +241,7 @@ void main() {
         // Yıldız ışıltısı aynı cevapta gelebilir; bu testin konusu değil.
         final heard = [
           for (final e in rig.audio.events)
-            if (e != SoundEvent.starLit) e,
+            if (e != SoundEvent.starLit && e != SoundEvent.answerSelect) e,
         ];
         expect(heard, expected[k - 1], reason: 'seri $k');
         expect(rig.state.streak, k);
@@ -259,7 +261,9 @@ void main() {
         ..enterAsking()
         ..audio.clear();
       rig.correctAt(500);
-      expect(rig.audio.events.whereType<SoundEvent>(), [SoundEvent.correct]);
+      expect(rig.audio.events.where((e) => e != SoundEvent.answerSelect), [
+        SoundEvent.correct,
+      ]);
       expect(rig.state.streak, 1);
     });
 
@@ -477,7 +481,8 @@ void main() {
         expect(rig.state.result, AnswerResult.timeout);
         expect(rig.state.summary.correctCount, 0);
         expect(rig.state.summary.timeoutCount, 1);
-        expect(rig.audio.events, [SoundEvent.timeUp]);
+        // Dokunuşun tıkı çalar (ayara göre), cevap süre doldu sayılır.
+        expect(rig.audio.events, [SoundEvent.answerSelect, SoundEvent.timeUp]);
       },
     );
 
@@ -623,7 +628,10 @@ void main() {
     test('sesli okuma açıkken 11+ yaşta okuma evresi açılır; okuma '
         'bitince cevap evresi', () async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = RoundRig(readAloud: reader);
+      final rig = RoundRig(
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       await rig.open();
       expect(rig.state.readAloudAvailable, isTrue);
       while (rig.state.phase == RoundPhase.countdown) {
@@ -650,7 +658,10 @@ void main() {
 
     test('"Hazırım" sesli okumayı durdurur', () async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = RoundRig(readAloud: reader);
+      final rig = RoundRig(
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       await rig.open();
       while (rig.state.phase == RoundPhase.countdown) {
         rig.pass(1000);
@@ -667,7 +678,10 @@ void main() {
     test('sesli okuma 20 sn\'yi aşarsa ses durdurulur ve cevap evresi '
         'başlar', () async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = RoundRig(readAloud: reader);
+      final rig = RoundRig(
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       await rig.open();
       while (rig.state.phase == RoundPhase.countdown) {
         rig.pass(1000);
@@ -1436,7 +1450,10 @@ void main() {
 
     test('sesli okuma başlayınca hap 20 sn\'lik uzamayı gösterir', () async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = RoundRig(readAloud: reader);
+      final rig = RoundRig(
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       await rig.open();
       while (rig.state.phase == RoundPhase.countdown) {
         rig.pass(1000);
@@ -1450,7 +1467,10 @@ void main() {
 
     test('yeni sesli okuma süren okumayı önce durdurur', () async {
       final reader = FakeQuestionReadAloud(holdSpeaking: true);
-      final rig = RoundRig(readAloud: reader);
+      final rig = RoundRig(
+        readAloud: reader,
+        sound: const SoundPrefs(readAloud: true),
+      );
       await rig.open();
       while (rig.state.phase == RoundPhase.countdown) {
         rig.pass(1000);

@@ -29,19 +29,23 @@ class OyunDesen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = backgroundColor ?? IyTheme.of(context).colors.bgMid;
+    final iy = IyTheme.of(context);
+    final color = backgroundColor ?? iy.colors.bgMid;
     return ColoredBox(
       color: color,
       child: Stack(
         fit: StackFit.passthrough,
         children: [
-          Positioned.fill(
-            child: ExcludeSemantics(
-              child: RepaintBoundary(
-                child: CustomPaint(painter: OyunDesenPainter(tile: tile)),
+          // Yüksek kontrast: metin desenli zeminin üstünde değil düz renkte
+          // durur (desen çizgisi beyaz metni 3.9:1'e düşürür).
+          if (!iy.highContrast)
+            Positioned.fill(
+              child: ExcludeSemantics(
+                child: RepaintBoundary(
+                  child: CustomPaint(painter: OyunDesenPainter(tile: tile)),
+                ),
               ),
             ),
-          ),
           ?child,
         ],
       ),
@@ -79,21 +83,24 @@ class ModernFiligran extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = backgroundColor ?? IyTheme.of(context).colors.bgMid;
+    final iy = IyTheme.of(context);
+    final color = backgroundColor ?? iy.colors.bgMid;
     return ColoredBox(
       color: color,
       child: Stack(
         fit: StackFit.passthrough,
         children: [
-          Positioned.fill(
-            child: ExcludeSemantics(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: ModernFiligranPainter(edge: edge, origin: origin),
+          // Yüksek kontrast: süs filigranı çizilmez.
+          if (!iy.highContrast)
+            Positioned.fill(
+              child: ExcludeSemantics(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: ModernFiligranPainter(edge: edge, origin: origin),
+                  ),
                 ),
               ),
             ),
-          ),
           ?child,
         ],
       ),

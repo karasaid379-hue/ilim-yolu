@@ -13,7 +13,7 @@ import '../tokens/iy_palette.dart';
 /// görünümü değişmez, katman yalnızca metnin kapladığı alana serilir.
 ///
 /// - Renk: [IyCamZeminLook.textScrim] (gecede `rgba(3,19,31,0.25)`).
-/// - Cam gündüz ve Cam dışı paletlerde saydamdır; yalnızca [padding] uygulanır,
+/// - Cam gündüz, Cam dışı paletlerde ve yüksek kontrastta saydamdır; yalnızca [padding] uygulanır,
 ///   böylece yerleşim temadan bağımsız kalır.
 /// - Büyük metin (≥ 24 dp ya da ≥ 18,7 dp kalın) zemine doğrudan konabilir;
 ///   zemin her anda ≥ 3:1'dir.
@@ -33,8 +33,11 @@ class CamZeminTextScrim extends StatelessWidget {
 
   /// Bağlamdaki palete göre katman rengi (saydam olabilir).
   static Color colorOf(BuildContext context) {
-    final palette = IyTheme.of(context).palette;
-    if (!palette.isCam) return Colors.transparent;
+    final iy = IyTheme.of(context);
+    final palette = iy.palette;
+    // Yüksek kontrastta zemin ışıkları kapalı ve düz koyudur (7:1 zaten
+    // sağlanır); koyu kapsül gereksiz ve "altlık kapalı" kuralına aykırıdır.
+    if (!palette.isCam || iy.highContrast) return Colors.transparent;
     return IyCamZeminLook.of(
       palette == IyPalette.camDay ? Brightness.light : Brightness.dark,
     ).textScrim;

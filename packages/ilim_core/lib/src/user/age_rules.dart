@@ -161,6 +161,12 @@ final class AgeRules {
   /// Okuma evresi açık mı (10 yaş ve altı).
   bool get readingPhase => preset.hasReadingPhase;
 
+  /// Otomatik sesli okuma varsayılanı: 1–6 yaşta (Ebeveyn Eşliğinde ve Fidan)
+  /// açık, daha büyüklerde kapalı. Kullanıcı değiştirince seçimi kalıcıdır
+  /// (`SoundPrefs.readAloud`; `null` bu varsayılan demektir). Elle okuma
+  /// düğmesi bu tercihten bağımsızdır.
+  bool get readAloudDefault => band == AgeBand.guided || band == AgeBand.fidan;
+
   /// "Yanlışa eksi puan" seçeneği görünür mü (13 yaş ve üstü). Görünmüyorsa
   /// eksi puan her zaman kapalıdır.
   bool get penaltyVisible => preset.penaltyAvailable;

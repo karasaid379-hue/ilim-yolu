@@ -91,6 +91,8 @@ Future<Harness> pumpApp(
   List<Override> overrides = const [],
   bool reduceMotion = true,
   bool reduceTransparency = false,
+  bool highContrast = false,
+  bool accessibleNavigation = false,
   bool appTheme = false,
   bool settleFirst = true,
 }) async {
@@ -119,6 +121,8 @@ Future<Harness> pumpApp(
       contentPackStateProvider.overrideWithValue(testPackState),
       initialProfileProvider.overrideWithValue(profile),
       clockProvider.overrideWithValue(() => testNow),
+      // Platformun "şeffaflığı azalt" ayarı (yüksek kontrast değildir).
+      platformReduceTransparencyProvider.overrideWithValue(reduceTransparency),
       ...overrides,
     ],
   );
@@ -153,13 +157,14 @@ Future<Harness> pumpApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           // Platform ayarları: metin ölçeği, hareketi azalt ve yüksek
-          // kontrast (şeffaflığı azaltır). Kök, uygulamadaki gibi profilin
-          // görünüm tercihleriyle birleştirir.
+          // kontrast (ayrı bir palet; şeffaflığı azaltmaz). Kök, uygulamadaki
+          // gibi profilin görünüm tercihleriyle birleştirir.
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(
               textScaler: TextScaler.linear(textScale),
               disableAnimations: reduceMotion,
-              highContrast: reduceTransparency,
+              highContrast: highContrast,
+              accessibleNavigation: accessibleNavigation,
             ),
             child: IlimAppearanceRoot(child: child!),
           ),
@@ -197,7 +202,8 @@ const goldenTextScales = <double>[1.0, 1.6];
 /// kayıtlı ayarıdır. [reduceTransparency] ve [reduceMotion] platform
 /// ayarıdır; [appearance] profilin görünüm tercihidir; [quality] cihazın
 /// görsel kalite tercihidir (varsayılan Otomatik: öğrenilmiş kademe yokken
-/// Dengeli).
+/// Dengeli). [sound] profilin ses tercihidir; [highContrast] platformun
+/// yüksek kontrastı, [screenReader] platformun ekran okuyucu durumudur.
 /// Güncellemek için: `flutter test --update-goldens --tags golden`.
 void screenGoldens(
   String name, {
@@ -216,6 +222,9 @@ void screenGoldens(
   bool reduceMotion = true,
   AppearancePrefs appearance = const AppearancePrefs(),
   VisualQualityPreference quality = VisualQualityPreference.auto,
+  SoundPrefs sound = const SoundPrefs(),
+  bool highContrast = false,
+  bool screenReader = false,
 }) {
   for (final palette in palettes) {
     for (final scale in goldenTextScales) {
@@ -224,7 +233,7 @@ void screenGoldens(
         tester,
       ) async {
         final main = sampleProfile(age: ageForPalette(palette))
-            .copyWith(appearance: appearance);
+            .copyWith(appearance: appearance, sound: sound);
         final profiles = withProfile
             ? FakeProfiles(profiles: [main, ...otherProfiles])
             : null;
@@ -244,6 +253,8 @@ void screenGoldens(
           initialLocation: location,
           reduceTransparency: reduceTransparency,
           reduceMotion: reduceMotion,
+          highContrast: highContrast,
+          accessibleNavigation: screenReader,
         );
         if (beforeCapture != null) await beforeCapture(tester);
         await expectLater(

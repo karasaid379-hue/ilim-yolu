@@ -81,6 +81,186 @@ void main() {
     expect(row.level, AgeLevel.yetiskin.name);
   });
 
+  group('ses, sesli okuma ve kontrast tercihleri (şema v6)', () {
+    const custom = SoundPrefs(
+      muted: true,
+      sfxEnabled: false,
+      sfxCorrect: false,
+      sfxWrong: false,
+      sfxTap: true,
+      sfxStreak: false,
+      sfxBadge: false,
+      sfxRoundEnd: false,
+      sfxVolume: 12,
+      background: BackgroundSound.softTone,
+      backgroundVolume: 67,
+      readAloud: false,
+      haptics: false,
+      instrumentFree: true,
+    );
+
+    test('yeni profil varsayılan tercihlerle gelir (okuma NULL)', () async {
+      final created = await create('Kukla');
+      expect(created.sound, const SoundPrefs());
+      expect(created.appearance.highContrast, isFalse);
+      final row = await database.select(database.profiles).getSingle();
+      expect(row.soundMuted, isFalse);
+      expect(row.sfxEnabled, isTrue);
+      expect(row.sfxCorrect, isTrue);
+      expect(row.sfxWrong, isTrue);
+      expect(row.sfxTap, isFalse);
+      expect(row.sfxStreak, isTrue);
+      expect(row.sfxBadge, isTrue);
+      expect(row.sfxRoundEnd, isTrue);
+      expect(row.sfxVolume, 80);
+      expect(row.backgroundSound, 'off');
+      expect(row.backgroundVolume, 35);
+      expect(row.readAloud, isNull);
+      expect(row.haptics, isTrue);
+      expect(row.instrumentFree, isFalse);
+      expect(row.highContrast, isFalse);
+    });
+
+    test('gidiş-dönüş: her alan kalıcıdır', () async {
+      final created = await create('Kukla');
+      final saved = created.copyWith(
+        sound: custom,
+        appearance: created.appearance.copyWith(highContrast: true),
+      );
+      await profiles.update(saved);
+
+      final read = (await profiles.byId(created.id))!;
+      expect(read.sound, custom);
+      expect(read.appearance.highContrast, isTrue);
+      expect(read, saved);
+      final row = await database.select(database.profiles).getSingle();
+      expect(row.backgroundSound, 'soft_tone');
+      expect(row.readAloud, isFalse);
+    });
+
+    for (final value in <bool?>[null, true, false]) {
+      test(
+        'read_aloud=$value gidiş-dönüş yapar; NULL yaş varsayılanıdır',
+        () async {
+          final created = await create('Kukla', age: 5);
+          // Önce açık bir değer yaz, sonra hedef değeri: NULL'a dönüş de dahil.
+          await profiles.update(
+            created.copyWith(sound: const SoundPrefs(readAloud: true)),
+          );
+          await profiles.update(
+            created.copyWith(sound: SoundPrefs(readAloud: value)),
+          );
+
+          final read = (await profiles.byId(created.id))!;
+          expect(read.sound.readAloud, value);
+          final row = await database.select(database.profiles).getSingle();
+          expect(row.readAloud, value);
+          expect(
+            SoundRules.effectiveReadAloud(read.sound, read.age),
+            value ?? true,
+          );
+        },
+      );
+    }
+
+    test('7+ yaşta NULL kapalı, kullanıcı açınca kalıcı', () async {
+      final created = await create('Kukla', age: 9);
+      expect(
+        SoundRules.effectiveReadAloud(created.sound, created.age),
+        isFalse,
+      );
+      await profiles.update(
+        created.copyWith(sound: const SoundPrefs(readAloud: true)),
+      );
+      final read = (await profiles.byId(created.id))!;
+      expect(SoundRules.effectiveReadAloud(read.sound, read.age), isTrue);
+    });
+
+    test('genel susturma alt tercihleri silmez', () async {
+      final created = await create('Kukla');
+      final tuned = created.sound.copyWith(
+        sfxTap: true,
+        sfxVolume: 40,
+        background: BackgroundSound.nature,
+      );
+      await profiles.update(
+        created.copyWith(sound: tuned.copyWith(muted: true)),
+      );
+      var read = (await profiles.byId(created.id))!;
+      expect(read.sound.muted, isTrue);
+      expect(read.sound.copyWith(muted: false), tuned);
+
+      await profiles.update(
+        read.copyWith(sound: read.sound.copyWith(muted: false)),
+      );
+      read = (await profiles.byId(created.id))!;
+      expect(read.sound, tuned);
+    });
+
+    test('bilinmeyen background_sound off okunur', () async {
+      final created = await create('Kukla');
+      for (final bad in ['rain', '', 'softTone', 'NATURE']) {
+        await database.customStatement(
+          'UPDATE profiles SET background_sound = ? WHERE id = ?',
+          [bad, created.id],
+        );
+        expect(
+          (await profiles.byId(created.id))!.sound.background,
+          BackgroundSound.off,
+          reason: bad,
+        );
+      }
+      await database.customStatement(
+        "UPDATE profiles SET background_sound = 'nature' WHERE id = ?",
+        [created.id],
+      );
+      expect(
+        (await profiles.byId(created.id))!.sound.background,
+        BackgroundSound.nature,
+      );
+    });
+
+    test('ses düzeyi yazılırken ve okunurken 0–100 aralığına oturur', () async {
+      final created = await create('Kukla');
+      await profiles.update(
+        created.copyWith(
+          sound: const SoundPrefs(sfxVolume: 250, backgroundVolume: -30),
+        ),
+      );
+      final row = await database.select(database.profiles).getSingle();
+      expect(row.sfxVolume, 100);
+      expect(row.backgroundVolume, 0);
+
+      await database.customStatement(
+        'UPDATE profiles SET sfx_volume = -5, background_volume = 900 '
+        'WHERE id = ?',
+        [created.id],
+      );
+      final read = (await profiles.byId(created.id))!;
+      expect(read.sound.sfxVolume, 0);
+      expect(read.sound.backgroundVolume, 100);
+    });
+
+    test('tercihler profil başınadır ve silinince gider', () async {
+      final first = await create('Bir');
+      final second = await create('İki');
+      await profiles.update(first.copyWith(sound: custom));
+
+      expect((await profiles.byId(first.id))!.sound, custom);
+      expect((await profiles.byId(second.id))!.sound, const SoundPrefs());
+
+      await profiles.delete(first.id);
+      expect(await profiles.byId(first.id), isNull);
+      expect((await profiles.byId(second.id))!.sound, const SoundPrefs());
+    });
+
+    test('tercihler giden kutusuna yazılmaz', () async {
+      final created = await create('Kukla');
+      await profiles.update(created.copyWith(sound: custom));
+      expect(await rowCount(database, 'outbox'), 0);
+    });
+  });
+
   test('markUsed son kullanılanı değiştirir', () async {
     final first = await create('Bir');
     clock.advance();

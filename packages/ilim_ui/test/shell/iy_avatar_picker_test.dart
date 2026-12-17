@@ -85,7 +85,7 @@ void main() {
         handle.dispose();
       });
 
-      testWidgets('her hücrenin dokunma hedefi en az 44 dp', (tester) async {
+      testWidgets('her hücrenin dokunma hedefi en az 48 dp', (tester) async {
         await pumpIy(
           tester,
           IyAvatarPicker(selected: null, onSelected: (_) {}),

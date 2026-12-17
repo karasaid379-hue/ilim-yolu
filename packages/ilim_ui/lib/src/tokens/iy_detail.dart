@@ -15,6 +15,14 @@ abstract final class IyDetail {
   /// Odak halkası kalınlığı (dp).
   static const double focusRingWidth = 2.0;
 
+  /// Yüksek kontrastta arayüz kenarlarının kalınlığı (dp;
+  /// tokens.json `highContrast.borderWidth`).
+  static const double highContrastBorderWidth = 2.0;
+
+  /// Yüksek kontrastta odak halkasının kalınlığı (dp;
+  /// tokens.json `highContrast.focusRingWidth`).
+  static const double highContrastFocusRingWidth = 3.0;
+
   /// Devre dışı düğme ve segmentin saydamlığı.
   static const double disabledOpacity = 0.5;
 
@@ -817,6 +825,14 @@ abstract final class IyDetail {
   /// Profil sekmesindeki satırın baştaki simgesi (Görünüm) (dp).
   static const double profileRowGlyphSize = 22.0;
 
+  /// Ayar ekranlarındaki bilgi notu ve yardım kartı başlığının simgesi (dp,
+  /// ölçeksiz; ekranda metin ölçeğiyle büyür).
+  static const double noteGlyphSize = 18.0;
+
+  /// "Sesleri kapat" açıkken efekt ve arka plan satırlarının solukluğu
+  /// (opaklık; yüksek kontrastta uygulanmaz).
+  static const double mutedSettingOpacity = 0.6;
+
   /// Profil sekmesindeki küçük simgeler: satır oku, "Yeni profil ekle" artısı
   /// (dp).
   static const double profileSmallGlyphSize = 20.0;
@@ -1045,6 +1061,11 @@ abstract final class IyDetail {
   /// Çubuk ile "Hazırım" arası (dp; tuvalde yok).
   static const double readingPillButtonGap = 10.0;
 
+  /// Modern'de hap ile düğmelerin yan yana durması için ölçeğe bölünmüş
+  /// en az genişlik (dp); altında hap tam satır olur, düğmeler altına iner
+  /// (A6: ×1.6'da hap üç satıra bölünmesin).
+  static const double readingPillStackBelow = 240.0;
+
   /// Başlık boyutu (dp).
   static const double readingTitleSize = 15.0;
 
@@ -1107,7 +1128,7 @@ abstract final class IyDetail {
   /// Cam gece hap yazı rengi.
   static final Color questionChipTextCamNight = parseCssColor('#C9F7F1');
 
-  /// Sesli oku düğmesinin görünen çapı (dp; dokunma hedefi 44).
+  /// Sesli oku düğmesinin görünen çapı (dp; dokunma hedefi 48).
   static const double readAloudSize = 40.0;
 
   /// Sesli oku simgesi (dp).

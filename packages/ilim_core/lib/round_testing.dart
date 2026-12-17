@@ -58,7 +58,10 @@ final class FakeQuestionReadAloud implements QuestionReadAloud {
   /// `stop` çağrı sayısı.
   int stopCalls = 0;
 
-  Completer<void>? _pending;
+  Completer<ReadAloudResult>? _pending;
+
+  /// `holdSpeaking` kapalıyken `speak`'in döndüğü sonuç.
+  ReadAloudResult immediateResult = ReadAloudResult.completed;
 
   /// Şu an okuma sürüyor mu.
   bool get isSpeaking => _pending != null;
@@ -70,7 +73,7 @@ final class FakeQuestionReadAloud implements QuestionReadAloud {
   Future<ReadAloudCapabilities> capabilities() async => capabilitiesValue;
 
   @override
-  Future<void> speak(
+  Future<ReadAloudResult> speak(
     String text, {
     required String locale,
     Duration maxDuration = QuestionReadAloud.maxSpeakDuration,
@@ -78,19 +81,19 @@ final class FakeQuestionReadAloud implements QuestionReadAloud {
     speakCalls.add(
       ReadAloudCall(text: text, locale: locale, maxDuration: maxDuration),
     );
-    if (!holdSpeaking) return Future.value();
-    return (_pending = Completer<void>()).future;
+    if (!holdSpeaking) return Future.value(immediateResult);
+    return (_pending = Completer<ReadAloudResult>()).future;
   }
 
-  /// Süren okumayı doğal olarak bitirir.
-  void finish() {
-    _pending?.complete();
+  /// Süren okumayı [result] ile bitirir (varsayılan: doğal bitiş).
+  void finish([ReadAloudResult result = ReadAloudResult.completed]) {
+    _pending?.complete(result);
     _pending = null;
   }
 
   @override
   Future<void> stop() async {
     stopCalls++;
-    finish();
+    finish(ReadAloudResult.cancelled);
   }
 }

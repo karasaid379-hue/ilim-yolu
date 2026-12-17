@@ -21,12 +21,18 @@
 /// işaretsiz ve katmansızdır. İkisi de evre zamanlayıcılarını dondurur;
 /// askıya alma ilk başladığı andan (donmuşken ara verilirse donma anından)
 /// sayılır ve devamda kalan süreden sürülür.
+///
+/// Ekran okuyucu yardımı (A6, [RoundAssist]): okuma evresi her yaşta açılır
+/// ve süresizdir, "Hazırım" cevap süresini başlatır, geri bildirim
+/// kendiliğinden geçmez ve [RoundEngine.advance] ile ilerlenir. Cevap modu,
+/// puan formülü ve `reading_ms` değişmez.
 library;
 
 import '../content/question.dart';
 import '../scoring/scoring_policy.dart';
 import '../time/monotonic.dart';
 import 'reading_time_policy.dart';
+import 'round_assist.dart';
 import 'round_config.dart';
 import 'round_event.dart';
 import 'round_scorer.dart';
@@ -39,8 +45,11 @@ final class RoundEngine {
   /// Motor. [questions] boş olamaz; sorular verilen sırayla sorulur ve bar
   /// kapasitesi `questions.length × 100`'dür.
   ///
-  /// Okuma evresi `config.agePreset.hasReadingPhase || readAloudEnabled`
-  /// iken her soruda (süresiz modda da) açılır.
+  /// Okuma evresi şu üç koşuldan biri doğruysa her soruda (süresiz modda da)
+  /// açılır:
+  /// 1. ekran okuyucu yardımı açık (`assist.screenReader`, her yaşta);
+  /// 2. yaş kuralı (`config.agePreset.hasReadingPhase`, 10 yaş ve altı);
+  /// 3. otomatik sesli okuma etkin ([readAloudEnabled]).
   RoundEngine({
     required this.config,
     required List<Question> questions,
@@ -49,6 +58,7 @@ final class RoundEngine {
     this.timings = const RoundTimings(),
     this.readingPolicy = const ReadingTimePolicy(),
     this.readAloudEnabled = false,
+    this.assist = RoundAssist.none,
   }) : questions = List.unmodifiable(questions),
        _scorer = RoundScorer(
          policy: policy,
@@ -75,8 +85,16 @@ final class RoundEngine {
   /// Okuma süresi politikası.
   final ReadingTimePolicy readingPolicy;
 
-  /// Sesli okuma açık mı (11 yaş ve üstünde okuma evresini açar).
+  /// Otomatik sesli okuma **etkin** mi: kullanıcı tercihi açık ve okuyucu
+  /// kullanılabilir (`ReadAloudPolicy`). Yalnız 11 yaş ve üstünde okuma
+  /// evresini açar; 10 yaş ve altında evre yaş kuralıyla zaten açıktır ve
+  /// tercihten bağımsızdır. Elle okuma düğmesi bu bayrağa bağlı değildir.
+  /// Ekran okuyucu yardımında otomatik okuma çağıran taraftan kapalı
+  /// verilmelidir.
   final bool readAloudEnabled;
+
+  /// Tur boyunca sabit erişilebilirlik yardımı.
+  final RoundAssist assist;
 
   final MonotonicElapsed _elapsed;
 
@@ -106,9 +124,14 @@ final class RoundEngine {
   bool _barFilled = false;
   bool _barOverflowed = false;
 
-  /// Okuma evresi açık mı.
+  /// Okuma evresi açık mı (bkz. kurucudaki üç koşul).
   bool get hasReadingPhase =>
-      config.agePreset.hasReadingPhase || readAloudEnabled;
+      assist.screenReader ||
+      config.agePreset.hasReadingPhase ||
+      readAloudEnabled;
+
+  /// Okuma ve geri bildirim evreleri süresiz mi (ekran okuyucu yardımı).
+  bool get _phasesUntimed => assist.screenReader;
 
   /// Anlık durum.
   RoundState get state =>
@@ -119,8 +142,9 @@ final class RoundEngine {
 
   /// Bir sonraki zamanlı geçişin anı (monotonik). Cevap evresinde
   /// `cevap başı + L`; bu anda süre henüz dolmamıştır, ondan sonraki ilk
-  /// tick doldurur. Süresiz cevap evresinde, ara verilmişken, donmuşken,
-  /// başlamadan önce ve tur bitince `null`.
+  /// tick doldurur. Süresiz cevap evresinde, ekran okuyucu yardımında okuma
+  /// ve geri bildirim evrelerinde, ara verilmişken, donmuşken, başlamadan
+  /// önce ve tur bitince `null`.
   Duration? get nextDeadline {
     if (_frozen || _phase == RoundPhase.paused) return null;
     return _deadline;
@@ -183,17 +207,17 @@ final class RoundEngine {
         }
         return _beginQuestion(now);
       case RoundPhase.reading:
-        if (now < _deadline!) return const [];
+        final deadline = _deadline;
+        if (deadline == null || now < deadline) return const [];
         return _beginAsking(now);
       case RoundPhase.asking:
         final deadline = _deadline;
         if (deadline == null || now <= deadline) return const [];
         return _resolve(now);
       case RoundPhase.feedback:
-        if (now < _deadline!) return const [];
-        if (_isLast) return _finish();
-        _index++;
-        return _beginQuestion(now);
+        final deadline = _deadline;
+        if (deadline == null || now < deadline) return const [];
+        return _leaveFeedback(now);
       case RoundPhase.notStarted:
       case RoundPhase.paused:
       case RoundPhase.finished:
@@ -217,16 +241,35 @@ final class RoundEngine {
   List<RoundEvent> ready() => _endReading();
 
   /// Sesli okuma başladı: okuma evresinin otomatik bitişi en uzun okuma
-  /// süresine ([ReadingTimePolicy.maxMs]) uzar. Okuma dışında yok sayılır.
+  /// süresine ([ReadingTimePolicy.maxMs]) uzar. Okuma dışında yok sayılır;
+  /// süresiz okumada (ekran okuyucu yardımı) uzatılacak sınır yoktur.
   List<RoundEvent> readAloudStarted() {
     if (_phase != RoundPhase.reading || _frozen) return const [];
+    final deadline = _deadline;
+    if (deadline == null) return const [];
     final longest = _phaseStart + readingPolicy.maxDuration;
-    if (longest > _deadline!) _deadline = longest;
+    if (longest > deadline) _deadline = longest;
     return const [];
   }
 
   /// Sesli okuma bitti: cevap evresine geçilir. Okuma dışında yok sayılır.
-  List<RoundEvent> readAloudFinished() => _endReading();
+  /// Ekran okuyucu yardımında yok sayılır: cevap süresini yalnız "Hazırım"
+  /// başlatır.
+  List<RoundEvent> readAloudFinished() {
+    if (assist.screenReader) return const [];
+    return _endReading();
+  }
+
+  /// "Sonraki soru": geri bildirim evresini bitirip sonraki soruya (son
+  /// soruysa tur sonuna) geçer. Yalnız geri bildirim evresinde etkilidir:
+  /// cevap verilmeden (okuma, cevap evresi), ara verilmişken, donmuşken ve
+  /// ilk çağrıdan sonraki hızlı ikinci çağrıda yok sayılır; soru atlanmaz.
+  /// Ekran okuyucu yardımında geri bildirim kendiliğinden geçmediği için
+  /// ilerlemenin tek yoludur.
+  List<RoundEvent> advance() {
+    if (_phase != RoundPhase.feedback || _frozen) return const [];
+    return _leaveFeedback(_elapsed());
+  }
 
   /// Ara verir ("Devam Et" katmanı, işaretli). Tur başlamadıysa, bittiyse ya
   /// da zaten ara verilmişse yok sayılır.
@@ -294,12 +337,20 @@ final class RoundEngine {
     return _beginAsking(_elapsed());
   }
 
+  /// Geri bildirimden sonraki soruya ya da tur sonuna geçer.
+  List<RoundEvent> _leaveFeedback(Duration now) {
+    if (_isLast) return _finish();
+    _index++;
+    return _beginQuestion(now);
+  }
+
   List<RoundEvent> _beginQuestion(Duration now) {
     if (!hasReadingPhase) return _beginAsking(now);
+    // Olaydaki süre formül süresidir (bilgi); süresiz okumada son tarih yok.
     final duration = readingPolicy.durationFor(_question);
     _phase = RoundPhase.reading;
     _phaseStart = now;
-    _deadline = now + duration;
+    _deadline = _phasesUntimed ? null : now + duration;
     return [ReadingStarted(_index, duration)];
   }
 
@@ -322,7 +373,7 @@ final class RoundEngine {
     );
     _phase = RoundPhase.feedback;
     _phaseStart = now;
-    _deadline = now + timings.feedbackHold;
+    _deadline = _phasesUntimed ? null : now + timings.feedbackHold;
 
     final events = <RoundEvent>[AnswerResolved(_index, outcome)];
     if (outcome.bonus > 0) events.add(BonusDropped(outcome.bonus));

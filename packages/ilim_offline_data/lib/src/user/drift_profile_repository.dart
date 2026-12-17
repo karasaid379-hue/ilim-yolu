@@ -72,6 +72,7 @@ final class DriftProfileRepository implements ProfileRepository {
   Future<void> update(Profile profile) async {
     final query = _database.update(_database.profiles)
       ..where((p) => p.id.equals(profile.id));
+    final sound = profile.sound;
     // Oluşturulma ve son kullanım anı değişmez: son kullanım yalnızca
     // [markUsed] ile yazılır (düzenleme ekranındaki eski kopya onu ezmez).
     await query.write(
@@ -87,6 +88,24 @@ final class DriftProfileRepository implements ProfileRepository {
         ),
         reduceMotion: Value(profile.appearance.reduceMotion),
         reduceTransparency: Value(profile.appearance.reduceTransparency),
+        highContrast: Value(profile.appearance.highContrast),
+        soundMuted: Value(sound.muted),
+        sfxEnabled: Value(sound.sfxEnabled),
+        sfxCorrect: Value(sound.sfxCorrect),
+        sfxWrong: Value(sound.sfxWrong),
+        sfxTap: Value(sound.sfxTap),
+        sfxStreak: Value(sound.sfxStreak),
+        sfxBadge: Value(sound.sfxBadge),
+        sfxRoundEnd: Value(sound.sfxRoundEnd),
+        sfxVolume: Value(SoundRules.normalizeSfxVolume(sound.sfxVolume)),
+        backgroundSound: Value(sound.background.storageName),
+        backgroundVolume: Value(
+          SoundRules.normalizeBackgroundVolume(sound.backgroundVolume),
+        ),
+        // null = yaş varsayılanı: sütun NULL yazılır.
+        readAloud: Value(sound.readAloud),
+        haptics: Value(sound.haptics),
+        instrumentFree: Value(sound.instrumentFree),
       ),
     );
   }
@@ -169,6 +188,26 @@ final class DriftProfileRepository implements ProfileRepository {
       textScale: AppearanceRules.normalizeTextScale(row.textScale),
       reduceMotion: row.reduceMotion,
       reduceTransparency: row.reduceTransparency,
+      highContrast: row.highContrast,
+    ),
+    sound: SoundPrefs(
+      muted: row.soundMuted,
+      sfxEnabled: row.sfxEnabled,
+      sfxCorrect: row.sfxCorrect,
+      sfxWrong: row.sfxWrong,
+      sfxTap: row.sfxTap,
+      sfxStreak: row.sfxStreak,
+      sfxBadge: row.sfxBadge,
+      sfxRoundEnd: row.sfxRoundEnd,
+      sfxVolume: SoundRules.normalizeSfxVolume(row.sfxVolume),
+      // Bilinmeyen değer (ileri sürümden kalma) kapalı sayılır.
+      background: BackgroundSound.fromStorageName(row.backgroundSound),
+      backgroundVolume: SoundRules.normalizeBackgroundVolume(
+        row.backgroundVolume,
+      ),
+      readAloud: row.readAloud,
+      haptics: row.haptics,
+      instrumentFree: row.instrumentFree,
     ),
   );
 }

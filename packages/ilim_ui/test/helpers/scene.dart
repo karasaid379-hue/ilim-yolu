@@ -56,7 +56,10 @@ Future<void> pumpIy(
   IyPalette palette = IyPalette.camNight,
   double textScale = 1,
   bool disableAnimations = false,
+  // Yüksek kontrast paleti: tema ve uygulama ayarı birlikte kurulur.
   bool highContrast = false,
+  // Yalnızca platformun `MediaQuery.highContrast` bayrağı (tema değişmez).
+  bool platformHighContrast = false,
   VisualQuality quality = VisualQuality.balanced,
   bool reduceMotion = false,
   bool reduceTransparency = false,
@@ -70,7 +73,7 @@ Future<void> pumpIy(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: themeForPalette(palette),
+      theme: themeForPalette(palette, highContrast: highContrast),
       locale: const Locale('tr'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -78,7 +81,7 @@ Future<void> pumpIy(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(textScale),
           disableAnimations: disableAnimations,
-          highContrast: highContrast,
+          highContrast: platformHighContrast,
         ),
         child: child!,
       ),
@@ -86,6 +89,7 @@ Future<void> pumpIy(
         quality: quality,
         reduceMotion: reduceMotion,
         reduceTransparency: reduceTransparency,
+        highContrast: highContrast,
         camBrightness: palette == IyPalette.camDay
             ? Brightness.light
             : Brightness.dark,

@@ -102,6 +102,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String get roundReadyButton => 'Hazırım';
 
   @override
+  String get roundSoundMute => 'Sesleri kapat';
+
+  @override
+  String get roundSoundUnmute => 'Sesleri aç';
+
+  @override
+  String get roundReadAloudStop => 'Okumayı durdur';
+
+  @override
+  String get roundReadAloudReplay => 'Tekrar dinle';
+
+  @override
+  String get roundNextQuestion => 'Sonraki soru';
+
+  @override
+  String get roundFinishRound => 'Turu bitir';
+
+  @override
+  String roundSpeechChoice(int number, String text) {
+    return '$number. şık: $text';
+  }
+
+  @override
+  String roundAnnounceCorrect(int points) {
+    return 'Doğru, +$points puan';
+  }
+
+  @override
+  String roundAnnounceWrong(String answer) {
+    return 'Yanlış. Doğru cevap: $answer';
+  }
+
+  @override
+  String roundAnnounceTimeUp(String answer) {
+    return 'Süre doldu. Doğru cevap: $answer';
+  }
+
+  @override
   String get questionReadAloud => 'Soruyu sesli oku';
 
   @override
@@ -2223,4 +2261,210 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeStatNoRank => '—';
+
+  @override
+  String get soundSettingsTitle => 'Ses';
+
+  @override
+  String get soundSettingsSummaryMuted => 'Sesler kapalı';
+
+  @override
+  String soundSettingsSummaryEffectsOn(String background) {
+    return 'Efekt sesleri açık · Arka plan: $background';
+  }
+
+  @override
+  String soundSettingsSummaryEffectsOff(String background) {
+    return 'Efekt sesleri kapalı · Arka plan: $background';
+  }
+
+  @override
+  String get soundSettingsMuteTitle => 'Sesleri kapat';
+
+  @override
+  String get soundSettingsMuteNote =>
+      'Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihlerin silinmez.';
+
+  @override
+  String get soundSettingsMuteNoteFormal =>
+      'Efekt ve arka plan sesi susar. Sesli okuma ve titreşim etkilenmez; diğer ses tercihleriniz silinmez.';
+
+  @override
+  String get soundSettingsEffectsTitle => 'Efekt sesleri';
+
+  @override
+  String get soundSettingsEffectsNote => 'Doğru, yanlış ve diğer kısa sesler.';
+
+  @override
+  String get soundSettingsEffectsOffNote => 'Efekt sesleri kapalı';
+
+  @override
+  String get soundSettingsMutedCardNote => 'Sesler kapalı';
+
+  @override
+  String soundSettingsSubDisabledSemantic(String setting) {
+    return '$setting. Efekt sesleri kapalı olduğu için şu an değiştirilemez.';
+  }
+
+  @override
+  String get soundSettingsCorrectTitle => 'Doğru cevap';
+
+  @override
+  String get soundSettingsCorrectNote => 'Kısa ve hoş bir ses.';
+
+  @override
+  String get soundSettingsWrongTitle => 'Yanlış cevap';
+
+  @override
+  String get soundSettingsWrongNote => 'Yumuşak bir uyarı.';
+
+  @override
+  String get soundSettingsTapTitle => 'Düğme ve şık sesi';
+
+  @override
+  String get soundSettingsTapNote => 'Dokunuşlarda çok hafif bir tık.';
+
+  @override
+  String get soundSettingsStreakTitle => 'Seri bonusu';
+
+  @override
+  String get soundSettingsStreakNote => 'Kısa, yükselen bir ses.';
+
+  @override
+  String get soundSettingsBadgeTitle => 'Rozet';
+
+  @override
+  String get soundSettingsBadgeNote => 'Rozet kazanınca özel bir başarı sesi.';
+
+  @override
+  String get soundSettingsRoundEndTitle => 'Tur sonu';
+
+  @override
+  String get soundSettingsRoundEndNote => 'Tur bitince kısa bir kutlama.';
+
+  @override
+  String get soundSettingsSfxVolumeTitle => 'Efekt ses düzeyi';
+
+  @override
+  String soundSettingsVolumeValue(int percent) {
+    return '%$percent';
+  }
+
+  @override
+  String soundSettingsVolumeSpoken(int percent) {
+    return 'yüzde $percent';
+  }
+
+  @override
+  String get soundSettingsBackgroundTitle => 'Arka plan sesi';
+
+  @override
+  String get soundBackgroundOff => 'Kapalı';
+
+  @override
+  String get soundBackgroundNature => 'Doğa';
+
+  @override
+  String get soundBackgroundSoftTone => 'Yumuşak ton';
+
+  @override
+  String get soundSettingsBackgroundOffNote =>
+      'Soru çözerken arka planda ses çalmaz.';
+
+  @override
+  String get soundSettingsBackgroundNatureNote =>
+      'Kayıtlı rüzgâr, su ve kuş sesi.';
+
+  @override
+  String get soundSettingsBackgroundSoftToneNote =>
+      'Sakin, sentezlenmiş bir ambiyans.';
+
+  @override
+  String get soundSettingsBackgroundVolumeTitle => 'Arka plan ses düzeyi';
+
+  @override
+  String get soundSettingsBackgroundWhenNote =>
+      'Yalnız soru çözerken çalar; ekran okuyucu açıkken çalmaz.';
+
+  @override
+  String get soundSettingsReadAloudTitle => 'Sesli okuma';
+
+  @override
+  String get soundSettingsReadAloudNote =>
+      'Soru ve şıklar kendiliğinden okunur. Soru ekranındaki “Soruyu sesli oku” düğmesi buna bağlı değildir.';
+
+  @override
+  String get soundSettingsReadAloudNoteOyun =>
+      'Soru ve şıklar kendiliğinden okunur. Soru ekranındaki düğme bu ayardan bağımsız çalışır.';
+
+  @override
+  String get soundSettingsVoiceHelpTitle => 'Türkçe ses gerekli';
+
+  @override
+  String get soundSettingsVoiceHelpIntro =>
+      'Sesli okuma için cihazda Türkçe bir ses yüklü olmalı. Okuma internetsiz çalışır; bu yüzden ses verisinin cihaza indirilmiş olması gerekir.';
+
+  @override
+  String get soundSettingsVoiceHelpAndroid =>
+      'Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükle.';
+
+  @override
+  String get soundSettingsVoiceHelpAndroidFormal =>
+      'Ayarlar > Sistem > Diller ve giriş > Metin okuma çıkışı bölümünde Türkçe ses verisini yükleyin.';
+
+  @override
+  String get soundSettingsVoiceHelpIos =>
+      'Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indir.';
+
+  @override
+  String get soundSettingsVoiceHelpIosFormal =>
+      'Ayarlar > Erişilebilirlik > Sözlü İçerik > Sesler > Türkçe bölümünden bir ses indirin.';
+
+  @override
+  String get soundSettingsVoiceHelpOther =>
+      'Cihazının metin okuma ayarlarından Türkçe ses verisini yükle.';
+
+  @override
+  String get soundSettingsVoiceHelpOtherFormal =>
+      'Cihazınızın metin okuma ayarlarından Türkçe ses verisini yükleyin.';
+
+  @override
+  String get soundSettingsVoiceHelpMenuNote =>
+      'Menü adları cihaza göre değişebilir.';
+
+  @override
+  String get soundSettingsVoiceHelpOyunAsk => 'Bir büyüğünden yardım iste.';
+
+  @override
+  String get soundSettingsHapticsTitle => 'Titreşim';
+
+  @override
+  String get soundSettingsHapticsNote => 'Cevaplarda kısa titreşim.';
+
+  @override
+  String get soundSettingsIosSilentNote =>
+      'iPhone’un sessiz anahtarı açıkken efektler, arka plan sesi ve sesli okuma duyulmaz.';
+
+  @override
+  String get soundSettingsScreenReaderNote =>
+      'Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsin.';
+
+  @override
+  String get soundSettingsScreenReaderNoteFormal =>
+      'Ekran okuyucu açık: arka plan sesi çalmaz, sesli okuma kendiliğinden başlamaz. Soruyu elle sesli okutabilirsiniz.';
+
+  @override
+  String get appearanceHighContrastTitle => 'Yüksek kontrast';
+
+  @override
+  String get appearanceHighContrastNote =>
+      'Belirgin kenarlar, koyu renkler; süs desenleri kapanır. Şeffaflığı azaltmadan bağımsız çalışır.';
+
+  @override
+  String get settingsScreenReaderNote =>
+      'Soruyu dilediğin kadar dinleyebilirsin; cevap süresi seçtiğin moda göre başlar. Süresiz mod sıralamaya girmez.';
+
+  @override
+  String get settingsScreenReaderNoteFormal =>
+      'Soruyu dilediğiniz kadar dinleyebilirsiniz; cevap süresi seçtiğiniz moda göre başlar. Süresiz mod sıralamaya girmez.';
 }

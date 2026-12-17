@@ -12,7 +12,7 @@ import '../helpers/scene.dart';
 void main() {
   for (final palette in allPalettes) {
     group('IyButton · ${palette.name}', () {
-      testWidgets('üç tür de en az 44 dp ve dokununca çağrılır', (
+      testWidgets('üç tür de en az 48 dp ve dokununca çağrılır', (
         tester,
       ) async {
         var taps = 0;
