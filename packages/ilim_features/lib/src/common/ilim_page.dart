@@ -39,13 +39,21 @@ class IlimBackground extends StatelessWidget {
 /// durur (ör. birincil düğme ya da alt menü).
 class IlimPage extends StatelessWidget {
   /// İskelet.
-  const IlimPage({required this.body, this.bottom, super.key});
+  const IlimPage({
+    required this.body,
+    this.bottom,
+    this.veil = false,
+    super.key,
+  });
 
   /// İçerik.
   final Widget body;
 
   /// Altta sabit kısım.
   final Widget? bottom;
+
+  /// Zeminin üstüne okunurluk perdesi ([IyPageVeil]; yoğun yazılı ekranlar).
+  final bool veil;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +65,7 @@ class IlimPage extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             const Positioned.fill(child: IlimBackground()),
+            if (veil) const Positioned.fill(child: IyPageVeil()),
             SafeArea(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

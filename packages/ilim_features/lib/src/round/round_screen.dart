@@ -29,6 +29,7 @@ import '../common/ilim_page.dart';
 import '../common/labels.dart';
 import '../routing/paths.dart';
 import '../session/round_providers.dart';
+import '../stats/stats_providers.dart';
 import 'round_controller.dart';
 
 /// Sol üstteki "Yarışmadan çık" düğmesi.
@@ -118,7 +119,18 @@ class _RoundScreenState extends ConsumerState<RoundScreen>
     final state = ref.read(roundControllerProvider);
     final runId = state.runId;
     if (state.saveStatus != RoundSaveStatus.saved || runId == null) return;
-    _leave(sonucLocation(runId));
+    _leave(sonucLocation(runId, justFinished: true));
+  }
+
+  bool _canPlayAgain(RoundUiState state) {
+    final config = state.config;
+    if (config == null || config.source != RoundSource.review) return true;
+    final runId = state.runId;
+    if (runId == null || state.saveStatus != RoundSaveStatus.saved) {
+      return false;
+    }
+    final key = (runId: runId, onlyRound: config.onlyQuestionIds.isNotEmpty);
+    return ref.watch(canPlayAgainProvider(key)).value ?? false;
   }
 
   /// Sistem geri düğmesi: tur sürerken çıkış onayı açılır.
@@ -164,6 +176,7 @@ class _RoundScreenState extends ConsumerState<RoundScreen>
         controller: _controller,
         onConfirmExit: _confirmExit,
         onViewResult: _viewResult,
+        canPlayAgain: _canPlayAgain(state),
       ),
     };
     return PopScope(
@@ -228,12 +241,17 @@ class _RoundView extends StatelessWidget {
     required this.controller,
     required this.onConfirmExit,
     required this.onViewResult,
+    required this.canPlayAgain,
   });
 
   final RoundUiState state;
   final RoundController controller;
   final VoidCallback onConfirmExit;
   final VoidCallback onViewResult;
+
+  /// Aynı ayarla yeniden soru bulunabilir mi (tekrar turunda yanlış
+  /// kalmayabilir).
+  final bool canPlayAgain;
 
   @override
   Widget build(BuildContext context) {
@@ -293,7 +311,7 @@ class _RoundView extends StatelessWidget {
                   s.saveStatus == RoundSaveStatus.saving ||
                   s.saveStatus == RoundSaveStatus.idle,
               onViewResult: onViewResult,
-              onPlayAgain: () => controller.playAgain(),
+              onPlayAgain: canPlayAgain ? () => controller.playAgain() : null,
             );
     } else if (paused) {
       overlay = IyRoundOverlay.paused(

@@ -114,6 +114,8 @@ void main() {
     final environment = memoryEnvironment(
       contentPackState: ContentPackState.ready(dummyManifest(dev: false)),
     );
+    // Açılıştaki gibi: geri tarama tamamlanmadan rozet verilmez.
+    await environment.runDataBackfill();
     final profile = await environment.profiles.create(
       name: 'Kukla',
       age: age,
@@ -136,6 +138,11 @@ void main() {
           ),
           profileRepositoryProvider.overrideWithValue(environment.profiles),
           roundRepositoryProvider.overrideWithValue(environment.rounds),
+          roundStatsRepositoryProvider.overrideWithValue(
+            environment.roundStats,
+          ),
+          mistakeRepositoryProvider.overrideWithValue(environment.mistakes),
+          badgeRepositoryProvider.overrideWithValue(environment.badges),
           deviceSettingsRepositoryProvider.overrideWithValue(
             environment.deviceSettings,
           ),
@@ -290,6 +297,20 @@ void main() {
         [for (var i = 0; i < 10; i++) i],
       );
       expect([for (final a in round.answers) a.questionId], asked);
+      expect(
+        round.answers.where((a) => a.topicId == null || a.difficulty == null),
+        isEmpty,
+      );
+
+      // Rozet bu turla yazıldı; tek yanlış tekrar listesinde.
+      final badges = (await tester.runAsync(
+        () => environment.badges.byRunId(round.runId),
+      ))!;
+      expect([for (final b in badges) b.id], contains(BadgeId.firstStep));
+      final wrong = (await tester.runAsync(
+        () => environment.mistakes.unresolvedQuestionIds(profile.id),
+      ))!;
+      expect(wrong, hasLength(1));
 
       // Giden kutusunda tek kayıt, yük sürümü 2; kişisel veri yok.
       final outbox = (await tester.runAsync(environment.outbox.pending))!;
@@ -314,7 +335,14 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(location(tester), sonucLocation(round.runId));
+      expect(
+        GoRouter.of(tester.element(find.byType(Navigator).first))
+            .routerDelegate
+            .currentConfiguration
+            .uri
+            .toString(),
+        sonucLocation(round.runId, justFinished: true),
+      );
       expect(container.read(pendingRoundProvider), isNull);
     });
   }

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart' show TextField;
 import '../support/assistant.dart';
 import '../support/fakes.dart';
 import '../support/harness.dart';
+import '../support/round_support.dart' show kuklaQuestions;
 
 /// Akıllı Rehber alt sayfası: yedi kart durumu, Başla/Değiştir, yanlış
 /// tekrarı bilgisi (K17), Başla'sız tur yok (K8) ve sesli komut (K13).
@@ -17,15 +18,28 @@ void main() {
     WidgetTester tester, {
     int age = 19,
     FakeQuestions? questions,
+    FakeRounds? rounds,
     List<Override> overrides = const [],
     IyPalette palette = IyPalette.camNight,
   }) => openAssistant(
     tester,
     age: age,
     questions: questions,
+    rounds: rounds,
     overrides: overrides,
     palette: palette,
   );
+
+  /// Turu açan düğme: yarışma ekranının `Ticker`'ı döndüğü için
+  /// `pumpAndSettle` kullanılmaz.
+  Future<void> tapStart(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.text(label));
+    await tester.pump();
+    await tester.tap(find.text(label));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
 
   bool startVisible() => find.text('Başla').evaluate().isNotEmpty;
 
@@ -233,37 +247,69 @@ void main() {
     });
   }
 
-  testWidgets('yanlış tekrarı: "yakında" bilgisi, kart oluşmaz (K17)', (
+  testWidgets('yanlış yoksa "Tekrar edilecek yanlışın yok", kart oluşmaz', (
     tester,
   ) async {
     final app = await open(tester);
     await say(tester, 'Yanlışlarımı tekrar sor');
 
     expect(find.byKey(assistantReviewInfoKey), findsOneWidget);
-    expect(
-      find.text('Yanlışlarını tekrar etme özelliği yakında açılacak.'),
-      findsOneWidget,
-    );
+    expect(find.text('Tekrar edilecek yanlışın yok.'), findsOneWidget);
     expect(find.text('Yarışman Hazır!'), findsNothing);
     expect(find.text('Tekrar turun hazır!'), findsNothing);
     expect(startVisible(), isFalse);
     expect(app.container.read(pendingRoundProvider), isNull);
   });
 
-  testWidgets('yanlış tekrarı: geçmiş boşsa "Henüz yanlış geçmişin yok"', (
-    tester,
-  ) async {
-    await open(
+  testWidgets('yanlış varsa tekrar kartı; yetersizse gerçek sayı ve onay, '
+      'onaysız tur başlamaz', (tester) async {
+    final app = await open(
       tester,
-      overrides: [
-        reviewAvailabilityProvider.overrideWithValue(
-          ReviewAvailability.noHistory,
-        ),
-      ],
+      rounds: mistakeRounds(3),
+      questions: FakeQuestions.fromList(kuklaQuestions(3)),
     );
     await say(tester, 'Yanlışlarımı tekrar sor');
-    expect(find.text('Henüz yanlış geçmişin yok.'), findsOneWidget);
-    expect(startVisible(), isFalse);
+
+    expect(find.text('Tekrar turun hazır!'), findsOneWidget);
+    expect(find.text('Sıralamaya girmez'), findsOneWidget);
+    expect(
+      find.text('10 soru istedin; bu seçimde 3 soru var.'),
+      findsOneWidget,
+    );
+    expect(app.container.read(pendingRoundProvider), isNull);
+
+    await tapStart(tester, '3 soruyla başla');
+    final config = app.container.read(pendingRoundProvider)!;
+    expect(config.source, RoundSource.review);
+    expect(config.questionCount, 3);
+  });
+
+  testWidgets('tekrar kartında Değiştir turu olağan tura çevirmez', (
+    tester,
+  ) async {
+    final app = await open(
+      tester,
+      rounds: mistakeRounds(3),
+      questions: FakeQuestions.fromList(kuklaQuestions(3)),
+    );
+    await say(tester, 'Yanlışlarımı tekrar sor');
+    await tapText(tester, 'Değiştir');
+    await tester.ensureVisible(
+      find.bySemanticsLabel(RegExp('Soru sayısını artır')).first,
+    );
+    await tester.tap(
+      find.bySemanticsLabel(RegExp('Soru sayısını artır')).first,
+    );
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(settingsSaveKey));
+    await tester.tap(find.byKey(settingsSaveKey));
+    await settle(tester);
+
+    expect(find.text('Tekrar turun hazır!'), findsOneWidget);
+    await tapStart(tester, '3 soruyla başla');
+    final config = app.container.read(pendingRoundProvider)!;
+    expect(config.source, RoundSource.review);
+    expect(config.requestedCount, 15);
   });
 
   testWidgets('Değiştir: "bu tur için" ayarı kartı günceller, kayıtlı ayar '

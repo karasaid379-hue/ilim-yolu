@@ -84,6 +84,7 @@ Future<Harness> pumpApp(
   FakeProfiles? profiles,
   FakeRounds? rounds,
   RoundRepository? roundRepository,
+  FakeBadges? badges,
   FakeQuestions? questions,
   TopicCatalog? catalog,
   FakeDeviceSettings? deviceSettings,
@@ -98,13 +99,15 @@ Future<Harness> pumpApp(
   addTearDown(tester.view.reset);
   final repo = profiles ?? FakeProfiles(profiles: [?profile]);
   final device = deviceSettings ?? FakeDeviceSettings();
+  final fakeRounds = rounds ?? FakeRounds();
   final container = ProviderContainer(
     overrides: [
       profileRepositoryProvider.overrideWithValue(repo),
       // [roundRepository] verilirse (ör. kaydı bekleten depo) o kullanılır.
-      roundRepositoryProvider.overrideWithValue(
-        roundRepository ?? rounds ?? FakeRounds(),
-      ),
+      roundRepositoryProvider.overrideWithValue(roundRepository ?? fakeRounds),
+      roundStatsRepositoryProvider.overrideWithValue(fakeRounds),
+      mistakeRepositoryProvider.overrideWithValue(FakeMistakes(fakeRounds)),
+      badgeRepositoryProvider.overrideWithValue(badges ?? FakeBadges()),
       questionRepositoryProvider.overrideWithValue(
         questions ?? FakeQuestions(),
       ),
@@ -204,6 +207,9 @@ void screenGoldens(
   ProfileSettings? settings,
   FakeQuestions? Function()? questions,
   List<Override> Function()? overrides,
+  FakeRounds Function()? rounds,
+  FakeBadges Function()? badges,
+  Size size = const Size(390, 844),
   Future<void> Function(WidgetTester tester)? beforeCapture,
   List<IyPalette> palettes = IyPalette.values,
   bool reduceTransparency = false,
@@ -231,6 +237,9 @@ void screenGoldens(
           profile: withProfile ? main : null,
           profiles: profiles,
           questions: questions?.call(),
+          rounds: rounds?.call(),
+          badges: badges?.call(),
+          size: size,
           overrides: overrides?.call() ?? const [],
           initialLocation: location,
           reduceTransparency: reduceTransparency,

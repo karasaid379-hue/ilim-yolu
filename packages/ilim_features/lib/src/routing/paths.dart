@@ -19,13 +19,27 @@ const String profilePath = '/profil';
 /// Yarışma ekranı. Yalnızca Başla'ya basılınca (bekleyen tur ayarıyla) açılır.
 const String roundPath = '/tur';
 
-/// Tur sonucu: `/sonuc/<runId>` (A5'e kadar yer tutucu).
+/// Tur sonucu: `/sonuc/<runId>`.
 const String resultPath = '/sonuc/:runId';
 
-/// [runId] turunun sonuç konumu.
-String sonucLocation(String runId) => '/sonuc/${Uri.encodeComponent(runId)}';
+/// Turun az önce bittiğini bildiren sorgu parametresi.
+const String justFinishedQuery = 'yeni';
 
-/// Sıralama (A5'e kadar yer tutucu).
+/// [runId] turunun sonuç konumu. [justFinished] yalnız yarışma ekranından
+/// gelinirken doğrudur; geçmişten açılan eski turda verilmez.
+String sonucLocation(String runId, {bool justFinished = false}) =>
+    '/sonuc/${Uri.encodeComponent(runId)}${_fresh(justFinished)}';
+
+String _fresh(bool justFinished) => justFinished ? '?$justFinishedQuery=1' : '';
+
+/// Yanlışları incele: `/sonuc/<runId>/yanlislar`.
+const String reviewPath = '$resultPath/yanlislar';
+
+/// [runId] turunun inceleme konumu.
+String reviewLocation(String runId, {bool justFinished = false}) =>
+    '${sonucLocation(runId)}/yanlislar${_fresh(justFinished)}';
+
+/// Sıralama.
 const String leaderboardPath = '/siralama';
 
 /// "Bu tur için" kipindeki ayarlar ekranının konumu.
@@ -40,3 +54,9 @@ String profileEditLocation(int id) => '$profilePath/duzenle/$id';
 
 /// Profil > Görünüm.
 const String appearancePath = '$profilePath/gorunum';
+
+/// Profil > Geçmiş.
+const String historyPath = '$profilePath/gecmis';
+
+/// Profil > Geçmiş > Rozetler.
+const String badgesPath = '$historyPath/rozetler';

@@ -4,6 +4,7 @@ import 'package:ilim_core/ilim_core.dart';
 import 'package:test/test.dart';
 
 import 'support/alias_catalog.dart';
+import 'support/fake_review.dart';
 
 /// Kukla soru (dinî bilgi içermez).
 Question _question(
@@ -264,25 +265,66 @@ void main() {
       );
     });
 
+    test(
+      'tekrar kaynağı yanlışları verir; olağan depolara dokunulmaz',
+      () async {
+        final questions = _Questions(bank);
+        final rounds = _Rounds({});
+        final standard = StandardRoundQuestionSource(questions, rounds);
+        final router = RoutingRoundQuestionSource(
+          standard: standard,
+          review: ReviewRoundQuestionSource(
+            ReviewPlanner(
+              ReviewBank([reviewQuestion('y1'), reviewQuestion('y2')]),
+              FakeMistakes(unresolved: ['y2', 'y1']),
+              const FixedClock(),
+            ),
+          ),
+        );
+
+        final loaded = await router.load(
+          _config(source: RoundSource.review),
+          profileId: 1,
+        );
+
+        expect(loaded.map((q) => q.id), ['y2', 'y1']);
+        expect(questions.picks, isEmpty);
+        expect(questions.counts, isEmpty);
+        expect(rounds.calls, isEmpty);
+      },
+    );
+
     test('yanlışları tekrar kaynağı kayıtlı değilse tipli hata; depolara '
         'dokunulmaz', () async {
       final questions = _Questions(bank);
       final rounds = _Rounds({});
-      final source = StandardRoundQuestionSource(questions, rounds);
+      final standard = StandardRoundQuestionSource(questions, rounds);
 
-      await expectLater(
-        source.load(_config(source: RoundSource.review), profileId: 1),
-        throwsA(
-          isA<UnsupportedRoundSourceException>().having(
-            (e) => e.source,
-            'source',
-            RoundSource.review,
+      for (final source in <RoundQuestionSource>[
+        standard,
+        RoutingRoundQuestionSource(standard: standard),
+      ]) {
+        await expectLater(
+          source.load(_config(source: RoundSource.review), profileId: 1),
+          throwsA(
+            isA<UnsupportedRoundSourceException>().having(
+              (e) => e.source,
+              'source',
+              RoundSource.review,
+            ),
           ),
-        ),
-      );
+        );
+      }
       expect(questions.picks, isEmpty);
       expect(questions.counts, isEmpty);
       expect(rounds.calls, isEmpty);
+    });
+
+    test('yönlendirici olağan turu olağan kaynağa verir', () async {
+      final router = RoutingRoundQuestionSource(
+        standard: StandardRoundQuestionSource(_Questions(bank), _Rounds({})),
+      );
+      expect(await router.load(_config(), profileId: 1), hasLength(10));
     });
   });
 

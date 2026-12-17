@@ -2,6 +2,7 @@ import 'package:ilim_core/ilim_core.dart';
 import 'package:test/test.dart';
 
 import 'support/alias_catalog.dart';
+import 'support/fake_review.dart';
 
 /// Sayıyı ölçüte göre veren sahte banka; çağrıları kaydeder.
 final class _FakeQuestions implements QuestionRepository {
@@ -52,16 +53,95 @@ void main() {
   final adult = AgeRules.forAge(35);
   final child = AgeRules.forAge(8); // filiz, eksi puan yok
 
-  test('tekrar niyeti ReviewUnavailable; banka sorgulanmaz', () async {
-    final questions = _FakeQuestions((_) => 100);
-    final result = await IntentResolver(questions).resolve(
-      _parsed(kind: QuizIntentKind.reviewMistakes),
-      saved: ProfileSettings(),
-      rules: adult,
-      catalog: catalog,
-    );
-    expect(result, const ReviewUnavailable());
-    expect(questions.calls, isEmpty);
+  test(
+    'planlayıcı yoksa tekrar niyeti ReviewEmpty; banka sorgulanmaz',
+    () async {
+      final questions = _FakeQuestions((_) => 100);
+      final result = await IntentResolver(questions).resolve(
+        _parsed(kind: QuizIntentKind.reviewMistakes),
+        saved: ProfileSettings(),
+        rules: adult,
+        catalog: catalog,
+      );
+      expect(result, const ReviewEmpty());
+      expect(questions.calls, isEmpty);
+    },
+  );
+
+  group('yanlış tekrarı', () {
+    final bank = ReviewBank([
+      reviewQuestion('y1'),
+      reviewQuestion('y2', topicId: 'ilmihal.oruc'),
+      for (var i = 0; i < 20; i++) reviewQuestion('d$i'),
+    ]);
+
+    Future<IntentResolution> resolve(
+      FakeMistakes mistakes, {
+      TopicSelection? topics,
+      int? count,
+      AgeRules? rules,
+    }) =>
+        IntentResolver(
+          _FakeQuestions((_) => 100),
+          review: ReviewPlanner(bank, mistakes, const FixedClock()),
+        ).resolve(
+          _parsed(
+            kind: QuizIntentKind.reviewMistakes,
+            topics: topics,
+            count: count,
+          ),
+          saved: ProfileSettings(
+            topics: SelectedTopics(['ilmihal.oruc']),
+            difficulty: Difficulty.hard,
+            count: 20,
+            mode: QuizMode.relaxed,
+          ),
+          rules: rules ?? adult,
+          catalog: catalog,
+          profileId: 3,
+        );
+
+    test('yanlış varsa tekrar planı; kayıtlı konu daraltmaz', () async {
+      final plan = await resolve(
+        FakeMistakes(unresolved: ['y1', 'y2'], weak: ['ilmihal.namaz']),
+      ) as RoundPlan;
+      expect(plan.config.source, RoundSource.review);
+      expect(plan.config.topics, TopicSelection.mixed);
+      expect(plan.config.difficulty, Difficulty.mixed);
+      expect(plan.config.timeMode, QuizMode.relaxed);
+      expect(plan.config.questionCount, 20);
+      expect(plan.notices, [
+        FromSavedSetting({SettingField.questionCount, SettingField.timeMode}),
+      ]);
+    });
+
+    test('yetersiz soru: gerçek sayı ve not', () async {
+      final plan = await resolve(
+        FakeMistakes(unresolved: ['y1', 'y2']),
+        count: 10,
+      ) as RoundPlan;
+      expect(plan.config.questionCount, 2);
+      expect(plan.config.hasFewQuestions, isTrue);
+      expect(
+        plan.notices,
+        contains(const FewQuestions(requested: 10, available: 2)),
+      );
+    });
+
+    test('niyetteki konu sınırlar', () async {
+      final plan = await resolve(
+        FakeMistakes(unresolved: ['y1', 'y2']),
+        topics: SelectedTopics(['ilmihal.oruc']),
+      ) as RoundPlan;
+      expect(plan.config.topics, SelectedTopics(['ilmihal.oruc']));
+      expect(plan.config.questionCount, 1);
+    });
+
+    test('hiç yanlış yoksa ReviewEmpty', () async {
+      final result = await resolve(FakeMistakes(weak: ['ilmihal.namaz']));
+      expect(result, const ReviewEmpty());
+      expect(result.hashCode, const ReviewEmpty().hashCode);
+    });
   });
 
   test('null alanlar kayıtlı ayardan gelir ve bildirilir', () async {
@@ -268,6 +348,6 @@ void main() {
       LevelFiltered(removedTopicIds: ['a'], suggestedTopicIds: ['b']).hashCode,
       LevelFiltered(removedTopicIds: ['a'], suggestedTopicIds: ['b']).hashCode,
     );
-    expect(const ReviewUnavailable().toString(), 'ReviewUnavailable');
+    expect(const ReviewEmpty().toString(), 'ReviewEmpty');
   });
 }

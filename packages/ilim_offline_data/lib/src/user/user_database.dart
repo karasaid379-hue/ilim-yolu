@@ -2,6 +2,7 @@
 library;
 
 import 'package:drift/drift.dart';
+import 'package:ilim_core/ilim_core.dart' show RoundRules;
 
 import 'user_database.steps.dart';
 
@@ -22,7 +23,7 @@ class UserDatabase extends _$UserDatabase {
   UserDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -34,7 +35,8 @@ class UserDatabase extends _$UserDatabase {
       await customStatement('PRAGMA user_version = $schemaVersion');
     }),
     // Göçler ve sürüm de tek işlemde: yarıda kalan göç geri alınır, sonraki
-    // açılışta baştan çalışır. Veri kaybı yok: yalnızca sütun eklenir.
+    // açılışta baştan çalışır. Veri kaybı yok: sütun eklenir; yeniden kurulan
+    // tek tablo (v5, badges) satırlarıyla kopyalanır.
     onUpgrade: (migrator, from, to) => transaction(() async {
       await _steps(migrator, from, to);
       await customStatement('PRAGMA user_version = $to');
@@ -92,6 +94,54 @@ class UserDatabase extends _$UserDatabase {
         "THEN coalesce(json_extract(config_json, '\$.penalty'), 0) = 1 "
         'ELSE 0 END',
       );
+    },
+    // v5 (A5): konu/zorluk ve cevap zamanı, tur bayrakları, yerel gün, rozet
+    // ayrıntısı ve indeksler. topic_id, difficulty, local_day ve geçmiş
+    // rozetler content.db ve saat dilimi gerektirir: açılışta A5Backfill
+    // doldurur.
+    from4To5: (m, schema) async {
+      final rounds = schema.rounds;
+      final answers = schema.roundAnswers;
+      await m.addColumn(rounds, rounds.countsTowardScore);
+      await m.addColumn(rounds, rounds.speedEligible);
+      await m.addColumn(rounds, rounds.localDay);
+      await m.addColumn(answers, answers.topicId);
+      await m.addColumn(answers, answers.difficulty);
+      await m.addColumn(answers, answers.answeredAt);
+      await m.database.customStatement(
+        'UPDATE round_answers SET answered_at = (SELECT finished_at FROM '
+        'rounds WHERE rounds.run_id = round_answers.run_id)',
+      );
+      // RoundRules.countsTowardScore.
+      await m.database.customStatement(
+        'UPDATE rounds SET counts_toward_score = '
+        "(source <> 'review' AND mode <> 'untimed')",
+      );
+      // RoundRules.qualifiesForFastest. guarantee_percent NULL (v4 öncesi)
+      // satırda ara verme bilgisi güvenilir değildir: hız adayı olamaz.
+      await m.database.customStatement(
+        'UPDATE rounds SET speed_eligible = CASE WHEN json_valid(config_json) '
+        "THEN source <> 'review' AND mode = 'classic' AND paused = 0 "
+        'AND guarantee_percent IS NOT NULL '
+        "AND coalesce(json_extract(config_json, '\$.question_count'), 0) = "
+        '${RoundRules.fastestQuestionCount} '
+        'AND correct_count >= ${RoundRules.fastestMinCorrect} '
+        'ELSE 0 END',
+      );
+      // SQLite birincil anahtar değiştiremez: tablo yeniden kurulur, satırlar
+      // kopyalanır (detail ve run_id varsayılanı boş).
+      await m.alterTable(
+        TableMigration(
+          schema.badges,
+          newColumns: [schema.badges.runId, schema.badges.detail],
+        ),
+      );
+      // Yeni geçmiş indeksinin öneki; ayrıca tutulmaz.
+      await m.database.customStatement('DROP INDEX IF EXISTS rounds_profile');
+      await m.create(schema.roundsProfileHistory);
+      await m.create(schema.roundsFinished);
+      await m.create(schema.roundsProfileScore);
+      await m.create(schema.answersQuestionTime);
     },
   );
 }

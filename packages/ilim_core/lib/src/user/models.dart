@@ -266,6 +266,8 @@ final class RoundAnswerRecord {
     required this.answerMs,
     required this.points,
     required this.bonus,
+    this.topicId,
+    this.difficulty,
   });
 
   /// Turdaki sıra (0'dan).
@@ -286,11 +288,19 @@ final class RoundAnswerRecord {
   /// Cevap süresi (ms, monotonik saatle).
   final int answerMs;
 
-  /// Ham puan.
+  /// Ham puana net katkı: doğru puanı − soru cezası (eksi olabilir).
   final int points;
 
   /// Seri bonusu.
   final int bonus;
+
+  /// Sorunun alt konusu. Eski ya da pakette kalmamış kayıtta `null`.
+  /// Giden kutusu yüküne girmez.
+  final String? topicId;
+
+  /// Sorunun zorluğu (karışık olamaz); bilinmiyorsa `null`. Giden kutusu
+  /// yüküne girmez.
+  final Difficulty? difficulty;
 
   @override
   bool operator ==(Object other) =>
@@ -303,7 +313,9 @@ final class RoundAnswerRecord {
           other.readingMs == readingMs &&
           other.answerMs == answerMs &&
           other.points == points &&
-          other.bonus == bonus;
+          other.bonus == bonus &&
+          other.topicId == topicId &&
+          other.difficulty == difficulty;
 
   @override
   int get hashCode => Object.hash(
@@ -315,7 +327,13 @@ final class RoundAnswerRecord {
     answerMs,
     points,
     bonus,
+    topicId,
+    difficulty,
   );
+
+  // Okuma süresi yazılmaz: 10 yaş ve altını ele verir.
+  @override
+  String toString() => 'RoundAnswerRecord($index, $questionId)';
 }
 
 /// Bitmiş tur. Puanlar `ilim_core` puanlamasından gelir; depolar hesaplamaz.

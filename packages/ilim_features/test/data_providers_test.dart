@@ -12,6 +12,9 @@ void main() {
       ('contentRepositoryProvider', contentRepositoryProvider),
       ('profileRepositoryProvider', profileRepositoryProvider),
       ('roundRepositoryProvider', roundRepositoryProvider),
+      ('roundStatsRepositoryProvider', roundStatsRepositoryProvider),
+      ('mistakeRepositoryProvider', mistakeRepositoryProvider),
+      ('badgeRepositoryProvider', badgeRepositoryProvider),
       ('contentPackStateProvider', contentPackStateProvider),
       ('deviceSettingsRepositoryProvider', deviceSettingsRepositoryProvider),
     ]) {

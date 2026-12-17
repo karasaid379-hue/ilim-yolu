@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_features/ilim_features.dart';
+import 'package:ilim_l10n/ilim_l10n.dart';
 import 'package:ilim_ui/ilim_ui.dart';
 import 'package:ilim_yolu/main_offline.dart' as app;
 import 'package:integration_test/integration_test.dart';
@@ -21,7 +22,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Sonra (A4) gerçek paketle karışık konu ve karışık zorlukta 10 soruluk bir
 /// tur oynanır. Cihazdaki veritabanı koşular arasında kalır; bu yüzden
-/// sayılar "önce/sonra" farkı olarak ölçülür. Giden kutusu bu girişten
+/// sayılar "önce/sonra" farkı olarak ölçülür. Turdan sonra sonuç ekranından
+/// sıralamaya gidilir (A5). Giden kutusu bu girişten
 /// okunamaz; yükü (sürüm 2) cihazsız eşi `test/round_flow_test.dart` doğrular.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -155,6 +157,7 @@ void main() {
 
     // 7. Karışık konu, karışık zorluk: 10 soruluk tur oynanır.
     final dailyBefore = await container.read(dailyProgressProvider.future);
+    final scoreBefore = await container.read(profileScoreProvider.future);
     container
         .read(pendingRoundProvider.notifier)
         .start(
@@ -210,7 +213,28 @@ void main() {
 
     await tester.tap(label('Sonucu gör'));
     await pumpFrames(tester, 12);
-    expect(location(tester), sonucLocation(round.runId));
+    expect(
+      GoRouter.of(ctx(tester)).routerDelegate.currentConfiguration.uri
+          .toString(),
+      sonucLocation(round.runId, justFinished: true),
+    );
     expect(container.read(pendingRoundProvider), isNull);
+
+    // 8. Sıralama: açılışta "Bu cihaz" / "Bu hafta"; "sen" satırında yeni
+    // turla artmış haftalık puan.
+    await settle(tester);
+    await tapVisible(tester, label('Sıralamaya bak'));
+    expect(location(tester), leaderboardPath);
+    final week = scoreBefore.week + round.totalScore;
+    final me = find.byKey(boardMeKey);
+    final l10n = AppLocalizations.of(tester.element(me));
+    expect(
+      find.descendant(of: me, matching: find.text(l10n.scoreValue(week))),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: me, matching: find.text(l10n.boardThisWeek)),
+      findsOneWidget,
+    );
   });
 }

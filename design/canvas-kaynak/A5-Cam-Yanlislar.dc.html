@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 · Cam · Yanlışları incele</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gt{background:linear-gradient(160deg,rgba(94,234,212,.5),rgba(31,181,176,.2));border:1px solid rgba(178,255,244,.65);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 12px 34px rgba(31,181,176,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,19,31,.42), rgba(3,19,31,.62) 40%, rgba(3,19,31,.66))"></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 22px; display: flex; flex-direction: column">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex: none">
+      <a href="A5-Cam-Sonuc.dc.html" aria-label="Geri" class="gs" style="width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px">Yanlışları incele</h1>
+        <span style="font-size: 12.5px; color: rgba(226,244,255,.78)">{{ setup }}</span>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+      <div class="scroll" style="margin-top: 6px">
+        <sc-for list="{{ items }}" as="q" hint-placeholder-count="2">
+          <article style="{{ q.box }}">
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <span style="position: relative; width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="position: absolute; inset: 0"><path d="M15.0 0.5L19.2 4.7L25.3 4.7L25.3 10.8L29.5 15.0L25.3 19.2L25.3 25.3L19.2 25.3L15.0 29.5L10.8 25.3L4.7 25.3L4.7 19.2L0.5 15.0L4.7 10.8L4.7 4.7L10.8 4.7Z" fill="rgba(127,231,220,.14)" stroke="#7fe7dc" stroke-width="1" stroke-linejoin="round"></path></svg><span style="position: relative; font-family: Sora, sans-serif; font-weight: 600; font-size: 12.5px">{{ q.n }}</span></span>
+              <h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.42">{{ q.text }}</h2>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+              <div style="{{ q.yourStyle }}">
+                <span style="{{ q.yourDot }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ q.yourInk }}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ q.yourIcon }}"></path></svg></span>
+                <span>{{ q.your }}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 800; line-height: 1.4; color: #d9ffe7"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: rgba(74,222,128,.28); border: 1px solid rgba(190,255,215,.85)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d9ffe7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>{{ q.right }}</span></div>
+            </div>
+            <div style="margin: 12px 0 0 42px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: rgba(226,244,255,.86)">{{ q.why }}</p>
+              <span style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(226,244,255,.82)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fd8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 7c-2-1.4-5-1.8-8-1.5v12c3-.3 6 .1 8 1.5 2-1.4 5-1.8 8-1.5v-12c-3-.3-6 .1-8 1.5z"></path><path d="M12 7v12"></path></svg><span>{{ q.source }}</span></span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <a href="Cam-Soru.dc.html" class="gt" style="flex: none; height: 54px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-family: Sora, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none">Bu soruları tekrar çöz</a>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 120px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+          <svg width="132" height="132" viewBox="0 0 96 96" aria-hidden="true"><path d="M48.0 2.0L61.5 15.5L80.5 15.5L80.5 34.5L94.0 48.0L80.5 61.5L80.5 80.5L61.5 80.5L48.0 94.0L34.5 80.5L15.5 80.5L15.5 61.5L2.0 48.0L15.5 34.5L15.5 15.5L34.5 15.5Z" fill="rgba(127,231,220,.08)" stroke="rgba(178,255,244,.45)" stroke-width="1" stroke-linejoin="round"></path><path d="M48.0 16.0L57.4 25.4L70.6 25.4L70.6 38.6L80.0 48.0L70.6 57.4L70.6 70.6L57.4 70.6L48.0 80.0L38.6 70.6L25.4 70.6L25.4 57.4L16.0 48.0L25.4 38.6L25.4 25.4L38.6 25.4Z" fill="none" stroke="rgba(178,255,244,.25)" stroke-width="1"></path><g transform="translate(30 30) scale(1.5)" fill="none" stroke="#7fe7dc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></g></svg>
+          <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.35">Tekrar edilecek yanlışın yok.</span>
+        </div>
+      </div>
+      <a href="Cam-Ana.dc.html" class="gs" style="margin-top: auto; flex: none; height: 54px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #f2fbff; font-family: Sora, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none">Ana sayfaya dön</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["Yanlışlar","Tekrar edilecek yanlışın yok"],"default":"Yanlışlar"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const m = this.props.durum ?? 'Yanlışlar';
+    const row = 'display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 700; line-height: 1.4; ';
+    const dot = 'width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; ';
+    const bad = { yourStyle: row + 'color: #ffd0d0', yourDot: dot + 'background: rgba(248,113,113,.30); border: 1px solid rgba(255,200,205,.85)', yourInk: '#ffe1e1', yourIcon: 'M7 7l10 10M17 7L7 17' };
+    const late = { yourStyle: row + 'color: #fff3c4', yourDot: dot + 'background: rgba(250,204,21,.20); border: 1px solid rgba(250,204,21,.75)', yourInk: '#fff3c4', yourIcon: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v4l3 2' };
+    // Soru, şık, açıklama ve kaynak: content/sorular/ornek-taslak.yaml (abdest-0001, sart-0001). Durum: taslak.
+    const items = [
+      { kind: bad, text: 'Hanefî mezhebine göre hangisi abdestin farzlarındandır?', your: 'Senin cevabın: Ağza su vermek', right: 'Doğru cevap: Yüzü yıkamak',
+        why: 'Hanefîlere göre abdestin farzları dörttür: yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın dörtte birini meshetmek ve ayakları topuklarla birlikte yıkamak. Ağza ve burna su vermek, kulakları meshetmek sünnettir.',
+        source: 'İlmihal I · TDV · Abdest' },
+      { kind: late, text: 'Hangisi İslam’ın beş şartından biri değildir?', your: 'Cevap verilmedi', right: 'Doğru cevap: Kurban kesmek',
+        why: 'İslam’ın şartları kelime-i şehâdet, namaz, oruç, zekât ve hacdır. Kurban kesmek önemli bir ibadettir ama bu beş şart arasında sayılmaz.',
+        source: 'İlmihal I · TDV' }
+    ];
+    const has = m === 'Yanlışlar';
+    return {
+      setup: 'Karışık · Orta · 10 soru', hasItems: has, isEmpty: !has,
+      items: items.map((q, i) => Object.assign({ n: i + 1, box: 'padding: 16px 0 18px; ' + (i < items.length - 1 ? 'border-bottom: 1px solid rgba(255,255,255,.18)' : '') }, q.kind, q))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -317,6 +317,9 @@ final class RoundRig {
         ),
         initialProfileProvider.overrideWithValue(profile),
         roundRepositoryProvider.overrideWithValue(repository),
+        roundStatsRepositoryProvider.overrideWithValue(fakeRounds),
+        mistakeRepositoryProvider.overrideWithValue(mistakes),
+        badgeRepositoryProvider.overrideWithValue(badges),
         questionRepositoryProvider.overrideWithValue(
           questionRepository ?? fakeQuestions,
         ),
@@ -349,6 +352,12 @@ final class RoundRig {
 
   /// Sahte banka.
   final FakeQuestions fakeQuestions;
+
+  /// Sahte yanlış deposu (`fakeRounds`'tan hesaplar).
+  late final FakeMistakes mistakes = FakeMistakes(fakeRounds);
+
+  /// Sahte rozet deposu.
+  final FakeBadges badges = FakeBadges();
 
   /// Sesli okuyucu.
   final QuestionReadAloud readAloud;

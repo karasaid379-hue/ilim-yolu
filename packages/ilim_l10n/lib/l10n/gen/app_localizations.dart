@@ -511,7 +511,7 @@ abstract class AppLocalizations {
   /// **'Puan'**
   String get scoreLabel;
 
-  /// Tur sırasında ve tur sonunda gösterilen puan: toplam (ham puan + seri bonusu, en az 0; binlik ayraçlı). En yüksek puan ve yüzde yazılmaz.
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
   ///
   /// In tr, this message translates to:
   /// **'{points}'**
@@ -2251,16 +2251,10 @@ abstract class AppLocalizations {
   /// **'{requested} soru olmaz; {adjusted} soru hazırlandı (10–50 arası, 5\'er).'**
   String countAdjustedNote(int requested, int adjusted);
 
-  /// Rehber'e yanlışları tekrar istenince (A5'e kadar).
-  ///
-  /// In tr, this message translates to:
-  /// **'Yanlışlarını tekrar etme özelliği yakında açılacak.'**
-  String get reviewComingSoon;
-
   /// Yanlış tekrarı istenip geçmiş boşken (A5).
   ///
   /// In tr, this message translates to:
-  /// **'Henüz yanlış geçmişin yok.'**
+  /// **'Tekrar edilecek yanlışın yok.'**
   String get reviewEmpty;
 
   /// Rehber alt sayfasındaki sabit kapsam notu. Fetva reddi yalnızca tanınan kalıplar için garanti edilir; bu not bu yüzden her zaman görünür.
@@ -2268,18 +2262,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.'**
   String get assistantScopeNote;
-
-  /// A5'e kadar /sonuc yer tutucusu (tur sonucu ekranı).
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonuç ekranı hazırlanıyor.'**
-  String get resultPlaceholder;
-
-  /// A5'e kadar /siralama yer tutucusu.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sıralama yakında açılacak.'**
-  String get leaderboardPlaceholder;
 
   /// Ebeveyn kapısının başlığı.
   ///
@@ -2779,16 +2761,10 @@ abstract class AppLocalizations {
   /// **'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini sorularınız için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsiniz.'**
   String get assistantScopeNoteFormal;
 
-  /// reviewComingSoon'un "siz" dili (Modern).
-  ///
-  /// In tr, this message translates to:
-  /// **'Yanlışlarınızı tekrar etme özelliği yakında açılacak.'**
-  String get reviewComingSoonFormal;
-
   /// reviewEmpty'nin "siz" dili (Modern).
   ///
   /// In tr, this message translates to:
-  /// **'Henüz yanlış geçmişiniz yok.'**
+  /// **'Tekrar edilecek yanlışınız yok.'**
   String get reviewEmptyFormal;
 
   /// assistantReviewTitle'ın "siz" dili (Modern; tuvaldeki başlık).
@@ -3018,6 +2994,749 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cihaz ayarı daha büyük: yüzde {percent} kullanılıyor.'**
   String appearanceTextScaleDeviceSpoken(int percent);
+
+  /// Sonuç ekranı satırı: cezadan önceki puan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap puanları'**
+  String get resultCorrectPoints;
+
+  /// Sonuç ekranı satırı; yalnız eksi puan açıkken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış cevap cezası'**
+  String get resultPenalty;
+
+  /// Sonuç ekranı satırı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri bonusu'**
+  String get resultStreakBonus;
+
+  /// Sonuç ekranı satırı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get resultTotal;
+
+  /// Süre grafiğinde sütunun üstündeki saniye.
+  ///
+  /// In tr, this message translates to:
+  /// **'{seconds}'**
+  String resultTimeValue(double seconds);
+
+  /// Toplam bar kapasitesini aşınca.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bar taştı!'**
+  String get resultOverflow;
+
+  /// Yalnız sıralamaya giren turda.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel puana ekleniyor'**
+  String get resultAddingToGeneral;
+
+  /// Genel puan etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel puan'**
+  String get resultGeneralScore;
+
+  /// Haftalık puan etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftaki puan'**
+  String get resultWeeklyScore;
+
+  /// Doğru sayısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} sorudan {correct} doğru'**
+  String resultCorrectOfTotal(int total, int correct);
+
+  /// Sonuç ekranı düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışları incele'**
+  String get resultReviewMistakes;
+
+  /// Sonuç ekranı düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamaya bak'**
+  String get resultSeeLeaderboard;
+
+  /// Bu turda kazanılan rozetin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rozet!'**
+  String get resultNewBadge;
+
+  /// Geçmişten açılan turda kazanılmış rozetin başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turda kazanıldı'**
+  String get resultRoundBadge;
+
+  /// Rozet koleksiyonu başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get badgesTitle;
+
+  /// Henüz kazanılmamış rozet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli'**
+  String get badgeLocked;
+
+  /// Rozetin kazanıldığı gün.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazanılma tarihi: {date}'**
+  String badgeEarnedOn(DateTime date);
+
+  /// Rozet adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk Adım'**
+  String get badgeFirstStepName;
+
+  /// Rozet açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk yarışmanı tamamla.'**
+  String get badgeFirstStepDescription;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk yarışmanızı tamamlayın.'**
+  String get badgeFirstStepDescriptionFormal;
+
+  /// Rozet adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri Ustası'**
+  String get badgeStreakMasterName;
+
+  /// Rozet açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yarışmada art arda 5 doğru cevap ver.'**
+  String get badgeStreakMasterDescription;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yarışmada art arda 5 doğru cevap verin.'**
+  String get badgeStreakMasterDescriptionFormal;
+
+  /// Rozet adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seri Şampiyonu'**
+  String get badgeStreakChampionName;
+
+  /// Rozet açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yarışmada art arda 10 doğru cevap ver.'**
+  String get badgeStreakChampionDescription;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yarışmada art arda 10 doğru cevap verin.'**
+  String get badgeStreakChampionDescriptionFormal;
+
+  /// Rozet adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'7 Gün Serisi'**
+  String get badgeSevenDaysName;
+
+  /// Rozet açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Art arda 7 gün, her gün en az bir yarışma tamamla.'**
+  String get badgeSevenDaysDescription;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Art arda 7 gün, her gün en az bir yarışma tamamlayın.'**
+  String get badgeSevenDaysDescriptionFormal;
+
+  /// Konu grubu başına rozetin adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu Ustası: {group}'**
+  String badgeTopicMasterName(String group);
+
+  /// Kural tanımı; buradaki yüzde kullanıcının yüzdesi değildir.
+  ///
+  /// In tr, this message translates to:
+  /// **'{group} konusunda 50 farklı soruda %80 başarı'**
+  String badgeTopicMasterDescription(String group);
+
+  /// Rozet adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabırlı Okuyucu'**
+  String get badgePatientReaderName;
+
+  /// Rozet açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 10 soruluk 10 süresiz yarışma tamamla.'**
+  String get badgePatientReaderDescription;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 10 soruluk 10 süresiz yarışma tamamlayın.'**
+  String get badgePatientReaderDescriptionFormal;
+
+  /// Sıralama ekranı başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralama'**
+  String get boardTitle;
+
+  /// Sekme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan'**
+  String get boardTabScore;
+
+  /// Sekme.
+  ///
+  /// In tr, this message translates to:
+  /// **'En hızlı'**
+  String get boardTabFastest;
+
+  /// Kapsam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihaz'**
+  String get boardThisDevice;
+
+  /// Kapsam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkes'**
+  String get boardEveryone;
+
+  /// "Herkes" kapsamının bilgisi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimiçi sıralama yakında'**
+  String get boardOnlineSoon;
+
+  /// Dönem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get boardThisWeek;
+
+  /// Dönem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm zamanlar'**
+  String get boardAllTime;
+
+  /// Filtre adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu'**
+  String get boardTopicFilter;
+
+  /// Filtre adı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorluk'**
+  String get boardDifficultyFilter;
+
+  /// Filtre seçeneği.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get boardFilterAll;
+
+  /// Karışık zorluk filtresinin açıklaması.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karışık: zorluk ayarı Karışık olan yarışmalar'**
+  String get boardMixedDifficultyNote;
+
+  /// Çoklu konu seçim kutusunda onay düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygula'**
+  String get boardTopicApply;
+
+  /// Çoklu konu seçim kutusunda seçimi boşaltan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle (Tümü)'**
+  String get boardTopicClear;
+
+  /// Konu filtresi düğmesinde birden fazla seçimin özeti.
+  ///
+  /// In tr, this message translates to:
+  /// **'{first} +{more}'**
+  String boardTopicMore(String first, int more);
+
+  /// Konu filtresinde bilgi notu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu tablolarında her yarışma ayrı hesaplanır; konu puanlarının toplamı genel puanı aşabilir.'**
+  String get boardTopicSumNote;
+
+  /// "En hızlı" tablosunun koşulu.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 soruluk, klasik, ara verilmemiş ve en az 8 doğrulu yarışmalar.'**
+  String get boardFastestNote;
+
+  /// Ortanca cevap süresi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{seconds} sn'**
+  String boardMedianSeconds(double seconds);
+
+  /// Ortancanın kaç cevaptan hesaplandığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} doğru cevap üzerinden'**
+  String boardBasedOnCorrect(int count);
+
+  /// Boş tablo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu tabloda henüz sonuç yok.'**
+  String get boardEmpty;
+
+  /// Geçmiş ekranı başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş'**
+  String get historyTitle;
+
+  /// Süresiz ve tekrar turlarının etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralamaya girmez'**
+  String get historyNotRanked;
+
+  /// Tekrar turunun etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış tekrarı'**
+  String get historyReviewRound;
+
+  /// Boş geçmiş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz tamamlanmış yarışma yok.'**
+  String get historyEmpty;
+
+  /// Sonraki sayfa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla göster'**
+  String get historyLoadMore;
+
+  /// İnceleme ekranı başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışları incele'**
+  String get reviewScreenTitle;
+
+  /// İncelemede seçilen şık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senin cevabın: {text}'**
+  String reviewYourAnswer(String text);
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sizin cevabınız: {text}'**
+  String reviewYourAnswerFormal(String text);
+
+  /// İncelemede doğru şık.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap: {text}'**
+  String reviewCorrectAnswer(String text);
+
+  /// Süre dolan soru.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap verilmedi'**
+  String get reviewNoAnswer;
+
+  /// Mini tur düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruları tekrar çöz'**
+  String get reviewSolveAgain;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soruları tekrar çözün'**
+  String get reviewSolveAgainFormal;
+
+  /// Yanlışsız tur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yarışmada yanlışın yok.'**
+  String get reviewNoMistakes;
+
+  /// "siz" dili.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yarışmada yanlışınız yok.'**
+  String get reviewNoMistakesFormal;
+
+  /// Paketten kalkmış soru.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu soru artık soru paketinde yok.'**
+  String get reviewQuestionUnavailable;
+
+  /// Sonuç ekranı başlığı (Modern).
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur sonucu'**
+  String get resultTitle;
+
+  /// Sonuç ekranı başlığı (Oyun ve Cam); ad Türkçe büyük harfle gelir.
+  ///
+  /// In tr, this message translates to:
+  /// **'MAŞALLAH {name}!'**
+  String resultCheerNamed(String name);
+
+  /// Sonuç ekranı başlığı (Modern, siz dili).
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur sonucunuz, {name}'**
+  String resultTitleNamedFormal(String name);
+
+  /// Sonuç ekranı başlığı (Oyun ve Cam).
+  ///
+  /// In tr, this message translates to:
+  /// **'MAŞALLAH!'**
+  String get resultCheer;
+
+  /// Ayar özeti ve süre kipi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{setup} · {mode}'**
+  String resultSetupWithMode(String setup, String mode);
+
+  /// Eklenen puan (seri bonusu, genel puana eklenen).
+  ///
+  /// In tr, this message translates to:
+  /// **'+{points}'**
+  String resultPointsValue(int points);
+
+  /// Ceza satırının değeri.
+  ///
+  /// In tr, this message translates to:
+  /// **'−{points}'**
+  String resultPenaltyValue(int points);
+
+  /// İstatistik etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru'**
+  String get resultStatCorrect;
+
+  /// İstatistik etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış'**
+  String get resultStatWrong;
+
+  /// İstatistik etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu'**
+  String get resultStatLate;
+
+  /// İstatistik etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'En uzun seri'**
+  String get resultStatStreak;
+
+  /// İstatistik etiketi: cevapların ortalama süresi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama süre'**
+  String get resultStatAverage;
+
+  /// Modern sonuç ekranındaki grafik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru soru cevap süresi'**
+  String get resultTimeChartTitle;
+
+  /// Grafiğin birimi.
+  ///
+  /// In tr, this message translates to:
+  /// **'saniye'**
+  String get resultTimeChartUnit;
+
+  /// Grafik sütununun ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. soru: {seconds}, doğru'**
+  String resultTimeCorrect(int number, String seconds);
+
+  /// Grafik sütununun ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. soru: {seconds}, yanlış'**
+  String resultTimeWrong(int number, String seconds);
+
+  /// Grafik sütununun ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. soru: süre doldu'**
+  String resultTimeLate(int number);
+
+  /// Genel ve haftalık puanın önceki ve yeni değeri (ekran okuyucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'{from} puandan {to} puana'**
+  String resultScoreFromTo(String from, String to);
+
+  /// Sonuç ekranında her sorunun puanını gösteren bölümün başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru soru puan'**
+  String get resultPointsTitle;
+
+  /// Puan satırının ekran okuyucu etiketi (bonussuz).
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. soru: {result}, {points} puan'**
+  String resultPointsRow(int number, String result, String points);
+
+  /// Puan satırının ekran okuyucu etiketi (seri bonuslu).
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. soru: {result}, {points} puan, bonus {bonus}'**
+  String resultPointsRowBonus(
+    int number,
+    String result,
+    String points,
+    String bonus,
+  );
+
+  /// Katlanmış puan bölümünü açan düğmenin ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster'**
+  String get resultPointsShow;
+
+  /// Açık puan bölümünü katlayan düğmenin ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizle'**
+  String get resultPointsHide;
+
+  /// Turda sorulan hadislerin kısa künyesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu turdaki hadisler'**
+  String get resultHadithTitle;
+
+  /// Tur kaydı bulunamadı ya da okunamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sonuç gösterilemiyor.'**
+  String get resultUnavailable;
+
+  /// Kısa hadis künyesi ve derecesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'{collection}, {number} · {grade}'**
+  String hadithShortRef(String collection, String number, String grade);
+
+  /// Tam künye: eser, numara, numaralandırma.
+  ///
+  /// In tr, this message translates to:
+  /// **'{collection}, {number} ({numbering})'**
+  String hadithFullRef(String collection, String number, String numbering);
+
+  /// Derece ve değerlendiren.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derece: {grade} ({grader})'**
+  String hadithGradeLine(String grade, String grader);
+
+  /// Türkçe metnin kaynağı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercüme kaynağı: {source}'**
+  String hadithTranslationLine(String source);
+
+  /// Hadis derecesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahih'**
+  String get hadithGradeSahih;
+
+  /// Hadis derecesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hasen'**
+  String get hadithGradeHasen;
+
+  /// Hadis derecesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zayıf'**
+  String get hadithGradeZayif;
+
+  /// Hadis derecesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mevzû'**
+  String get hadithGradeMevzu;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce doğru sayısı, sonra süre'**
+  String get boardFastestOrder;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra'**
+  String get boardRankHeader;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad'**
+  String get boardNameHeader;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get boardTimeHeader;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{label}: {value}'**
+  String boardFilterLabel(String label, String value);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'puan'**
+  String get historyScoreUnit;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel puan'**
+  String get historyGeneralScore;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu haftaki puan'**
+  String get historyWeekScore;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmalar'**
+  String get historyRoundsTitle;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu başarısı'**
+  String get historyTopicsTitle;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{answered} cevapta {correct} doğru'**
+  String historyTopicStat(int answered, int correct);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz cevap yok'**
+  String get historyTopicEmpty;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}'**
+  String historyDate(DateTime date);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}'**
+  String historyDayNumber(DateTime date);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}'**
+  String historyMonth(DateTime date);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}'**
+  String historyYear(DateTime date);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} rozetten {count, select, 0{hiçbiri kazanılmadı} 1{1’i kazanıldı} 2{2’si kazanıldı} 3{3’ü kazanıldı} 4{4’ü kazanıldı} 5{5’i kazanıldı} 6{6’sı kazanıldı} 7{7’si kazanıldı} 8{8’i kazanıldı} 9{9’u kazanıldı} 10{10’u kazanıldı} other{{count} tanesi kazanıldı}}'**
+  String badgesEarnedCount(int total, String count);
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş ve rozetler'**
+  String get historyLink;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'bu hafta puan'**
+  String get homeStatWeekUnit;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'cihazda sıra'**
+  String get homeStatRankUnit;
+
+  /// Sıralama, geçmiş ve rozet ekranları (A5).
+  ///
+  /// In tr, this message translates to:
+  /// **'—'**
+  String get homeStatNoRank;
 }
 
 class _AppLocalizationsDelegate

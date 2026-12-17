@@ -98,6 +98,99 @@ String settingsSummary(
   settings.count,
 );
 
+/// Biten turun kurulumu: "Karışık · Orta · 10 soru"; tekrar turu kendi adıyla,
+/// süresiz tur süre kipiyle.
+String roundSetupSummary(
+  AppLocalizations l10n,
+  FinishedRound round,
+  TopicCatalog? catalog,
+) {
+  final topics = round.source == RoundSource.review
+      ? l10n.historyReviewRound
+      : topicsSummary(
+          l10n,
+          round.topicIds.isEmpty
+              ? TopicSelection.mixed
+              : SelectedTopics(round.topicIds),
+          catalog,
+        );
+  final setup = l10n.homeSettingsSummary(
+    topics,
+    difficultyLabel(l10n, round.difficulty),
+    round.questionCount,
+  );
+  return round.mode == QuizMode.untimed
+      ? l10n.resultSetupWithMode(setup, modeLabel(l10n, round.mode))
+      : setup;
+}
+
+/// Rozet adı; [group] yalnız Konu Ustası'nda kullanılır.
+String badgeName(AppLocalizations l10n, BadgeId id, {String group = ''}) =>
+    switch (id) {
+      BadgeId.firstStep => l10n.badgeFirstStepName,
+      BadgeId.streakMaster => l10n.badgeStreakMasterName,
+      BadgeId.streakChampion => l10n.badgeStreakChampionName,
+      BadgeId.sevenDays => l10n.badgeSevenDaysName,
+      BadgeId.topicMaster => l10n.badgeTopicMasterName(group),
+      BadgeId.patientReader => l10n.badgePatientReaderName,
+    };
+
+/// Rozetin kazanılma koşulu, hitaba göre ([formal]).
+String badgeDescription(
+  AppLocalizations l10n,
+  BadgeId id, {
+  required bool formal,
+  String group = '',
+}) => switch (id) {
+  BadgeId.firstStep =>
+    formal
+        ? l10n.badgeFirstStepDescriptionFormal
+        : l10n.badgeFirstStepDescription,
+  BadgeId.streakMaster =>
+    formal
+        ? l10n.badgeStreakMasterDescriptionFormal
+        : l10n.badgeStreakMasterDescription,
+  BadgeId.streakChampion =>
+    formal
+        ? l10n.badgeStreakChampionDescriptionFormal
+        : l10n.badgeStreakChampionDescription,
+  BadgeId.sevenDays =>
+    formal
+        ? l10n.badgeSevenDaysDescriptionFormal
+        : l10n.badgeSevenDaysDescription,
+  BadgeId.topicMaster => l10n.badgeTopicMasterDescription(group),
+  BadgeId.patientReader =>
+    formal
+        ? l10n.badgePatientReaderDescriptionFormal
+        : l10n.badgePatientReaderDescription,
+};
+
+/// Rozetin madalya simgesi; [group] yalnız Konu Ustası'nda konu grubu
+/// kimliğidir.
+IyMedalIcon badgeMedal(BadgeId id, {String group = ''}) => switch (id) {
+  BadgeId.firstStep => IyMedalIcon.firstStep,
+  BadgeId.streakMaster => IyMedalIcon.streakMaster,
+  BadgeId.streakChampion => IyMedalIcon.streakChampion,
+  BadgeId.sevenDays => IyMedalIcon.sevenDays,
+  BadgeId.patientReader => IyMedalIcon.patientReader,
+  BadgeId.topicMaster => switch (group) {
+    'iman' => IyMedalIcon.iman,
+    'risale' => IyMedalIcon.risale,
+    'kuran_hadis' => IyMedalIcon.kuran,
+    'siyer_ahlak' => IyMedalIcon.siyer,
+    _ => IyMedalIcon.ilmihal,
+  },
+};
+
+/// Hadis derecesinin adı.
+String hadithGradeLabel(AppLocalizations l10n, HadithGrade grade) =>
+    switch (grade) {
+      HadithGrade.sahih => l10n.hadithGradeSahih,
+      HadithGrade.hasen => l10n.hadithGradeHasen,
+      HadithGrade.zayif => l10n.hadithGradeZayif,
+      HadithGrade.mevzu => l10n.hadithGradeMevzu,
+    };
+
 /// Tema tercihinin adı ("Otomatik (yaşa göre)", "Oyun"...).
 String themeChoiceLabel(AppLocalizations l10n, ThemeChoice choice) =>
     switch (choice) {

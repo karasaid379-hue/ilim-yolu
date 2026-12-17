@@ -48,6 +48,14 @@ Future<void> bootstrap({
     runApp(const DataErrorApp());
     return;
   }
+  try {
+    // Güncellemeden sonraki tek seferlik doldurma (yalnız cihaz verisi).
+    await environment.runDataBackfill();
+  } on Object catch (error) {
+    // Uygulama yine açılır; yazım geri alınmıştır, sonraki açılışta yeniden
+    // denenir.
+    debugPrint('Veri güncellenemedi (${error.runtimeType})');
+  }
   final active = await _initModules(
     modules,
     ModuleContext(
@@ -63,6 +71,9 @@ Future<void> bootstrap({
         contentRepositoryProvider.overrideWithValue(environment.content),
         profileRepositoryProvider.overrideWithValue(environment.profiles),
         roundRepositoryProvider.overrideWithValue(environment.rounds),
+        roundStatsRepositoryProvider.overrideWithValue(environment.roundStats),
+        mistakeRepositoryProvider.overrideWithValue(environment.mistakes),
+        badgeRepositoryProvider.overrideWithValue(environment.badges),
         deviceSettingsRepositoryProvider.overrideWithValue(
           environment.deviceSettings,
         ),

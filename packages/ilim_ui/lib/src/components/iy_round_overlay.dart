@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../foundation/css_values.dart';
 import '../foundation/iy_keyframes.dart';
 import '../foundation/iy_visual_settings.dart';
-import '../score/score_shapes.dart';
+import '../result/iy_star_row.dart';
 import '../theme/iy_theme.dart';
 import '../tokens/iy_colors.dart';
 import '../tokens/iy_detail.dart';
@@ -48,7 +48,7 @@ class IyRoundOverlay extends StatefulWidget {
     required int this.stars,
     required bool this.saved,
     required VoidCallback this.onViewResult,
-    required VoidCallback this.onPlayAgain,
+    required this.onPlayAgain,
     this.saving = false,
     super.key,
   }) : _kind = _OverlayKind.roundEnd,
@@ -111,7 +111,8 @@ class IyRoundOverlay extends StatefulWidget {
   /// "Kaydediliyor…" ipucuyla okunur (tur sonu).
   final bool saving;
 
-  /// "Sonucu gör" ve "Tekrar oyna" (tur sonu).
+  /// "Sonucu gör" ve "Tekrar oyna" (tur sonu); [onPlayAgain] `null` ise
+  /// "Tekrar oyna" gösterilmez.
   final VoidCallback? onViewResult, onPlayAgain;
 
   /// "Devam Et" ve "Turu bırak" (ara verildi).
@@ -410,7 +411,7 @@ class _IyRoundOverlayState extends State<IyRoundOverlay>
     required String primary,
     required VoidCallback? onPrimary,
     required String secondary,
-    required VoidCallback onSecondary,
+    required VoidCallback? onSecondary,
     String? primaryHint,
   }) {
     final palette = iy.palette;
@@ -431,17 +432,19 @@ class _IyRoundOverlayState extends State<IyRoundOverlay>
             size: IyButtonSize.medium,
             semanticHint: primaryHint,
           ),
-          SizedBox(
-            height: palette == IyPalette.modern
-                ? iy.spacing.m
-                : IyDetail.overlayGap +
-                      (palette == IyPalette.oyun ? iy.spacing.xs : 0),
-          ),
-          IyButton(
-            label: secondary,
-            onPressed: onSecondary,
-            variant: IyButtonVariant.secondary,
-          ),
+          if (onSecondary != null) ...[
+            SizedBox(
+              height: palette == IyPalette.modern
+                  ? iy.spacing.m
+                  : IyDetail.overlayGap +
+                        (palette == IyPalette.oyun ? iy.spacing.xs : 0),
+            ),
+            IyButton(
+              label: secondary,
+              onPressed: onSecondary,
+              variant: IyButtonVariant.secondary,
+            ),
+          ],
         ],
       ),
     );
@@ -510,7 +513,7 @@ class _IyRoundOverlayState extends State<IyRoundOverlay>
     );
 
     return [
-      _StarRow(lit: stars, label: l10n.roundStarsLabel(stars)),
+      IyStarRow(lit: stars, label: l10n.roundStarsLabel(stars)),
       _title(iy, l10n.roundEndTitle, modernText: l10n.roundEndTitleModern),
       if (modern) ...[score, counts] else ...[counts, score],
       _buttons(
@@ -521,7 +524,7 @@ class _IyRoundOverlayState extends State<IyRoundOverlay>
             ? l10n.roundSavingHint
             : null,
         secondary: l10n.roundPlayAgain,
-        onSecondary: widget.onPlayAgain!,
+        onSecondary: widget.onPlayAgain,
       ),
     ];
   }
@@ -559,112 +562,4 @@ class _IyRoundOverlayState extends State<IyRoundOverlay>
       ),
     ];
   }
-}
-
-/// Tur sonundaki üç yıldız; [lit] tanesi yanık.
-///
-/// Yıldızlar grafik nesnedir: kart zemininde en az 3:1 seçilmelidir (dolu da
-/// boş da). Oyun'da yıldızın lacivert dış çizgisi bunu sağlar (tuval). Cam ve
-/// Modern'de yıldız, puan barının eşik yıldızının tokenlarıyla çizilir
-/// ([IyScoreStarLook]): yanık yıldız `on` degradesi ve `outline` çizgisi,
-/// sönük yıldız `offFill` dolgusu ve `off` çizgisi (Modern'de sönük yıldız
-/// görünür kalır).
-class _StarRow extends StatelessWidget {
-  const _StarRow({required this.lit, required this.label});
-
-  final int lit;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final iy = IyTheme.of(context);
-    final palette = iy.palette;
-    final size = switch (palette) {
-      IyPalette.oyun => IyDetail.overlayStarSizeOyun,
-      IyPalette.modern => IyDetail.overlayStarSizeModern,
-      _ => IyDetail.overlayStarSizeCam,
-    };
-    final header = iy.score.header;
-    final star = iy.score.star;
-    _StarPainter painterFor(bool on) {
-      if (palette == IyPalette.oyun) {
-        return _StarPainter(
-          fill: on
-              ? header.iconFill
-              : [
-                  IyDetail.overlayStarOffTopOyun,
-                  IyDetail.overlayStarOffBottomOyun,
-                ],
-          stops: on ? header.iconStops : const [0, 1],
-          stroke: header.iconStroke,
-        );
-      }
-      return _StarPainter(
-        fill: on ? star.on : [star.offFill, star.offFill],
-        stops: on ? star.onStops : const [0, 1],
-        stroke: on
-            ? (star.outlineWidth > 0 && star.outline.a > 0
-                  ? star.outline
-                  : null)
-            : star.off,
-      );
-    }
-
-    return Semantics(
-      label: label,
-      container: true,
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: palette == IyPalette.modern
-              ? MainAxisAlignment.start
-              : MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < scoreStarThresholds.length; i++) ...[
-              if (i > 0) SizedBox(width: iy.spacing.xs),
-              CustomPaint(
-                size: Size.square(size),
-                painter: painterFor(i < lit),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StarPainter extends CustomPainter {
-  const _StarPainter({required this.fill, required this.stops, this.stroke});
-
-  final List<Color> fill;
-  final List<double> stops;
-  final Color? stroke;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.shortestSide / 24;
-    canvas
-      ..save()
-      ..scale(s);
-    final path = scoreStarIconPath();
-    const box = Rect.fromLTWH(0, 0, 24, 24);
-    canvas.drawPath(path, Paint()..shader = verticalShader(box, fill, stops));
-    final line = stroke;
-    if (line != null) {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = IyDetail.overlayStarStroke
-          ..color = line,
-      );
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_StarPainter old) =>
-      old.fill != fill || old.stops != stops || old.stroke != stroke;
 }

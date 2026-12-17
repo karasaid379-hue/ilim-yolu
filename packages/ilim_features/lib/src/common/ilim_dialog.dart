@@ -96,6 +96,9 @@ class _OpaqueSurfaces extends StatelessWidget {
 /// Tek seçimli listenin satırı (tema, görsel kalite, profil): başlık, bir
 /// satırlık açıklama ve seçiliyken onay işareti. En az 44 dp.
 class IlimChoiceRow extends StatelessWidget {
+  /// Seçili ve seçili olmayan satırın ortak çerçeve kalınlığı.
+  static const double borderWidth = 2;
+
   /// Satır.
   const IlimChoiceRow({
     required this.title,
@@ -130,6 +133,7 @@ class IlimChoiceRow extends StatelessWidget {
     final iy = IyTheme.of(context);
     final c = iy.colors;
     final note = this.note;
+    final radius = BorderRadius.circular(iy.radii.tile);
     return IyPressable(
       onPressed: onPressed,
       selected: selected,
@@ -137,43 +141,64 @@ class IlimChoiceRow extends StatelessWidget {
       focusRadius: BorderRadius.circular(iy.radii.tile),
       builder: (context, state) => IySurface(
         kind: selected ? IySurfaceKind.selected : IySurfaceKind.soft,
-        radius: BorderRadius.circular(iy.radii.tile),
-        padding: EdgeInsets.symmetric(
-          horizontal: iy.spacing.l,
-          vertical: iy.spacing.m,
-        ),
-        child: Row(
-          spacing: iy.spacing.m,
+        radius: radius,
+        child: Stack(
           children: [
-            ?leading,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: iy.spacing.l,
+                vertical: iy.spacing.m,
+              ),
+              child: Row(
+                spacing: iy.spacing.m,
                 children: [
-                  Text(
-                    title,
-                    style: iy.type.body.copyWith(
-                      color: c.text,
-                      fontWeight: FontWeight.w700,
+                  ?leading,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: iy.type.body.copyWith(
+                            color: c.text,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (note != null)
+                          Text(
+                            note,
+                            // Seçili zeminde soluk metin kontrastı düşürür.
+                            style: iy.type.caption.copyWith(
+                              color: selected ? c.text : c.textMuted,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (note != null)
-                    Text(
-                      note,
-                      // Seçili zeminde soluk metin kontrastı düşürür.
-                      style: iy.type.caption.copyWith(
-                        color: selected ? c.text : c.textMuted,
-                      ),
-                    ),
+                  SizedBox.square(
+                    dimension: 24,
+                    child: selected
+                        ? IyGlyphIcon(IyGlyph.check, size: 20, color: c.text)
+                        : null,
+                  ),
                 ],
               ),
             ),
-            SizedBox.square(
-              dimension: 24,
-              child: selected
-                  ? IyGlyphIcon(IyGlyph.check, size: 20, color: c.text)
-                  : null,
+            // Çerçeve her satırda aynı kalınlık ve köşede çizilir; seçili olan
+            // yalnız rengiyle ayrılır (kenar ve boyut zıplamaz).
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: radius,
+                    border: Border.all(
+                      color: selected ? c.text : c.border,
+                      width: IlimChoiceRow.borderWidth,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

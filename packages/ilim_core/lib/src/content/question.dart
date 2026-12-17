@@ -256,6 +256,13 @@ final class Question {
     required this.version,
   });
 
+  /// [level] seviyesinde gösterilecek "Neden?" metni: Fidan ve Filiz'de
+  /// editör onaylı sade açıklama varsa o, yoksa [explanation].
+  String explanationFor(AgeLevel level) => switch (level) {
+    AgeLevel.fidan || AgeLevel.filiz => explanationSimple ?? explanation,
+    AgeLevel.genc || AgeLevel.yetiskin => explanation,
+  };
+
   /// Değişmeyen kimlik (`namaz-0001`).
   final String id;
 

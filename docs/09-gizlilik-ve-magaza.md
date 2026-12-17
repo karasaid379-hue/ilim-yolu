@@ -21,6 +21,8 @@ Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, ki
 
 **Not (B1 ve B2 çocuk gizliliği denetimi):** Tur kaydında ve giden kutusu yükünde yaş ve seviye yoktur; yalnızca garanti payı `c` (`guarantee_percent`) vardır. Ancak `guarantee_percent = 80` kullanıcının 10 yaş ve altında olduğunu ele verir (11 yaş ve üstünde 60). B1 ve B2 denetimi bu alanın gönderimini ve sunucuda saklanmasını bu bilgiyle değerlendirir. Uygulama bu değeri loglara yazmaz (`ScoringPolicy` ve `FinishedRound` metin çıktısında yoktur).
 
+**A5 yeni alanları (yalnız cihazda, `user.db`; giden kutusu yükü değişmez):** cevapta `topic_id`, `difficulty`, `answered_at`; turda `local_day` (cihazın yerel günü), `counts_toward_score`, `speed_eligible`; rozette `run_id`, `detail`. "Bu cihaz" sıralamasında profil adları yalnız cihazda görünür.
+
 ### Silme
 
 - Profil silinince profilin satırları ve ona bağlı ayar, tur, cevap, rozet ve giden kutusu satırları zincirleme silinir. Silme `PRAGMA secure_delete = ON` ile yapılır, ardından `PRAGMA wal_checkpoint(TRUNCATE)` çalışır; test ana veritabanı dosyasında ve `-wal` dosyasında ad baytlarının kalmadığını denetler.

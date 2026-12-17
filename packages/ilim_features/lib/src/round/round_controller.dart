@@ -20,6 +20,7 @@ import '../data/data_providers.dart';
 import '../session/parent_gate_providers.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
+import '../stats/stats_providers.dart';
 import 'round_providers.dart';
 
 /// Ekranın genel durumu.
@@ -408,10 +409,7 @@ class RoundController extends Notifier<RoundUiState> {
     final config = _config!;
     final List<Question> questions;
     try {
-      final source = StandardRoundQuestionSource(
-        ref.read(questionRepositoryProvider),
-        ref.read(roundRepositoryProvider),
-      );
+      final source = ref.read(roundQuestionSourceProvider);
       questions = await source.load(config, profileId: _profileId!);
     } on Object catch (error) {
       if (generation != _generation) return;
@@ -831,6 +829,7 @@ class RoundController extends Notifier<RoundUiState> {
 
   void _record(int index, QuestionOutcome outcome) {
     final limitSeconds = _config!.timeMode.answerSeconds ?? 0;
+    final question = _questions[index];
     _records.add(
       RoundAnswerRecord(
         index: index,
@@ -844,6 +843,8 @@ class RoundController extends Notifier<RoundUiState> {
         // Sorunun ham puana katkısı (ceza düşülmüş); toplamı ham puandır.
         points: outcome.points - outcome.penalty,
         bonus: outcome.bonus,
+        topicId: question.topicId,
+        difficulty: question.difficulty,
       ),
     );
     _currentReadingMs = 0;
@@ -1004,15 +1005,55 @@ class RoundController extends Notifier<RoundUiState> {
       }
       return;
     }
-    // Kayıt yazıldı: ekran açık olsun olmasın ana ekranın ilerlemesi
-    // yenilenir.
+    // Kayıt yazıldı: ekran açık olsun olmasın rozetler verilir ve kayda bağlı
+    // veriler yenilenir. "Kaydedildi" rozetlerden sonra yazılır: sonuç ekranı
+    // yeni rozeti görür.
+    await _awardBadges(container, round);
     try {
-      container.invalidate(dailyProgressProvider);
+      invalidateRoundData(container);
     } on Object catch (error) {
       // Kap da atıldıysa (uygulama kapanıyor) yenilenecek ekran yoktur.
-      debugPrint('Günlük ilerleme yenilenemedi (${error.runtimeType})');
+      debugPrint('Tur verileri yenilenemedi (${error.runtimeType})');
     }
     if (generation != _generation || !ref.mounted) return;
     state = state._copy(saveStatus: RoundSaveStatus.saved);
+  }
+
+  /// Rozet hatası turun kaydını bozmaz. Eksik kalan değerlendirme (konu ağacı
+  /// ya da rozet deposu hatası) geri tarama istenerek işaretlenir: rozetler
+  /// sonraki açılışta, kazandıran turun tarihiyle verilir.
+  Future<void> _awardBadges(
+    ProviderContainer container,
+    FinishedRound round,
+  ) async {
+    TopicCatalog? catalog;
+    var incomplete = false;
+    try {
+      // Depodan doğrudan: sağlayıcının yeniden denemeleri "kaydedildi"yi
+      // geciktirmesin.
+      catalog = await container.read(contentRepositoryProvider).topicCatalog();
+    } on Object catch (error) {
+      // Konu ağacı olmadan yalnız Konu Ustası değerlendirilemez.
+      debugPrint('Konu ağacı okunamadı (${error.runtimeType})');
+      incomplete = true;
+    }
+    try {
+      await BadgeAwarder(
+        stats: container.read(roundStatsRepositoryProvider),
+        badges: container.read(badgeRepositoryProvider),
+      ).awardAfter(
+        round,
+        groupOf: (topicId) => catalog?.topicById(topicId)?.groupId,
+      );
+    } on Object catch (error) {
+      debugPrint('Rozetler değerlendirilemedi (${error.runtimeType})');
+      incomplete = true;
+    }
+    if (!incomplete) return;
+    try {
+      await container.read(badgeRepositoryProvider).markHistoryIncomplete();
+    } on Object catch (error) {
+      debugPrint('Geri tarama istenemedi (${error.runtimeType})');
+    }
   }
 }

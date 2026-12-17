@@ -17,9 +17,10 @@ import '../session/hooks.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
 import '../session/settings_providers.dart';
+import '../stats/stats_providers.dart';
 
-/// Ana ekran. Modern'deki günün hadisi kartı (onaylı kaynak yok) ile haftalık
-/// puan ve lig sırası (A5) gösterilmez; profil düğmesinde puan yoktur.
+/// Ana ekran. Modern'deki günün hadisi kartı (onaylı kaynak yok) gösterilmez;
+/// profil düğmesinde puan yoktur.
 class HomeScreen extends ConsumerWidget {
   /// Ekran.
   const HomeScreen({super.key});
@@ -320,7 +321,16 @@ class _ModernStats extends ConsumerWidget {
         ),
       ),
     );
-    return DecoratedBox(
+    final week = ref.watch(profileScoreProvider).value?.week ?? 0;
+    final rank = ref
+        .watch(scoreBoardProvider(const BoardFilter(period: BoardPeriod.week)))
+        .value
+        ?.me
+        ?.entry
+        .rank;
+    final weekText = l10n.scoreValue(week);
+    final rankText = rank == null ? l10n.homeStatNoRank : '$rank';
+    final daily = DecoratedBox(
       decoration: BoxDecoration(
         border: Border.symmetric(horizontal: BorderSide(color: c.border)),
       ),
@@ -341,6 +351,34 @@ class _ModernStats extends ConsumerWidget {
           ],
         ),
       ),
+    );
+    // Haftalık puan ve bu cihazdaki sıra.
+    return Column(
+      children: [
+        daily,
+        DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: c.border)),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                stat(
+                  weekText,
+                  l10n.homeStatWeekUnit,
+                  '$weekText ${l10n.homeStatWeekUnit}',
+                ),
+                VerticalDivider(width: 1, thickness: 1, color: c.border),
+                stat(
+                  rankText,
+                  l10n.homeStatRankUnit,
+                  '$rankText ${l10n.homeStatRankUnit}',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

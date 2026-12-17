@@ -1,4 +1,4 @@
-import 'package:flutter/painting.dart' show BoxShadow, Color;
+import 'package:flutter/painting.dart' show BoxShadow, Color, Offset, Shadow;
 
 import '../foundation/css_values.dart';
 
@@ -380,6 +380,24 @@ abstract final class IyDetail {
 
   /// Segment seçeneğinin yatay iç boşluğu, genişleyen (flex) kip (dp).
   static const double segmentedPadXFill = 6.0;
+
+  /// Sıkı segment (sıralama dönemi) etiket boyutu.
+  static const double segDenseLabelSize = 12.5;
+
+  /// Sıkı segment seçeneğinin yatay iç boşluğu (dp).
+  static const double segDensePadX = 7.0;
+
+  /// Sıralama filtre düğmesinin ad satırı boyutu.
+  static const double boardFilterLabelSize = 10.5;
+
+  /// Sıralama filtre düğmesinin değer satırı boyutu.
+  static const double boardFilterValueSize = 12.5;
+
+  /// Sıralama filtrelerinin tek satıra sığdığı en dar ekran (dp).
+  static const double boardOneRowMinWidth = 390.0;
+
+  /// Geçmişteki rozet girişinde madalya önizlemesi (dp).
+  static const double historyMedalSize = 28.0;
 
   /// Oyun koyu segment (sıralama kapsamı) yüksekliği (dp).
   static const double segDarkHeight = 42.0;
@@ -1313,4 +1331,210 @@ abstract final class IyDetail {
 
   /// Modern puan bölümünün üst çizgiden boşluğu (dp).
   static const double roundScorePadTopModern = 14.0;
+
+  // ---- Sonuç ve inceleme ekranları (A5; `A5-*-Sonuc/Yanlislar.dc.html`) ----
+
+  /// Oyun sonuç başlığı.
+  static const double resultTitleSizeOyun = 36.0;
+
+  /// Oyun'da geri düğmeli ekran başlığı.
+  static const double screenTitleSizeOyun = 30.0;
+
+  /// Cam ekran başlığı.
+  static const double screenTitleSizeCam = 22.0;
+
+  /// Modern ekran başlığı.
+  static const double screenTitleSizeModern = 21.0;
+
+  /// Başlığın alt satırı ve rozet kartının küçük yazıları.
+  static const double screenSubtitleSize = 12.5;
+
+  /// Modern alt satırın harf aralığı.
+  static const double screenSubtitleTrackingModern = 1.4;
+
+  /// Oyun başlığının alt gölgesi.
+  static final List<Shadow> screenTitleShadowOyun = [
+    Shadow(
+      color: parseCssColor('rgba(11,37,69,0.35)'),
+      offset: const Offset(0, 4),
+    ),
+  ];
+
+  /// Oyun büyük toplam puanın lacivert dış çizgisi.
+  static final List<Shadow> resultHeroOutlineOyun = [
+    for (final offset in const [
+      Offset(0, 3),
+      Offset(3, 0),
+      Offset(-3, 0),
+      Offset(0, -3),
+      Offset(2, 2),
+      Offset(-2, 2),
+      Offset(2, -2),
+      Offset(-2, -2),
+    ])
+      Shadow(color: parseCssColor('#0B2545'), offset: offset),
+  ];
+
+  /// Oyun büyük toplam puan.
+  static const double resultHeroSizeOyun = 58.0;
+
+  /// Modern büyük toplam puan.
+  static const double resultHeroSizeModern = 96.0;
+
+  /// Modern toplam puanın harf aralığı.
+  static const double resultHeroTrackingModern = -2.0;
+
+  /// Oyun yan yıldız (sonuç ekranı).
+  static const double resultStarSideOyun = 58.0;
+
+  /// Oyun orta yıldız.
+  static const double resultStarMiddleOyun = 76.0;
+
+  /// Cam yan yıldız.
+  static const double resultStarSideCam = 38.0;
+
+  /// Cam orta yıldız.
+  static const double resultStarMiddleCam = 52.0;
+
+  /// "N sorudan K doğru".
+  static const double resultHeadlineSize = 16.0;
+
+  /// Döküm satırı ve kart metni.
+  static const double resultLineSize = 14.0;
+
+  /// Döküm satırının en az yüksekliği.
+  static const double resultLineHeight = 30.0;
+
+  /// Toplam satırının sayısı.
+  static const double resultTotalSize = 28.0;
+
+  /// Renk noktası.
+  static const double resultDotSize = 10.0;
+
+  /// Bilgi notunun simgesi.
+  static const double resultIconSize = 20.0;
+
+  /// İstatistik hücresinin en az eni.
+  static const double statCellMinWidth = 64.0;
+
+  /// İstatistik ve genel puan sayısı.
+  static const double statValueSize = 19.0;
+
+  /// Rozet simgesi.
+  static const double badgeIconSize = 32.0;
+
+  /// Boş durum simgesi.
+  static const double emptyIconSize = 56.0;
+
+  /// İncelemede soru metni.
+  static const double reviewQuestionSize = 17.0;
+
+  /// Süre grafiğinin sütun alanı.
+  static const double chartHeight = 96.0;
+
+  /// Sütun köşesi.
+  static const double chartBarRadius = 4.0;
+
+  /// "Soru soru puan" bölümünde soru numarası sütununun genişliği (metin
+  /// ölçeğiyle büyür) ve bölümün kendiliğinden açık kalacağı en çok soru.
+  static const double scoreListNumberWidth = 28.0;
+
+  /// Bu sayıdan çok soruda "Soru soru puan" bölümü katlı başlar.
+  static const int scoreListOpenLimit = 10;
+
+  /// Bu sayıdan çok soruda numara ve şekil yazılmaz.
+  static const int chartLabelLimit = 20;
+
+  /// Eylemlerin altta sabit kalacağı en büyük metin ölçeği.
+  static const double pinnedActionsMaxScale = 1.3;
+
+  /// Sabit eylemler için en az yükseklik.
+  static const double pinnedActionsMinHeight = 600.0;
+
+  /// Cam perdesinin üst ve alt saydamlığı.
+  static const double pageVeilTop = 0.35;
+
+  /// Cam perdesinin alt saydamlığı.
+  static const double pageVeilBottom = 0.6;
+
+  /// Rozet satırındaki madalya.
+  static const double medalLineSize = 46.0;
+
+  /// Boş durumdaki madalya.
+  static const double medalEmptySize = 132.0;
+
+  /// Rozet adı.
+  static const double badgeNameSize = 15.0;
+
+  /// Modern rozet zeminindeki altın karışımı.
+  static const double badgeTintAlpha = 0.18;
+
+  /// Boş durum iletisi.
+  static const double emptyTextSize = 22.0;
+
+  /// Oyun sonuç madalyonunun dış ve iç çapı.
+  static const double heroDiscSize = 176.0;
+
+  /// Oyun sonuç madalyonunun iç dairesi.
+  static const double heroInnerSize = 148.0;
+
+  /// Oyun yıldız ve madalyon alanının yüksekliği.
+  static const double heroAreaHeight = 216.0;
+
+  /// Oyun ışın demetinin çapı.
+  static const double heroRaysSize = 320.0;
+
+  /// Oyun ışınlarının saydamlığı.
+  static const double heroRaysAlpha = 0.13;
+
+  /// Cam büyük toplam puan.
+  static const double resultHeroSizeCam = 88.0;
+
+  /// Cam toplamın arkasındaki halenin saydamlığı.
+  static const double heroHaloAlpha = 0.72;
+
+  /// Döküm sütunundaki sayı.
+  static const double breakdownValueSize = 21.0;
+
+  /// Döküm ve istatistik etiketi.
+  static const double breakdownLabelSize = 11.5;
+
+  /// Bu metin ölçeğinin üstünde yan yana döküm alt alta dizilir.
+  static const double breakdownRowMaxScale = 1.3;
+
+  /// İnceleme satırının yuvarlak simgesi.
+  static const double reviewDotSize = 30.0;
+
+  /// Geçmiş zaman çizgisinin kalınlığı ve duraklarının çapı.
+  static const double historyLineWidth = 3.0;
+
+  /// Zaman çizgisindeki durak noktasının çapı.
+  static const double historyDotSize = 12.0;
+
+  /// İnceleme cevap şeridinin en az yüksekliği (dokunma hedefi ölçüsü).
+  static const double reviewBandMinHeight = 44.0;
+
+  /// Soru numarası rozetinin çapı.
+  static const double reviewBadgeSize = 36.0;
+
+  /// Oyun inceleme yaprağının üst köşesi.
+  static const double reviewSheetRadius = 28.0;
+
+  /// Genel ve haftalık puanın büyük sayısı.
+  static const double scoreBigSize = 28.0;
+
+  /// Bu enin altında genel ve haftalık puan alt alta dizilir.
+  static const double scoreSplitMinWidth = 290.0;
+
+  /// Modern istatistik sayısı.
+  static const double statValueSizeModern = 26.0;
+
+  /// İstatistik simgesi.
+  static const double statIconSize = 14.0;
+
+  /// İnceleme sorusunun sıra numarası (Cam ve Oyun).
+  static const double reviewNumberSize = 15.0;
+
+  /// Modern inceleme sırasının serif numarası.
+  static const double reviewNumberSizeModern = 40.0;
 }

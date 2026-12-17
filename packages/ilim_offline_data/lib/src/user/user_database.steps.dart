@@ -1239,10 +1239,377 @@ i1.GeneratedColumn<int> _column_60(String aliasedName) =>
       $customConstraints: 'NOT NULL DEFAULT 5',
       defaultValue: const i1.CustomExpression('5'),
     );
+
+final class Schema5 extends i0.VersionedSchema {
+  Schema5({required super.database}) : super(version: 5);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    profiles,
+    profileSettings,
+    rounds,
+    roundsProfileHistory,
+    roundsFinished,
+    roundsProfileScore,
+    roundAnswers,
+    answersQuestionTime,
+    outbox,
+    outboxPending,
+    outboxProfile,
+    badges,
+    appMeta,
+  ];
+  late final Shape7 profiles = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'profiles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_10,
+        _column_11,
+        _column_53,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 profileSettings = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'profile_settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape9 rounds = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'rounds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_17,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_54,
+        _column_55,
+        _column_56,
+        _column_57,
+        _column_58,
+        _column_59,
+        _column_60,
+        _column_61,
+        _column_62,
+        _column_63,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index roundsProfileHistory = i1.Index(
+    'rounds_profile_history',
+    'CREATE INDEX rounds_profile_history ON rounds (profile_id, finished_at DESC, run_id DESC)',
+  );
+  final i1.Index roundsFinished = i1.Index(
+    'rounds_finished',
+    'CREATE INDEX rounds_finished ON rounds (finished_at)',
+  );
+  final i1.Index roundsProfileScore = i1.Index(
+    'rounds_profile_score',
+    'CREATE INDEX rounds_profile_score ON rounds (profile_id, counts_toward_score, finished_at)',
+  );
+  late final Shape10 roundAnswers = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'round_answers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (run_id, idx)'],
+      columns: [
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_64,
+        _column_65,
+        _column_66,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index answersQuestionTime = i1.Index(
+    'answers_question_time',
+    'CREATE INDEX answers_question_time ON round_answers (question_id, answered_at, run_id, idx)',
+  );
+  late final Shape4 outbox = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_21,
+        _column_46,
+        _column_47,
+        _column_6,
+        _column_48,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index outboxPending = i1.Index(
+    'outbox_pending',
+    'CREATE INDEX outbox_pending ON outbox (sent_at, id)',
+  );
+  final i1.Index outboxProfile = i1.Index(
+    'outbox_profile',
+    'CREATE INDEX outbox_profile ON outbox (profile_id)',
+  );
+  late final Shape11 badges = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'badges',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (profile_id, badge_id, detail)'],
+      columns: [_column_21, _column_49, _column_50, _column_67, _column_68],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 appMeta = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'app_meta',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_51, _column_52],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape9 extends i0.VersionedTable {
+  Shape9({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get runId =>
+      columnsByName['run_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get profileId =>
+      columnsByName['profile_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get configJson =>
+      columnsByName['config_json']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get source =>
+      columnsByName['source']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get mode =>
+      columnsByName['mode']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get packVersion =>
+      columnsByName['pack_version']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get startedAt =>
+      columnsByName['started_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get finishedAt =>
+      columnsByName['finished_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get paused =>
+      columnsByName['paused']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get rawScore =>
+      columnsByName['raw_score']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get streakBonus =>
+      columnsByName['streak_bonus']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get score =>
+      columnsByName['score']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get barCapacity =>
+      columnsByName['bar_capacity']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get correctCount =>
+      columnsByName['correct_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get wrongCount =>
+      columnsByName['wrong_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get lateCount =>
+      columnsByName['late_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bestStreak =>
+      columnsByName['best_streak']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get medianCorrectMs =>
+      columnsByName['median_correct_ms']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get scoringVersion =>
+      columnsByName['scoring_version']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get penaltyPoints =>
+      columnsByName['penalty_points']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get averageResponseMs =>
+      columnsByName['average_response_ms']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get guaranteePercent =>
+      columnsByName['guarantee_percent']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get penaltyEnabled =>
+      columnsByName['penalty_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get streakStep =>
+      columnsByName['streak_step']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get streakCap =>
+      columnsByName['streak_cap']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get countsTowardScore =>
+      columnsByName['counts_toward_score']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get speedEligible =>
+      columnsByName['speed_eligible']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get localDay =>
+      columnsByName['local_day']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_61(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'counts_toward_score',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<int> _column_62(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'speed_eligible',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<String> _column_63(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'local_day',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+class Shape10 extends i0.VersionedTable {
+  Shape10({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get runId =>
+      columnsByName['run_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get idx =>
+      columnsByName['idx']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get questionId =>
+      columnsByName['question_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get choice =>
+      columnsByName['choice']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get correct =>
+      columnsByName['correct']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get readingMs =>
+      columnsByName['reading_ms']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get answerMs =>
+      columnsByName['answer_ms']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get points =>
+      columnsByName['points']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bonus =>
+      columnsByName['bonus']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get topicId =>
+      columnsByName['topic_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get difficulty =>
+      columnsByName['difficulty']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get answeredAt =>
+      columnsByName['answered_at']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_64(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'topic_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_65(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'difficulty',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_66(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'answered_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+
+class Shape11 extends i0.VersionedTable {
+  Shape11({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get profileId =>
+      columnsByName['profile_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get badgeId =>
+      columnsByName['badge_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get earnedAt =>
+      columnsByName['earned_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get runId =>
+      columnsByName['run_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get detail =>
+      columnsByName['detail']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_67(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'run_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL DEFAULT \'\'',
+      defaultValue: const i1.CustomExpression('\'\''),
+    );
+i1.GeneratedColumn<String> _column_68(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'detail',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL DEFAULT \'\'',
+      defaultValue: const i1.CustomExpression('\'\''),
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -1261,6 +1628,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from3To4(migrator, schema);
         return 4;
+      case 4:
+        final schema = Schema5(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from4To5(migrator, schema);
+        return 5;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -1271,10 +1643,12 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
+  required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
     from2To3: from2To3,
     from3To4: from3To4,
+    from4To5: from4To5,
   ),
 );

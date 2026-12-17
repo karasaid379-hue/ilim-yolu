@@ -75,6 +75,33 @@ void main() {
           handle.dispose();
         });
 
+        for (final count in [1, 2]) {
+          testWidgets('$count girdi: birinci ortada ve en yüksek', (
+            tester,
+          ) async {
+            await pumpIy(
+              tester,
+              Align(
+                alignment: Alignment.topCenter,
+                child: IyPodium(entries: sampleEntries.sublist(0, count)),
+              ),
+              palette: palette,
+            );
+            expect(tester.takeException(), isNull);
+            expect(find.byType(IyAvatar), findsNWidgets(count));
+            expect(
+              tester.getCenter(find.byKey(iyPodiumBaseKey(1))).dx,
+              closeTo(tester.getCenter(find.byType(IyPodium)).dx, 0.5),
+            );
+            final heights = [
+              for (final rank in [1, 2, 3])
+                tester.getRect(find.byKey(iyPodiumBaseKey(rank))).height,
+            ];
+            expect(heights[0], greaterThan(heights[1]));
+            expect(heights[1], greaterThan(heights[2]));
+          });
+        }
+
         testWidgets('metin ölçeği 1.6\'da taşma yok', (tester) async {
           await pumpIy(
             tester,
@@ -107,16 +134,16 @@ void main() {
               final heights = <int, double>{};
               for (final rank in [1, 2, 3]) {
                 final digit = find.text('$rank');
-                final clip = find
-                    .ancestor(of: digit, matching: find.byType(ClipRRect))
-                    .first;
-                final block = tester.getRect(clip);
+                final block = tester.getRect(find.byKey(iyPodiumBaseKey(rank)));
                 heights[rank] = block.height;
-                final text = tester.getRect(digit);
+                // Oyun'da rakam avatarın rozetinde, değer kaidededir.
+                final inside = palette == IyPalette.oyun
+                    ? find.text(sampleEntries[rank - 1].value)
+                    : digit;
                 expect(
-                  text.bottom,
+                  tester.getRect(inside).bottom,
                   lessThanOrEqualTo(block.bottom - shell.podiumBaseInset),
-                  reason: '$rank rakamı alt kenarın üstünde',
+                  reason: '$rank. kaidenin içeriği alt kenarın üstünde',
                 );
               }
               expect(

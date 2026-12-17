@@ -17,15 +17,50 @@ final topicCatalogProvider = FutureProvider<TopicCatalog>(
 final dailyProgressProvider = FutureProvider<DailyProgress>((ref) async {
   final id = ref.watch(activeProfileProvider.select((p) => p?.id));
   if (id == null) return DailyProgress.empty;
-  final times = await ref.watch(roundRepositoryProvider).finishedTimes(id);
+  // Gün, turun kaydedildiği andaki yerel gündür (yeniden hesaplanmaz).
+  final days = await ref.watch(roundStatsRepositoryProvider).localDays(id);
   return DailyProgress.compute([
-    for (final time in times) RoundActivity(localTime: time.toLocal()),
+    for (final day in days) RoundActivity(localDay: day),
   ], today: ref.read(clockProvider)());
 });
 
+/// Yanlış tekrarının planlayıcısı: Rehber'in saydığı ile turda sorulan aynı
+/// yoldan gelir.
+final reviewPlannerProvider = Provider<ReviewPlanner>(
+  (ref) => ReviewPlanner(
+    ref.watch(questionRepositoryProvider),
+    ref.watch(mistakeRepositoryProvider),
+    _ProviderClock(ref.watch(clockProvider)),
+  ),
+);
+
+/// Turun soru kaynağı: ayarın `source` alanına göre olağan ya da tekrar.
+final roundQuestionSourceProvider = Provider<RoundQuestionSource>(
+  (ref) => RoutingRoundQuestionSource(
+    standard: StandardRoundQuestionSource(
+      ref.watch(questionRepositoryProvider),
+      ref.watch(roundRepositoryProvider),
+    ),
+    review: ReviewRoundQuestionSource(ref.watch(reviewPlannerProvider)),
+  ),
+);
+
+/// [clockProvider]'ı depo saati olarak verir.
+final class _ProviderClock implements Clock {
+  const _ProviderClock(this._now);
+
+  final DateTime Function() _now;
+
+  @override
+  DateTime now() => _now().toUtc();
+}
+
 /// Ayarı tur ayarına çeviren çözümleyici.
 final intentResolverProvider = Provider<IntentResolver>(
-  (ref) => IntentResolver(ref.watch(questionRepositoryProvider)),
+  (ref) => IntentResolver(
+    ref.watch(questionRepositoryProvider),
+    review: ref.watch(reviewPlannerProvider),
+  ),
 );
 
 /// Ana ekrandaki Başlat'ın hazırlığı: oturum ayarı + seviye + bankadaki soru

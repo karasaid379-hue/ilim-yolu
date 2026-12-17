@@ -1254,21 +1254,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get reviewComingSoon =>
-      'Yanlışlarını tekrar etme özelliği yakında açılacak.';
-
-  @override
-  String get reviewEmpty => 'Henüz yanlış geçmişin yok.';
+  String get reviewEmpty => 'Tekrar edilecek yanlışın yok.';
 
   @override
   String get assistantScopeNote =>
       'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsin.';
-
-  @override
-  String get resultPlaceholder => 'Sonuç ekranı hazırlanıyor.';
-
-  @override
-  String get leaderboardPlaceholder => 'Sıralama yakında açılacak.';
 
   @override
   String get parentGateTitle => 'Bir büyüğün onayı gerekiyor';
@@ -1598,11 +1588,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini sorularınız için bir hocaya veya Diyanet İşleri Başkanlığı\'nın resmî kanallarına danışabilirsiniz.';
 
   @override
-  String get reviewComingSoonFormal =>
-      'Yanlışlarınızı tekrar etme özelliği yakında açılacak.';
-
-  @override
-  String get reviewEmptyFormal => 'Henüz yanlış geçmişiniz yok.';
+  String get reviewEmptyFormal => 'Tekrar edilecek yanlışınız yok.';
 
   @override
   String get assistantReviewTitleFormal => 'Yanlışlarınızı tekrar';
@@ -1735,4 +1721,506 @@ class AppLocalizationsTr extends AppLocalizations {
   String appearanceTextScaleDeviceSpoken(int percent) {
     return 'Cihaz ayarı daha büyük: yüzde $percent kullanılıyor.';
   }
+
+  @override
+  String get resultCorrectPoints => 'Doğru cevap puanları';
+
+  @override
+  String get resultPenalty => 'Yanlış cevap cezası';
+
+  @override
+  String get resultStreakBonus => 'Seri bonusu';
+
+  @override
+  String get resultTotal => 'Toplam';
+
+  @override
+  String resultTimeValue(double seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString';
+  }
+
+  @override
+  String get resultOverflow => 'Bar taştı!';
+
+  @override
+  String get resultAddingToGeneral => 'Genel puana ekleniyor';
+
+  @override
+  String get resultGeneralScore => 'Genel puan';
+
+  @override
+  String get resultWeeklyScore => 'Bu haftaki puan';
+
+  @override
+  String resultCorrectOfTotal(int total, int correct) {
+    return '$total sorudan $correct doğru';
+  }
+
+  @override
+  String get resultReviewMistakes => 'Yanlışları incele';
+
+  @override
+  String get resultSeeLeaderboard => 'Sıralamaya bak';
+
+  @override
+  String get resultNewBadge => 'Yeni rozet!';
+
+  @override
+  String get resultRoundBadge => 'Bu turda kazanıldı';
+
+  @override
+  String get badgesTitle => 'Rozetler';
+
+  @override
+  String get badgeLocked => 'Kilitli';
+
+  @override
+  String badgeEarnedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Kazanılma tarihi: $dateString';
+  }
+
+  @override
+  String get badgeFirstStepName => 'İlk Adım';
+
+  @override
+  String get badgeFirstStepDescription => 'İlk yarışmanı tamamla.';
+
+  @override
+  String get badgeFirstStepDescriptionFormal => 'İlk yarışmanızı tamamlayın.';
+
+  @override
+  String get badgeStreakMasterName => 'Seri Ustası';
+
+  @override
+  String get badgeStreakMasterDescription =>
+      'Bir yarışmada art arda 5 doğru cevap ver.';
+
+  @override
+  String get badgeStreakMasterDescriptionFormal =>
+      'Bir yarışmada art arda 5 doğru cevap verin.';
+
+  @override
+  String get badgeStreakChampionName => 'Seri Şampiyonu';
+
+  @override
+  String get badgeStreakChampionDescription =>
+      'Bir yarışmada art arda 10 doğru cevap ver.';
+
+  @override
+  String get badgeStreakChampionDescriptionFormal =>
+      'Bir yarışmada art arda 10 doğru cevap verin.';
+
+  @override
+  String get badgeSevenDaysName => '7 Gün Serisi';
+
+  @override
+  String get badgeSevenDaysDescription =>
+      'Art arda 7 gün, her gün en az bir yarışma tamamla.';
+
+  @override
+  String get badgeSevenDaysDescriptionFormal =>
+      'Art arda 7 gün, her gün en az bir yarışma tamamlayın.';
+
+  @override
+  String badgeTopicMasterName(String group) {
+    return 'Konu Ustası: $group';
+  }
+
+  @override
+  String badgeTopicMasterDescription(String group) {
+    return '$group konusunda 50 farklı soruda %80 başarı';
+  }
+
+  @override
+  String get badgePatientReaderName => 'Sabırlı Okuyucu';
+
+  @override
+  String get badgePatientReaderDescription =>
+      'En az 10 soruluk 10 süresiz yarışma tamamla.';
+
+  @override
+  String get badgePatientReaderDescriptionFormal =>
+      'En az 10 soruluk 10 süresiz yarışma tamamlayın.';
+
+  @override
+  String get boardTitle => 'Sıralama';
+
+  @override
+  String get boardTabScore => 'Puan';
+
+  @override
+  String get boardTabFastest => 'En hızlı';
+
+  @override
+  String get boardThisDevice => 'Bu cihaz';
+
+  @override
+  String get boardEveryone => 'Herkes';
+
+  @override
+  String get boardOnlineSoon => 'Çevrimiçi sıralama yakında';
+
+  @override
+  String get boardThisWeek => 'Bu hafta';
+
+  @override
+  String get boardAllTime => 'Tüm zamanlar';
+
+  @override
+  String get boardTopicFilter => 'Konu';
+
+  @override
+  String get boardDifficultyFilter => 'Zorluk';
+
+  @override
+  String get boardFilterAll => 'Tümü';
+
+  @override
+  String get boardMixedDifficultyNote =>
+      'Karışık: zorluk ayarı Karışık olan yarışmalar';
+
+  @override
+  String get boardTopicApply => 'Uygula';
+
+  @override
+  String get boardTopicClear => 'Temizle (Tümü)';
+
+  @override
+  String boardTopicMore(String first, int more) {
+    return '$first +$more';
+  }
+
+  @override
+  String get boardTopicSumNote =>
+      'Konu tablolarında her yarışma ayrı hesaplanır; konu puanlarının toplamı genel puanı aşabilir.';
+
+  @override
+  String get boardFastestNote =>
+      '10 soruluk, klasik, ara verilmemiş ve en az 8 doğrulu yarışmalar.';
+
+  @override
+  String boardMedianSeconds(double seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString sn';
+  }
+
+  @override
+  String boardBasedOnCorrect(int count) {
+    return '$count doğru cevap üzerinden';
+  }
+
+  @override
+  String get boardEmpty => 'Bu tabloda henüz sonuç yok.';
+
+  @override
+  String get historyTitle => 'Geçmiş';
+
+  @override
+  String get historyNotRanked => 'Sıralamaya girmez';
+
+  @override
+  String get historyReviewRound => 'Yanlış tekrarı';
+
+  @override
+  String get historyEmpty => 'Henüz tamamlanmış yarışma yok.';
+
+  @override
+  String get historyLoadMore => 'Daha fazla göster';
+
+  @override
+  String get reviewScreenTitle => 'Yanlışları incele';
+
+  @override
+  String reviewYourAnswer(String text) {
+    return 'Senin cevabın: $text';
+  }
+
+  @override
+  String reviewYourAnswerFormal(String text) {
+    return 'Sizin cevabınız: $text';
+  }
+
+  @override
+  String reviewCorrectAnswer(String text) {
+    return 'Doğru cevap: $text';
+  }
+
+  @override
+  String get reviewNoAnswer => 'Cevap verilmedi';
+
+  @override
+  String get reviewSolveAgain => 'Bu soruları tekrar çöz';
+
+  @override
+  String get reviewSolveAgainFormal => 'Bu soruları tekrar çözün';
+
+  @override
+  String get reviewNoMistakes => 'Bu yarışmada yanlışın yok.';
+
+  @override
+  String get reviewNoMistakesFormal => 'Bu yarışmada yanlışınız yok.';
+
+  @override
+  String get reviewQuestionUnavailable => 'Bu soru artık soru paketinde yok.';
+
+  @override
+  String get resultTitle => 'Tur sonucu';
+
+  @override
+  String resultCheerNamed(String name) {
+    return 'MAŞALLAH $name!';
+  }
+
+  @override
+  String resultTitleNamedFormal(String name) {
+    return 'Tur sonucunuz, $name';
+  }
+
+  @override
+  String get resultCheer => 'MAŞALLAH!';
+
+  @override
+  String resultSetupWithMode(String setup, String mode) {
+    return '$setup · $mode';
+  }
+
+  @override
+  String resultPointsValue(int points) {
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    return '+$pointsString';
+  }
+
+  @override
+  String resultPenaltyValue(int points) {
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    return '−$pointsString';
+  }
+
+  @override
+  String get resultStatCorrect => 'Doğru';
+
+  @override
+  String get resultStatWrong => 'Yanlış';
+
+  @override
+  String get resultStatLate => 'Süre doldu';
+
+  @override
+  String get resultStatStreak => 'En uzun seri';
+
+  @override
+  String get resultStatAverage => 'Ortalama süre';
+
+  @override
+  String get resultTimeChartTitle => 'Soru soru cevap süresi';
+
+  @override
+  String get resultTimeChartUnit => 'saniye';
+
+  @override
+  String resultTimeCorrect(int number, String seconds) {
+    return '$number. soru: $seconds, doğru';
+  }
+
+  @override
+  String resultTimeWrong(int number, String seconds) {
+    return '$number. soru: $seconds, yanlış';
+  }
+
+  @override
+  String resultTimeLate(int number) {
+    return '$number. soru: süre doldu';
+  }
+
+  @override
+  String resultScoreFromTo(String from, String to) {
+    return '$from puandan $to puana';
+  }
+
+  @override
+  String get resultPointsTitle => 'Soru soru puan';
+
+  @override
+  String resultPointsRow(int number, String result, String points) {
+    return '$number. soru: $result, $points puan';
+  }
+
+  @override
+  String resultPointsRowBonus(
+    int number,
+    String result,
+    String points,
+    String bonus,
+  ) {
+    return '$number. soru: $result, $points puan, bonus $bonus';
+  }
+
+  @override
+  String get resultPointsShow => 'Göster';
+
+  @override
+  String get resultPointsHide => 'Gizle';
+
+  @override
+  String get resultHadithTitle => 'Bu turdaki hadisler';
+
+  @override
+  String get resultUnavailable => 'Bu sonuç gösterilemiyor.';
+
+  @override
+  String hadithShortRef(String collection, String number, String grade) {
+    return '$collection, $number · $grade';
+  }
+
+  @override
+  String hadithFullRef(String collection, String number, String numbering) {
+    return '$collection, $number ($numbering)';
+  }
+
+  @override
+  String hadithGradeLine(String grade, String grader) {
+    return 'Derece: $grade ($grader)';
+  }
+
+  @override
+  String hadithTranslationLine(String source) {
+    return 'Tercüme kaynağı: $source';
+  }
+
+  @override
+  String get hadithGradeSahih => 'Sahih';
+
+  @override
+  String get hadithGradeHasen => 'Hasen';
+
+  @override
+  String get hadithGradeZayif => 'Zayıf';
+
+  @override
+  String get hadithGradeMevzu => 'Mevzû';
+
+  @override
+  String get boardFastestOrder => 'Önce doğru sayısı, sonra süre';
+
+  @override
+  String get boardRankHeader => 'Sıra';
+
+  @override
+  String get boardNameHeader => 'Ad';
+
+  @override
+  String get boardTimeHeader => 'Süre';
+
+  @override
+  String boardFilterLabel(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get historyScoreUnit => 'puan';
+
+  @override
+  String get historyGeneralScore => 'Genel puan';
+
+  @override
+  String get historyWeekScore => 'Bu haftaki puan';
+
+  @override
+  String get historyRoundsTitle => 'Yarışmalar';
+
+  @override
+  String get historyTopicsTitle => 'Konu başarısı';
+
+  @override
+  String historyTopicStat(int answered, int correct) {
+    return '$answered cevapta $correct doğru';
+  }
+
+  @override
+  String get historyTopicEmpty => 'Henüz cevap yok';
+
+  @override
+  String historyDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String historyDayNumber(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.d(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String historyMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String historyYear(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.y(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String badgesEarnedCount(int total, String count) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      '0': 'hiçbiri kazanılmadı',
+      '1': '1’i kazanıldı',
+      '2': '2’si kazanıldı',
+      '3': '3’ü kazanıldı',
+      '4': '4’ü kazanıldı',
+      '5': '5’i kazanıldı',
+      '6': '6’sı kazanıldı',
+      '7': '7’si kazanıldı',
+      '8': '8’i kazanıldı',
+      '9': '9’u kazanıldı',
+      '10': '10’u kazanıldı',
+      'other': '$count tanesi kazanıldı',
+    });
+    return '$total rozetten $_temp0';
+  }
+
+  @override
+  String get historyLink => 'Geçmiş ve rozetler';
+
+  @override
+  String get homeStatWeekUnit => 'bu hafta puan';
+
+  @override
+  String get homeStatRankUnit => 'cihazda sıra';
+
+  @override
+  String get homeStatNoRank => '—';
 }

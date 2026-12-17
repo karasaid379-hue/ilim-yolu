@@ -19,21 +19,6 @@ final intentParserProvider = Provider<IntentParser>(
   (ref) => RuleBasedIntentParser(),
 );
 
-/// Yanlış tekrarının durumu.
-enum ReviewAvailability {
-  /// Özellik henüz yok (A5'e kadar): "yakında açılacak".
-  comingSoon,
-
-  /// Özellik var ama geçmiş boş: "Henüz yanlış geçmişin yok".
-  noHistory,
-}
-
-/// Yanlış tekrarı istenince ne söyleneceği. A5'te `MistakeRepository`
-/// bağlanınca geçmişe göre hesaplanır; o zamana kadar "yakında".
-final reviewAvailabilityProvider = Provider<ReviewAvailability>(
-  (ref) => ReviewAvailability.comingSoon,
-);
-
 /// Rehber kartının durumu.
 @immutable
 sealed class AssistantView {
@@ -88,14 +73,11 @@ final class AssistantRefused extends AssistantView {
   final List<String> suggestedTopicIds;
 }
 
-/// Yanlış tekrarı istendi: yalnızca bilgi; kart, boş tur ya da sahte tur
-/// oluşmaz.
+/// Yanlış tekrarı istendi ama tekrar edilecek yanlış yok: yalnızca bilgi;
+/// kart, boş tur ya da sahte tur oluşmaz.
 final class AssistantReviewInfo extends AssistantView {
   /// Durum.
-  const AssistantReviewInfo(super.command, this.availability);
-
-  /// Hangi bilgi.
-  final ReviewAvailability availability;
+  const AssistantReviewInfo(super.command);
 }
 
 /// Komut çözülürken beklenmeyen bir hata oldu (ör. veritabanı): sabit hata
@@ -277,7 +259,13 @@ class AssistantController extends Notifier<AssistantView> {
     final (rules, saved, catalog) = env;
     final resolution = await ref
         .read(intentResolverProvider)
-        .resolve(parsed, saved: saved, rules: rules, catalog: catalog);
+        .resolve(
+          parsed,
+          saved: saved,
+          rules: rules,
+          catalog: catalog,
+          profileId: ref.read(activeProfileProvider)?.id,
+        );
     if (!_current(token)) return;
     _show(command, resolution);
   }
@@ -290,9 +278,33 @@ class AssistantController extends Notifier<AssistantView> {
       final env = await _environment();
       if (!_current(token) || env == null) return;
       final (rules, _, catalog) = env;
-      final resolution = await ref
-          .read(intentResolverProvider)
-          .resolveSettings(settings, rules: rules, catalog: catalog);
+      final resolver = ref.read(intentResolverProvider);
+      // Tekrar kartında [Değiştir] turu olağan tura çevirmez: sayı, süre,
+      // eksi puan ve konu yeni ayardan alınır.
+      final review =
+          view is AssistantReady &&
+          view.plan.config.source == RoundSource.review;
+      final resolution = review
+          ? await resolver.resolve(
+              Parsed(
+                intent: QuizIntent(
+                  kind: QuizIntentKind.reviewMistakes,
+                  topics: settings.topics,
+                  questionCount: settings.count,
+                  timeMode: settings.mode,
+                ),
+                source: IntentSource.rules,
+              ),
+              saved: settings,
+              rules: rules,
+              catalog: catalog,
+              profileId: ref.read(activeProfileProvider)?.id,
+            )
+          : await resolver.resolveSettings(
+              settings,
+              rules: rules,
+              catalog: catalog,
+            );
       if (!_current(token)) return;
       _show(view.command, resolution);
     });
@@ -302,10 +314,7 @@ class AssistantController extends Notifier<AssistantView> {
     state = switch (resolution) {
       RoundPlan() => AssistantReady(command, resolution),
       NoQuestions(:final notices) => AssistantNoQuestions(command, notices),
-      ReviewUnavailable() => AssistantReviewInfo(
-        command,
-        ref.read(reviewAvailabilityProvider),
-      ),
+      ReviewEmpty() => AssistantReviewInfo(command),
     };
   }
 }

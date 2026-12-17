@@ -29,6 +29,7 @@ final class RoundConfig {
     required AgeLevel level,
     required AgePreset agePreset,
     RoundSource source = RoundSource.standard,
+    Set<String> onlyQuestionIds = const {},
   }) {
     if (!ProfileSettings.isValidCount(requestedCount)) {
       throw ArgumentError.value(
@@ -48,6 +49,7 @@ final class RoundConfig {
       level: level,
       agePreset: agePreset,
       source: source,
+      onlyQuestionIds: Set.unmodifiable(onlyQuestionIds),
     );
   }
 
@@ -61,6 +63,7 @@ final class RoundConfig {
     required this.level,
     required this.agePreset,
     required this.source,
+    required this.onlyQuestionIds,
   });
 
   /// Konular. Seçili kipte seviyeye uygun alt konulara açılmış kimliklerdir.
@@ -90,6 +93,10 @@ final class RoundConfig {
   /// Kaynak.
   final RoundSource source;
 
+  /// Yalnız tekrar turunda: boş değilse tur bu soruların çözülmemiş
+  /// yanlışlarıyla sınırlanır ve dolgu yapılmaz ("bu soruları tekrar çöz").
+  final Set<String> onlyQuestionIds;
+
   /// Turda sorulacak soru sayısı: `min(requestedCount, availableCount)`.
   int get questionCount => min(requestedCount, availableCount);
 
@@ -108,7 +115,9 @@ final class RoundConfig {
           other.penalty == penalty &&
           other.level == level &&
           other.agePreset == agePreset &&
-          other.source == source;
+          other.source == source &&
+          other.onlyQuestionIds.length == onlyQuestionIds.length &&
+          other.onlyQuestionIds.containsAll(onlyQuestionIds);
 
   @override
   int get hashCode => Object.hash(
@@ -121,6 +130,7 @@ final class RoundConfig {
     level,
     agePreset,
     source,
+    Object.hashAllUnordered(onlyQuestionIds),
   );
 
   @override

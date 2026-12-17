@@ -22,7 +22,7 @@ void main() {
       (homePath, HomeScreen),
       (settingsPath, QuizSettingsScreen),
       (profilePath, ProfileScreen),
-      (leaderboardPath, LeaderboardPlaceholderScreen),
+      (leaderboardPath, LeaderboardScreen),
     ]) {
       final app = await pumpApp(
         tester,
@@ -95,7 +95,7 @@ void main() {
       initialLocation: sonucLocation('run-1'),
     );
     expect(app.location, sonucLocation('run-1'));
-    expect(find.byType(ResultPlaceholderScreen), findsOneWidget);
+    expect(find.byType(ResultScreen), findsOneWidget);
     expect(find.byType(RoundScreen), findsNothing);
   });
 

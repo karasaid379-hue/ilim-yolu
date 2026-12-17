@@ -2,6 +2,8 @@
 //   dart run drift_dev make-migrations
 //   dart run drift_dev schema generate drift_schemas/user_db \
 //     test/drift/user_db/generated
+import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:ilim_core/ilim_core.dart';
@@ -404,6 +406,196 @@ void main() {
           ]),
           reason: 'v$start başlangıç',
         );
+      }
+    });
+  });
+
+  group('v4 → v5: sıralama, geçmiş ve rozet (A5)', () {
+    /// v4 şemasında bir profil, farklı türden turlar, cevaplar, iki rozet ve
+    /// bir giden kutusu kaydı.
+    Future<UserDatabase> openV4() async {
+      final schema = await verifier.schemaAt(4);
+      addTearDown(schema.close);
+      final raw = schema.rawDatabase
+        ..execute(
+          'INSERT INTO profiles (id, name, age, level, theme_mode, avatar_id, '
+          "created_at, last_used_at) VALUES (1, 'Kukla', 30, 'yetiskin', "
+          "'auto', 'a', 10, 20)",
+        );
+      void insertRound(
+        String runId, {
+        String mode = 'classic',
+        String source = 'standard',
+        int paused = 0,
+        int? guarantee = 80,
+        int correct = 10,
+        int questions = 10,
+        int finished = 200,
+      }) {
+        final config = jsonEncode({
+          'topics': <String>[],
+          'difficulty': 'medium',
+          'question_count': questions,
+          'penalty': false,
+        });
+        raw
+          ..execute(
+            'INSERT INTO rounds (run_id, profile_id, config_json, source, '
+            'mode, pack_version, started_at, finished_at, paused, raw_score, '
+            'streak_bonus, score, bar_capacity, correct_count, wrong_count, '
+            'late_count, best_streak, guarantee_percent) VALUES '
+            "('$runId', 1, '$config', '$source', "
+            "'$mode', '1.0.0', 100, $finished, $paused, 900, 0, 900, 1000, "
+            '$correct, 0, 0, 3, ${guarantee ?? 'NULL'})',
+          )
+          ..execute(
+            'INSERT INTO round_answers (run_id, idx, question_id, choice, '
+            'correct, reading_ms, answer_ms, points, bonus) VALUES '
+            "('$runId', 0, 'kukla-0001', 1, 1, 0, 1500, 90, 0)",
+          );
+      }
+
+      insertRound('temiz', finished: 201);
+      insertRound('arali', paused: 1, finished: 202);
+      insertRound('eski', guarantee: null);
+      insertRound('rahat', mode: 'relaxed');
+      insertRound('suresiz', mode: 'untimed');
+      insertRound('tekrar', source: 'review');
+      insertRound('yedi', correct: 7);
+      insertRound('onbes', questions: 15);
+      insertRound('sekiz', correct: 8);
+      raw
+        ..execute(
+          'INSERT INTO badges (profile_id, badge_id, earned_at) VALUES '
+          "(1, 'first_step', 111), (1, 'streak_master', 222)",
+        )
+        ..execute(
+          'INSERT INTO outbox (profile_id, kind, payload_json, created_at) '
+          "VALUES (1, 'round_finished', '{}', 300)",
+        );
+      final database = UserDatabase(schema.newConnection());
+      addTearDown(database.close);
+      await verifier.migrateAndValidate(database, database.schemaVersion);
+      return database;
+    }
+
+    test(
+      'bayraklar RoundRules ile aynı; belirsiz kayıt hız adayı değil',
+      () async {
+        final database = await openV4();
+        final rows = await database
+            .customSelect('SELECT * FROM rounds ORDER BY run_id')
+            .get();
+        final speed = {
+          for (final row in rows)
+            if (row.read<int>('speed_eligible') == 1)
+              row.read<String>('run_id'),
+        };
+        expect(speed, {'temiz', 'sekiz'});
+
+        final repository = DriftRoundRepository(database);
+        for (final row in rows) {
+          final runId = row.read<String>('run_id');
+          final round = (await repository.byRunId(runId))!;
+          expect(
+            row.read<int>('counts_toward_score') == 1,
+            RoundRules.countsTowardScore(round),
+            reason: runId,
+          );
+          expect(
+            row.read<int>('speed_eligible') == 1,
+            RoundRules.qualifiesForFastest(round),
+            reason: runId,
+          );
+          expect(row.data['local_day'], isNull);
+        }
+      },
+    );
+
+    test('veri korunur: cevap zamanı turun bitişi, konu boş', () async {
+      final database = await openV4();
+
+      expect(await _count(database, 'rounds'), 9);
+      expect(await _count(database, 'round_answers'), 9);
+      expect(await _count(database, 'outbox'), 1);
+      final answers = await database
+          .customSelect(
+            'SELECT a.*, r.finished_at AS finished FROM round_answers a '
+            'JOIN rounds r ON r.run_id = a.run_id',
+          )
+          .get();
+      for (final answer in answers) {
+        expect(answer.data['answered_at'], answer.data['finished']);
+        expect(answer.data['topic_id'], isNull);
+        expect(answer.data['difficulty'], isNull);
+        expect(answer.data['points'], 90);
+      }
+      expect(
+        await database.customSelect('PRAGMA foreign_key_check').get(),
+        isEmpty,
+      );
+    });
+
+    test('badges yeniden kurulur: eski satırlar durur, detail boş', () async {
+      final database = await openV4();
+
+      final rows = await database
+          .customSelect('SELECT * FROM badges ORDER BY badge_id')
+          .get();
+      expect(
+        [for (final row in rows) row.data],
+        [
+          {
+            'profile_id': 1,
+            'badge_id': 'first_step',
+            'earned_at': 111,
+            'run_id': '',
+            'detail': '',
+          },
+          {
+            'profile_id': 1,
+            'badge_id': 'streak_master',
+            'earned_at': 222,
+            'run_id': '',
+            'detail': '',
+          },
+        ],
+      );
+      // Yeni birincil anahtar: aynı rozet farklı ayrıntıyla eklenebilir.
+      await database.customStatement(
+        'INSERT INTO badges (profile_id, badge_id, detail, earned_at) VALUES '
+        "(1, 'topic_master', 'kukla', 1), (1, 'topic_master', 'ornek', 1)",
+      );
+      await DriftProfileRepository(database).delete(1);
+      for (final table in ['rounds', 'round_answers', 'badges', 'outbox']) {
+        expect(await _count(database, table), 0, reason: table);
+      }
+    });
+
+    test('v1, v2, v3 ve v4 başlangıçlarında indeksler', () async {
+      for (final start in [1, 2, 3, 4]) {
+        final schema = await verifier.schemaAt(start);
+        addTearDown(schema.close);
+        final database = UserDatabase(schema.newConnection());
+        addTearDown(database.close);
+
+        await verifier.migrateAndValidate(database, database.schemaVersion);
+
+        final rows = await database
+            .customSelect("SELECT name FROM sqlite_master WHERE type = 'index'")
+            .get();
+        final names = {for (final row in rows) row.read<String>('name')};
+        expect(
+          names,
+          containsAll([
+            'rounds_profile_history',
+            'rounds_finished',
+            'rounds_profile_score',
+            'answers_question_time',
+          ]),
+          reason: 'v$start başlangıç',
+        );
+        expect(names, isNot(contains('rounds_profile')), reason: 'v$start');
       }
     });
   });

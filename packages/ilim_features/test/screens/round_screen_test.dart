@@ -14,6 +14,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ilim_audio/ilim_audio.dart';
 import 'package:ilim_core/ilim_core.dart';
@@ -52,6 +53,15 @@ IyTimerBar _timer(WidgetTester tester) =>
 
 IyRoundOverlay _overlay(WidgetTester tester) =>
     tester.widget<IyRoundOverlay>(find.byType(IyRoundOverlay));
+
+/// Sorgusu hata atan yanlış deposu (tekrar turunda veri hatası).
+Override _brokenMistakes() => reviewPlannerProvider.overrideWithValue(
+  ReviewPlanner(
+    FakeQuestions(),
+    FakeMistakes(FakeRounds())..error = 'kukla veritabanı hatası',
+    const SystemClock(),
+  ),
+);
 
 void main() {
   group('başlangıç', () {
@@ -841,7 +851,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(rig.location, sonucLocation('run-1'));
+      expect(
+        rig.app.router.routerDelegate.currentConfiguration.uri.toString(),
+        sonucLocation('run-1', justFinished: true),
+      );
       expect(rig.container.read(pendingRoundProvider), isNull);
     });
 
@@ -871,7 +884,10 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(rig.location, sonucLocation('run-1'));
+      expect(
+        rig.app.router.routerDelegate.currentConfiguration.uri.toString(),
+        sonucLocation('run-1', justFinished: true),
+      );
     });
 
     testWidgets('kayıt hatası: "Tekrar dene" aynı kimlikle tek kayıt yazar, '
@@ -986,12 +1002,13 @@ void main() {
       expect(rig.container.read(pendingRoundProvider), isNull);
     });
 
-    testWidgets('yanlışların tekrarı kaynağı: güvenli hata ekranı', (
+    testWidgets('veri hatası (yanlış deposu): güvenli hata ekranı', (
       tester,
     ) async {
       final rig = await ScreenRig.open(
         tester,
         config: kuklaConfig(age: 19, source: RoundSource.review),
+        overrides: [_brokenMistakes()],
       );
       await tester.pumpAndSettle();
 
@@ -1019,6 +1036,7 @@ void main() {
         tester,
         palette: IyPalette.modern,
         config: kuklaConfig(age: 40, source: RoundSource.review),
+        overrides: [_brokenMistakes()],
       );
       await tester.pumpAndSettle();
       expect(find.text(_l10n.roundStartErrorBodyModern), findsOneWidget);

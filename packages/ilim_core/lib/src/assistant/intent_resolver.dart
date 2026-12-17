@@ -4,10 +4,12 @@ library;
 import 'package:collection/collection.dart';
 import 'package:meta/meta.dart';
 
+import '../content/levels.dart';
 import '../content/question_selection.dart';
 import '../content/repositories.dart';
 import '../content/topic.dart';
 import '../content/topic_selection.dart';
+import '../round/review_round_question_source.dart';
 import '../round/round_config.dart';
 import '../user/age_rules.dart';
 import '../user/models.dart';
@@ -180,40 +182,51 @@ final class NoQuestions extends IntentResolution {
   String toString() => 'NoQuestions($notices)';
 }
 
-/// Yanlışları tekrar henüz yok (A5'e kadar): "yakında açılacak" bilgisi.
-/// Kart, boş tur ya da sahte tur oluşmaz.
-final class ReviewUnavailable extends IntentResolution {
+/// Tekrar edilecek yanlış yok: kart, boş tur ya da sahte tur oluşmaz.
+final class ReviewEmpty extends IntentResolution {
   /// Sonuç.
-  const ReviewUnavailable();
+  const ReviewEmpty();
 
   @override
-  bool operator ==(Object other) => other is ReviewUnavailable;
+  bool operator ==(Object other) => other is ReviewEmpty;
 
   @override
-  int get hashCode => (ReviewUnavailable).hashCode;
+  int get hashCode => (ReviewEmpty).hashCode;
 
   @override
-  String toString() => 'ReviewUnavailable';
+  String toString() => 'ReviewEmpty';
 }
 
 /// Niyeti ve kayıtlı ayarları tur ayarına çevirir.
 final class IntentResolver {
-  /// [questions] bankadaki soru sayısını verir.
-  const IntentResolver(this._questions);
+  /// [questions] bankadaki soru sayısını verir. [review] verilmezse tekrar
+  /// niyeti her zaman [ReviewEmpty] olur.
+  const IntentResolver(this._questions, {this._review});
 
   final QuestionRepository _questions;
+  final ReviewPlanner? _review;
 
   /// Rehber sonucunu çözer. `null` alanlar [saved]'dan doldurulur ve
   /// [FromSavedSetting] notuyla işaretlenir.
+  ///
+  /// Yanlış tekrarı [profileId] ister; konu yalnız niyette verilmişse
+  /// sınırlanır (kayıtlı konu seçimi tekrarı daraltmaz).
   Future<IntentResolution> resolve(
     Parsed parsed, {
     required ProfileSettings saved,
     required AgeRules rules,
     required TopicCatalog catalog,
+    int? profileId,
   }) async {
     final intent = parsed.intent;
     if (intent.kind == QuizIntentKind.reviewMistakes) {
-      return const ReviewUnavailable();
+      return _resolveReview(
+        parsed,
+        saved: saved,
+        rules: rules,
+        catalog: catalog,
+        profileId: profileId,
+      );
     }
     final fromSaved = <SettingField>{
       if (intent.topics == null) SettingField.topics,
@@ -257,44 +270,8 @@ final class IntentResolver {
   }) async {
     final level = rules.contentLevel;
     final all = [...notices];
-    TopicSelection topics = TopicSelection.mixed;
-    if (settings.topics case SelectedTopics(:final ids)) {
-      final expanded = <String>{};
-      for (final id in ids) {
-        // Paket güncellemesiyle kalkmış kimlikler sessizce düşer; kalan
-        // yoksa aşağıda "soru yok" olur. Boş küme "Karışık" sayılmaz.
-        if (catalog.groupById(id) != null || catalog.topicById(id) != null) {
-          expanded.addAll(catalog.expand([id]));
-        }
-      }
-      final allowed = [
-        for (final id in expanded)
-          if (catalog.topicById(id)!.isAvailableFor(level)) id,
-      ];
-      final removed = [
-        for (final id in expanded)
-          if (!allowed.contains(id)) id,
-      ];
-      if (removed.isNotEmpty) {
-        final groups = {
-          for (final id in removed) catalog.topicById(id)!.groupId,
-        };
-        all.add(
-          LevelFiltered(
-            removedTopicIds: removed,
-            suggestedTopicIds: [
-              for (final topic in catalog.topics)
-                if (groups.contains(topic.groupId) &&
-                    topic.isAvailableFor(level) &&
-                    !allowed.contains(topic.id))
-                  topic.id,
-            ],
-          ),
-        );
-      }
-      if (allowed.isEmpty) return NoQuestions(all);
-      topics = SelectedTopics(allowed);
-    }
+    final topics = _levelTopics(settings.topics, level, catalog, all);
+    if (topics == null) return NoQuestions(all);
 
     // Tur kaynağı (`StandardRoundQuestionSource`) aynı kurucuyu kullanır;
     // böylece burada sayılan, turda gelen soru sayısıdır.
@@ -322,6 +299,114 @@ final class IntentResolver {
         agePreset: rules.preset,
       ),
       all,
+    );
+  }
+
+  /// Konu seçimini alt konulara açar ve seviyeye göre süzer; çıkarılanları
+  /// [notices]'a yazar. Seçimden hiç konu kalmazsa `null`.
+  TopicSelection? _levelTopics(
+    TopicSelection selection,
+    AgeLevel level,
+    TopicCatalog catalog,
+    List<RoundNotice> notices,
+  ) {
+    if (selection is! SelectedTopics) return TopicSelection.mixed;
+    final ids = selection.ids;
+    final expanded = <String>{};
+    for (final id in ids) {
+      // Paket güncellemesiyle kalkmış kimlikler sessizce düşer; kalan
+      // yoksa aşağıda "soru yok" olur. Boş küme "Karışık" sayılmaz.
+      if (catalog.groupById(id) != null || catalog.topicById(id) != null) {
+        expanded.addAll(catalog.expand([id]));
+      }
+    }
+    final allowed = [
+      for (final id in expanded)
+        if (catalog.topicById(id)!.isAvailableFor(level)) id,
+    ];
+    final removed = [
+      for (final id in expanded)
+        if (!allowed.contains(id)) id,
+    ];
+    if (removed.isNotEmpty) {
+      final groups = {for (final id in removed) catalog.topicById(id)!.groupId};
+      notices.add(
+        LevelFiltered(
+          removedTopicIds: removed,
+          suggestedTopicIds: [
+            for (final topic in catalog.topics)
+              if (groups.contains(topic.groupId) &&
+                  topic.isAvailableFor(level) &&
+                  !allowed.contains(topic.id))
+                topic.id,
+          ],
+        ),
+      );
+    }
+    return allowed.isEmpty ? null : SelectedTopics(allowed);
+  }
+
+  Future<IntentResolution> _resolveReview(
+    Parsed parsed, {
+    required ProfileSettings saved,
+    required AgeRules rules,
+    required TopicCatalog catalog,
+    required int? profileId,
+  }) async {
+    final planner = _review;
+    if (planner == null || profileId == null) return const ReviewEmpty();
+    final intent = parsed.intent;
+    final fromSaved = <SettingField>{
+      if (intent.questionCount == null) SettingField.questionCount,
+      if (intent.timeMode == null) SettingField.timeMode,
+    };
+    final settings = saved.copyWith(
+      count: intent.questionCount,
+      mode: intent.timeMode,
+    );
+    final notices = <RoundNotice>[
+      if ((parsed.requestedCount, intent.questionCount)
+          case (final int requested, final int adjusted)
+          when requested != adjusted)
+        CountAdjusted(requested: requested, adjusted: adjusted),
+      if (fromSaved.isNotEmpty) FromSavedSetting(fromSaved),
+    ];
+    final level = rules.contentLevel;
+    final topics = _levelTopics(
+      intent.topics ?? TopicSelection.mixed,
+      level,
+      catalog,
+      notices,
+    );
+    if (topics == null) return NoQuestions(notices);
+    final plan = await planner.plan(
+      profileId: profileId,
+      level: level,
+      topics: topics,
+      count: settings.count,
+    );
+    if (plan.isEmpty) return const ReviewEmpty();
+    if (plan.isInsufficient) {
+      notices.add(
+        FewQuestions(
+          requested: settings.count,
+          available: plan.questions.length,
+        ),
+      );
+    }
+    return RoundPlan(
+      RoundConfig(
+        topics: topics,
+        difficulty: Difficulty.mixed,
+        requestedCount: settings.count,
+        availableCount: plan.questions.length,
+        timeMode: settings.mode,
+        penalty: SettingsPolicy.enforce(settings, rules).penalty,
+        level: level,
+        agePreset: rules.preset,
+        source: RoundSource.review,
+      ),
+      notices,
     );
   }
 }

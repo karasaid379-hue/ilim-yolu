@@ -18,8 +18,16 @@
    - Sekmeler: **Puan** ve **En hızlı**. Kapsam: "Bu cihaz" (gerçek); "Herkes" sekmesi Dal 1'de "Çevrimiçi sıralama yakında" bilgisi gösterir ve `FeatureModule.leaderboardSources` ile Dal 2'de dolar.
    - Puan: haftalık (Pazartesi 00:00 Europe/Istanbul'da sıfırlanır) ve tüm zamanlar; değer = toplam (ham puan + seri bonusu). Klasik ve rahat turlar girer; süresiz turlar ve tekrar turları girmez.
    - En hızlı: yalnızca standart turlar (10 soru, klasik mod, ara verilmemiş) ve en az 8/10 doğru; ölçü doğru cevapların **ortanca** süresi; eşitlikte doğru sayısı, sonra tarih.
-   - Filtreler: dönem, konu, zorluk (kolay / orta / zor / karışık); yaş bandı yalnızca bilgi olarak gösterilir (cihazda aile profilleri karışık).
+   - Filtreler: dönem, konu (çoklu seçim: seçili grupların payları toplanır; boş seçim = Tümü), zorluk (kolay / orta / zor / karışık); yaş bandı yalnızca bilgi olarak gösterilir (cihazda aile profilleri karışık).
    - Podyum (1. ortada ve en yüksek) + liste + "sen" satırı.
+
+## Kesinleşen kurallar (uygulamada; yukarıdaki maddelerle çelişirse bunlar geçerli)
+
+- Sonuç ekranında "doğruluk" yüzdesi yoktur; eksi puan cezası ayrı satırdır.
+- Genel ve haftalık puan: uygun turlar (klasik/rahat, tekrar değil, tamamlanmış). Filtreli puan tur başına `max(0, Σ (points + bonus))`; ceza iki kez çıkarılmaz. Hafta İstanbul haftasıdır.
+- En hızlı: 10 soru, klasik, ara verilmemiş, en az 8 doğru; filtreye uyan en az 2 doğru; sıra doğru sayısı, ortanca süre, tarih, `runId`.
+- Rozetler profil başına bir kez (Konu Ustası konu grubu başına); 7 Gün Serisi art arda 7 yerel takvim günü; Konu Ustası soru başına ilk cevap, en az 50 soru ve %80; Sabırlı Okuyucu 10 süresiz tur (≥ 10 soru).
+- "Karışık" zorluk filtresi yalnız Karışık ayarlı turları sayar.
 
 ## Kapsam dışı
 
@@ -27,15 +35,15 @@ Küresel sıralama (B3), çevrimiçi rozet paylaşımı.
 
 ## Kabul ölçütleri
 
-- [ ] Haftalık kova hesabı testleri (Pazartesi sınırı, saat dilimi, yaz saati olmayan Türkiye).
-- [ ] En hızlı uygunluk ve ortanca testleri (çift/tek sayıda doğru cevap).
-- [ ] Rozet kuralları testleri.
-- [ ] `MistakeRepository` testleri: sonradan doğru cevaplanan soru listeden çıkıyor; yetmeyince zayıf konulardan tamamlanıyor; hiç yanlış yoksa boş sonuç ve "tekrar edilecek yanlışın yok" bilgisi.
-- [ ] Sonuç ekranı: ham puan, seri bonusu ve toplam doğru; "/" ile en yüksek puan veya "%" yok; taşma kutlaması yalnızca toplam > bar kapasitesi iken (widget + golden).
-- [ ] Süresiz ve tekrar turları sıralama sorgularına girmiyor.
-- [ ] Podyumda 1. sıra ortada ve en yüksek blokta (golden test; tuval sürümündeki hata tekrar etmesin).
-- [ ] Sonuç animasyonu "hareketi azalt"ta anlık.
-- [ ] `offline_smoke_test`: tur → sonuç → sıralamada yeni tur görünüyor.
+- [x] Haftalık kova hesabı testleri (Pazartesi sınırı, saat dilimi, yaz saati olmayan Türkiye).
+- [x] En hızlı uygunluk ve ortanca testleri (çift/tek sayıda doğru cevap).
+- [x] Rozet kuralları testleri.
+- [x] `MistakeRepository` testleri: sonradan doğru cevaplanan soru listeden çıkıyor; yetmeyince zayıf konulardan tamamlanıyor; hiç yanlış yoksa boş sonuç ve "tekrar edilecek yanlışın yok" bilgisi.
+- [x] Sonuç ekranı: ham puan, seri bonusu ve toplam doğru; "/" ile en yüksek puan veya "%" yok; taşma kutlaması yalnızca toplam > bar kapasitesi iken (widget + golden).
+- [x] Süresiz ve tekrar turları sıralama sorgularına girmiyor.
+- [x] Podyumda 1. sıra ortada ve en yüksek blokta (golden test; tuval sürümündeki hata tekrar etmesin).
+- [x] Sonuç animasyonu "hareketi azalt"ta anlık.
+- [ ] `offline_smoke_test`: tur → sonuç → sıralamada yeni tur görünüyor (yazıldı ve analiz edildi; cihazda koşulacak).
 
 ## Kapı
 

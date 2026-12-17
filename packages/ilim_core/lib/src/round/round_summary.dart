@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:meta/meta.dart';
 
 import '../scoring/score_bar_geometry.dart';
+import '../stats/median.dart';
 import 'round_state.dart';
 
 /// Bir turun puan özeti. Sonuçlardan ([RoundSummary.fromOutcomes]) türetilir;
@@ -96,18 +97,9 @@ final class RoundSummary {
       longestStreak: longest,
       stars: bar.stars,
       averageResponseMs: answered == 0 ? null : answeredMsSum ~/ answered,
-      medianCorrectMs: _median(correctMs),
+      medianCorrectMs: medianMs(correctMs),
       wasPaused: wasPaused,
     );
-  }
-
-  static int? _median(List<int> values) {
-    if (values.isEmpty) return null;
-    final sorted = [...values]..sort();
-    final mid = sorted.length ~/ 2;
-    return sorted.length.isOdd
-        ? sorted[mid]
-        : (sorted[mid - 1] + sorted[mid]) ~/ 2;
   }
 
   /// Ham puan: doğru puanları eksi cezalar (eksi olabilir).

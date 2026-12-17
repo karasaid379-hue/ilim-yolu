@@ -412,4 +412,44 @@ void main() {
     const Clock clock = SystemClock();
     expect(clock.now().isUtc, isTrue);
   });
+
+  group('cevabın konu ve zorluğu', () {
+    const tagged = RoundAnswerRecord(
+      index: 0,
+      questionId: 'kukla-0001',
+      choice: 1,
+      correct: true,
+      readingMs: 2500,
+      answerMs: 3000,
+      points: 91,
+      bonus: 0,
+      topicId: 'kukla.konu',
+      difficulty: Difficulty.hard,
+    );
+
+    test('eşitliğe girer; metin okuma süresi taşımaz', () {
+      expect(tagged, isNot(_answer));
+      expect(tagged.hashCode, isNot(_answer.hashCode));
+      expect(_answer.topicId, isNull);
+      expect(_answer.difficulty, isNull);
+      expect(tagged.toString(), 'RoundAnswerRecord(0, kukla-0001)');
+    });
+
+    test('giden kutusu yükü v2 değişmez: konu ve zorluk yazılmaz', () {
+      final payload = jsonDecode(
+        encodeRoundPayload(directRound(answers: const [tagged])),
+      ) as Map<String, Object?>;
+      expect(payload['v'], 2);
+      final answer =
+          (payload['answers']! as List<Object?>).single!
+              as Map<String, Object?>;
+      expect(answer.keys, [
+        'idx',
+        'question_id',
+        'choice',
+        'reading_ms',
+        'answer_ms',
+      ]);
+    });
+  });
 }

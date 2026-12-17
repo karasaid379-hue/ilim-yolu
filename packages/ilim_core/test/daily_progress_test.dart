@@ -5,7 +5,7 @@ void main() {
   final today = DateTime(2026, 3, 10, 9);
   RoundActivity at(int day, [int hour = 12, bool completed = true]) =>
       RoundActivity(
-        localTime: DateTime(2026, 3, day, hour),
+        localDay: LocalDay.of(DateTime(2026, 3, day, hour)),
         completed: completed,
       );
 
@@ -42,8 +42,8 @@ void main() {
 
   test('gün sınırı: gece yarısından önce ve sonra ayrı günler', () {
     final progress = DailyProgress.compute([
-      RoundActivity(localTime: DateTime(2026, 3, 9, 23, 59, 59)),
-      RoundActivity(localTime: DateTime(2026, 3, 10)),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 3, 9, 23, 59, 59))),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 3, 10))),
     ], today: today);
     expect(progress.roundsToday, 1);
     expect(progress.streakDays, 2);
@@ -88,9 +88,9 @@ void main() {
 
   test('ay ve yıl geçişi', () {
     final progress = DailyProgress.compute([
-      RoundActivity(localTime: DateTime(2026, 1, 1, 10)),
-      RoundActivity(localTime: DateTime(2025, 12, 31, 10)),
-      RoundActivity(localTime: DateTime(2025, 12, 30, 10)),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 1, 1, 10))),
+      RoundActivity(localDay: LocalDay.of(DateTime(2025, 12, 31, 10))),
+      RoundActivity(localDay: LocalDay.of(DateTime(2025, 12, 30, 10))),
     ], today: DateTime(2026, 1, 1, 18));
     expect(progress.streakDays, 3);
   });
@@ -98,9 +98,9 @@ void main() {
   test('yaz saati geçişi günü kaydırmaz', () {
     // Saat dilimi ne olursa olsun yalnızca yıl/ay/gün okunur.
     final progress = DailyProgress.compute([
-      RoundActivity(localTime: DateTime(2026, 3, 29, 1)),
-      RoundActivity(localTime: DateTime(2026, 3, 28, 23)),
-      RoundActivity(localTime: DateTime(2026, 3, 30, 0, 30)),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 3, 29, 1))),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 3, 28, 23))),
+      RoundActivity(localDay: LocalDay.of(DateTime(2026, 3, 30, 0, 30))),
     ], today: DateTime(2026, 3, 30, 12));
     expect(progress.streakDays, 3);
     expect(progress.roundsToday, 1);
@@ -146,5 +146,25 @@ void main() {
       expect(a, isNot(const ParentGateRecord(failures: 2)));
       expect(a.toString(), 'ParentGateRecord(2, lockedOut: true)');
     });
+  });
+
+  test('göç öncesi (yerel an) ve sonrası (saklanan gün) aynı sonuç', () {
+    // Eski kaynak `finished_at.toLocal()`, yeni kaynak `local_day` anahtarı.
+    final times = [
+      DateTime(2026, 3, 10, 9),
+      DateTime(2026, 3, 10, 0),
+      DateTime(2026, 3, 9, 23, 59, 59),
+      DateTime(2026, 3, 8, 12),
+      DateTime(2026, 3, 5, 12),
+    ];
+    final keys = [for (final time in times) LocalDay.keyOf(time)];
+    final before = DailyProgress.compute([
+      for (final time in times) RoundActivity(localDay: LocalDay.of(time)),
+    ], today: today);
+    final after = DailyProgress.compute([
+      for (final key in keys) RoundActivity(localDay: LocalDay.parse(key)),
+    ], today: today);
+    expect(after, before);
+    expect(after, const DailyProgress(roundsToday: 2, streakDays: 3));
   });
 }

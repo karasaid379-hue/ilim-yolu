@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:ilim_core/ilim_core.dart';
 import 'package:ilim_offline_data/ilim_offline_data.dart';
 import 'package:ilim_offline_data/src/user/user_database.dart'
@@ -210,6 +211,8 @@ void main() {
             BadgesCompanion.insert(
               profileId: profile.id,
               badgeId: 'kukla-rozet',
+              detail: const Value('kukla'),
+              runId: Value('tur-$index'),
               earnedAt: 0,
             ),
           );

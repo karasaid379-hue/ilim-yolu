@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 · Cam · Geçmiş</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gt{background:linear-gradient(160deg,rgba(94,234,212,.5),rgba(31,181,176,.2));border:1px solid rgba(178,255,244,.65);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 12px 34px rgba(31,181,176,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,19,31,.42), rgba(3,19,31,.62) 40%, rgba(3,19,31,.66))"></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 22px; display: flex; flex-direction: column">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex: none">
+      <a href="Cam-Ana.dc.html" aria-label="Geri" class="gs" style="width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px">Geçmiş</h1>
+    </div>
+
+    <div class="scroll" style="margin-top: 8px">
+      <div style="position: relative; display: flex; align-items: flex-end; gap: 16px; padding: 4px 0 12px">
+        <div style="position: absolute; left: -60px; top: -40px; width: 300px; height: 170px; background: radial-gradient(closest-side, rgba(246,210,126,.18), rgba(246,210,126,0))"></div>
+        <div style="position: relative; flex: 1; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 700; color: rgba(226,244,255,.82)">Genel puan</span><span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 58px; line-height: 1.1; letter-spacing: -1px; color: #f6d27e; text-shadow: 0 0 26px rgba(246,210,126,.4)">13.195</span></div>
+        <div style="position: relative; display: flex; flex-direction: column; align-items: flex-end; border-left: 1px solid rgba(255,255,255,.2); padding: 0 0 7px 18px"><span style="font-size: 12.5px; font-weight: 700; color: rgba(226,244,255,.82)">Bu haftaki puan</span><span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.25">2.610</span></div>
+      </div>
+
+      <a href="A5-Cam-Rozetler.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 60px; color: #f2fbff; text-decoration: none; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14)">
+        <span style="display: flex; align-items: center; gap: 6px"><sc-for list="{{ medals }}" as="md" hint-placeholder-count="5"><svg width="40" height="40" viewBox="0 0 96 96" aria-hidden="true" style="flex: none; {{ md.glow }}">
+            <path d="M48.0 2.0L61.5 15.5L80.5 15.5L80.5 34.5L94.0 48.0L80.5 61.5L80.5 80.5L61.5 80.5L48.0 94.0L34.5 80.5L15.5 80.5L15.5 61.5L2.0 48.0L15.5 34.5L15.5 15.5L34.5 15.5Z" fill="{{ md.rim }}" stroke="{{ md.rimEdge }}" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="48" cy="48" r="31" fill="{{ md.disc }}" stroke="{{ md.discEdge }}" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="27" fill="none" stroke="{{ md.discEdge }}" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"></circle>
+            <path d="{{ md.d }}" fill="none" stroke="{{ md.ink }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="48" y="61" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="21" fill="{{ md.ink }}">{{ md.n }}</text>
+          </svg></sc-for></span>
+        <span style="flex: 1; text-align: right; font-size: 14.5px; font-weight: 800">Rozetler</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"></stop><stop offset=".5" stop-color="#f6d27e"></stop><stop offset="1" stop-color="#d9a032"></stop></linearGradient></defs></svg>
+
+      <div style="margin-top: 16px"><h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px">Yarışmalar</h2></div>
+      <div style="display: flex; flex-direction: column; margin-top: 6px">
+        <sc-for list="{{ days }}" as="g" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column">
+            <div style="display: flex; align-items: center; gap: 12px; min-height: 24px">
+              <span aria-hidden="true" style="width: 14px; flex: none; display: flex; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7.0 0.5L8.9 2.4L11.6 2.4L11.6 5.1L13.5 7.0L11.6 8.9L11.6 11.6L8.9 11.6L7.0 13.5L5.1 11.6L2.4 11.6L2.4 8.9L0.5 7.0L2.4 5.1L2.4 2.4L5.1 2.4Z" fill="#7fe7dc"></path></svg></span>
+              <span style="font-size: 12px; font-weight: 800; letter-spacing: .3px; color: #9ff2e8">{{ g.date }}</span>
+            </div>
+            <sc-for list="{{ g.rounds }}" as="r" hint-placeholder-count="2">
+              <a href="A5-Cam-Sonuc.dc.html" style="display: flex; align-items: stretch; gap: 12px; color: #f2fbff; text-decoration: none">
+                <span aria-hidden="true" style="width: 14px; flex: none; display: flex; justify-content: center"><span style="width: 2px; background: rgba(127,231,220,.35)"></span></span>
+                <span style="{{ r.body }}">
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4">
+                    <span style="font-size: 14px; font-weight: 700">{{ r.setup }}</span>
+                    <span style="display: flex; align-items: center; flex-wrap: wrap; column-gap: 10px; font-size: 12px; color: rgba(226,244,255,.82)">
+                      <span>{{ r.result }}</span>
+                      <sc-if value="{{ r.unranked }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 4px; font-weight: 700; color: #9ff2e8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7fe7dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>Sıralamaya girmez</span></sc-if>
+                    </span>
+                  </span>
+                  <span style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap"><span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 19px">{{ r.score }}</span><span style="font-size: 11.5px; color: rgba(226,244,255,.82)">puan</span></span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ more }}" style="align-self: center; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: #bfeaff; font: 700 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 6px">Daha fazla göster <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bfeaff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+      </sc-if>
+
+      <div style="margin-top: 10px"><h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px">Konu başarısı</h2></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; margin-top: 8px">
+        <sc-for list="{{ topics }}" as="k" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; justify-content: center; min-height: 46px; border-top: 1px solid rgba(255,255,255,.14); line-height: 1.35"><span style="font-size: 13.5px; font-weight: 800">{{ k.t }}</span><span style="font-size: 12px; color: rgba(226,244,255,.82)">{{ k.v }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { more: false };
+  }
+
+  medal(key, earned) {
+    const M = {"first":{"d":"M40 63V33 M40 34h19l-5 7.5 5 7.5H40 M33 63h22","n":""},"streak5":{"d":"M48 26c.8 3.4 5 5 5 8.5a5 5 0 0 1-10 0c0-2 1-3.4 2.2-4.2 0 1.6.8 2.3 1.6 2.3 1.2-1.8.4-4 1.2-6.6z","n":"5"},"streak10":{"d":"M39 40l-2-11 7 5 4-7 4 7 7-5-2 11z","n":"10"},"days7":{"d":"M31.1 41.8h.1 M34.9 35.6h.1 M40.9 31.5h.1 M48.0 30.0h.1 M55.1 31.5h.1 M61.1 35.6h.1 M64.9 41.8h.1","n":"7"},"ilmihal":{"d":"M48 39c-4-3-9-4-15-3v24c6-1 11 0 15 3 4-3 9-4 15-3V36c-6-1-11 0-15 3z M48 39v24","n":""},"iman":{"d":"M48 27v7 M41 34h14 M42 34c-7 5-8 13-1 19h14c7-6 6-14-1-19 M43 53l-2 9h14l-2-9 M48 39c3 3 3.5 7 0 9-3.5-2-3-6 0-9z","n":""},"risale":{"d":"M48.0 29.0L51.1 40.6L61.4 34.6L55.4 44.9L67.0 48.0L55.4 51.1L61.4 61.4L51.1 55.4L48.0 67.0L44.9 55.4L34.6 61.4L40.6 51.1L29.0 48.0L40.6 44.9L34.6 34.6L44.9 40.6Z M48.0 42.0L50.1 45.9L54.0 48.0L50.1 50.1L48.0 54.0L45.9 50.1L42.0 48.0L45.9 45.9Z","n":""},"kuran":{"d":"M33 35c5-1 11 0 15 3 4-3 10-4 15-3v13c-5-1-11 0-15 3-4-3-10-4-15-3z M48 38v13 M37 55l22 11 M59 55L37 66","n":""},"siyer":{"d":"M48 67V50 M38 33c0 11 4 17 10 17s10-6 10-17l-5 4-5-9-5 9z M48 63c-3-6-7-9-12-8 1 6 5 9 12 8z","n":""},"patient":{"d":"M37 32h22 M37 64h22 M40 32c0 10 8 11 8 16s-8 6-8 16 M56 32c0 10-8 11-8 16s8 6 8 16 M44 60h8","n":""}}[key];
+    return {
+      d: M.d, n: M.n,
+      rim: earned ? 'url(#mg)' : 'rgba(255,255,255,.06)', rimEdge: earned ? '#fff3cf' : 'rgba(226,244,255,.4)',
+      disc: earned ? '#07304d' : 'rgba(3,19,31,.55)', discEdge: earned ? '#fff3cf' : 'rgba(226,244,255,.28)',
+      ink: earned ? '#ffe7a3' : 'rgba(226,244,255,.55)',
+      glow: earned ? 'filter: drop-shadow(0 0 10px rgba(246,210,126,.45))' : ''
+    };
+  }
+  renderVals() {
+    // Bu haftaki puan 2.610 = 715 + 1.105 + 790 (süresiz ve tekrar turları sayılmaz).
+    const all = [
+      ['16 Aralık 2026', 'Karışık · Orta · 10 soru', '10 sorudan 8 doğru', '715', false],
+      ['16 Aralık 2026', 'İlmihal · Kolay · 10 soru · Süresiz', '10 sorudan 9 doğru', '921', true],
+      ['15 Aralık 2026', 'Karışık · Orta · 10 soru', '10 sorudan 10 doğru', '1.105', false],
+      ['14 Aralık 2026', 'İman · Karışık · 10 soru', '10 sorudan 9 doğru', '790', false],
+      ['13 Aralık 2026', 'Yanlış tekrarı · 5 soru', '5 sorudan 4 doğru', '372', true],
+      ['12 Aralık 2026', 'Siyer-Ahlak · Zor · 10 soru', '10 sorudan 7 doğru', '634', false],
+      ['11 Aralık 2026', 'Karışık · Orta · 20 soru', '20 sorudan 15 doğru', '1.402', false]
+    ];
+    const days = [];
+    all.slice(0, this.state.more ? all.length : 5).forEach((e) => {
+      let g = days[days.length - 1];
+      if (!g || g.date !== e[0]) { g = { date: e[0], rounds: [] }; days.push(g); }
+      g.rounds.push({ setup: e[1], result: e[2], score: e[3], unranked: e[4], body: 'flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 0' });
+    });
+    days.forEach((g) => { g.rounds.forEach((r, i) => { if (i < g.rounds.length - 1) r.body += '; border-bottom: 1px solid rgba(255,255,255,.12)'; }); });
+    return {
+      medals: ['first', 'streak5', 'streak10', 'days7', 'ilmihal'].map((k) => this.medal(k, true)),
+      topics: [{ t: 'İlmihal', v: '12 cevapta 9 doğru' }, { t: 'İman', v: '8 cevapta 7 doğru' }, { t: 'Risale-i Nur', v: '6 cevapta 4 doğru' }, { t: 'Kur’an-Hadis', v: '15 cevapta 11 doğru' }, { t: 'Siyer-Ahlak', v: '9 cevapta 6 doğru' }],
+      days: days,
+      hasMore: !this.state.more,
+      more: () => this.setState({ more: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

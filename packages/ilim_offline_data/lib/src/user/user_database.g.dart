@@ -1497,6 +1497,41 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
     $customConstraints: 'NOT NULL DEFAULT 5',
     defaultValue: const CustomExpression('5'),
   );
+  static const VerificationMeta _countsTowardScoreMeta = const VerificationMeta(
+    'countsTowardScore',
+  );
+  late final GeneratedColumn<bool> countsTowardScore = GeneratedColumn<bool>(
+    'counts_toward_score',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _speedEligibleMeta = const VerificationMeta(
+    'speedEligible',
+  );
+  late final GeneratedColumn<bool> speedEligible = GeneratedColumn<bool>(
+    'speed_eligible',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
+  static const VerificationMeta _localDayMeta = const VerificationMeta(
+    'localDay',
+  );
+  late final GeneratedColumn<String> localDay = GeneratedColumn<String>(
+    'local_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
   @override
   List<GeneratedColumn> get $columns => [
     runId,
@@ -1524,6 +1559,9 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
     penaltyEnabled,
     streakStep,
     streakCap,
+    countsTowardScore,
+    speedEligible,
+    localDay,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1751,6 +1789,30 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
         streakCap.isAcceptableOrUnknown(data['streak_cap']!, _streakCapMeta),
       );
     }
+    if (data.containsKey('counts_toward_score')) {
+      context.handle(
+        _countsTowardScoreMeta,
+        countsTowardScore.isAcceptableOrUnknown(
+          data['counts_toward_score']!,
+          _countsTowardScoreMeta,
+        ),
+      );
+    }
+    if (data.containsKey('speed_eligible')) {
+      context.handle(
+        _speedEligibleMeta,
+        speedEligible.isAcceptableOrUnknown(
+          data['speed_eligible']!,
+          _speedEligibleMeta,
+        ),
+      );
+    }
+    if (data.containsKey('local_day')) {
+      context.handle(
+        _localDayMeta,
+        localDay.isAcceptableOrUnknown(data['local_day']!, _localDayMeta),
+      );
+    }
     return context;
   }
 
@@ -1860,6 +1922,18 @@ class Rounds extends Table with TableInfo<Rounds, RoundRow> {
         DriftSqlType.int,
         data['${effectivePrefix}streak_cap'],
       )!,
+      countsTowardScore: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}counts_toward_score'],
+      )!,
+      speedEligible: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}speed_eligible'],
+      )!,
+      localDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_day'],
+      ),
     );
   }
 
@@ -1912,6 +1986,19 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
   final bool penaltyEnabled;
   final int streakStep;
   final int streakCap;
+
+  /// Şema v5 (A5). Bayrakların kuralı ilim_core RoundRules'tadır; kayıt
+  /// anında yazılır, SQL yalnız okur. Varsayılanlar yalnız göç içindir.
+  /// RoundRules.countsTowardScore: genel ve haftalık puana girer.
+  final bool countsTowardScore;
+
+  /// RoundRules.qualifiesForFastest: "En hızlı" adayı.
+  final bool speedEligible;
+
+  /// Turun bittiği andaki cihaz yerel günü (YYYY-MM-DD). Saat dilimi sonradan
+  /// değişse de sabit kalır. v4'ten kalan satırlarda a5 doldurmasına kadar
+  /// NULL.
+  final String? localDay;
   const RoundRow({
     required this.runId,
     required this.profileId,
@@ -1938,6 +2025,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     required this.penaltyEnabled,
     required this.streakStep,
     required this.streakCap,
+    required this.countsTowardScore,
+    required this.speedEligible,
+    this.localDay,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1973,6 +2063,11 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     map['penalty_enabled'] = Variable<bool>(penaltyEnabled);
     map['streak_step'] = Variable<int>(streakStep);
     map['streak_cap'] = Variable<int>(streakCap);
+    map['counts_toward_score'] = Variable<bool>(countsTowardScore);
+    map['speed_eligible'] = Variable<bool>(speedEligible);
+    if (!nullToAbsent || localDay != null) {
+      map['local_day'] = Variable<String>(localDay);
+    }
     return map;
   }
 
@@ -2009,6 +2104,11 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       penaltyEnabled: Value(penaltyEnabled),
       streakStep: Value(streakStep),
       streakCap: Value(streakCap),
+      countsTowardScore: Value(countsTowardScore),
+      speedEligible: Value(speedEligible),
+      localDay: localDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localDay),
     );
   }
 
@@ -2043,6 +2143,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       penaltyEnabled: serializer.fromJson<bool>(json['penalty_enabled']),
       streakStep: serializer.fromJson<int>(json['streak_step']),
       streakCap: serializer.fromJson<int>(json['streak_cap']),
+      countsTowardScore: serializer.fromJson<bool>(json['counts_toward_score']),
+      speedEligible: serializer.fromJson<bool>(json['speed_eligible']),
+      localDay: serializer.fromJson<String?>(json['local_day']),
     );
   }
   @override
@@ -2074,6 +2177,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
       'penalty_enabled': serializer.toJson<bool>(penaltyEnabled),
       'streak_step': serializer.toJson<int>(streakStep),
       'streak_cap': serializer.toJson<int>(streakCap),
+      'counts_toward_score': serializer.toJson<bool>(countsTowardScore),
+      'speed_eligible': serializer.toJson<bool>(speedEligible),
+      'local_day': serializer.toJson<String?>(localDay),
     };
   }
 
@@ -2103,6 +2209,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     bool? penaltyEnabled,
     int? streakStep,
     int? streakCap,
+    bool? countsTowardScore,
+    bool? speedEligible,
+    Value<String?> localDay = const Value.absent(),
   }) => RoundRow(
     runId: runId ?? this.runId,
     profileId: profileId ?? this.profileId,
@@ -2135,6 +2244,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     penaltyEnabled: penaltyEnabled ?? this.penaltyEnabled,
     streakStep: streakStep ?? this.streakStep,
     streakCap: streakCap ?? this.streakCap,
+    countsTowardScore: countsTowardScore ?? this.countsTowardScore,
+    speedEligible: speedEligible ?? this.speedEligible,
+    localDay: localDay.present ? localDay.value : this.localDay,
   );
   RoundRow copyWithCompanion(RoundsCompanion data) {
     return RoundRow(
@@ -2193,6 +2305,13 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
           ? data.streakStep.value
           : this.streakStep,
       streakCap: data.streakCap.present ? data.streakCap.value : this.streakCap,
+      countsTowardScore: data.countsTowardScore.present
+          ? data.countsTowardScore.value
+          : this.countsTowardScore,
+      speedEligible: data.speedEligible.present
+          ? data.speedEligible.value
+          : this.speedEligible,
+      localDay: data.localDay.present ? data.localDay.value : this.localDay,
     );
   }
 
@@ -2223,7 +2342,10 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
           ..write('guaranteePercent: $guaranteePercent, ')
           ..write('penaltyEnabled: $penaltyEnabled, ')
           ..write('streakStep: $streakStep, ')
-          ..write('streakCap: $streakCap')
+          ..write('streakCap: $streakCap, ')
+          ..write('countsTowardScore: $countsTowardScore, ')
+          ..write('speedEligible: $speedEligible, ')
+          ..write('localDay: $localDay')
           ..write(')'))
         .toString();
   }
@@ -2255,6 +2377,9 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
     penaltyEnabled,
     streakStep,
     streakCap,
+    countsTowardScore,
+    speedEligible,
+    localDay,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -2284,7 +2409,10 @@ class RoundRow extends DataClass implements Insertable<RoundRow> {
           other.guaranteePercent == this.guaranteePercent &&
           other.penaltyEnabled == this.penaltyEnabled &&
           other.streakStep == this.streakStep &&
-          other.streakCap == this.streakCap);
+          other.streakCap == this.streakCap &&
+          other.countsTowardScore == this.countsTowardScore &&
+          other.speedEligible == this.speedEligible &&
+          other.localDay == this.localDay);
 }
 
 class RoundsCompanion extends UpdateCompanion<RoundRow> {
@@ -2313,6 +2441,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
   final Value<bool> penaltyEnabled;
   final Value<int> streakStep;
   final Value<int> streakCap;
+  final Value<bool> countsTowardScore;
+  final Value<bool> speedEligible;
+  final Value<String?> localDay;
   final Value<int> rowid;
   const RoundsCompanion({
     this.runId = const Value.absent(),
@@ -2340,6 +2471,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     this.penaltyEnabled = const Value.absent(),
     this.streakStep = const Value.absent(),
     this.streakCap = const Value.absent(),
+    this.countsTowardScore = const Value.absent(),
+    this.speedEligible = const Value.absent(),
+    this.localDay = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RoundsCompanion.insert({
@@ -2368,6 +2502,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     this.penaltyEnabled = const Value.absent(),
     this.streakStep = const Value.absent(),
     this.streakCap = const Value.absent(),
+    this.countsTowardScore = const Value.absent(),
+    this.speedEligible = const Value.absent(),
+    this.localDay = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : runId = Value(runId),
        profileId = Value(profileId),
@@ -2412,6 +2549,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     Expression<bool>? penaltyEnabled,
     Expression<int>? streakStep,
     Expression<int>? streakCap,
+    Expression<bool>? countsTowardScore,
+    Expression<bool>? speedEligible,
+    Expression<String>? localDay,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2440,6 +2580,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
       if (penaltyEnabled != null) 'penalty_enabled': penaltyEnabled,
       if (streakStep != null) 'streak_step': streakStep,
       if (streakCap != null) 'streak_cap': streakCap,
+      if (countsTowardScore != null) 'counts_toward_score': countsTowardScore,
+      if (speedEligible != null) 'speed_eligible': speedEligible,
+      if (localDay != null) 'local_day': localDay,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2470,6 +2613,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     Value<bool>? penaltyEnabled,
     Value<int>? streakStep,
     Value<int>? streakCap,
+    Value<bool>? countsTowardScore,
+    Value<bool>? speedEligible,
+    Value<String?>? localDay,
     Value<int>? rowid,
   }) {
     return RoundsCompanion(
@@ -2498,6 +2644,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
       penaltyEnabled: penaltyEnabled ?? this.penaltyEnabled,
       streakStep: streakStep ?? this.streakStep,
       streakCap: streakCap ?? this.streakCap,
+      countsTowardScore: countsTowardScore ?? this.countsTowardScore,
+      speedEligible: speedEligible ?? this.speedEligible,
+      localDay: localDay ?? this.localDay,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2580,6 +2729,15 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
     if (streakCap.present) {
       map['streak_cap'] = Variable<int>(streakCap.value);
     }
+    if (countsTowardScore.present) {
+      map['counts_toward_score'] = Variable<bool>(countsTowardScore.value);
+    }
+    if (speedEligible.present) {
+      map['speed_eligible'] = Variable<bool>(speedEligible.value);
+    }
+    if (localDay.present) {
+      map['local_day'] = Variable<String>(localDay.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2614,6 +2772,9 @@ class RoundsCompanion extends UpdateCompanion<RoundRow> {
           ..write('penaltyEnabled: $penaltyEnabled, ')
           ..write('streakStep: $streakStep, ')
           ..write('streakCap: $streakCap, ')
+          ..write('countsTowardScore: $countsTowardScore, ')
+          ..write('speedEligible: $speedEligible, ')
+          ..write('localDay: $localDay, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2714,6 +2875,40 @@ class RoundAnswers extends Table with TableInfo<RoundAnswers, RoundAnswerRow> {
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _topicIdMeta = const VerificationMeta(
+    'topicId',
+  );
+  late final GeneratedColumn<String> topicId = GeneratedColumn<String>(
+    'topic_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  late final GeneratedColumn<String> difficulty = GeneratedColumn<String>(
+    'difficulty',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NULL',
+  );
+  static const VerificationMeta _answeredAtMeta = const VerificationMeta(
+    'answeredAt',
+  );
+  late final GeneratedColumn<int> answeredAt = GeneratedColumn<int>(
+    'answered_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 0',
+    defaultValue: const CustomExpression('0'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     runId,
@@ -2725,6 +2920,9 @@ class RoundAnswers extends Table with TableInfo<RoundAnswers, RoundAnswerRow> {
     answerMs,
     points,
     bonus,
+    topicId,
+    difficulty,
+    answeredAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2808,6 +3006,24 @@ class RoundAnswers extends Table with TableInfo<RoundAnswers, RoundAnswerRow> {
     } else if (isInserting) {
       context.missing(_bonusMeta);
     }
+    if (data.containsKey('topic_id')) {
+      context.handle(
+        _topicIdMeta,
+        topicId.isAcceptableOrUnknown(data['topic_id']!, _topicIdMeta),
+      );
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('answered_at')) {
+      context.handle(
+        _answeredAtMeta,
+        answeredAt.isAcceptableOrUnknown(data['answered_at']!, _answeredAtMeta),
+      );
+    }
     return context;
   }
 
@@ -2853,6 +3069,18 @@ class RoundAnswers extends Table with TableInfo<RoundAnswers, RoundAnswerRow> {
         DriftSqlType.int,
         data['${effectivePrefix}bonus'],
       )!,
+      topicId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}topic_id'],
+      ),
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}difficulty'],
+      ),
+      answeredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}answered_at'],
+      )!,
     );
   }
 
@@ -2877,6 +3105,15 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
   final int answerMs;
   final int points;
   final int bonus;
+
+  /// Şema v5. Konu ve zorluk (Difficulty adı) bilinmiyorsa NULL: cevap,
+  /// filtreli tablolara ve konu sayımlarına girmez.
+  final String? topicId;
+  final String? difficulty;
+
+  /// Turun finished_at değeri. Cevap sırasının tek tanımı:
+  /// answered_at, run_id, idx (profil ayrımlı).
+  final int answeredAt;
   const RoundAnswerRow({
     required this.runId,
     required this.idx,
@@ -2887,6 +3124,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
     required this.answerMs,
     required this.points,
     required this.bonus,
+    this.topicId,
+    this.difficulty,
+    required this.answeredAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2902,6 +3142,13 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
     map['answer_ms'] = Variable<int>(answerMs);
     map['points'] = Variable<int>(points);
     map['bonus'] = Variable<int>(bonus);
+    if (!nullToAbsent || topicId != null) {
+      map['topic_id'] = Variable<String>(topicId);
+    }
+    if (!nullToAbsent || difficulty != null) {
+      map['difficulty'] = Variable<String>(difficulty);
+    }
+    map['answered_at'] = Variable<int>(answeredAt);
     return map;
   }
 
@@ -2918,6 +3165,13 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
       answerMs: Value(answerMs),
       points: Value(points),
       bonus: Value(bonus),
+      topicId: topicId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(topicId),
+      difficulty: difficulty == null && nullToAbsent
+          ? const Value.absent()
+          : Value(difficulty),
+      answeredAt: Value(answeredAt),
     );
   }
 
@@ -2936,6 +3190,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
       answerMs: serializer.fromJson<int>(json['answer_ms']),
       points: serializer.fromJson<int>(json['points']),
       bonus: serializer.fromJson<int>(json['bonus']),
+      topicId: serializer.fromJson<String?>(json['topic_id']),
+      difficulty: serializer.fromJson<String?>(json['difficulty']),
+      answeredAt: serializer.fromJson<int>(json['answered_at']),
     );
   }
   @override
@@ -2951,6 +3208,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
       'answer_ms': serializer.toJson<int>(answerMs),
       'points': serializer.toJson<int>(points),
       'bonus': serializer.toJson<int>(bonus),
+      'topic_id': serializer.toJson<String?>(topicId),
+      'difficulty': serializer.toJson<String?>(difficulty),
+      'answered_at': serializer.toJson<int>(answeredAt),
     };
   }
 
@@ -2964,6 +3224,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
     int? answerMs,
     int? points,
     int? bonus,
+    Value<String?> topicId = const Value.absent(),
+    Value<String?> difficulty = const Value.absent(),
+    int? answeredAt,
   }) => RoundAnswerRow(
     runId: runId ?? this.runId,
     idx: idx ?? this.idx,
@@ -2974,6 +3237,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
     answerMs: answerMs ?? this.answerMs,
     points: points ?? this.points,
     bonus: bonus ?? this.bonus,
+    topicId: topicId.present ? topicId.value : this.topicId,
+    difficulty: difficulty.present ? difficulty.value : this.difficulty,
+    answeredAt: answeredAt ?? this.answeredAt,
   );
   RoundAnswerRow copyWithCompanion(RoundAnswersCompanion data) {
     return RoundAnswerRow(
@@ -2988,6 +3254,13 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
       answerMs: data.answerMs.present ? data.answerMs.value : this.answerMs,
       points: data.points.present ? data.points.value : this.points,
       bonus: data.bonus.present ? data.bonus.value : this.bonus,
+      topicId: data.topicId.present ? data.topicId.value : this.topicId,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      answeredAt: data.answeredAt.present
+          ? data.answeredAt.value
+          : this.answeredAt,
     );
   }
 
@@ -3002,7 +3275,10 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
           ..write('readingMs: $readingMs, ')
           ..write('answerMs: $answerMs, ')
           ..write('points: $points, ')
-          ..write('bonus: $bonus')
+          ..write('bonus: $bonus, ')
+          ..write('topicId: $topicId, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('answeredAt: $answeredAt')
           ..write(')'))
         .toString();
   }
@@ -3018,6 +3294,9 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
     answerMs,
     points,
     bonus,
+    topicId,
+    difficulty,
+    answeredAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -3031,7 +3310,10 @@ class RoundAnswerRow extends DataClass implements Insertable<RoundAnswerRow> {
           other.readingMs == this.readingMs &&
           other.answerMs == this.answerMs &&
           other.points == this.points &&
-          other.bonus == this.bonus);
+          other.bonus == this.bonus &&
+          other.topicId == this.topicId &&
+          other.difficulty == this.difficulty &&
+          other.answeredAt == this.answeredAt);
 }
 
 class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
@@ -3044,6 +3326,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
   final Value<int> answerMs;
   final Value<int> points;
   final Value<int> bonus;
+  final Value<String?> topicId;
+  final Value<String?> difficulty;
+  final Value<int> answeredAt;
   final Value<int> rowid;
   const RoundAnswersCompanion({
     this.runId = const Value.absent(),
@@ -3055,6 +3340,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
     this.answerMs = const Value.absent(),
     this.points = const Value.absent(),
     this.bonus = const Value.absent(),
+    this.topicId = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.answeredAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RoundAnswersCompanion.insert({
@@ -3067,6 +3355,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
     required int answerMs,
     required int points,
     required int bonus,
+    this.topicId = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.answeredAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : runId = Value(runId),
        idx = Value(idx),
@@ -3086,6 +3377,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
     Expression<int>? answerMs,
     Expression<int>? points,
     Expression<int>? bonus,
+    Expression<String>? topicId,
+    Expression<String>? difficulty,
+    Expression<int>? answeredAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3098,6 +3392,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
       if (answerMs != null) 'answer_ms': answerMs,
       if (points != null) 'points': points,
       if (bonus != null) 'bonus': bonus,
+      if (topicId != null) 'topic_id': topicId,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (answeredAt != null) 'answered_at': answeredAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3112,6 +3409,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
     Value<int>? answerMs,
     Value<int>? points,
     Value<int>? bonus,
+    Value<String?>? topicId,
+    Value<String?>? difficulty,
+    Value<int>? answeredAt,
     Value<int>? rowid,
   }) {
     return RoundAnswersCompanion(
@@ -3124,6 +3424,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
       answerMs: answerMs ?? this.answerMs,
       points: points ?? this.points,
       bonus: bonus ?? this.bonus,
+      topicId: topicId ?? this.topicId,
+      difficulty: difficulty ?? this.difficulty,
+      answeredAt: answeredAt ?? this.answeredAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3158,6 +3461,15 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
     if (bonus.present) {
       map['bonus'] = Variable<int>(bonus.value);
     }
+    if (topicId.present) {
+      map['topic_id'] = Variable<String>(topicId.value);
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<String>(difficulty.value);
+    }
+    if (answeredAt.present) {
+      map['answered_at'] = Variable<int>(answeredAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3176,6 +3488,9 @@ class RoundAnswersCompanion extends UpdateCompanion<RoundAnswerRow> {
           ..write('answerMs: $answerMs, ')
           ..write('points: $points, ')
           ..write('bonus: $bonus, ')
+          ..write('topicId: $topicId, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('answeredAt: $answeredAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3621,8 +3936,34 @@ class Badges extends Table with TableInfo<Badges, BadgeRow> {
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _runIdMeta = const VerificationMeta('runId');
+  late final GeneratedColumn<String> runId = GeneratedColumn<String>(
+    'run_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'\'',
+    defaultValue: const CustomExpression('\'\''),
+  );
+  static const VerificationMeta _detailMeta = const VerificationMeta('detail');
+  late final GeneratedColumn<String> detail = GeneratedColumn<String>(
+    'detail',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'\'',
+    defaultValue: const CustomExpression('\'\''),
+  );
   @override
-  List<GeneratedColumn> get $columns => [profileId, badgeId, earnedAt];
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    badgeId,
+    earnedAt,
+    runId,
+    detail,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3659,11 +4000,23 @@ class Badges extends Table with TableInfo<Badges, BadgeRow> {
     } else if (isInserting) {
       context.missing(_earnedAtMeta);
     }
+    if (data.containsKey('run_id')) {
+      context.handle(
+        _runIdMeta,
+        runId.isAcceptableOrUnknown(data['run_id']!, _runIdMeta),
+      );
+    }
+    if (data.containsKey('detail')) {
+      context.handle(
+        _detailMeta,
+        detail.isAcceptableOrUnknown(data['detail']!, _detailMeta),
+      );
+    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {profileId, badgeId};
+  Set<GeneratedColumn> get $primaryKey => {profileId, badgeId, detail};
   @override
   BadgeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -3680,6 +4033,14 @@ class Badges extends Table with TableInfo<Badges, BadgeRow> {
         DriftSqlType.int,
         data['${effectivePrefix}earned_at'],
       )!,
+      runId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}run_id'],
+      )!,
+      detail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}detail'],
+      )!,
     );
   }
 
@@ -3690,7 +4051,7 @@ class Badges extends Table with TableInfo<Badges, BadgeRow> {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY (profile_id, badge_id)',
+    'PRIMARY KEY (profile_id, badge_id, detail)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3700,10 +4061,19 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
   final int profileId;
   final String badgeId;
   final int earnedAt;
+
+  /// Kazandıran tur (şema v5); v4'ten kalan satırda boş.
+  final String runId;
+
+  /// Konu Ustası'nda konu grubu kimliği, öteki rozetlerde boş (şema v5).
+  /// NULL değil: SQLite'ta NULL'lar benzersizlik kısıtında eşit sayılmaz.
+  final String detail;
   const BadgeRow({
     required this.profileId,
     required this.badgeId,
     required this.earnedAt,
+    required this.runId,
+    required this.detail,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3711,6 +4081,8 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
     map['profile_id'] = Variable<int>(profileId);
     map['badge_id'] = Variable<String>(badgeId);
     map['earned_at'] = Variable<int>(earnedAt);
+    map['run_id'] = Variable<String>(runId);
+    map['detail'] = Variable<String>(detail);
     return map;
   }
 
@@ -3719,6 +4091,8 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
       profileId: Value(profileId),
       badgeId: Value(badgeId),
       earnedAt: Value(earnedAt),
+      runId: Value(runId),
+      detail: Value(detail),
     );
   }
 
@@ -3731,6 +4105,8 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
       profileId: serializer.fromJson<int>(json['profile_id']),
       badgeId: serializer.fromJson<String>(json['badge_id']),
       earnedAt: serializer.fromJson<int>(json['earned_at']),
+      runId: serializer.fromJson<String>(json['run_id']),
+      detail: serializer.fromJson<String>(json['detail']),
     );
   }
   @override
@@ -3740,20 +4116,31 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
       'profile_id': serializer.toJson<int>(profileId),
       'badge_id': serializer.toJson<String>(badgeId),
       'earned_at': serializer.toJson<int>(earnedAt),
+      'run_id': serializer.toJson<String>(runId),
+      'detail': serializer.toJson<String>(detail),
     };
   }
 
-  BadgeRow copyWith({int? profileId, String? badgeId, int? earnedAt}) =>
-      BadgeRow(
-        profileId: profileId ?? this.profileId,
-        badgeId: badgeId ?? this.badgeId,
-        earnedAt: earnedAt ?? this.earnedAt,
-      );
+  BadgeRow copyWith({
+    int? profileId,
+    String? badgeId,
+    int? earnedAt,
+    String? runId,
+    String? detail,
+  }) => BadgeRow(
+    profileId: profileId ?? this.profileId,
+    badgeId: badgeId ?? this.badgeId,
+    earnedAt: earnedAt ?? this.earnedAt,
+    runId: runId ?? this.runId,
+    detail: detail ?? this.detail,
+  );
   BadgeRow copyWithCompanion(BadgesCompanion data) {
     return BadgeRow(
       profileId: data.profileId.present ? data.profileId.value : this.profileId,
       badgeId: data.badgeId.present ? data.badgeId.value : this.badgeId,
       earnedAt: data.earnedAt.present ? data.earnedAt.value : this.earnedAt,
+      runId: data.runId.present ? data.runId.value : this.runId,
+      detail: data.detail.present ? data.detail.value : this.detail,
     );
   }
 
@@ -3762,37 +4149,47 @@ class BadgeRow extends DataClass implements Insertable<BadgeRow> {
     return (StringBuffer('BadgeRow(')
           ..write('profileId: $profileId, ')
           ..write('badgeId: $badgeId, ')
-          ..write('earnedAt: $earnedAt')
+          ..write('earnedAt: $earnedAt, ')
+          ..write('runId: $runId, ')
+          ..write('detail: $detail')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(profileId, badgeId, earnedAt);
+  int get hashCode => Object.hash(profileId, badgeId, earnedAt, runId, detail);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is BadgeRow &&
           other.profileId == this.profileId &&
           other.badgeId == this.badgeId &&
-          other.earnedAt == this.earnedAt);
+          other.earnedAt == this.earnedAt &&
+          other.runId == this.runId &&
+          other.detail == this.detail);
 }
 
 class BadgesCompanion extends UpdateCompanion<BadgeRow> {
   final Value<int> profileId;
   final Value<String> badgeId;
   final Value<int> earnedAt;
+  final Value<String> runId;
+  final Value<String> detail;
   final Value<int> rowid;
   const BadgesCompanion({
     this.profileId = const Value.absent(),
     this.badgeId = const Value.absent(),
     this.earnedAt = const Value.absent(),
+    this.runId = const Value.absent(),
+    this.detail = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BadgesCompanion.insert({
     required int profileId,
     required String badgeId,
     required int earnedAt,
+    this.runId = const Value.absent(),
+    this.detail = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : profileId = Value(profileId),
        badgeId = Value(badgeId),
@@ -3801,12 +4198,16 @@ class BadgesCompanion extends UpdateCompanion<BadgeRow> {
     Expression<int>? profileId,
     Expression<String>? badgeId,
     Expression<int>? earnedAt,
+    Expression<String>? runId,
+    Expression<String>? detail,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (profileId != null) 'profile_id': profileId,
       if (badgeId != null) 'badge_id': badgeId,
       if (earnedAt != null) 'earned_at': earnedAt,
+      if (runId != null) 'run_id': runId,
+      if (detail != null) 'detail': detail,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3815,12 +4216,16 @@ class BadgesCompanion extends UpdateCompanion<BadgeRow> {
     Value<int>? profileId,
     Value<String>? badgeId,
     Value<int>? earnedAt,
+    Value<String>? runId,
+    Value<String>? detail,
     Value<int>? rowid,
   }) {
     return BadgesCompanion(
       profileId: profileId ?? this.profileId,
       badgeId: badgeId ?? this.badgeId,
       earnedAt: earnedAt ?? this.earnedAt,
+      runId: runId ?? this.runId,
+      detail: detail ?? this.detail,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3837,6 +4242,12 @@ class BadgesCompanion extends UpdateCompanion<BadgeRow> {
     if (earnedAt.present) {
       map['earned_at'] = Variable<int>(earnedAt.value);
     }
+    if (runId.present) {
+      map['run_id'] = Variable<String>(runId.value);
+    }
+    if (detail.present) {
+      map['detail'] = Variable<String>(detail.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3849,6 +4260,8 @@ class BadgesCompanion extends UpdateCompanion<BadgeRow> {
           ..write('profileId: $profileId, ')
           ..write('badgeId: $badgeId, ')
           ..write('earnedAt: $earnedAt, ')
+          ..write('runId: $runId, ')
+          ..write('detail: $detail, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4071,11 +4484,23 @@ abstract class _$UserDatabase extends GeneratedDatabase {
   late final Profiles profiles = Profiles(this);
   late final ProfileSettings profileSettings = ProfileSettings(this);
   late final Rounds rounds = Rounds(this);
-  late final Index roundsProfile = Index(
-    'rounds_profile',
-    'CREATE INDEX rounds_profile ON rounds (profile_id, finished_at)',
+  late final Index roundsProfileHistory = Index(
+    'rounds_profile_history',
+    'CREATE INDEX rounds_profile_history ON rounds (profile_id, finished_at DESC, run_id DESC)',
+  );
+  late final Index roundsFinished = Index(
+    'rounds_finished',
+    'CREATE INDEX rounds_finished ON rounds (finished_at)',
+  );
+  late final Index roundsProfileScore = Index(
+    'rounds_profile_score',
+    'CREATE INDEX rounds_profile_score ON rounds (profile_id, counts_toward_score, finished_at)',
   );
   late final RoundAnswers roundAnswers = RoundAnswers(this);
+  late final Index answersQuestionTime = Index(
+    'answers_question_time',
+    'CREATE INDEX answers_question_time ON round_answers (question_id, answered_at, run_id, idx)',
+  );
   late final Outbox outbox = Outbox(this);
   late final Index outboxPending = Index(
     'outbox_pending',
@@ -4095,8 +4520,11 @@ abstract class _$UserDatabase extends GeneratedDatabase {
     profiles,
     profileSettings,
     rounds,
-    roundsProfile,
+    roundsProfileHistory,
+    roundsFinished,
+    roundsProfileScore,
     roundAnswers,
+    answersQuestionTime,
     outbox,
     outboxPending,
     outboxProfile,
@@ -5252,6 +5680,9 @@ typedef $RoundsCreateCompanionBuilder = RoundsCompanion Function({
   Value<bool> penaltyEnabled,
   Value<int> streakStep,
   Value<int> streakCap,
+  Value<bool> countsTowardScore,
+  Value<bool> speedEligible,
+  Value<String?> localDay,
   Value<int> rowid,
 });
 typedef $RoundsUpdateCompanionBuilder = RoundsCompanion Function({
@@ -5280,6 +5711,9 @@ typedef $RoundsUpdateCompanionBuilder = RoundsCompanion Function({
   Value<bool> penaltyEnabled,
   Value<int> streakStep,
   Value<int> streakCap,
+  Value<bool> countsTowardScore,
+  Value<bool> speedEligible,
+  Value<String?> localDay,
   Value<int> rowid,
 });
 
@@ -5448,6 +5882,21 @@ class $RoundsFilterComposer extends Composer<_$UserDatabase, Rounds> {
 
   ColumnFilters<int> get streakCap => $composableBuilder(
     column: $table.streakCap,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get countsTowardScore => $composableBuilder(
+    column: $table.countsTowardScore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get speedEligible => $composableBuilder(
+    column: $table.speedEligible,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localDay => $composableBuilder(
+    column: $table.localDay,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5628,6 +6077,21 @@ class $RoundsOrderingComposer extends Composer<_$UserDatabase, Rounds> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get countsTowardScore => $composableBuilder(
+    column: $table.countsTowardScore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get speedEligible => $composableBuilder(
+    column: $table.speedEligible,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localDay => $composableBuilder(
+    column: $table.localDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $ProfilesOrderingComposer get profileId {
     final $ProfilesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -5762,6 +6226,19 @@ class $RoundsAnnotationComposer extends Composer<_$UserDatabase, Rounds> {
   GeneratedColumn<int> get streakCap =>
       $composableBuilder(column: $table.streakCap, builder: (column) => column);
 
+  GeneratedColumn<bool> get countsTowardScore => $composableBuilder(
+    column: $table.countsTowardScore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get speedEligible => $composableBuilder(
+    column: $table.speedEligible,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localDay =>
+      $composableBuilder(column: $table.localDay, builder: (column) => column);
+
   $ProfilesAnnotationComposer get profileId {
     final $ProfilesAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -5864,6 +6341,9 @@ class $RoundsTableManager
                 Value<bool> penaltyEnabled = const Value.absent(),
                 Value<int> streakStep = const Value.absent(),
                 Value<int> streakCap = const Value.absent(),
+                Value<bool> countsTowardScore = const Value.absent(),
+                Value<bool> speedEligible = const Value.absent(),
+                Value<String?> localDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundsCompanion(
                 runId: runId,
@@ -5891,6 +6371,9 @@ class $RoundsTableManager
                 penaltyEnabled: penaltyEnabled,
                 streakStep: streakStep,
                 streakCap: streakCap,
+                countsTowardScore: countsTowardScore,
+                speedEligible: speedEligible,
+                localDay: localDay,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5920,6 +6403,9 @@ class $RoundsTableManager
                 Value<bool> penaltyEnabled = const Value.absent(),
                 Value<int> streakStep = const Value.absent(),
                 Value<int> streakCap = const Value.absent(),
+                Value<bool> countsTowardScore = const Value.absent(),
+                Value<bool> speedEligible = const Value.absent(),
+                Value<String?> localDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundsCompanion.insert(
                 runId: runId,
@@ -5947,6 +6433,9 @@ class $RoundsTableManager
                 penaltyEnabled: penaltyEnabled,
                 streakStep: streakStep,
                 streakCap: streakCap,
+                countsTowardScore: countsTowardScore,
+                speedEligible: speedEligible,
+                localDay: localDay,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -6045,6 +6534,9 @@ typedef $RoundAnswersCreateCompanionBuilder = RoundAnswersCompanion Function({
   required int answerMs,
   required int points,
   required int bonus,
+  Value<String?> topicId,
+  Value<String?> difficulty,
+  Value<int> answeredAt,
   Value<int> rowid,
 });
 typedef $RoundAnswersUpdateCompanionBuilder = RoundAnswersCompanion Function({
@@ -6057,6 +6549,9 @@ typedef $RoundAnswersUpdateCompanionBuilder = RoundAnswersCompanion Function({
   Value<int> answerMs,
   Value<int> points,
   Value<int> bonus,
+  Value<String?> topicId,
+  Value<String?> difficulty,
+  Value<int> answeredAt,
   Value<int> rowid,
 });
 
@@ -6128,6 +6623,21 @@ class $RoundAnswersFilterComposer
 
   ColumnFilters<int> get bonus => $composableBuilder(
     column: $table.bonus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get topicId => $composableBuilder(
+    column: $table.topicId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6204,6 +6714,21 @@ class $RoundAnswersOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get topicId => $composableBuilder(
+    column: $table.topicId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $RoundsOrderingComposer get runId {
     final $RoundsOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6262,6 +6787,19 @@ class $RoundAnswersAnnotationComposer
 
   GeneratedColumn<int> get bonus =>
       $composableBuilder(column: $table.bonus, builder: (column) => column);
+
+  GeneratedColumn<String> get topicId =>
+      $composableBuilder(column: $table.topicId, builder: (column) => column);
+
+  GeneratedColumn<String> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => column,
+  );
 
   $RoundsAnnotationComposer get runId {
     final $RoundsAnnotationComposer composer = $composerBuilder(
@@ -6324,6 +6862,9 @@ class $RoundAnswersTableManager
                 Value<int> answerMs = const Value.absent(),
                 Value<int> points = const Value.absent(),
                 Value<int> bonus = const Value.absent(),
+                Value<String?> topicId = const Value.absent(),
+                Value<String?> difficulty = const Value.absent(),
+                Value<int> answeredAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundAnswersCompanion(
                 runId: runId,
@@ -6335,6 +6876,9 @@ class $RoundAnswersTableManager
                 answerMs: answerMs,
                 points: points,
                 bonus: bonus,
+                topicId: topicId,
+                difficulty: difficulty,
+                answeredAt: answeredAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6348,6 +6892,9 @@ class $RoundAnswersTableManager
                 required int answerMs,
                 required int points,
                 required int bonus,
+                Value<String?> topicId = const Value.absent(),
+                Value<String?> difficulty = const Value.absent(),
+                Value<int> answeredAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoundAnswersCompanion.insert(
                 runId: runId,
@@ -6359,6 +6906,9 @@ class $RoundAnswersTableManager
                 answerMs: answerMs,
                 points: points,
                 bonus: bonus,
+                topicId: topicId,
+                difficulty: difficulty,
+                answeredAt: answeredAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -6755,12 +7305,16 @@ typedef $BadgesCreateCompanionBuilder = BadgesCompanion Function({
   required int profileId,
   required String badgeId,
   required int earnedAt,
+  Value<String> runId,
+  Value<String> detail,
   Value<int> rowid,
 });
 typedef $BadgesUpdateCompanionBuilder = BadgesCompanion Function({
   Value<int> profileId,
   Value<String> badgeId,
   Value<int> earnedAt,
+  Value<String> runId,
+  Value<String> detail,
   Value<int> rowid,
 });
 
@@ -6801,6 +7355,16 @@ class $BadgesFilterComposer extends Composer<_$UserDatabase, Badges> {
 
   ColumnFilters<int> get earnedAt => $composableBuilder(
     column: $table.earnedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get runId => $composableBuilder(
+    column: $table.runId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get detail => $composableBuilder(
+    column: $table.detail,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6846,6 +7410,16 @@ class $BadgesOrderingComposer extends Composer<_$UserDatabase, Badges> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get runId => $composableBuilder(
+    column: $table.runId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $ProfilesOrderingComposer get profileId {
     final $ProfilesOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6883,6 +7457,12 @@ class $BadgesAnnotationComposer extends Composer<_$UserDatabase, Badges> {
 
   GeneratedColumn<int> get earnedAt =>
       $composableBuilder(column: $table.earnedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get runId =>
+      $composableBuilder(column: $table.runId, builder: (column) => column);
+
+  GeneratedColumn<String> get detail =>
+      $composableBuilder(column: $table.detail, builder: (column) => column);
 
   $ProfilesAnnotationComposer get profileId {
     final $ProfilesAnnotationComposer composer = $composerBuilder(
@@ -6939,11 +7519,15 @@ class $BadgesTableManager
                 Value<int> profileId = const Value.absent(),
                 Value<String> badgeId = const Value.absent(),
                 Value<int> earnedAt = const Value.absent(),
+                Value<String> runId = const Value.absent(),
+                Value<String> detail = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BadgesCompanion(
                 profileId: profileId,
                 badgeId: badgeId,
                 earnedAt: earnedAt,
+                runId: runId,
+                detail: detail,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6951,11 +7535,15 @@ class $BadgesTableManager
                 required int profileId,
                 required String badgeId,
                 required int earnedAt,
+                Value<String> runId = const Value.absent(),
+                Value<String> detail = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BadgesCompanion.insert(
                 profileId: profileId,
                 badgeId: badgeId,
                 earnedAt: earnedAt,
+                runId: runId,
+                detail: detail,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

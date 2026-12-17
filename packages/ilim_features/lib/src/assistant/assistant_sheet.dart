@@ -233,7 +233,10 @@ IyQuizReadyVariant _variantFor(AssistantView view) => switch (view) {
   AssistantNoQuestions() ||
   AssistantReviewInfo() ||
   AssistantFailed() => IyQuizReadyVariant.empty,
-  AssistantReady() => IyQuizReadyVariant.ready,
+  AssistantReady(:final plan) =>
+    plan.config.source == RoundSource.review
+        ? IyQuizReadyVariant.review
+        : IyQuizReadyVariant.ready,
   AssistantUnclear() => IyQuizReadyVariant.unclear,
   AssistantRefused(:final reason) => switch (reason) {
     RefusalReason.fetva => IyQuizReadyVariant.refusedRuling,
@@ -352,19 +355,14 @@ class AssistantCard extends ConsumerWidget {
               onExample: controller.submit,
             );
         }
-      case AssistantReviewInfo(:final availability):
+      case AssistantReviewInfo():
         return _InfoPanel(
           key: assistantReviewInfoKey,
           command: command,
           title: formal
               ? l10n.assistantReviewTitleFormal
               : l10n.assistantReviewTitle,
-          body: switch (availability) {
-            ReviewAvailability.comingSoon =>
-              formal ? l10n.reviewComingSoonFormal : l10n.reviewComingSoon,
-            ReviewAvailability.noHistory =>
-              formal ? l10n.reviewEmptyFormal : l10n.reviewEmpty,
-          },
+          body: formal ? l10n.reviewEmptyFormal : l10n.reviewEmpty,
         );
       case AssistantFailed():
         return _InfoPanel(
@@ -496,13 +494,15 @@ class _ReadyCard extends ConsumerWidget {
         const <SettingField>{};
     final few = plan.notices.whereType<FewQuestions>().isNotEmpty;
     final formal = isFormal(context);
+    final review = config.source == RoundSource.review;
     final notes = [
+      if (review) l10n.historyNotRanked,
       for (final notice in plan.notices)
         ?noticeText(l10n, notice, catalog, formal),
       if (config.timeMode == QuizMode.untimed) l10n.readyUntimedNote,
     ];
     return IyQuizReadyCard(
-      variant: IyQuizReadyVariant.ready,
+      variant: review ? IyQuizReadyVariant.review : IyQuizReadyVariant.ready,
       command: command,
       rows: [
         IyQuizReadyRow(

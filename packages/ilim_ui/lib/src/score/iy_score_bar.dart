@@ -74,8 +74,14 @@ class IyScoreBar extends StatefulWidget {
     this.onDropLanded,
     this.onFilled,
     this.onStarLit,
+    this.showHeader = true,
     super.key,
   }) : assert(capacity > 0, 'capacity pozitif olmalı');
+
+  /// Başlık satırı (sayı, "Taştı" etiketi, rozet yuvası) çizilsin mi.
+  /// Kapalıyken yalnız bar çizilir ve ekran okuyucu anlamını çağıran verir
+  /// (sonuç ekranı sayıyı kendi düzeniyle yazar).
+  final bool showHeader;
 
   /// Ham puan (eksi olabilir).
   final int rawScore;
@@ -675,12 +681,10 @@ class IyScoreBarState extends State<IyScoreBar>
               child: Transform.scale(scale: s, child: child),
             );
           },
-          child: _OverflowTag(
+          child: IyOverflowTag(
             text: iy.palette == IyPalette.modern
                 ? l10n.scoreOverflowModern
                 : l10n.scoreOverflow,
-            look: look.tag,
-            iy: iy,
           ),
         ),
     ];
@@ -728,8 +732,7 @@ class IyScoreBarState extends State<IyScoreBar>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            row,
-            SizedBox(height: header.rowGap),
+            if (widget.showHeader) ...[row, SizedBox(height: header.rowGap)],
             ExcludeSemantics(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: look.bar.inset),
@@ -773,7 +776,6 @@ class IyScoreBarState extends State<IyScoreBar>
   }
 }
 
-/// "Taştı" etiketi.
 /// Başlık satırı ([Wrap]) ve [IyScoreBar.numberAccessory]: öğe satırın son
 /// öğesinin sağına, sığmazsa satırın üstüne yerleşir. Boyut yalnız satırdır.
 class _TrailingAccessory extends MultiChildRenderObjectWidget {
@@ -894,19 +896,19 @@ class _RenderTrailingAccessory extends RenderBox
       firstChild?.hitTest(result, position: position) ?? false;
 }
 
-class _OverflowTag extends StatelessWidget {
-  const _OverflowTag({
-    required this.text,
-    required this.look,
-    required this.iy,
-  });
+/// Taşma etiketi ("Taştı!", sonuç ekranında "Bar taştı!"), temanın
+/// `score.tag` görünümüyle.
+class IyOverflowTag extends StatelessWidget {
+  /// Etiket. [text] ARB'den gelir.
+  const IyOverflowTag({required this.text, super.key});
 
+  /// Metin.
   final String text;
-  final IyScoreTagLook look;
-  final IyTheme iy;
 
   @override
   Widget build(BuildContext context) {
+    final iy = IyTheme.of(context);
+    final look = iy.score.tag;
     final base = look.font == IyFontRole.display
         ? iy.type.display
         : iy.type.body;

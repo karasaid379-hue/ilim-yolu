@@ -45,7 +45,7 @@ Okuma süresi `clamp(karakter × 100 ms, 3 sn, 20 sn)` (`ReadingTimePolicy`, ADR
 - Tur sırasında ekrandaki sayı **toplam puandır** (her zaman ≥ 0); bonus damlası bara değince sayı da artar, "+91" yükselmesi yalnız ham puan artışıdır. Bar katmanları: `visibleRaw = min(max(0, ham), toplam)`, `visibleBonus = toplam − visibleRaw`. Kayıtta ham puan eksi saklanabilir.
 - Yıldızlar: toplam / kapasite %30, %60, %80 (tam sayı karşılaştırması, `ScoreBarGeometry.stars`).
 - Her tur kendi puanlama ayarını saklar (`scoring_version`, `guarantee_percent`, `penalty_enabled`, `streak_step`, `streak_cap`); Dal 2 sunucusu yaş bandından değil bu alanlardan yeniden puanlar.
-- Sıralamaya klasik ve rahat turlar girer; süresiz ve yanlış tekrarı turları sıralamaya ve genel puana girmez. En hızlı: yalnızca 10 soruluk klasik tur.
+- Sıralamaya klasik ve rahat turlar girer; süresiz ve yanlış tekrarı turları sıralamaya ve genel puana girmez. En hızlı: 10 soruluk, klasik, ara verilmemiş, en az 8 doğrulu tur (`RoundRules`).
 
 ## Zorunlu birim testleri
 

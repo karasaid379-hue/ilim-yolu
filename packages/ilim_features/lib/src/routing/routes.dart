@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../board/leaderboard_screen.dart';
+import '../history/badges_screen.dart';
+import '../history/history_screen.dart';
 import '../home/home_screen.dart';
 import '../module/ui_feature_module.dart';
 import '../parent_gate/parent_gate_dialog.dart' show ParentGatePassed;
-import '../placeholders/placeholder_screens.dart';
 import '../profile/appearance_screen.dart';
 import '../profile/profile_create_screen.dart';
 import '../profile/profile_edit_screen.dart';
@@ -18,6 +20,8 @@ import '../session/hooks.dart';
 import '../session/profile_providers.dart';
 import '../session/round_providers.dart';
 import '../settings/quiz_settings_screen.dart';
+import '../stats/result_screen.dart';
+import '../stats/review_screen.dart';
 import 'app_router.dart';
 import 'paths.dart';
 
@@ -48,6 +52,16 @@ List<RouteBase> ilimRoutes() => [
         path: 'gorunum',
         builder: (context, state) => const AppearanceScreen(),
       ),
+      GoRoute(
+        path: 'gecmis',
+        builder: (context, state) => const HistoryScreen(),
+        routes: [
+          GoRoute(
+            path: 'rozetler',
+            builder: (context, state) => const BadgesScreen(),
+          ),
+        ],
+      ),
     ],
   ),
   // Yarışma geçişsiz açılır: geri sayım ekran açılınca başlar ve kendisi
@@ -59,12 +73,21 @@ List<RouteBase> ilimRoutes() => [
   ),
   GoRoute(
     path: resultPath,
-    builder: (context, state) =>
-        ResultPlaceholderScreen(runId: state.pathParameters['runId'] ?? ''),
+    builder: (context, state) => ResultScreen(
+      runId: state.pathParameters['runId'] ?? '',
+      justFinished: state.uri.queryParameters[justFinishedQuery] != null,
+    ),
+    routes: [
+      GoRoute(
+        path: 'yanlislar',
+        builder: (context, state) =>
+            ReviewScreen(runId: state.pathParameters['runId'] ?? ''),
+      ),
+    ],
   ),
   GoRoute(
     path: leaderboardPath,
-    builder: (context, state) => const LeaderboardPlaceholderScreen(),
+    builder: (context, state) => const LeaderboardScreen(),
   ),
 ];
 

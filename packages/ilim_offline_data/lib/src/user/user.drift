@@ -73,10 +73,28 @@ CREATE TABLE rounds (
     -- Göçte config_json'daki "penalty" değerinden doldurulur.
     penalty_enabled BOOLEAN NOT NULL DEFAULT 0,
     streak_step INTEGER NOT NULL DEFAULT 3,
-    streak_cap INTEGER NOT NULL DEFAULT 5
+    streak_cap INTEGER NOT NULL DEFAULT 5,
+    -- Şema v5 (A5). Bayrakların kuralı ilim_core RoundRules'tadır; kayıt
+    -- anında yazılır, SQL yalnız okur. Varsayılanlar yalnız göç içindir.
+    -- RoundRules.countsTowardScore: genel ve haftalık puana girer.
+    counts_toward_score BOOLEAN NOT NULL DEFAULT 0,
+    -- RoundRules.qualifiesForFastest: "En hızlı" adayı.
+    speed_eligible BOOLEAN NOT NULL DEFAULT 0,
+    -- Turun bittiği andaki cihaz yerel günü (YYYY-MM-DD). Saat dilimi sonradan
+    -- değişse de sabit kalır. v4'ten kalan satırlarda a5 doldurmasına kadar
+    -- NULL.
+    local_day TEXT NULL
 ) AS RoundRow;
 
-CREATE INDEX rounds_profile ON rounds (profile_id, finished_at);
+-- Geçmiş sayfalaması (keyset) ve "son turlar": profil, sonra bitiş ve run_id
+-- yeniden eskiye.
+CREATE INDEX rounds_profile_history
+    ON rounds (profile_id, finished_at DESC, run_id DESC);
+-- Haftalık tablolar: bütün profillerin belli bir andan sonraki turları.
+CREATE INDEX rounds_finished ON rounds (finished_at);
+-- Puan toplamları: profil başına yalnız sayılan turlar, dönem aralığıyla.
+CREATE INDEX rounds_profile_score
+    ON rounds (profile_id, counts_toward_score, finished_at);
 
 CREATE TABLE round_answers (
     run_id TEXT NOT NULL REFERENCES rounds (run_id) ON DELETE CASCADE,
@@ -88,8 +106,20 @@ CREATE TABLE round_answers (
     answer_ms INTEGER NOT NULL,
     points INTEGER NOT NULL,
     bonus INTEGER NOT NULL,
+    -- Şema v5. Konu ve zorluk (Difficulty adı) bilinmiyorsa NULL: cevap,
+    -- filtreli tablolara ve konu sayımlarına girmez.
+    topic_id TEXT NULL,
+    difficulty TEXT NULL,
+    -- Turun finished_at değeri. Cevap sırasının tek tanımı:
+    -- answered_at, run_id, idx (profil ayrımlı).
+    answered_at INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (run_id, idx)
 ) AS RoundAnswerRow;
+
+-- İlk cevap (konu sayımı) ve son cevap (çözülmemiş yanlış) sorguları: soru
+-- başına cevaplar, sıra tanımıyla dizili.
+CREATE INDEX answers_question_time
+    ON round_answers (question_id, answered_at, run_id, idx);
 
 -- AUTOINCREMENT: gönderici kimlikle işaretler; kimlik yeniden kullanılmaz.
 CREATE TABLE outbox (
@@ -108,7 +138,12 @@ CREATE TABLE badges (
     profile_id INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE,
     badge_id TEXT NOT NULL,
     earned_at INTEGER NOT NULL,
-    PRIMARY KEY (profile_id, badge_id)
+    -- Kazandıran tur (şema v5); v4'ten kalan satırda boş.
+    run_id TEXT NOT NULL DEFAULT '',
+    -- Konu Ustası'nda konu grubu kimliği, öteki rozetlerde boş (şema v5).
+    -- NULL değil: SQLite'ta NULL'lar benzersizlik kısıtında eşit sayılmaz.
+    detail TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (profile_id, badge_id, detail)
 ) AS BadgeRow;
 
 CREATE TABLE app_meta (

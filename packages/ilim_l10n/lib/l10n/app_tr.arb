@@ -1609,25 +1609,13 @@
       "adjusted": {"type": "int"}
     }
   },
-  "reviewComingSoon": "Yanlışlarını tekrar etme özelliği yakında açılacak.",
-  "@reviewComingSoon": {
-    "description": "Rehber'e yanlışları tekrar istenince (A5'e kadar)."
-  },
-  "reviewEmpty": "Henüz yanlış geçmişin yok.",
+  "reviewEmpty": "Tekrar edilecek yanlışın yok.",
   "@reviewEmpty": {
     "description": "Yanlış tekrarı istenip geçmiş boşken (A5)."
   },
   "assistantScopeNote": "Akıllı Rehber yalnızca yarışma hazırlar; dini sorulara cevap vermez. Dini soruların için bir hocaya veya Diyanet İşleri Başkanlığı'nın resmî kanallarına danışabilirsin.",
   "@assistantScopeNote": {
     "description": "Rehber alt sayfasındaki sabit kapsam notu. Fetva reddi yalnızca tanınan kalıplar için garanti edilir; bu not bu yüzden her zaman görünür."
-  },
-  "resultPlaceholder": "Sonuç ekranı hazırlanıyor.",
-  "@resultPlaceholder": {
-    "description": "A5'e kadar /sonuc yer tutucusu (tur sonucu ekranı)."
-  },
-  "leaderboardPlaceholder": "Sıralama yakında açılacak.",
-  "@leaderboardPlaceholder": {
-    "description": "A5'e kadar /siralama yer tutucusu."
   },
   "parentGateTitle": "Bir büyüğün onayı gerekiyor",
   "@parentGateTitle": {
@@ -2024,11 +2012,7 @@
   "@assistantScopeNoteFormal": {
     "description": "assistantScopeNote'un \"siz\" dili (Modern)."
   },
-  "reviewComingSoonFormal": "Yanlışlarınızı tekrar etme özelliği yakında açılacak.",
-  "@reviewComingSoonFormal": {
-    "description": "reviewComingSoon'un \"siz\" dili (Modern)."
-  },
-  "reviewEmptyFormal": "Henüz yanlış geçmişiniz yok.",
+  "reviewEmptyFormal": "Tekrar edilecek yanlışınız yok.",
   "@reviewEmptyFormal": {
     "description": "reviewEmpty'nin \"siz\" dili (Modern)."
   },
@@ -2201,5 +2185,436 @@
     "placeholders": {
       "percent": {"type": "int"}
     }
-  }
+  },
+  "resultCorrectPoints": "Doğru cevap puanları",
+  "@resultCorrectPoints": {
+    "description": "Sonuç ekranı satırı: cezadan önceki puan."
+  },
+  "resultPenalty": "Yanlış cevap cezası",
+  "@resultPenalty": {
+    "description": "Sonuç ekranı satırı; yalnız eksi puan açıkken."
+  },
+  "resultStreakBonus": "Seri bonusu",
+  "@resultStreakBonus": {
+    "description": "Sonuç ekranı satırı."
+  },
+  "resultTotal": "Toplam",
+  "@resultTotal": {
+    "description": "Sonuç ekranı satırı."
+  },
+  "resultTimeValue": "{seconds}",
+  "@resultTimeValue": {"description": "Süre grafiğinde sütunun üstündeki saniye.", "placeholders": {"seconds": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}},
+  "resultOverflow": "Bar taştı!",
+  "@resultOverflow": {
+    "description": "Toplam bar kapasitesini aşınca."
+  },
+  "resultAddingToGeneral": "Genel puana ekleniyor",
+  "@resultAddingToGeneral": {
+    "description": "Yalnız sıralamaya giren turda."
+  },
+  "resultGeneralScore": "Genel puan",
+  "@resultGeneralScore": {
+    "description": "Genel puan etiketi."
+  },
+  "resultWeeklyScore": "Bu haftaki puan",
+  "@resultWeeklyScore": {
+    "description": "Haftalık puan etiketi."
+  },
+  "resultCorrectOfTotal": "{total} sorudan {correct} doğru",
+  "@resultCorrectOfTotal": {
+    "description": "Doğru sayısı.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "correct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultReviewMistakes": "Yanlışları incele",
+  "@resultReviewMistakes": {
+    "description": "Sonuç ekranı düğmesi."
+  },
+  "resultSeeLeaderboard": "Sıralamaya bak",
+  "@resultSeeLeaderboard": {
+    "description": "Sonuç ekranı düğmesi."
+  },
+  "resultNewBadge": "Yeni rozet!",
+  "@resultNewBadge": {
+    "description": "Bu turda kazanılan rozetin başlığı."
+  },
+  "resultRoundBadge": "Bu turda kazanıldı",
+  "@resultRoundBadge": {
+    "description": "Geçmişten açılan turda kazanılmış rozetin başlığı."
+  },
+  "badgesTitle": "Rozetler",
+  "@badgesTitle": {
+    "description": "Rozet koleksiyonu başlığı."
+  },
+  "badgeLocked": "Kilitli",
+  "@badgeLocked": {
+    "description": "Henüz kazanılmamış rozet."
+  },
+  "badgeEarnedOn": "Kazanılma tarihi: {date}",
+  "@badgeEarnedOn": {
+    "description": "Rozetin kazanıldığı gün.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "badgeFirstStepName": "İlk Adım",
+  "@badgeFirstStepName": {
+    "description": "Rozet adı."
+  },
+  "badgeFirstStepDescription": "İlk yarışmanı tamamla.",
+  "@badgeFirstStepDescription": {
+    "description": "Rozet açıklaması."
+  },
+  "badgeFirstStepDescriptionFormal": "İlk yarışmanızı tamamlayın.",
+  "@badgeFirstStepDescriptionFormal": {
+    "description": "\"siz\" dili."
+  },
+  "badgeStreakMasterName": "Seri Ustası",
+  "@badgeStreakMasterName": {
+    "description": "Rozet adı."
+  },
+  "badgeStreakMasterDescription": "Bir yarışmada art arda 5 doğru cevap ver.",
+  "@badgeStreakMasterDescription": {
+    "description": "Rozet açıklaması."
+  },
+  "badgeStreakMasterDescriptionFormal": "Bir yarışmada art arda 5 doğru cevap verin.",
+  "@badgeStreakMasterDescriptionFormal": {
+    "description": "\"siz\" dili."
+  },
+  "badgeStreakChampionName": "Seri Şampiyonu",
+  "@badgeStreakChampionName": {
+    "description": "Rozet adı."
+  },
+  "badgeStreakChampionDescription": "Bir yarışmada art arda 10 doğru cevap ver.",
+  "@badgeStreakChampionDescription": {
+    "description": "Rozet açıklaması."
+  },
+  "badgeStreakChampionDescriptionFormal": "Bir yarışmada art arda 10 doğru cevap verin.",
+  "@badgeStreakChampionDescriptionFormal": {
+    "description": "\"siz\" dili."
+  },
+  "badgeSevenDaysName": "7 Gün Serisi",
+  "@badgeSevenDaysName": {
+    "description": "Rozet adı."
+  },
+  "badgeSevenDaysDescription": "Art arda 7 gün, her gün en az bir yarışma tamamla.",
+  "@badgeSevenDaysDescription": {
+    "description": "Rozet açıklaması."
+  },
+  "badgeSevenDaysDescriptionFormal": "Art arda 7 gün, her gün en az bir yarışma tamamlayın.",
+  "@badgeSevenDaysDescriptionFormal": {
+    "description": "\"siz\" dili."
+  },
+  "badgeTopicMasterName": "Konu Ustası: {group}",
+  "@badgeTopicMasterName": {
+    "description": "Konu grubu başına rozetin adı.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeTopicMasterDescription": "{group} konusunda 50 farklı soruda %80 başarı",
+  "@badgeTopicMasterDescription": {
+    "description": "Kural tanımı; buradaki yüzde kullanıcının yüzdesi değildir.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "badgePatientReaderName": "Sabırlı Okuyucu",
+  "@badgePatientReaderName": {
+    "description": "Rozet adı."
+  },
+  "badgePatientReaderDescription": "En az 10 soruluk 10 süresiz yarışma tamamla.",
+  "@badgePatientReaderDescription": {
+    "description": "Rozet açıklaması."
+  },
+  "badgePatientReaderDescriptionFormal": "En az 10 soruluk 10 süresiz yarışma tamamlayın.",
+  "@badgePatientReaderDescriptionFormal": {
+    "description": "\"siz\" dili."
+  },
+  "boardTitle": "Sıralama",
+  "@boardTitle": {
+    "description": "Sıralama ekranı başlığı."
+  },
+  "boardTabScore": "Puan",
+  "@boardTabScore": {
+    "description": "Sekme."
+  },
+  "boardTabFastest": "En hızlı",
+  "@boardTabFastest": {
+    "description": "Sekme."
+  },
+  "boardThisDevice": "Bu cihaz",
+  "@boardThisDevice": {
+    "description": "Kapsam."
+  },
+  "boardEveryone": "Herkes",
+  "@boardEveryone": {
+    "description": "Kapsam."
+  },
+  "boardOnlineSoon": "Çevrimiçi sıralama yakında",
+  "@boardOnlineSoon": {
+    "description": "\"Herkes\" kapsamının bilgisi."
+  },
+  "boardThisWeek": "Bu hafta",
+  "@boardThisWeek": {
+    "description": "Dönem."
+  },
+  "boardAllTime": "Tüm zamanlar",
+  "@boardAllTime": {
+    "description": "Dönem."
+  },
+  "boardTopicFilter": "Konu",
+  "@boardTopicFilter": {
+    "description": "Filtre adı."
+  },
+  "boardDifficultyFilter": "Zorluk",
+  "@boardDifficultyFilter": {
+    "description": "Filtre adı."
+  },
+  "boardFilterAll": "Tümü",
+  "@boardFilterAll": {
+    "description": "Filtre seçeneği."
+  },
+  "boardMixedDifficultyNote": "Karışık: zorluk ayarı Karışık olan yarışmalar",
+  "@boardMixedDifficultyNote": {
+    "description": "Karışık zorluk filtresinin açıklaması."
+  },
+  "boardTopicApply": "Uygula",
+  "@boardTopicApply": {"description": "Çoklu konu seçim kutusunda onay düğmesi."},
+  "boardTopicClear": "Temizle (Tümü)",
+  "@boardTopicClear": {"description": "Çoklu konu seçim kutusunda seçimi boşaltan düğme."},
+  "boardTopicMore": "{first} +{more}",
+  "@boardTopicMore": {"description": "Konu filtresi düğmesinde birden fazla seçimin özeti.", "placeholders": {"first": {"type": "String"}, "more": {"type": "int"}}},
+  "boardTopicSumNote": "Konu tablolarında her yarışma ayrı hesaplanır; konu puanlarının toplamı genel puanı aşabilir.",
+  "@boardTopicSumNote": {
+    "description": "Konu filtresinde bilgi notu."
+  },
+  "boardFastestNote": "10 soruluk, klasik, ara verilmemiş ve en az 8 doğrulu yarışmalar.",
+  "@boardFastestNote": {
+    "description": "\"En hızlı\" tablosunun koşulu."
+  },
+  "boardMedianSeconds": "{seconds} sn",
+  "@boardMedianSeconds": {
+    "description": "Ortanca cevap süresi.",
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "boardBasedOnCorrect": "{count} doğru cevap üzerinden",
+  "@boardBasedOnCorrect": {
+    "description": "Ortancanın kaç cevaptan hesaplandığı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boardEmpty": "Bu tabloda henüz sonuç yok.",
+  "@boardEmpty": {
+    "description": "Boş tablo."
+  },
+  "historyTitle": "Geçmiş",
+  "@historyTitle": {
+    "description": "Geçmiş ekranı başlığı."
+  },
+  "historyNotRanked": "Sıralamaya girmez",
+  "@historyNotRanked": {
+    "description": "Süresiz ve tekrar turlarının etiketi."
+  },
+  "historyReviewRound": "Yanlış tekrarı",
+  "@historyReviewRound": {
+    "description": "Tekrar turunun etiketi."
+  },
+  "historyEmpty": "Henüz tamamlanmış yarışma yok.",
+  "@historyEmpty": {
+    "description": "Boş geçmiş."
+  },
+  "historyLoadMore": "Daha fazla göster",
+  "@historyLoadMore": {
+    "description": "Sonraki sayfa."
+  },
+  "reviewScreenTitle": "Yanlışları incele",
+  "@reviewScreenTitle": {
+    "description": "İnceleme ekranı başlığı."
+  },
+  "reviewYourAnswer": "Senin cevabın: {text}",
+  "@reviewYourAnswer": {
+    "description": "İncelemede seçilen şık.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewYourAnswerFormal": "Sizin cevabınız: {text}",
+  "@reviewYourAnswerFormal": {
+    "description": "\"siz\" dili.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewCorrectAnswer": "Doğru cevap: {text}",
+  "@reviewCorrectAnswer": {
+    "description": "İncelemede doğru şık.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoAnswer": "Cevap verilmedi",
+  "@reviewNoAnswer": {
+    "description": "Süre dolan soru."
+  },
+  "reviewSolveAgain": "Bu soruları tekrar çöz",
+  "@reviewSolveAgain": {
+    "description": "Mini tur düğmesi."
+  },
+  "reviewSolveAgainFormal": "Bu soruları tekrar çözün",
+  "@reviewSolveAgainFormal": {
+    "description": "\"siz\" dili."
+  },
+  "reviewNoMistakes": "Bu yarışmada yanlışın yok.",
+  "@reviewNoMistakes": {
+    "description": "Yanlışsız tur."
+  },
+  "reviewNoMistakesFormal": "Bu yarışmada yanlışınız yok.",
+  "@reviewNoMistakesFormal": {
+    "description": "\"siz\" dili."
+  },
+  "reviewQuestionUnavailable": "Bu soru artık soru paketinde yok.",
+  "@reviewQuestionUnavailable": {
+    "description": "Paketten kalkmış soru."
+  },
+  "resultTitle": "Tur sonucu",
+  "@resultTitle": {"description": "Sonuç ekranı başlığı (Modern)."},
+  "resultCheerNamed": "MAŞALLAH {name}!",
+  "@resultCheerNamed": {"description": "Sonuç ekranı başlığı (Oyun ve Cam); ad Türkçe büyük harfle gelir.", "placeholders": {"name": {"type": "String"}}},
+  "resultTitleNamedFormal": "Tur sonucunuz, {name}",
+  "@resultTitleNamedFormal": {"description": "Sonuç ekranı başlığı (Modern, siz dili).", "placeholders": {"name": {"type": "String"}}},
+  "resultCheer": "MAŞALLAH!",
+  "@resultCheer": {"description": "Sonuç ekranı başlığı (Oyun ve Cam)."},
+  "resultSetupWithMode": "{setup} · {mode}",
+  "@resultSetupWithMode": {"description": "Ayar özeti ve süre kipi.", "placeholders": {"setup": {"type": "String"}, "mode": {"type": "String"}}},
+  "resultPointsValue": "+{points}",
+  "@resultPointsValue": {"description": "Eklenen puan (seri bonusu, genel puana eklenen).", "placeholders": {"points": {"type": "int", "format": "decimalPattern"}}},
+  "resultPenaltyValue": "−{points}",
+  "@resultPenaltyValue": {"description": "Ceza satırının değeri.", "placeholders": {"points": {"type": "int", "format": "decimalPattern"}}},
+  "resultStatCorrect": "Doğru",
+  "@resultStatCorrect": {"description": "İstatistik etiketi."},
+  "resultStatWrong": "Yanlış",
+  "@resultStatWrong": {"description": "İstatistik etiketi."},
+  "resultStatLate": "Süre doldu",
+  "@resultStatLate": {"description": "İstatistik etiketi."},
+  "resultStatStreak": "En uzun seri",
+  "@resultStatStreak": {"description": "İstatistik etiketi."},
+  "resultStatAverage": "Ortalama süre",
+  "@resultStatAverage": {"description": "İstatistik etiketi: cevapların ortalama süresi."},
+  "resultTimeChartTitle": "Soru soru cevap süresi",
+  "@resultTimeChartTitle": {"description": "Modern sonuç ekranındaki grafik."},
+  "resultTimeChartUnit": "saniye",
+  "@resultTimeChartUnit": {"description": "Grafiğin birimi."},
+  "resultTimeCorrect": "{number}. soru: {seconds}, doğru",
+  "@resultTimeCorrect": {"description": "Grafik sütununun ekran okuyucu etiketi.", "placeholders": {"number": {"type": "int"}, "seconds": {"type": "String"}}},
+  "resultTimeWrong": "{number}. soru: {seconds}, yanlış",
+  "@resultTimeWrong": {"description": "Grafik sütununun ekran okuyucu etiketi.", "placeholders": {"number": {"type": "int"}, "seconds": {"type": "String"}}},
+  "resultTimeLate": "{number}. soru: süre doldu",
+  "@resultTimeLate": {"description": "Grafik sütununun ekran okuyucu etiketi.", "placeholders": {"number": {"type": "int"}}},
+  "resultScoreFromTo": "{from} puandan {to} puana",
+  "@resultScoreFromTo": {"description": "Genel ve haftalık puanın önceki ve yeni değeri (ekran okuyucu).", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "resultPointsTitle": "Soru soru puan",
+  "@resultPointsTitle": {"description": "Sonuç ekranında her sorunun puanını gösteren bölümün başlığı."},
+  "resultPointsRow": "{number}. soru: {result}, {points} puan",
+  "@resultPointsRow": {"description": "Puan satırının ekran okuyucu etiketi (bonussuz).", "placeholders": {"number": {"type": "int"}, "result": {"type": "String"}, "points": {"type": "String"}}},
+  "resultPointsRowBonus": "{number}. soru: {result}, {points} puan, bonus {bonus}",
+  "@resultPointsRowBonus": {"description": "Puan satırının ekran okuyucu etiketi (seri bonuslu).", "placeholders": {"number": {"type": "int"}, "result": {"type": "String"}, "points": {"type": "String"}, "bonus": {"type": "String"}}},
+  "resultPointsShow": "Göster",
+  "@resultPointsShow": {"description": "Katlanmış puan bölümünü açan düğmenin ipucu."},
+  "resultPointsHide": "Gizle",
+  "@resultPointsHide": {"description": "Açık puan bölümünü katlayan düğmenin ipucu."},
+  "resultHadithTitle": "Bu turdaki hadisler",
+  "@resultHadithTitle": {"description": "Turda sorulan hadislerin kısa künyesi."},
+  "resultUnavailable": "Bu sonuç gösterilemiyor.",
+  "@resultUnavailable": {"description": "Tur kaydı bulunamadı ya da okunamadı."},
+  "hadithShortRef": "{collection}, {number} · {grade}",
+  "@hadithShortRef": {"description": "Kısa hadis künyesi ve derecesi.", "placeholders": {"collection": {"type": "String"}, "number": {"type": "String"}, "grade": {"type": "String"}}},
+  "hadithFullRef": "{collection}, {number} ({numbering})",
+  "@hadithFullRef": {"description": "Tam künye: eser, numara, numaralandırma.", "placeholders": {"collection": {"type": "String"}, "number": {"type": "String"}, "numbering": {"type": "String"}}},
+  "hadithGradeLine": "Derece: {grade} ({grader})",
+  "@hadithGradeLine": {"description": "Derece ve değerlendiren.", "placeholders": {"grade": {"type": "String"}, "grader": {"type": "String"}}},
+  "hadithTranslationLine": "Tercüme kaynağı: {source}",
+  "@hadithTranslationLine": {"description": "Türkçe metnin kaynağı.", "placeholders": {"source": {"type": "String"}}},
+  "hadithGradeSahih": "Sahih",
+  "@hadithGradeSahih": {"description": "Hadis derecesi."},
+  "hadithGradeHasen": "Hasen",
+  "@hadithGradeHasen": {"description": "Hadis derecesi."},
+  "hadithGradeZayif": "Zayıf",
+  "@hadithGradeZayif": {"description": "Hadis derecesi."},
+  "hadithGradeMevzu": "Mevzû",
+  "@hadithGradeMevzu": {"description": "Hadis derecesi."},
+  "boardFastestOrder": "Önce doğru sayısı, sonra süre",
+  "@boardFastestOrder": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "boardRankHeader": "Sıra",
+  "@boardRankHeader": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "boardNameHeader": "Ad",
+  "@boardNameHeader": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "boardTimeHeader": "Süre",
+  "@boardTimeHeader": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "boardFilterLabel": "{label}: {value}",
+  "@boardFilterLabel": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"label": {"type": "String"}, "value": {"type": "String"}}},
+  "scoreValue": "{points}",
+  "@scoreValue": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"points": {"type": "int", "format": "decimalPattern"}}},
+  "historyScoreUnit": "puan",
+  "@historyScoreUnit": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyGeneralScore": "Genel puan",
+  "@historyGeneralScore": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyWeekScore": "Bu haftaki puan",
+  "@historyWeekScore": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyRoundsTitle": "Yarışmalar",
+  "@historyRoundsTitle": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyTopicsTitle": "Konu başarısı",
+  "@historyTopicsTitle": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyTopicStat": "{answered} cevapta {correct} doğru",
+  "@historyTopicStat": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"answered": {"type": "int"}, "correct": {"type": "int"}}},
+  "historyTopicEmpty": "Henüz cevap yok",
+  "@historyTopicEmpty": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "historyDate": "{date}",
+  "@historyDate": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"date": {"type": "DateTime", "format": "yMMMMd"}}},
+  "historyDayNumber": "{date}",
+  "@historyDayNumber": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"date": {"type": "DateTime", "format": "d"}}},
+  "historyMonth": "{date}",
+  "@historyMonth": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"date": {"type": "DateTime", "format": "MMMM"}}},
+  "historyYear": "{date}",
+  "@historyYear": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"date": {"type": "DateTime", "format": "y"}}},
+  "badgesEarnedCount": "{total} rozetten {count, select, 0{hiçbiri kazanılmadı} 1{1’i kazanıldı} 2{2’si kazanıldı} 3{3’ü kazanıldı} 4{4’ü kazanıldı} 5{5’i kazanıldı} 6{6’sı kazanıldı} 7{7’si kazanıldı} 8{8’i kazanıldı} 9{9’u kazanıldı} 10{10’u kazanıldı} other{{count} tanesi kazanıldı}}",
+  "@badgesEarnedCount": {"description": "Sıralama, geçmiş ve rozet ekranları (A5).", "placeholders": {"total": {"type": "int"}, "count": {"type": "String"}}},
+  "historyLink": "Geçmiş ve rozetler",
+  "@historyLink": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "homeStatWeekUnit": "bu hafta puan",
+  "@homeStatWeekUnit": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "homeStatRankUnit": "cihazda sıra",
+  "@homeStatRankUnit": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."},
+  "homeStatNoRank": "—",
+  "@homeStatNoRank": {"description": "Sıralama, geçmiş ve rozet ekranları (A5)."}
 }

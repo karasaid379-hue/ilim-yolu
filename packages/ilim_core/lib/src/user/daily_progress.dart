@@ -10,15 +10,17 @@ library;
 
 import 'package:meta/meta.dart';
 
+import '../stats/local_day.dart';
+
 /// Bir turun günlük hedef için gereken bilgisi.
 @immutable
 final class RoundActivity {
-  /// Bir kayıt oluşturur. [localTime] turun bittiği (ya da bırakıldığı) yerel
-  /// andır; yalnızca yıl, ay ve gün okunur.
-  const RoundActivity({required this.localTime, this.completed = true});
+  /// Bir kayıt oluşturur. [localDay] turun bittiği (ya da bırakıldığı) yerel
+  /// gündür.
+  const RoundActivity({required this.localDay, this.completed = true});
 
-  /// Yerel an.
-  final DateTime localTime;
+  /// Yerel gün.
+  final LocalDay localDay;
 
   /// Tur tamamlandı mı (yarıda bırakılan tur sayılmaz).
   final bool completed;
@@ -44,12 +46,12 @@ final class DailyProgress {
     Iterable<RoundActivity> activities, {
     required DateTime today,
   }) {
-    final todayKey = _dayKey(today);
+    final todayKey = LocalDay.of(today).number;
     var roundsToday = 0;
     final days = <int>{};
     for (final activity in activities) {
       if (!activity.completed) continue;
-      final key = _dayKey(activity.localTime);
+      final key = activity.localDay.number;
       if (key > todayKey) continue;
       days.add(key);
       if (key == todayKey) roundsToday++;
@@ -71,13 +73,6 @@ final class DailyProgress {
 
   /// Günlük hedefe ulaşıldı mı.
   bool get goalReached => roundsToday >= dailyGoal;
-
-  // Yaz saati geçişlerinden etkilenmeyen gün numarası.
-  static int _dayKey(DateTime local) => DateTime.utc(
-    local.year,
-    local.month,
-    local.day,
-  ).difference(DateTime.utc(1970)).inDays;
 
   @override
   bool operator ==(Object other) =>

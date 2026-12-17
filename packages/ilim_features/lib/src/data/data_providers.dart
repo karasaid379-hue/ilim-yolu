@@ -29,6 +29,21 @@ final roundRepositoryProvider = Provider<RoundRepository>(
   (ref) => _missing('roundRepositoryProvider'),
 );
 
+/// Geçmiş, sıralama ve istatistik sorguları.
+final roundStatsRepositoryProvider = Provider<RoundStatsRepository>(
+  (ref) => _missing('roundStatsRepositoryProvider'),
+);
+
+/// Yanlışlar ve zayıf konular.
+final mistakeRepositoryProvider = Provider<MistakeRepository>(
+  (ref) => _missing('mistakeRepositoryProvider'),
+);
+
+/// Rozetler.
+final badgeRepositoryProvider = Provider<BadgeRepository>(
+  (ref) => _missing('badgeRepositoryProvider'),
+);
+
 /// Kurulu içerik paketinin durumu.
 final contentPackStateProvider = Provider<ContentPackState>(
   (ref) => _missing('contentPackStateProvider'),

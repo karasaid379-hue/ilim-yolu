@@ -107,7 +107,7 @@ final class FakeProfiles implements ProfileRepository {
 /// Varsayılan kurucu eskisi gibi yalnızca [times] verir. Kayıt kipi gerçek
 /// depoyu taklit eder: aynı `runId` ikinci kez yazılırsa tek kayıt kalır
 /// (idempotent); [failSaves] kadar ilk çağrı hata atar ve hiçbir şey yazmaz.
-final class FakeRounds implements RoundRepository {
+final class FakeRounds implements RoundRepository, RoundStatsRepository {
   /// Depo.
   ///
   /// [failSaves] ilk kaç `saveFinished` çağrısının hata atacağıdır;
@@ -184,6 +184,151 @@ final class FakeRounds implements RoundRepository {
         {for (final answer in round.answers) answer.questionId},
       ...seededRecent,
     ].take(rounds).toList();
+  }
+
+  // İstatistikler: ilim_core'un saf kurallarıyla (gerçek depo SQL'dir).
+
+  @override
+  Future<List<FinishedRound>> page(
+    int profileId, {
+    RoundCursor? before,
+    int limit = 30,
+  }) async => _newestFirst(profileId)
+      .where((round) {
+        if (before == null) return true;
+        final byTime = round.finishedAt.compareTo(before.finishedAt);
+        return byTime < 0 ||
+            (byTime == 0 && round.runId.compareTo(before.runId) < 0);
+      })
+      .take(limit)
+      .toList();
+
+  bool _within(FinishedRound round, DateTime? since, DateTime? until) =>
+      (since == null || !round.finishedAt.isBefore(since)) &&
+      (until == null || round.finishedAt.isBefore(until));
+
+  @override
+  Future<Map<int, int>> scoreTotals({
+    Set<String>? topicIds,
+    DifficultyFilter difficulty = DifficultyFilter.all,
+    DateTime? since,
+    DateTime? until,
+  }) async => ScoreBoard.totals(
+    _saved.values.where((round) => _within(round, since, until)),
+    filter: BoardFilter(
+      groupIds: topicIds == null ? const {} : const {'secili'},
+      difficulty: difficulty,
+    ),
+    now: DateTime.utc(2026),
+    groupOf: (topicId) =>
+        (topicIds?.contains(topicId) ?? false) ? 'secili' : null,
+  );
+
+  @override
+  Future<Map<String, TopicStat>> topicStats(
+    int profileId, {
+    DateTime? since,
+  }) async => MistakeRules.topicStats(
+    _saved.values,
+    profileId: profileId,
+    since: since,
+  );
+
+  @override
+  Future<List<FinishedRound>> speedCandidates({
+    DateTime? since,
+    DateTime? until,
+  }) async => [
+    for (final round in _saved.values)
+      if (RoundRules.qualifiesForFastest(round) && _within(round, since, until))
+        round,
+  ];
+
+  @override
+  Future<int> standardUntimedCount(int profileId) async =>
+      _newestFirst(profileId).where(RoundRules.isStandardUntimed).length;
+
+  @override
+  Future<List<LocalDay>> localDays(int profileId) async => [
+    for (final time in times) LocalDay.of(time.toLocal()),
+    for (final round in _newestFirst(profileId))
+      LocalDay.of(round.finishedAt.toLocal()),
+  ];
+
+  /// Kaydı geçmişe doğrudan ekler (çağrı sayacı artmaz).
+  void seed(Iterable<FinishedRound> rounds) {
+    for (final round in rounds) {
+      _saved[round.runId] = round;
+    }
+  }
+}
+
+/// Kayıtlı turlardan hesaplanan yanlış deposu.
+final class FakeMistakes implements MistakeRepository {
+  /// Depo.
+  FakeMistakes(this.rounds);
+
+  /// Turların okunduğu depo.
+  final FakeRounds rounds;
+
+  /// Verilirse her sorgu hata atar.
+  Object? error;
+
+  @override
+  Future<List<String>> unresolvedQuestionIds(int profileId) async {
+    if (error case final failure?) throw StateError('$failure');
+    return MistakeRules.unresolved(rounds.saved, profileId: profileId);
+  }
+
+  @override
+  Future<List<String>> weakTopicIds(
+    int profileId, {
+    required DateTime now,
+  }) async =>
+      MistakeRules.weakTopics(rounds.saved, profileId: profileId, now: now);
+}
+
+/// Bellek içi rozet deposu; aynı (profil, rozet, ayrıntı) bir kez yazılır.
+final class FakeBadges implements BadgeRepository {
+  /// Yazılan rozetler.
+  final List<EarnedBadge> all = [];
+
+  /// Doğruyken yazım hata atar.
+  bool failAwards = false;
+
+  /// Geri tarama tamam mı.
+  bool complete = true;
+
+  @override
+  Future<bool> historyComplete() async => complete;
+
+  @override
+  Future<void> markHistoryIncomplete() async => complete = false;
+
+  @override
+  Future<List<EarnedBadge>> earned(int profileId) async => [
+    for (final badge in all)
+      if (badge.profileId == profileId) badge,
+  ];
+
+  @override
+  Future<List<EarnedBadge>> byRunId(String runId) async => [
+    for (final badge in all)
+      if (badge.runId == runId) badge,
+  ];
+
+  @override
+  Future<void> award(Iterable<EarnedBadge> badges) async {
+    if (failAwards) throw StateError('kukla rozet hatası');
+    for (final badge in badges) {
+      final exists = all.any(
+        (b) =>
+            b.profileId == badge.profileId &&
+            b.id == badge.id &&
+            b.detail == badge.detail,
+      );
+      if (!exists) all.add(badge);
+    }
   }
 }
 
@@ -436,3 +581,86 @@ Profile sampleProfile({int id = 1, int age = 19, String name = 'Kukla'}) =>
       createdAt: DateTime.utc(2026, 12, 1),
       lastUsedAt: DateTime.utc(2026, 12, 1),
     );
+
+/// Kukla cevap (`kukla-0000` biçimli soru kimliği).
+RoundAnswerRecord kuklaAnswer(
+  int index, {
+  int? question,
+  bool correct = true,
+  int ms = 2000,
+  String? topicId = 'ilmihal.namaz',
+  Difficulty? difficulty = Difficulty.medium,
+}) => RoundAnswerRecord(
+  index: index,
+  questionId: 'kukla-${(question ?? index).toString().padLeft(4, '0')}',
+  choice: correct ? 0 : 1,
+  correct: correct,
+  readingMs: 0,
+  answerMs: ms,
+  points: correct ? 90 : 0,
+  bonus: 0,
+  topicId: topicId,
+  difficulty: difficulty,
+);
+
+/// Sayaçları ve puanı [answers]'tan gelen bitmiş kukla tur. Varsayılan:
+/// olağan, klasik, ara verilmemiş.
+FinishedRound kuklaRound(
+  String runId, {
+  int profileId = 1,
+  DateTime? finishedAt,
+  List<RoundAnswerRecord> answers = const [],
+  QuizMode mode = QuizMode.classic,
+  RoundSource source = RoundSource.standard,
+  Difficulty difficulty = Difficulty.medium,
+  int? questionCount,
+  int? barCapacity,
+  bool penalty = false,
+  int penaltyPoints = 0,
+}) {
+  final end = finishedAt ?? DateTime.utc(2026, 12, 14, 12);
+  final count = questionCount ?? answers.length;
+  final score = answers.fold(0, (sum, a) => sum + a.points + a.bonus);
+  final correct = answers.where((a) => a.correct).length;
+  final late = answers.where((a) => !a.correct && a.choice == null).length;
+  return FinishedRound(
+    runId: runId,
+    profileId: profileId,
+    topicIds: const {},
+    difficulty: difficulty,
+    questionCount: count,
+    penaltyEnabled: penalty,
+    mode: mode,
+    source: source,
+    packVersion: '9.9.9',
+    startedAt: end.subtract(const Duration(minutes: 2)),
+    finishedAt: end,
+    paused: false,
+    rawScore: score,
+    streakBonus: 0,
+    totalScore: score,
+    barCapacity: barCapacity ?? count * 100,
+    correctCount: correct,
+    wrongCount: answers.length - correct - late,
+    lateCount: late,
+    bestStreak: correct,
+    medianCorrectMs: null,
+    scoringVersion: 2,
+    penaltyPoints: penaltyPoints,
+    averageResponseMs: null,
+    guaranteePercent: 80,
+    streakStep: 5,
+    streakCap: 30,
+    answers: answers,
+  );
+}
+
+/// İlk [count] kukla soruyu yanlış cevaplamış bir turu olan depo.
+FakeRounds mistakeRounds(int count, {int profileId = 1}) => FakeRounds()
+  ..seed([
+    kuklaRound(
+      'yanlis-turu',
+      profileId: profileId,
+      answers: [for (var i = 0; i < count; i++) kuklaAnswer(i, correct: false)],
+    ),
+  ]);

@@ -72,6 +72,7 @@ class IySegmented<T> extends StatelessWidget {
     required this.onChanged,
     this.expand = false,
     this.style = IySegmentedStyle.standard,
+    this.dense = false,
     super.key,
   });
 
@@ -89,6 +90,9 @@ class IySegmented<T> extends StatelessWidget {
 
   /// Görünüm.
   final IySegmentedStyle style;
+
+  /// Küçük etiket ve dar iç boşluk (filtrelerle aynı satırdaki dönem seçimi).
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -118,8 +122,8 @@ class IySegmented<T> extends StatelessWidget {
     final double trackRadiusValue;
     final double pad;
     final double gap;
-    final double labelSize;
-    final double padX;
+    double labelSize;
+    double padX;
     if (dark) {
       segHeight = compactDark
           ? IyDetail.segDarkCompactHeight
@@ -172,6 +176,10 @@ class IySegmented<T> extends StatelessWidget {
       gap = comp.segmentedGap;
       labelSize = comp.segmentedLabelSize;
       padX = expand ? IyDetail.segmentedPadXFill : IyDetail.segmentedPadX;
+    }
+    if (dense) {
+      labelSize = IyDetail.segDenseLabelSize;
+      padX = IyDetail.segDensePadX;
     }
     final trackRadius = BorderRadius.circular(trackRadiusValue);
     final segRadius = BorderRadius.circular(segRadiusValue);

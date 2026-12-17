@@ -12,12 +12,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fakes.dart';
 import 'harness.dart';
+import 'round_support.dart' show kuklaQuestions;
 
 /// Ana ekranı kurar ve Rehber'i komut çubuğundan açar.
 Future<Harness> openAssistant(
   WidgetTester tester, {
   int age = 19,
   FakeQuestions? questions,
+  FakeRounds? rounds,
   List<Override> overrides = const [],
   IyPalette palette = IyPalette.camNight,
   double textScale = 1,
@@ -31,6 +33,7 @@ Future<Harness> openAssistant(
     size: size,
     profile: sampleProfile(age: age).copyWith(appearance: appearance),
     questions: questions,
+    rounds: rounds,
     overrides: overrides,
   );
   await tester.ensureVisible(find.byKey(homeAssistantKey));
@@ -122,6 +125,20 @@ List<(String, String?, FakeQuestions?, List<Override>)> assistantStates() => [
     const [],
   ),
   ('yanlış tekrarı', 'Yanlışlarımı tekrar sor', null, const []),
+  (
+    'tekrar kartı',
+    'Yanlışlarımı tekrar sor',
+    FakeQuestions.fromList(kuklaQuestions(3)),
+    [
+      reviewPlannerProvider.overrideWithValue(
+        ReviewPlanner(
+          FakeQuestions.fromList(kuklaQuestions(3)),
+          FakeMistakes(mistakeRounds(3)),
+          const SystemClock(),
+        ),
+      ),
+    ],
+  ),
   ('anlaşılamadı', 'asdfgh', null, const []),
   ('fetva reddi', 'Namazı kaçırırsam günah mı?', null, const []),
   (

@@ -150,7 +150,9 @@ void main() {
     expect(app.location, homePath);
   });
 
-  testWidgets('Modern: hadis kartı ve puan/sıra alanları yok', (tester) async {
+  testWidgets('Modern: hadis kartı yok; puan/sıra şeridi boş tabloyla', (
+    tester,
+  ) async {
     await pumpApp(
       tester,
       palette: IyPalette.modern,
@@ -159,7 +161,12 @@ void main() {
     expect(find.text('Hayırlı akşamlar,'), findsOneWidget);
     expect(find.text('gün seri'), findsOneWidget);
     expect(find.text('bugün tur'), findsOneWidget);
-    for (final absent in ['bu hafta', 'ligde sıra', 'MÜSLİM', 'puan']) {
+    // Haftalık puan 0; tabloda olmayan profilin sırası yazılmaz.
+    expect(find.text('bu hafta puan'), findsOneWidget);
+    expect(find.text('cihazda sıra'), findsOneWidget);
+    expect(find.text('0'), findsNWidgets(2));
+    expect(find.text('—'), findsOneWidget);
+    for (final absent in ['ligde sıra', 'MÜSLİM']) {
       expect(find.textContaining(absent), findsNothing, reason: absent);
     }
     expect(find.text('Başlat'), findsOneWidget);

@@ -227,3 +227,7 @@ Soru ekranında hız yarıya iner; uygulama arka plandayken durur; hareketi azal
 ## 7. Varlıklar
 
 `design/assets/`: `avatars/*.svg`, `patterns/oyun-desen.svg`, `patterns/modern-yildiz.svg`, `backgrounds/nur-gece.jpg`, `backgrounds/nur-gunduz.jpg` (Cam zemininin statik yedekleri), `motifs/nur-yildizi-16.svg`, `motifs/yildiz-5-faset.svg`. Nur yıldızının yön referansı `design/referans/nur-yildizi-referans.png` (uygulamaya girmez; uygulamada bizim çizdiğimiz vektör kullanılır). Lisanslar: `design/LISANSLAR.md`.
+
+## A5 ekranları (onaylı taslak)
+
+Sonuç, yanlışları incele, sıralama (Puan, En hızlı), geçmiş ve rozetler tuvalde yoktu; `design/canvas-kaynak/A5-*.dc.html` taslakları (Cam gece, Oyun, Modern) kullanıcı onayıyla ölçü ve renk kaynağıdır. **Cam gündüz taslakta yoktur, gündüz tokenlarından türetilmiştir.** Podyum 1–3 girdiyle çalışır (1. ortada ve en yüksek); Modern'de podyum yerine sıra/ad/değer başlıklı liste vardır. Her ekran temanın zeminindedir (`IlimPage`); yoğun yazılı ekranlarda `IyPageVeil` (Cam).

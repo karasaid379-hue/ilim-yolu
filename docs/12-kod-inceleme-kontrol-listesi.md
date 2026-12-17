@@ -16,7 +16,8 @@
 - [ ] Durum makinesi geçişleri testli; `asking` dışında dokunma yok sayılıyor.
 - [ ] **Kritik:** Tur içinde en yüksek puan ve yüzde gösterilmiyor; sayı `totalScore` (ham + seri bonusu, en az 0; karar 2026-12-15); bar ham puan + bonus katmanıyla çiziliyor (`visibleRaw + visibleBonus == totalScore`), kapasite soru sayısı × 100 (Puanlama v2).
 - [ ] Seri rozeti yalnızca x2–x6 gösteriyor (yüzde yok); bonus `3 × min(k − 1, 5)` ile `ilim_core`'dan geliyor.
-- [ ] Süresiz ve yanlış tekrarı turları sıralamaya, tekrar turları genel puana yazılmıyor.
+- [ ] Süresiz ve yanlış tekrarı turları sıralamaya ve genel puana yazılmıyor.
+- [ ] Tur uygunluğu yalnız `RoundRules`'tan; filtreli puanda ceza ikinci kez çıkarılmıyor; yeni SQL toplulaştırmasının saf fonksiyonla eşdeğerlik testi var.
 
 ## Akıllı Rehber ve yapay zekâ
 

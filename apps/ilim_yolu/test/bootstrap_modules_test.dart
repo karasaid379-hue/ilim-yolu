@@ -35,6 +35,15 @@ void main() {
     );
     expect(container.read(roundRepositoryProvider), same(environment.rounds));
     expect(
+      container.read(roundStatsRepositoryProvider),
+      same(environment.roundStats),
+    );
+    expect(
+      container.read(mistakeRepositoryProvider),
+      same(environment.mistakes),
+    );
+    expect(container.read(badgeRepositoryProvider), same(environment.badges));
+    expect(
       container.read(deviceSettingsRepositoryProvider),
       same(environment.deviceSettings),
     );

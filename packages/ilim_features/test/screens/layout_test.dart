@@ -406,6 +406,11 @@ void main() {
             await tester.tap(start);
             await settle(tester);
             expect(app.location, roundPath);
+          } else if (state == 'tekrar kartı') {
+            // Tur açılınca ekranın Ticker'ı döner; burada yalnız onay
+            // düğmesine ulaşılabildiği sınanır.
+            await tester.scrollUntilVisible(start, -100, scrollable: panel);
+            expect(start, findsOneWidget);
           } else {
             expect(start, findsNothing);
           }

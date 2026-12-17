@@ -101,15 +101,35 @@ void main() {
       expect(rig.fakeRounds.saveCalls, 0);
     });
 
-    test('yanlışların tekrarı kaynağı kayıtlı değil: güvenli hata', () async {
-      final rig = RoundRig(config: kuklaConfig(source: RoundSource.review));
+    test('tekrar kaynağı yanlışları verir; son turlara bakılmaz', () async {
+      final rounds = mistakeRounds(3, profileId: kuklaProfileId);
+      final rig = RoundRig(
+        rounds: rounds,
+        questions: FakeQuestions.fromList(kuklaQuestions(3)),
+        config: kuklaConfig(source: RoundSource.review, count: 3),
+      );
       await rig.open();
 
-      expect(rig.state.stage, RoundStage.failed);
-      expect(rig.state.failure, RoundStartFailure.error);
-      // Depolara dokunulmaz.
-      expect(rig.fakeQuestions.pickCalls, isEmpty);
+      expect(rig.state.stage, RoundStage.running);
+      expect(rig.state.questionCount, 3);
       expect(rig.fakeRounds.recentCalls, isEmpty);
+      for (var i = 0; i < 3; i++) {
+        rig.play(const PlayStep.correct(1000));
+      }
+      await rig.settle();
+
+      expect(rig.state.saveStatus, RoundSaveStatus.saved);
+      final saved = rig.fakeRounds.saved.last;
+      expect(saved.source, RoundSource.review);
+      expect(
+        {for (final a in saved.answers) a.questionId},
+        {'kukla-0000', 'kukla-0001', 'kukla-0002'},
+      );
+      // Doğru cevaplananlar listeden çıkar; tekrar turu puana ve rozete
+      // sayılmaz.
+      expect(await rig.mistakes.unresolvedQuestionIds(kuklaProfileId), isEmpty);
+      expect(RoundRules.countsTowardScore(saved), isFalse);
+      expect(await rig.badges.byRunId(saved.runId), isEmpty);
     });
 
     test('soru okuma hatası (veritabanı) tur başlatılamadı olur', () async {
@@ -1118,6 +1138,168 @@ void main() {
       expect(inner.saved, hasLength(1));
       final after = await rig.container.read(dailyProgressProvider.future);
       expect(after.roundsToday, 1, reason: 'ana ekran eski sayıyı göstermez');
+    });
+  });
+
+  group('A5: konu kaydı, rozetler ve yenileme', () {
+    Future<List<BadgeId>> badgeIds(RoundRig rig) async => [
+      for (final badge in await rig.badges.earned(kuklaProfileId)) badge.id,
+    ];
+
+    test('cevap kaydına konu ve zorluk yazılır', () async {
+      // Karışık ayarlı tur: kayda ayarın değil sorunun zorluğu yazılır.
+      final rig = RoundRig(
+        config: RoundConfig(
+          topics: TopicSelection.mixed,
+          difficulty: Difficulty.mixed,
+          requestedCount: 10,
+          availableCount: 10,
+          timeMode: QuizMode.classic,
+          penalty: false,
+          level: AgeLevel.genc,
+          agePreset: AgePreset.elevenToTwelve,
+        ),
+        questionList: [
+          for (var i = 0; i < 10; i++)
+            kuklaQuestion(i, difficulty: Difficulty.hard),
+        ],
+      );
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      final answers = rig.fakeRounds.saved.single.answers;
+      expect({for (final a in answers) a.topicId}, {'ilmihal.namaz'});
+      expect({for (final a in answers) a.difficulty}, {Difficulty.hard});
+    });
+
+    test('rozet kayıttan sonra bu turla verilir; ikinci turda ve sonuç '
+        'yeniden açılınca tektir', () async {
+      final rig = RoundRig();
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      const expected = [
+        BadgeId.firstStep,
+        BadgeId.streakMaster,
+        BadgeId.streakChampion,
+      ];
+      expect(await badgeIds(rig), expected);
+      expect({for (final b in rig.badges.all) b.runId}, {'run-1'});
+
+      await rig.controller.retrySave();
+      await rig.controller.playAgain();
+      await rig.settle();
+      await rig.playAll(exampleC);
+      expect(rig.fakeRounds.saved, hasLength(2));
+      expect(await badgeIds(rig), expected);
+
+      for (var i = 0; i < 2; i++) {
+        final result = await rig.container.read(
+          roundResultProvider('run-1').future,
+        );
+        expect([for (final b in result!.newBadges) b.id], expected);
+      }
+      final second = await rig.container.read(
+        roundResultProvider('run-2').future,
+      );
+      expect(second!.newBadges, isEmpty);
+    });
+
+    test('geri taramayla gelen rozet yeni sonuçta "yeni" görünmez', () async {
+      final rig = RoundRig();
+      await rig.badges.award([
+        (
+          profileId: kuklaProfileId,
+          id: BadgeId.firstStep,
+          detail: '',
+          runId: 'eski-tur',
+          earnedAt: DateTime.utc(2026),
+        ),
+      ]);
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      final result = await rig.container.read(
+        roundResultProvider('run-1').future,
+      );
+      expect(
+        [for (final b in result!.newBadges) b.id],
+        [BadgeId.streakMaster, BadgeId.streakChampion],
+      );
+    });
+
+    test('rozet hatası turun kaydını bozmaz', () async {
+      final rig = RoundRig();
+      rig.badges.failAwards = true;
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      expect(rig.state.saveStatus, RoundSaveStatus.saved);
+      expect(rig.fakeRounds.saved, hasLength(1));
+      expect(rig.badges.all, isEmpty);
+      expect(rig.badges.complete, isFalse);
+    });
+
+    test('geri tarama beklerken tur rozet vermeden kaydedilir', () async {
+      final rig = RoundRig();
+      rig.badges.complete = false;
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      expect(rig.state.saveStatus, RoundSaveStatus.saved);
+      expect(rig.badges.all, isEmpty);
+    });
+
+    test('kayıttan sonra puan, geçmiş, rozet ve sıralama yenilenir', () async {
+      final rig = RoundRig();
+      const filter = BoardFilter();
+      final keep = [
+        rig.container.listen(profileScoreProvider, (_, _) {}),
+        rig.container.listen(roundHistoryProvider, (_, _) {}),
+        rig.container.listen(badgeCollectionProvider, (_, _) {}),
+        rig.container.listen(scoreBoardProvider(filter), (_, _) {}),
+        rig.container.listen(fastestBoardProvider(filter), (_, _) {}),
+      ];
+      addTearDown(() {
+        for (final sub in keep) {
+          sub.close();
+        }
+      });
+      expect((await rig.container.read(profileScoreProvider.future)).total, 0);
+      expect(
+        (await rig.container.read(roundHistoryProvider.future)).items,
+        isEmpty,
+      );
+      expect(
+        (await rig.container.read(scoreBoardProvider(filter).future)).rows,
+        isEmpty,
+      );
+      await rig.container.read(badgeCollectionProvider.future);
+      await rig.container.read(fastestBoardProvider(filter).future);
+
+      await rig.open();
+      await rig.playAll(exampleC);
+
+      final total = rig.fakeRounds.saved.single.totalScore;
+      expect(await rig.container.read(profileScoreProvider.future), (
+        total: total,
+        week: total,
+      ));
+      expect(
+        (await rig.container.read(roundHistoryProvider.future)).items,
+        hasLength(1),
+      );
+      final board = await rig.container.read(scoreBoardProvider(filter).future);
+      expect(board.me!.entry.score, total);
+      expect(
+        (await rig.container.read(fastestBoardProvider(filter).future)).me,
+        isNotNull,
+      );
+      expect(
+        (await rig.container.read(badgeCollectionProvider.future))
+            .where((b) => b.earned),
+        hasLength(3),
+      );
     });
   });
 

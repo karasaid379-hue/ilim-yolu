@@ -89,7 +89,7 @@ Tur içinde aynı soru iki kez gelmez. Küçük turlarda Karışık zorluğun da
 | Geri bildirim | 1,3 sn | Doğru: yeşil şık + "Doğru!" + ham puan artışı ("+91"); yanlış: kırmızı şık + "Yanlış", doğru şık yeşil çerçeveyle; süre doldu: "Süre doldu" |
 | Seri | geri bildirimle birlikte | k ≥ 2 ise seri rozeti x2…x6 efektle büyür; seri bonusu rozetten kopan bir damla olarak puan barına düşer |
 | Sonraki | – | Toplam puan sayısı artar; bar dolar, yıldızlar yanar |
-| Tur sonu | – | Tur sonu katmanı → Sonuç ekranı (A5; A4'te `/sonuc/:runId` yer tutucu) |
+| Tur sonu | – | Tur sonu katmanı → Sonuç ekranı (`/sonuc/:runId`) |
 
 ### Okuma evresi
 
@@ -124,11 +124,11 @@ Kenar durumları:
 
 ## 5. Sonuç
 
-Önce ham puan sayılarak artar, sonra seri bonusu damlaları eklenir ve **toplam** görünür ("Ham puan 694 · Seri bonusu +21 · Toplam 715"). Bar taştıysa "Bar taştı!" kutlaması. Yıldızlar (bar kapasitesinin %30/60/80'i), doğru / yanlış / süre doldu / en uzun seri / ortalama süre / doğruluk, kazanılan rozet, toplamın genel puana eklenme animasyonu, "Tekrar oyna", "Yanlışları incele", "Sıralamaya bak". En yüksek puan ve yüzde gösterilmez.
+Önce ham puan sayılarak artar, sonra seri bonusu damlaları eklenir ve **toplam** görünür ("Ham puan 694 · Seri bonusu +21 · Toplam 715"). Bar taştıysa "Bar taştı!" kutlaması. Yıldızlar (bar kapasitesinin %30/60/80'i), doğru / yanlış / süre doldu / en uzun seri / ortalama süre, eksi puan cezası (varsa ayrı satır), yeni rozet, toplamın genel puana eklenme animasyonu (sıralamaya girmeyen turda yerine "Sıralamaya girmez"), "Tekrar oyna", "Yanlışları incele", "Sıralamaya bak". En yüksek puan ve yüzde gösterilmez.
 
 ## 6. Sıralama
 
-Sekmeler: **Puan** ve **En hızlı**; kapsam: **Bu cihaz** ve **Herkes** (Dal 2). Filtreler: dönem (bu hafta / tüm zamanlar), yaş ligi, konu, zorluk (kolay / orta / zor / karışık). Podyum (1. ortada, en yüksek), liste ve sabit "sen" satırı. Süresiz turlar ve yanlış tekrarı turları sıralamaya girmez. Kurallar: `docs/03-puanlama-ve-siralama.md`.
+Sekmeler: **Puan** ve **En hızlı**; kapsam: **Bu cihaz** ve **Herkes** (Dal 2). Filtreler: dönem (bu hafta / tüm zamanlar), konu grubu, zorluk (tümü / kolay / orta / zor / karışık); yaş ligi yalnız "Herkes"te (Dal 2). Açılışta "Bu cihaz" ve "Bu hafta" seçilidir. Podyum (1–3 girdi; 1. ortada, en yüksek; Modern'de podyum yerine liste), liste ve sabit "sen" satırı. Süresiz turlar ve yanlış tekrarı turları sıralamaya girmez. Kurallar: `docs/03-puanlama-ve-siralama.md`.
 
 ## 7. Akıllı Rehber
 

@@ -90,7 +90,7 @@ Rozet x6'da kalır (seri sürse de bonus artmaz, rozet "en yüksek seri" efektiy
 - **Tur sırasında** ekrandaki sayı **toplam puandır** (her zaman ≥ 0); böylece sayı ile barın dolumu tutar. Bonus damlası bara değince sayı da artar. Doğru cevaptaki "+91" yükselmesi yalnızca ham puan artışını gösterir. "/ en yüksek puan" ve yüzde yoktur. Kayıtta ham puan eksi olarak saklanabilir.
 - **Sonuç ekranında** önce ham puan sayılır, sonra seri bonusu damlaları eklenir ve **toplam** gösterilir (ör. "Ham puan 694 · Seri bonusu +21 · Toplam 715"). Taştıysa "Bar taştı!" kutlaması. Yüzde ve en yüksek puan burada da gösterilmez.
 - **Yıldızlar:** `toplam / kapasite` oranı %30, %60 ve %80'e ulaşınca 1, 2 ve 3 yıldız. Tam sayıyla karşılaştırılır (`ScoreBarGeometry.stars`); `RoundSummary.stars` buradan gelir.
-- **Genel puan:** Tur toplamı genel puana eklenir (sonuç ekranında animasyonla). Süresiz turlar ve yanlış tekrarı turları genel puana ve sıralamaya eklenmez (genel puan A5'te gelir).
+- **Genel puan:** Tur toplamı genel puana eklenir (sonuç ekranında animasyonla). Süresiz turlar ve yanlış tekrarı turları genel puana ve sıralamaya eklenmez.
 
 En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `100n + Σ 3 · min(k − 1, 5)` (k = 1…n). n ≥ 5 için bu `115n − 45`'e eşittir; daha küçük turlarda n = 1…5 için 100, 203, 309, 418, 530.
 
@@ -104,9 +104,12 @@ En yüksek toplam (bilgi ve test için; ekranda gösterilmez): `100n + Σ 3 · m
 
 ### 4.1 Bu cihaz (Dal 1)
 
-- **Puan:** haftalık (Pazartesi 00:00 Europe/Istanbul) ve tüm zamanlar; profil başına toplam (ham puan + seri bonusu). Sıralamaya klasik ve rahat modda oynanan turlar girer; süresiz turlar ve yanlış tekrarı turları kişisel geçmişe yazılır, sıralamaya girmez.
-- **Filtreler:** dönem, konu, zorluk (kolay, orta, zor, karışık).
-- **En hızlı:** yalnızca standart tur (10 soru, klasik mod, ara verilmemiş) ve en az 8/10 doğru. Ölçü: doğru cevapların **ortanca** süresi. Eşitlikte: daha çok doğru, sonra daha eski tarih.
+Kuralların tek yeri `ilim_core`'daki `RoundRules`, `ScoreBoard` ve `FastestBoard`'dur; depo SQL'i aynı sonucu verir (eşdeğerlik testleri).
+
+- **Genel ve haftalık puan:** uygun turların (`countsTowardScore`: klasik ya da rahat, tekrar değil) `totalScore` toplamı. Süresiz turlar, yanlış tekrarı turları ve yarım turlar girmez; geçmiş bütün tamamlanmış turları gösterir.
+- **Puan tablosu:** profil başına toplam; eşit puan aynı sırayı paylaşır. Hafta İstanbul haftasıdır (Pazartesi 00:00, sabit UTC+3).
+- **Filtreler:** dönem, konu grubu (çoklu seçim: seçili gruplardan herhangi birine ait cevapların payları toplanır, "En hızlı"da seçili gruplardaki doğruların ortancası alınır; boş seçim = Tümü), zorluk (tümü, kolay, orta, zor, karışık). Konu ve kolay/orta/zor **cevap** bazlıdır: tur başına `max(0, Σ answerShare)`, `answerShare = points + bonus` (`points` zaten nettir, ceza ikinci kez çıkarılmaz). "Karışık" yalnız zorluk ayarı Karışık olan turları sayar. Sıfırlama tur başına olduğundan konu tablolarının toplamı genel puanı aşabilir.
+- **En hızlı:** uygunluk turun tamamına bakar: 10 soru, klasik mod, ara verilmemiş, tekrar değil, en az 8 doğru. Ölçüler filtreye uyan doğru cevaplardan gelir; **en az 2** yoksa tur o tabloda yoktur. Sıra: doğru sayısı çok olan, sonra doğru cevapların **ortanca** süresi düşük olan, sonra daha eski tarih, sonra `runId`. Profil başına en iyi tur gösterilir.
 
 ### 4.2 Herkes (Dal 2)
 

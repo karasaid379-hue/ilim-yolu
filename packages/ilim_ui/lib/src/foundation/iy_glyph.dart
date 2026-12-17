@@ -4,6 +4,13 @@ import 'svg_path.dart';
 
 /// Tuvaldaki satır içi SVG'lerden alınan simgeler (24 × 24 `viewBox`).
 enum IyGlyph {
+  /// Yeniden (tekrar oyna).
+  refresh([
+    'M4 12C4 16.4 7.6 20 12 20S20 16.4 20 12S16.4 4 12 4C9.8 4 7.8 4.9 '
+        '6.3 6.3',
+    'M4 4v4h4',
+  ]),
+
   /// Ana sayfa.
   home(['M4 11l8-7 8 7v9h-5v-6H9v6H4z']),
 

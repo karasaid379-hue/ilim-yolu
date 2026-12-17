@@ -35,6 +35,7 @@ void main() {
           profiles ?? FakeProfiles(profiles: [p]),
         ),
         roundRepositoryProvider.overrideWithValue(FakeRounds()),
+        mistakeRepositoryProvider.overrideWithValue(FakeMistakes(FakeRounds())),
         questionRepositoryProvider.overrideWithValue(FakeQuestions()),
         contentRepositoryProvider.overrideWithValue(
           FakeContent(sampleCatalog()),
@@ -159,6 +160,7 @@ void main() {
           FakeProfiles(profiles: [sampleProfile()]),
         ),
         roundRepositoryProvider.overrideWithValue(FakeRounds()),
+        mistakeRepositoryProvider.overrideWithValue(FakeMistakes(FakeRounds())),
         questionRepositoryProvider.overrideWithValue(FakeQuestions()),
         contentRepositoryProvider.overrideWithValue(
           FakeContent(sampleCatalog()),

@@ -27,6 +27,9 @@ const Key profileAddKey = ValueKey('profil-ekle');
 /// Görünüm satırının anahtarı (testler).
 const Key profileAppearanceKey = ValueKey('profil-gorunum');
 
+/// Geçmiş düğmesinin anahtarı (testler).
+const Key profileHistoryKey = ValueKey('profil-gecmis');
+
 /// Profil satırının anahtarı (testler).
 Key profileRowKey(int id) => ValueKey('profil-satir-$id');
 
@@ -120,6 +123,12 @@ class ProfileScreen extends ConsumerWidget {
             ),
             PageText(l10n.profileAddNote, style: iy.type.caption),
             const _AppearanceLink(),
+            IyButton(
+              key: profileHistoryKey,
+              label: l10n.historyLink,
+              variant: IyButtonVariant.secondary,
+              onPressed: () => context.push(historyPath),
+            ),
           ],
         ),
       ),

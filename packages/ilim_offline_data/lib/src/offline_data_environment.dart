@@ -11,7 +11,10 @@ import 'content/drift_content_repository.dart';
 import 'content/drift_question_repository.dart';
 import 'pack/content_pack_installer.dart';
 import 'pack/installed_content_pack_source.dart';
+import 'user/a5_backfill.dart';
+import 'user/drift_badge_repository.dart';
 import 'user/drift_device_settings_repository.dart';
+import 'user/drift_mistake_repository.dart';
 import 'user/drift_outbox_reader.dart';
 import 'user/drift_profile_repository.dart';
 import 'user/drift_round_repository.dart';
@@ -33,7 +36,9 @@ final class OfflineDataEnvironment {
   ) : questions = DriftQuestionRepository(_contentDatabase),
       content = DriftContentRepository(_contentDatabase),
       profiles = DriftProfileRepository(_userDatabase, clock: clock),
-      rounds = DriftRoundRepository(_userDatabase, clock: clock),
+      _rounds = DriftRoundRepository(_userDatabase, clock: clock),
+      mistakes = DriftMistakeRepository(_userDatabase),
+      badges = DriftBadgeRepository(_userDatabase),
       outbox = DriftOutboxReader(_userDatabase, clock: clock),
       deviceSettings = DriftDeviceSettingsRepository(_userDatabase),
       contentPacks = InstalledContentPackSource(contentPackState);
@@ -121,8 +126,19 @@ final class OfflineDataEnvironment {
   /// Profiller.
   final ProfileRepository profiles;
 
+  final DriftRoundRepository _rounds;
+
   /// Bitmiş turlar.
-  final RoundRepository rounds;
+  RoundRepository get rounds => _rounds;
+
+  /// Geçmiş, sıralama ve istatistik sorguları.
+  RoundStatsRepository get roundStats => _rounds;
+
+  /// Yanlışlar ve zayıf konular.
+  final MistakeRepository mistakes;
+
+  /// Rozetler.
+  final BadgeRepository badges;
 
   /// Giden kutusu.
   final OutboxReader outbox;
@@ -132,6 +148,16 @@ final class OfflineDataEnvironment {
 
   /// Kurulu paket kaynağı.
   final ContentPackSource contentPacks;
+
+  /// Şema güncellemesinden sonraki tek seferlik veri doldurma. Açılışta,
+  /// depolar kullanılmadan önce çağrılır; yapılacak iş yoksa bir şey yazmaz.
+  /// Hata atarsa hiçbir şey yazılmamıştır ve sonraki açılışta yeniden
+  /// denenebilir.
+  Future<void> runDataBackfill() => A5Backfill(
+    _userDatabase,
+    questions: questions,
+    content: content,
+  ).run(contentAvailable: contentPackState is ContentPackReady);
 
   /// Veritabanlarını kapatır.
   Future<void> close() async {

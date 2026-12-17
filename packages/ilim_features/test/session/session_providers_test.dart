@@ -22,6 +22,8 @@ ProviderContainer _container({
         profiles ?? FakeProfiles(profiles: [?profile]),
       ),
       roundRepositoryProvider.overrideWithValue(rounds ?? FakeRounds()),
+      roundStatsRepositoryProvider.overrideWithValue(rounds ?? FakeRounds()),
+      mistakeRepositoryProvider.overrideWithValue(FakeMistakes(FakeRounds())),
       questionRepositoryProvider.overrideWithValue(FakeQuestions()),
       contentRepositoryProvider.overrideWithValue(FakeContent(sampleCatalog())),
       deviceSettingsRepositoryProvider.overrideWithValue(

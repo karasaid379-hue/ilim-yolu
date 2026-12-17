@@ -299,8 +299,9 @@ List<_Pair> _pairs(IyPalette palette) {
       }
       if (palette == IyPalette.oyun) {
         pairs
-          ..add(_Pair('kürsü adı / bgMid', c.onBackground, c.bgMid))
-          ..add(_Pair('kürsü değeri / hap', c.text, s.podiumValuePill));
+          ..add(_Pair('kürsü adı ve değeri / 1. kaide', c.text, s.medal1Face))
+          ..add(_Pair('kürsü adı ve değeri / 2. kaide', c.text, s.medal2Face))
+          ..add(_Pair('kürsü adı ve değeri / 3. kaide', c.text, s.medal3Face));
       } else {
         pairs
           ..add(_Pair('kürsü adı / ${entry.key}', c.text, entry.value))
