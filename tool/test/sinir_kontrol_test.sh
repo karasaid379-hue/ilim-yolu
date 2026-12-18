@@ -111,6 +111,126 @@ for paket in ilim_online_contracts ilim_server_client '"ilim_online_data"'; do
   bekle "Dal 1 pubspec'inde Dal 2 bağımlılığı: $paket" 1 "Dal 2 bağımlılığı" sahte
 done
 
+# --- Sözleşme ve istemci paketleri: sunucu paketleri yasak (B0) ---
+sunucu_paketi="pubspec'inde sunucu paketi"
+contracts=packages/ilim_online_contracts/pubspec.yaml
+client=packages/ilim_online_client/pubspec.yaml
+
+kur
+yaz "$contracts" "name: ilim_online_contracts" "dependencies:" "  serverpod_serialization: 4.2.0" \
+  "dev_dependencies:" "  ilim_core: any" "  test: ^1.32.0"
+yaz "$client" "name: ilim_online_client" "dependencies:" "  serverpod_client: 4.2.0" \
+  "  ilim_online_contracts: any" "dev_dependencies:" "  test: ^1.32.0"
+bekle "contracts ve istemci temiz pubspec" 0 "$temiz" sahte
+
+kur
+yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "  serverpod_serialization: 4.2.0"
+bekle "istemci serverpod_serialization alabilir" 0 "$temiz" sahte
+
+for paket in serverpod serverpod_database serverpod_test serverpod_shared relic postgres \
+  serverpod_cloud_storage_s3_compat '"serverpod"' ilim_server; do
+  kur
+  yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "  $paket: any"
+  bekle "contracts çalışma zamanında sunucu paketi alamaz: $paket" 1 \
+    "packages/ilim_online_contracts $sunucu_paketi" sahte
+done
+
+for paket in serverpod serverpod_test postgres relic serverpod_database; do
+  kur
+  yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" \
+    "dev_dependencies:" "  $paket: any"
+  bekle "contracts dev bağımlılığında da sunucu paketi alamaz: $paket" 1 \
+    "packages/ilim_online_contracts $sunucu_paketi" sahte
+done
+
+for paket in meta collection ilim_core; do
+  kur
+  yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "  $paket: any"
+  bekle "contracts çalışma zamanı bağımlılığı yalnız serverpod_serialization: $paket" 1 \
+    "çalışma zamanı bağımlılığı yalnız serverpod_serialization olabilir: $paket" sahte
+done
+
+kur
+yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "dev_dependencies:" "  dio: ^5.0.0"
+bekle "contracts dev bağımlılığında yasaklı paket" 1 "packages/ilim_online_contracts pubspec'inde yasaklı paket" sahte
+
+for paket in postgres serverpod serverpod_test serverpod_database relic '"postgres"'; do
+  kur
+  yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "  $paket: any"
+  bekle "istemci sunucu paketi alamaz: $paket" 1 "packages/ilim_online_client $sunucu_paketi" sahte
+done
+
+kur
+yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "dev_dependencies:" "  serverpod_test: 4.2.0"
+bekle "istemci dev bağımlılığında sunucu paketi alamaz" 1 "packages/ilim_online_client $sunucu_paketi" sahte
+
+kur
+yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "  ilim_online_contracts: any" "  meta: ^1.0.0"
+bekle "istemci sunucu dışı paket alabilir (yalnız sunucu paketleri yasak)" 0 "$temiz" sahte
+
+# Girinti ve biçim çeşitleri: 4 boşluk, akış biçimi, çok satırlı akış, tırnaklı anahtar.
+kur
+yaz "$contracts" "dependencies:" "    serverpod_serialization: 4.2.0" "    postgres: any"
+bekle "contracts 4 boşluk girintiyle de denetlenir" 1 "packages/ilim_online_contracts $sunucu_paketi: postgres" sahte
+
+kur
+yaz "$client" "dependencies:" "    serverpod_client: 4.2.0" "    serverpod_test: 4.2.0"
+bekle "istemci 4 boşluk girintiyle de denetlenir" 1 "packages/ilim_online_client $sunucu_paketi: serverpod_test" sahte
+
+kur
+yaz "$contracts" "dependencies: {serverpod_serialization: 4.2.0, postgres: any}"
+bekle "contracts akış biçimi (dependencies: {...})" 1 "packages/ilim_online_contracts $sunucu_paketi: postgres" sahte
+
+kur
+yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "dev_dependencies: {test: ^1.0.0, 'serverpod_test': {version: any}}"
+bekle "contracts dev_dependencies akış biçimi, tırnaklı anahtar" 1 "packages/ilim_online_contracts $sunucu_paketi: serverpod_test" sahte
+
+kur
+yaz "$client" "dependencies: {" "  serverpod_client: 4.2.0," "  relic: {path: ../relic}" "}"
+bekle "istemci çok satırlı akış biçimi" 1 "packages/ilim_online_client $sunucu_paketi: relic" sahte
+
+kur
+yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "  \"postgres\": any"
+bekle "contracts tırnaklı anahtar (çift tırnak)" 1 "packages/ilim_online_contracts $sunucu_paketi: postgres" sahte
+
+kur
+yaz "$contracts" "dependencies: {serverpod_serialization: 4.2.0}" "dev_dependencies:" "  ilim_core:" "    path: ../ilim_core" "  test: ^1.0.0"
+bekle "bağımlılığın alt alanı (path:) paket adı sayılmaz" 0 "$temiz" sahte
+
+# Analitik, reklam ve çökme raporlayıcı: Dal 2 veri paketlerinde de yasak (yasak_paketler.txt [izleme]).
+izleme_yasak="pubspec'inde yasaklı paket (analitik, reklam ya da çökme raporlayıcı)"
+for paket in firebase_analytics firebase_core firebase_crashlytics sentry sentry_flutter \
+  posthog_flutter google_mobile_ads onesignal_flutter amplitude_flutter mixpanel_flutter \
+  appsflyer_sdk facebook_app_events '"firebase_analytics"'; do
+  kur
+  yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "  $paket: any"
+  bekle "istemcide analitik/reklam/çökme paketi yasak: $paket" 1 "packages/ilim_online_client $izleme_yasak" sahte
+done
+
+kur
+yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "dev_dependencies:" "  sentry_flutter: any"
+bekle "istemcinin dev bağımlılığında da izleme paketi yasak" 1 "packages/ilim_online_client $izleme_yasak" sahte
+
+kur
+yaz "$client" "dependencies: {serverpod_client: 4.2.0, firebase_analytics: any}"
+bekle "istemci akış biçiminde izleme paketi yasak" 1 "packages/ilim_online_client $izleme_yasak" sahte
+
+for paket in http dio; do
+  kur
+  yaz "$client" "dependencies:" "  serverpod_client: 4.2.0" "  $paket: any"
+  bekle "istemci genel ağ paketini alabilir: $paket" 0 "$temiz" sahte
+done
+
+for paket in firebase_analytics posthog_flutter; do
+  kur
+  yaz "$contracts" "dependencies:" "  serverpod_serialization: 4.2.0" "dev_dependencies:" "  $paket: any"
+  bekle "contracts dev bağımlılığında izleme paketi yasak: $paket" 1 "packages/ilim_online_contracts pubspec'inde yasaklı paket" sahte
+done
+
+kur
+yaz backend/ilim_server/pubspec.yaml "dependencies:" "  serverpod: 4.2.0" "  postgres: ^3.0.0"
+bekle "backend/ilim_server kendi sunucu paketlerini alabilir" 0 "$temiz" sahte
+
 # --- Dal 2 → ilim_features: yalnızca module_api.dart (ADR 0009) ---
 api="import 'package:ilim_features/module_api.dart';"
 modul_api="module_api.dart dışında"

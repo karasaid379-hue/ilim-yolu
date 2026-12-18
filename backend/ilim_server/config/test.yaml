@@ -1,0 +1,39 @@
+# Test yapılandırması (serverpod_test `withServerpod` bunu okur).
+#
+# Bütün portlar 0: sunucu boş bir port bulur, testler eşzamanlı koşabilir.
+# Veritabanı gömülü PostgreSQL'dir; dataPath development'tan AYRIDIR.
+# Parolalar `config/passwords.yaml` ya da SERVERPOD_DATABASE_PASSWORD ortam
+# değişkeninden gelir.
+
+apiServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+insightsServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+# Web sunucusu yok.
+
+database:
+  host: localhost
+  # Port 0: gömülü test veritabanı boş bir port seçer.
+  port: 0
+  name: ilim_test
+  user: postgres
+  dataPath: .serverpod/test/pgdata
+
+# Redis kullanılmaz.
+redis:
+  enabled: false
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  cleanupInterval: 1d
+  retentionPeriod: 30d
+  retentionCount: 100000

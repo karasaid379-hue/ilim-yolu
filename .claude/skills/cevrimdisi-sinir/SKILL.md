@@ -10,7 +10,9 @@ Amaç: Dal 1 tek başına eksiksiz bir uygulama olarak yayınlanabilsin; Dal 2 e
 ## Paket grupları
 
 - **Dal 1:** `ilim_core`, `ilim_ui`, `ilim_offline_data`, `ilim_features`, `ilim_l10n`, `ilim_audio`, `tools/icerik_cli`
-- **Dal 2:** `ilim_online_contracts`, `ilim_online_data`, `ilim_online_features`, `backend/ilim_server`
+- **Dal 2:** `ilim_online_contracts`, `ilim_online_client`, `ilim_online_data`, `ilim_online_features`, `backend/ilim_server`
+- **Adlandırma kuralı:** bütün Dal 2 paketleri `ilim_online_` ile başlar (sunucu `ilim_server`). Sınır denetimleri Dal 2 paketlerini bu ad kalıbıyla tanır; `ilim_client` gibi kalıba uymayan bir ad sınırı sessizce bozar (ADR 0019).
+- **`backend/` ayrı pub workspace kökü ve ayrı kilittir** (`serverpod_database` ile `drift_dev` arasındaki `sqlparser` çakışması; ADR 0019): `cd backend && dart pub get`. `ilim_online_contracts` ve `ilim_online_client` ise ana workspace üyesidir. Contracts'ın çalışma zamanı bağımlılığı yalnız `serverpod_serialization`'dır; `ilim_core` yalnız dev bağımlılığıdır. Sunucu kapısı: `bash tool/sunucu_kontrol.sh`.
 
 ## Kurallar
 
@@ -32,7 +34,7 @@ bash tool/sinir_kontrol.sh
 dart pub deps --json | dart tool/sinir_gecisli.dart   # geçişli bağımlılık grafiği
 ```
 
-İhlalde betik dosya ve satırı yazar ve sıfırdan farklı kodla çıkar. Yeni bir Dal 2 paketi eklediğinde betikteki listeye de ekle.
+İhlalde betik dosya ve satırı yazar ve sıfırdan farklı kodla çıkar. Yeni bir Dal 2 paketi eklediğinde betikteki listeye de ekle (ad `ilim_online_*` kalıbına uyuyorsa kalıp yeterlidir). Contracts ve client paketleri sunucu paketlerini (`serverpod`, `serverpod_database`, `serverpod_test`, `postgres`, `relic`) alamaz; client yalnız `serverpod_client` ve `serverpod_serialization` alabilir.
 
 ## Çevrimdışı gerileme testi
 

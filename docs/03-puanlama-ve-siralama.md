@@ -149,6 +149,12 @@ Kuralların tek yeri `ilim_core`'daki `RoundRules`, `ScoreBoard` ve `FastestBoar
 
 ## 7. SQL taslağı (PostgreSQL, Dal 2)
 
+**Notlar (ADR 0021):**
+
+- `week_start` sütununu veritabanı değil **sunucu kodu yazar:** hafta Dart'ta `IstanbulWeek.of(an)` ile (sabit UTC+3, Pazartesi 00:00; istemcideki A5 hesabıyla aynı kod) hesaplanıp sütuna yazılır (`date` sütununa Pazartesi'nin İstanbul takvim tarihi, yani `start + 3 sa` yazılır). SQL `date_trunc` ile hafta hesaplanmaz; okuma sorgusunda "bu hafta" da sunucunun hesapladığı değer **parametre** olarak verilir (`$3`).
+- `weekly_scores` ve `fastest_runs` **türev tablolardır:** kaynak `rounds_raw` ve `round_answers_raw`'dır (B2); tabloları yalnız sunucu hesaplar ve yazar, istemci yazamaz, senkron modu yoktur. Hangi zamanın (`receivedAtUtc` ya da doğrulanmış `finishedAtUtc`) haftaya esas olacağı B2/B3'te seçilir (ADR 0021 §5).
+- Aşağıdaki taslak biçimi gösterir; kesin şema B3'tedir. `account_id` yerine `playerId` (hesap içinde profil başına) kullanılıp kullanılmayacağı B1'de karara bağlanır (ADR 0021 §9).
+
 ```sql
 CREATE TABLE weekly_scores (
   week_start date NOT NULL,
@@ -166,7 +172,7 @@ SELECT account_id, points,
        RANK() OVER w AS sira,
        PERCENT_RANK() OVER w AS yuzdelik
 FROM weekly_scores
-WHERE week_start = date_trunc('week', now() AT TIME ZONE 'Europe/Istanbul')::date
+WHERE week_start = $3::date   -- sunucu IstanbulWeek.of(...) ile hesaplar (date_trunc kullanılmaz)
   AND age_band = $1 AND topic = 'genel' AND difficulty = $2
 WINDOW w AS (ORDER BY points DESC)
 ORDER BY points DESC

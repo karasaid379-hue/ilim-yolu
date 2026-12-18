@@ -16,6 +16,12 @@
 4. Mobil veri ayarı: yalnızca Wi-Fi'de indir (varsayılan açık).
 5. Geri çekilen sorular (`geri_cekildi`) yeni pakette yoktur; cihaz geçmişindeki kayıtlar bozulmaz.
 
+## B0'dan devredilenler (ADR 0021)
+
+- **Tablo sahipliği:** B4 `pack_releases` tablosunu kurar. **`PackManifestDto`** bu aşamada eklenir (B0'da yok).
+- **Cevap anahtarı yayını ve imza:** B2'nin en küçük biçimi sunucuda salt okunur içerik içe aktarmadır (`packVersion` → soru → doğru şık ve konu grubu; bilinmeyen `packVersion` reddedilir). B4 bunun **çevrimiçi yayınını, imzasını ve sürüm yönetimini** üstlenir; sunucunun cevap anahtarı kaynağı ile istemciye indirilen paket aynı `packVersion` ve aynı içerik özetine bağlanır. Dini içerik burada üretilmez: yalnız onaylı paket yayınlanır.
+- Önkoşul B0'dır; ama B2 de bu aşamanın en küçük içe aktarma biçimine bağlıdır (B2 planına bakın).
+
 ## Kabul ölçütleri
 
 - [ ] Bozuk indirme, yanlış imza, yarım dosya senaryolarında eski paket kullanılmaya devam ediyor (testler).

@@ -25,6 +25,7 @@ tools/icerik_cli/out/
 # Gizli bilgiler
 .env
 .env.*
+!.env.example
 secrets/
 *.keystore
 *.jks
@@ -42,3 +43,8 @@ Thumbs.db
 # Geçici hata ayıklama ve ajan çalışma ağaçları
 .claude/worktrees/
 packages/ilim_features/test/tmpdbg/
+
+# Dal 2 sunucusu (B0): gizli yapılandırma ve gömülü PostgreSQL çalışma dosyaları
+backend/**/config/passwords.yaml
+backend/**/.serverpod/
+backend/**/config/*service_account*.json

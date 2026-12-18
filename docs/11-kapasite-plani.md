@@ -59,9 +59,19 @@
 | Hiçbir şey değişmezse | Dal 1 kod tarafı 14 haftada biter; onaylı soru sayısı muhtemelen 200–250'de kalır |
 | İkinci bir editör eklenirse | Haftada ~45 onaylı soru; 300 hedefine Hafta 9'da ulaşılır |
 | Oyun teması ertelenirse (yalnızca Cam + Modern) | A2–A4'te ~%20 zaman kazanılır; çocuk kitlesi için çekicilik azalır |
-| Dal 2 sunucu ve yapay zekâ maliyeti | Küçük bir VPS + yönetilen PostgreSQL; aylık maliyet ve KVKK uygunluğu B0'da ADR ile belirlenir |
+| Dal 2 sunucu ve yapay zekâ maliyeti | Küçük bir VPS + yönetilen PostgreSQL ya da Serverpod Cloud; seçenekler, KVKK uygunluğu ve maliyet ADR 0020'de (Önerildi, danışman onayı bekliyor); Türkiye/AB sağlayıcı fiyatları **araştırılacak** (`/deep-research` henüz koşulmadı) |
 
 ## Dal 2 sunucu kapasitesi (B7 yük testi hedefleri)
 
 - 2.000 eşzamanlı aktif kullanıcı, dakikada 6.000 tur yükleme, sıralama sorgusu p95 < 200 ms.
 - Tur yükleme boyutu ~2–5 KB; günde 20.000 tur ≈ 100 MB/gün ham veri (90 gün saklama ≈ 9 GB).
+
+## Dal 2 barındırma bütçe notu (B0, ADR 0020)
+
+Bilinen tek fiyat verisi Serverpod Cloud'a aittir (kaynak: serverpod.dev/pricing ve docs.serverpod.dev/cloud, 2026-12-18 okuması, sayfalarda tarih yok; ayrıntı ve alıntılar: `docs/arastirma/2026-12-18-b0-surum-dogrulama.md` §6; fiyatlar değişebilir, bütçeye girmeden önce yeniden okunur):
+
+- **Starter** 5 $/ay (1 küçük podlet, 1 küçük veritabanı, 5 $ kullanım kredisi, Future call yok). **Growth** 20 $/ay + kullanım. Yedeğin hangi planda olduğu, süresi ve Starter'da olup olmadığı bilinmiyor [DOĞRULANMADI: kaynak sayfada yok, Serverpod'a sorulacak]; fiyat sayfasında yalnız "Backup storage 0,56 $/GB" ek kalemi var.
+- Kullanım: podlet S 0,026 $/saat, veritabanı S 0,043 $/saat, veritabanı depolama 0,56 $/GB/ay (başlatılan GB bloğu başına).
+- Kaba üst sınır örneği (tahmin; yedek ve Growth'a dahil kota dahil değil, kur ve vergi hariç): Growth + sürekli açık bir podlet S + bir veritabanı S ≈ 70 $/ay; ham veri için 90 günde ≈ 9 GB × 0,56 ≈ 5 $/ay; toplam ≈ **75 $/ay (tahmin; yedek ve kota dahil değil)**. S boyutunun yukarıdaki yük hedeflerini (2.000 eşzamanlı kullanıcı, dakikada 6.000 tur) karşılayıp karşılamadığı bilinmiyor; B7 yük testi ölçer.
+- Serverpod Cloud Frankfurt'ta (AB) çalışır; bu, Türkiye'de tutulduğu anlamına gelmez, KVKK m.9 aktarım değerlendirmesi gerekir (ADR 0020, danışman onayı bekliyor).
+- Türkiye yerel sağlayıcıları, AB yönetilen sağlayıcıları ve kendi VPS için maliyet **araştırılacak**. Öğrenci bütçesinin sayısal tavanı bu belgede yok; kullanıcıdan alınacak.

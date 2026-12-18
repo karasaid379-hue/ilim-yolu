@@ -1,6 +1,14 @@
 # Dal 1 ve uygulamada yasak paketler (ağ, analitik, reklam, çökme raporlayıcı).
 # Her satır genişletilmiş düzenli ifadedir ve paket adının tamamıyla eşleşir.
 # tool/sinir_kontrol.sh (pubspec) ve tool/sinir_gecisli.dart (geçişli grafik) okur.
+#
+# "# [bölüm]" satırları bölüm başlığıdır; dosyanın tamamı Dal 1 ve uygulama için geçerlidir.
+# Köşeli parantezli "izleme" bölümü ayrıca Dal 2'nin veri paketlerine (ilim_online_client, ilim_online_contracts)
+# uygulanır: istemci ağ kullanır (http/dio serbest), ama analitik, reklam ve çökme
+# raporlayıcı SDK'sı alamaz (docs/09, CLAUDE.md "Yapma listesi"). Yeni izleme paketi
+# eklerken izleme bölümüne yaz.
+#
+# [ag] ağ istemcisi ve sunucu paketleri
 http
 dio
 [a-z0-9_]+_http
@@ -10,13 +18,15 @@ socket_io[a-z0-9_]*
 grpc
 graphql[a-z0-9_]*
 serverpod[a-z0-9_]*
-firebase_[a-z0-9_]+
 cloud_[a-z0-9_]+
 supabase[a-z0-9_]*
 webview_[a-z0-9_]+
 cached_network_[a-z0-9_]+
 [a-z0-9_]*cache_manager[a-z0-9_]*
 google_fonts
+#
+# [izleme] analitik, reklam, çökme raporlayıcı, izleme SDK'ları
+firebase_[a-z0-9_]+
 google_mobile_ads
 sentry[a-z0-9_]*
 posthog[a-z0-9_]*
@@ -25,6 +35,8 @@ amplitude_flutter
 mixpanel_flutter
 appsflyer_sdk
 facebook_app_events
+#
+# [konusma] konuşma tanıma
 # Konuşma tanıma (ADR 0016): sistem tanıyıcısı paketleri ve gömülü motorlar
 # Dal 1'de yasak. Gömülü motor (Vosk, Sherpa-ONNX) yalnızca Dal 2
 # paketlerinde (ilim_online_*) serbesttir; bu liste Dal 2'ye uygulanmaz.

@@ -19,9 +19,10 @@ flowchart TB
   PACK --> DATA
   subgraph D2[Dal 2 – yalnızca ekler]
     OF[ilim_online_features<br/>OnlineModule] --> OD[ilim_online_data<br/>istemci, outbox gönderici]
-    OD --> OC[ilim_online_contracts]
-    OC --> CORE
+    OD --> OC[ilim_online_contracts<br/>Serverpod shared package]
+    OCL[ilim_online_client<br/>üretilen istemci] --> OC
     SRV[backend/ilim_server<br/>Serverpod + PostgreSQL] --> OC
+    SRV --> CORE
   end
   MN -. kayıt .-> OF
   OF -. FeatureModule .-> CORE
@@ -29,6 +30,12 @@ flowchart TB
 ```
 
 Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
+
+**Dal 2 çözümleme ve yerleşim notu (ADR 0019):**
+
+- `ilim_online_contracts` → `ilim_core` oku **yoktur**: sözleşme paketinin çalışma zamanı bağımlılığı yalnız `serverpod_serialization`'dır; `ilim_core` yalnız dev bağımlılığıdır (Dal 1 yüküyle uyum testi). Puan hesabı için `ilim_server` doğrudan `ilim_core`'a bağlanır.
+- `ilim_online_client`, `ilim_online_contracts`'a bağlıdır; `serverpod generate` tarafından üretilir. Ad kalıbı `ilim_online_*` zorunludur (sınır denetimi paketleri bu kalıpla tanır).
+- `ilim_online_contracts` ve `ilim_online_client` **ana workspace** üyesidir. `backend/` ise **ayrı bir pub workspace kökü** ve ayrı `pubspec.lock` dosyasıdır; `ilim_server`, `ilim_core` ve `ilim_online_contracts`'a path ile bağlanır. Neden: `serverpod_database` `sqlparser ^0.45.1`, Dal 1'in `drift_dev`'i `^0.46.0` ister; tek workspace çözülemez. Dal 1 kilidi değişmez (ADR 0019).
 
 ## Paketler
 
@@ -41,7 +48,10 @@ Oklar "bağımlıdır" anlamındadır. Dal 1 paketlerinden Dal 2'ye ok yoktur.
 | `ilim_l10n` | Flutter, flutter_localizations, intl, material_ui | Türkçe ARB ve üretilen `AppLocalizations` (ADR 0010) |
 | `ilim_features` | yukarıdakiler, Riverpod, go_router | Ekranlar, yönlendirme, sağlayıcılar |
 | `tools/icerik_cli` | `ilim_core`, `ilim_offline_data` (paket yazıcısı), yaml, args | İçerik doğrulama ve paketleme |
-| Dal 2 paketleri | Dal 1'in yalnızca `ilim_core` arayüzleri | Bkz. `plan/dal-2-cevrimici` |
+| `ilim_online_contracts` (Dal 2) | `serverpod_serialization` (dev: `ilim_core`) | Serverpod shared package: `RoundUploadDto`, `AnswerDto`, `VersionInfo`, enum'lar; yapısal doğrulama (`round_upload_rules`), SemVer ve API sürümü (ADR 0021) |
+| `ilim_online_client` (Dal 2) | `serverpod_client`, `ilim_online_contracts` | `serverpod generate` ile üretilen istemci |
+| `backend/ilim_server` (Dal 2) | `serverpod`, `ilim_core`, `ilim_online_contracts` (ayrı workspace kökü) | Sunucu; B0'da `VersionEndpoint` ve `app_version_policy` |
+| Diğer Dal 2 paketleri | Dal 1'in yalnızca `ilim_core` arayüzleri | Bkz. `plan/dal-2-cevrimici` |
 
 ## Veri
 
@@ -145,4 +155,4 @@ Akış: metin → `IntentParser` → `IntentValidator` (şema v3: `content/schem
 
 ## Test katmanları
 
-Bkz. `docs/10-test-stratejisi.md`: birim (ilim_core), depo (bellek içi drift), widget + golden (üç tema), entegrasyon (çevrimdışı tam tur), sunucu (Dal 2, Docker'lı PostgreSQL).
+Bkz. `docs/10-test-stratejisi.md`: birim (ilim_core), depo (bellek içi drift), widget + golden (üç tema), entegrasyon (çevrimdışı tam tur), sunucu (Dal 2, gömülü PostgreSQL; Docker Compose isteğe bağlı).

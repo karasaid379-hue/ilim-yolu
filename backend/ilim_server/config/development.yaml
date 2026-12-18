@@ -1,0 +1,54 @@
+# Yerel geliştirme yapılandırması (Dal 2, B0).
+#
+# Veritabanı Serverpod'un gömülü PostgreSQL'idir (dataPath dolu olduğu için
+# kendiliğinden başlar). Parolalar `config/passwords.yaml` dosyasından gelir
+# (depoda yok; şablon: passwords.example.yaml).
+#
+# Anahtar adları serverpod_shared 4.2.0 kaynağından doğrulanmıştır
+# (docs/arastirma/2026-12-18-b0-surum-dogrulama.md).
+
+# Ana API sunucusu.
+apiServer:
+  port: 8080
+  publicHost: localhost
+  publicPort: 8080
+  publicScheme: http
+
+# Insights sunucusu yalnız geliştirmede tanımlıdır (staging ve production'da yoktur).
+# `publicHost` yalnız dışarıya verilen adrestir; sunucunun hangi ağ arayüzüne
+# bağlandığını SINIRLAMAZ. Erişim, `config/passwords.yaml` içindeki servis sırrıyla
+# (serviceSecret) korunur; bu sır kimseyle paylaşılmaz, güvenlik duvarı ya da
+# yerel olmayan bir ağda Insights portu açılmaz.
+# `enableDatabaseAccess` yazılmaz (varsayılan kapalı).
+insightsServer:
+  port: 8081
+  publicHost: localhost
+  publicPort: 8081
+  publicScheme: http
+
+# Web sunucusu yok (webServer bölümü bilerek yazılmaz).
+
+database:
+  host: localhost
+  port: 8090
+  name: ilim
+  user: postgres
+  # Her çalışma kipinin kendi veri klasörü vardır; klasör depoda değildir
+  # (.serverpod/ ignore listesinde).
+  dataPath: .serverpod/development/pgdata
+
+# Redis kullanılmaz.
+redis:
+  enabled: false
+
+maxRequestSize: 524288 # bayt
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  consoleLogFormat: text
+  # Saklama üç değeri birlikte ayarlanır: bu bölümde yazılmazsa temizlik kapalı
+  # kalır (serverpod_shared 4.2.0 `SessionLogConfig._fromJson`).
+  cleanupInterval: 1d
+  retentionPeriod: 30d
+  retentionCount: 100000

@@ -17,10 +17,14 @@ Bu belge hukuki görüş değildir. Yayından önce güncel Google Play ve App S
 | Ebeveyn onayı kaydı (küresel sıralama) | 2 | Sunucu | Kanıt | Onay geri alınana kadar + yasal süre |
 | Akıllı Rehber komut metni | 1/2 | Dal 1: yalnızca cihazda işlenir, saklanmaz. Dal 2: "Çevrimiçi anlama" açıksa, `PiiScrubber`'dan geçmiş metin sunucu üzerinden yapay zekâ sağlayıcısına gider | Yarışma ayarını anlamak | Saklanmaz, loglanmaz; sağlayıcıda saklama/eğitim kapalı ayar seçilir |
 | "Yanlış anladı" bildirimi | 2 | Sunucu | Rehber kalitesi | Niyet JSON'u, istem sürümü, model kimliği; metin yok; 90 gün |
+| Sürüm politikası (`app_version_policy`: en düşük desteklenen ve son uygulama sürümü, bakım bayrağı) | 2 (B0) | Sunucu | Eski sürümü uyarmak, bakım bildirmek | **Kişisel veri yok**; süresiz |
+| Serverpod oturum ve sorgu logları | 2 (B0) | Sunucu | Hata ayıklama | 30 gün (`sessionLogs`; öneri, ADR 0020 danışman onayı bekliyor). Log satırına, sorgu metnine ve hata iletisine kişisel veri yazılmaz; kalıcı sorgu logunu tek başına kapatan bir ayar yoktur, karar B1'de |
 
 Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, kişi listesi. Yapay zekâ sağlayıcısına ad, yaş, seviye, cevap geçmişi ve hesap kimliği gönderilmez.
 
 **Not (B1 ve B2 çocuk gizliliği denetimi):** Tur kaydında ve giden kutusu yükünde yaş ve seviye yoktur; yalnızca garanti payı `c` (`guarantee_percent`) vardır. Ancak `guarantee_percent = 80` kullanıcının 10 yaş ve altında olduğunu ele verir (11 yaş ve üstünde 60). B1 ve B2 denetimi bu alanın gönderimini ve sunucuda saklanmasını bu bilgiyle değerlendirir. Uygulama bu değeri loglara yazmaz (`ScoringPolicy` ve `FinishedRound` metin çıktısında yoktur).
+
+**Sunucu tarafı (B0, ADR 0020 ve ADR 0021):** Sunucuya giden tur yükünde `reading_ms` **gönderilmez** (yaşı ve ekran okuyucu kullanımını dolaylı ele verir; engellilik özel nitelikli veri sayılabilir). Yükte yerel profil kimliği, ad, yaş, seviye, puan, ceza ve ortalama süre de yoktur; sunucu puanı cevaplardan ve içerik paketinden kendisi hesaplar. Sunucuda tam doğum tarihi tutulmaz (yalnız yaş bandı), donanım cihaz kimliği alınmaz (yalnız kuruluma özel rastgele kimlik). Saklama süreleri (ham cevap 90 gün ↔ haftalık tablo 8 hafta çelişkisi dahil), hesap silme, yedekler, rıza ve yurt dışı aktarım maddeleri ADR 0020'de **"danışman onayı bekliyor"** olarak durur; üretime dağıtım o onaya kadar kapalıdır.
 
 **A6 ses tercihleri:** `read_aloud` boşsa (NULL) yaş varsayılanı geçerlidir (1–6 yaş açık); yaş bu sütundan çıkarılamaz. Soru metni sesli okumada yalnız cihaz üstünde okunur; metin cihazdan çıkmaz.
 
@@ -51,6 +55,7 @@ Toplanmayan: e-posta, telefon, konum, fotoğraf, ses kaydı, reklam kimliği, ki
 
 - Açık rıza ve aydınlatma: çocuklar için veli/vasi üzerinden; aydınlatma metni sade Türkçe.
 - Veri minimizasyonu ve amaçla sınırlılık (KVKK m. 4).
+- Barındırma, saklama süreleri, rıza süreci ve aktarım mekanizması için bu belgedeki değerler öneridir; ayrıntı ve açık maddeler: `docs/adr/0020-barindirma-kvkk-ve-veri-yasam-dongusu.md` (danışman onayı bekliyor). Serverpod Cloud Frankfurt'ta (AB) çalışır; bu, verinin Türkiye'de tutulduğu anlamına gelmez.
 - Yurt dışına aktarım (Dal 2 sunucusu veya yapay zekâ servisi yurt dışındaysa): 7499 sayılı Kanun'la değişen m. 9; standart sözleşme kullanılırsa imzadan sonra 5 iş günü içinde Kurul'a bildirim.
 - KVKK'nın üretken yapay zekâ rehberi (Kasım 2025): yapay zekâ ile etkileşimde olunduğunun bildirilmesi, veri minimizasyonu, insan denetimi, ebeveynlere yönelik bölüm.
 

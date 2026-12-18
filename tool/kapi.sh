@@ -3,6 +3,8 @@
 # Herhangi bir adım başarısızsa 1 ile çıkar. Entegrasyon testi için: KAPI_ENTEGRASYON=1 bash tool/kapi.sh
 # Birleşik release manifesti (INTERNET yok) denetimi Android SDK varsa çalışır (yavaş:
 # release derlemesi); KAPI_MANIFEST=1 zorunlu çalıştırır, KAPI_MANIFEST=0 atlar.
+# Dal 2 sunucu kapısı (tool/sunucu_kontrol.sh, gömülü PostgreSQL) varsayılan koşar;
+# KAPI_SUNUCU=0 atlar (CI'daki Linux "kapi" işi; ayrı "sunucu" işi koşar).
 # Windows: Git Bash ile bash tool/kapi.sh
 # sqlite3 build hook'u, yolda ASCII dışı büyük harf (ör. İ) varsa derlenemez.
 # Hem deponun kendisi hem pub önbelleği ASCII bir yolda olmalıdır. Windows
@@ -52,6 +54,14 @@ else
   atla "Drift üretimi" "packages/ilim_offline_data/build.yaml yok"
 fi
 
+# Dal 2 sunucusu ayrı bir workspace kökündür (backend/pubspec.yaml, kendi kilidi). Ana
+# kökün analizi backend'i de dolaştığı için çözümlenmiş olması gerekir (temiz klonda).
+if [ -f backend/pubspec.yaml ]; then
+  adim "Sunucu bağımlılıkları" sh -c "cd backend && dart pub get"
+else
+  atla "Sunucu bağımlılıkları" "backend/pubspec.yaml yok"
+fi
+
 if [ -f pubspec.yaml ]; then
   adim "Biçim" dart format --output=none --set-exit-if-changed .
   adim "Analiz" dart analyze --fatal-infos
@@ -61,6 +71,13 @@ fi
 
 for d in packages/* tools/* apps/* backend/*; do
   [ -f "$d/pubspec.yaml" ] || continue
+  case "$d" in
+    backend/*)
+      # Sunucu testleri gömülü PostgreSQL ister; "Sunucu" adımı (tool/sunucu_kontrol.sh) koşturur.
+      atla "Test: $d" "sunucu testleri 'Sunucu' adımında koşar"
+      continue
+      ;;
+  esac
   if [ ! -d "$d/test" ]; then
     atla "Test: $d" "test/ klasörü yok"
     continue
@@ -75,6 +92,16 @@ done
 adim "Sınır" bash tool/sinir_kontrol.sh
 adim "Sınır (geçişli)" bash -c "set -o pipefail; dart pub deps --json | dart tool/sinir_gecisli.dart"
 adim "Sınır öz testi" bash tool/test/sinir_kontrol_test.sh
+
+# Dal 2 sunucusu (B0): sürüm tutarlılığı, üretilen kod, analiz ve testler, sıfırdan göç ve
+# duman testi (gömülü PostgreSQL ister; SERVERPOD_PG_CACHE_DIR ASCII olmalı).
+if [ "${KAPI_SUNUCU:-1}" = "0" ]; then
+  atla "Sunucu" "KAPI_SUNUCU=0 (CI'da ayrı 'sunucu' işi koşar)"
+elif [ -f tool/sunucu_kontrol.sh ] && [ -d backend/ilim_server ]; then
+  adim "Sunucu" bash tool/sunucu_kontrol.sh
+else
+  atla "Sunucu" "backend/ilim_server yok"
+fi
 
 # Birleşik release manifesti: eklenti manifestleri birleştikten sonra INTERNET
 # (ve RECORD_AUDIO) izni olmamalı. Çıkış 3: atlandı (SDK yok ya da KAPI_MANIFEST=0).

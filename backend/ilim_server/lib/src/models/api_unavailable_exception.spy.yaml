@@ -1,0 +1,6 @@
+### İstemciye dönen genel hata. Ayrıntı (tablo adı, SQL, değer, yığın izi)
+### taşımaz; `code` sabit ve genel bir makine kodudur ("service_unavailable").
+### Gerçek neden yalnız sunucu logunda, veri içermeyen kısa bir kodla tutulur.
+exception: ApiUnavailableException
+fields:
+  code: String

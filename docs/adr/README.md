@@ -7,7 +7,7 @@
 | [0001](0001-monorepo-pub-workspace.md) | Tek depo, Dart pub workspace | Kabul |
 | [0002](0002-riverpod-ve-go-router.md) | Riverpod 3 ve go_router | Kabul |
 | [0003](0003-yerel-veritabani-drift.md) | drift + sqlite3; ayrı içerik ve kullanıcı veritabanları | Kabul |
-| [0004](0004-sunucu-serverpod-postgresql.md) | Dal 2 sunucusu: Serverpod + PostgreSQL | Önerildi (B0'da kesinleşir) |
+| [0004](0004-sunucu-serverpod-postgresql.md) | Dal 2 sunucusu: Serverpod 4.2.0 + PostgreSQL (gömülü PG ile geliştirme, harici PG ile staging/üretim) | Kabul (barındırma ve KVKK: 0020) |
 | [0005](0005-ses-flutter-soloud.md) | Ses motoru: flutter_soloud | Kabul |
 | [0006](0006-dal-siniri-ve-genisleme-noktalari.md) | İki dalın ayrılması ve genişleme noktaları | Kabul |
 | [0007](0007-akilli-rehber.md) | Akıllı Rehber: niyet sözleşmesi ve değiştirilebilir yapay zekâ sağlayıcısı | Kabul (şema maddesi: 0015) |
@@ -22,8 +22,11 @@
 | [0016](0016-sesli-komut.md) | Sesli komut: Dal 1'de paket yok, Dal 2'de gömülü motor | Kabul |
 | [0017](0017-okuma-suresi-ve-sesli-okuma.md) | Okuma süresi (uzunluğa bağlı, 3–20 sn) ve sesli okuma | Kabul |
 | [0018](0018-ses-eklentileri.md) | Ses, ses oturumu ve metin okuma eklentileri; `flutter_soloud > http` dar istisnası | Kabul |
+| [0019](0019-dal-2-bagimlilik-cozumlemesi-ve-paket-yerlesimi.md) | Dal 2 bağımlılık çözümlemesi ve paket yerleşimi (`backend/` ayrı kök, `ilim_online_client`, sürüm sabitleme) | Kabul |
+| [0020](0020-barindirma-kvkk-ve-veri-yasam-dongusu.md) | Barındırma, KVKK ve veri yaşam döngüsü | Önerildi (danışman onayı bekliyor; üretime dağıtım kapalı) |
+| [0021](0021-sunucu-hakemligi-puan-guvenligi-ve-turev-tablolar.md) | Sunucu hakemliği, puan güvenliği ve türev sıralama tabloları | Kabul (B2 öncesi zorunlu tasarım) |
 
-Sonraki kayıtlar (aşamalarda yazılacak): barındırma ve KVKK (B0), yapay zekâ sağlayıcısının seçimi (B5).
+Sonraki kayıtlar (aşamalarda yazılacak): yapay zekâ sağlayıcısının seçimi (B5). ADR 0020 kesinleşince (danışman onayı ve araştırma sonrası) durumu "Kabul" olarak güncellenir.
 
 ## Şablon
 

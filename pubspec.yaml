@@ -13,8 +13,10 @@ workspace:
   - packages/ilim_features
   - tools/icerik_cli
   - tools/svg_kod
+  - packages/ilim_online_contracts
+  - packages/ilim_online_client
   - apps/ilim_yolu
-
+  - ./backend/**/config/passwords.yaml
 dev_dependencies:
   flutter_lints: ^6.0.0
 

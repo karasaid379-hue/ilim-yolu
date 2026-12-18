@@ -28,12 +28,13 @@ Dart pub workspace ile monorepo. Ayrıntı ve diyagram: `docs/01-mimari.md`.
 | `packages/ilim_audio` | 1 | Ses ve titreşim servisi (flutter_soloud + HapticFeedback) |
 | `packages/ilim_l10n` | 1 | Türkçe ARB ve üretilen AppLocalizations |
 | `tools/icerik_cli` | 1 | YAML soru kaynağı → şema doğrulama → SQLite paket + manifest |
-| `packages/ilim_online_contracts` | 2 | Saf Dart: API veri sözleşmeleri |
 | `packages/ilim_online_data` | 2 | Sunucu istemcisi, outbox gönderici, önbellek |
-| `packages/ilim_online_features` | 2 | Küresel sıralama, hesap/ebeveyn onayı, Akıllı Rehber'in çevrimiçi anlaması (`LlmIntentParser`) |
-| `backend/ilim_server` | 2 | Serverpod sunucusu + PostgreSQL |
+| `packages/ilim_online_features` | 2 | Küresel sıralama, hesap/ebeveyn onayı, Akıllı Rehber'in çevrimiçi anlaması (`LlmIntentParser`)
+| `packages/ilim_online_contracts` | 2 | Serverpod shared package (çalışma zamanı bağımlılığı yalnız `serverpod_serialization`): API veri sözleşmeleri, SemVer ve yükleme doğrulaması |
+| `packages/ilim_online_client` | 2 | Serverpod'un ürettiği istemci. Ad `ilim_online_*` kalıbında olmalı; `ilim_client` adı Dal 1 sınırını bozar |
+| `backend/ilim_server` | 2 | Serverpod 4.2.0 sunucusu; geliştirme ve testte gömülü PostgreSQL, staging/production harici PG ≥16. Ayrı pub kökü ve kilit (ADR 0019) |
 
-Teknoloji: Flutter (güncel kararlı), Riverpod 3, go_router, drift, flutter_soloud, `tools/svg_kod` ile üretilen çiziciler (SVG için çalışma zamanı paketi yok, ADR 0014); Dal 2'de Serverpod 4.x ve PostgreSQL. Sürüm eklemeden önce `pub.dev` üzerindeki güncel sürümü ve Flutter sürüm notlarını kontrol et; tahmin etme.
+Teknoloji: Flutter (güncel kararlı), Riverpod 3, go_router, drift, flutter_soloud, `tools/svg_kod` ile üretilen çiziciler (SVG için çalışma zamanı paketi yok, ADR 0014); Dal 2'de Serverpod 4.2.0 (tam sabit; yükseltme ayrı ve kontrollü, ADR 0019) ve PostgreSQL ≥16 (geliştirme/test: gömülü, Compose isteğe bağlı). Sürüm eklemeden önce `pub.dev` üzerindeki güncel sürümü ve Flutter sürüm notlarını kontrol et; tahmin etme.
 
 ## Çalışma biçimi
 
@@ -60,9 +61,11 @@ dart run tools/icerik_cli/bin/icerik_cli.dart build --include-drafts --out apps/
 bash tool/icerik_kontrol.sh       # doğrulama + deterministik paket
 bash tool/drift_kontrol.sh        # drift'in ürettiği kod güncel mi
 cd packages/ilim_offline_data && dart run build_runner build   # drift kod üretimi
+bash tool/sunucu_kontrol.sh       # sunucu kapısı: sürüm, üretim, test, göç ×2, sağlık uçları (~2 dk)
+bash tool/sunucu_test.sh [arg]    # sunucu testlerini koştur, gömülü PG'yi açık bırakma
 ```
 
-Windows kullanıcı adında `İ` gibi bir harf varsa sqlite3 build hook'u düşer: `PUB_CACHE` ASCII bir klasör olmalı (ör. `C:\pub-cache`). Depo yolu da ASCII olmalı.
+Windows kullanıcı adında `İ` gibi bir harf varsa sqlite3 build hook'u düşer: `PUB_CACHE` ASCII bir klasör olmalı (ör. `C:\pub-cache`); gömülü PostgreSQL için `SERVERPOD_PG_CACHE_DIR` de ASCII bir klasör olmalı (ör. `C:\serverpod-pg`). Depo yolu da ASCII olmalı.
 
 ## Kod kuralları
 

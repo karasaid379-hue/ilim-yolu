@@ -126,6 +126,15 @@ if [ -z "${JAVA_HOME:-}" ]; then
     | sed -E 's/^"jdk-dir"[[:space:]]*:[[:space:]]*"(.*)"$/\1/; s/\\\\/\\/g')"
   [ -n "$jdk" ] && export JAVA_HOME="$jdk"
 fi
+# gradlew ve gradle-wrapper.jar Flutter'ın ürettiği dosyalardır (android/.gitignore
+# bunları yok sayar); temiz bir klonda (CI) yoktur. `--config-only` APK derlemeden
+# yalnızca bu yapılandırma dosyalarını üretir.
+if [ ! -f "$APP/android/gradlew" ] || [ ! -f "$APP/android/gradle/wrapper/gradle-wrapper.jar" ]; then
+  if ! (cd "$APP" && flutter build apk --config-only --release -t lib/main_offline.dart >/dev/null 2>&1); then
+    echo "HATA: Gradle sarmalayıcısı üretilemedi (flutter build apk --config-only başarısız)"
+    exit 1
+  fi
+fi
 case "$(uname -s 2>/dev/null)" in
   MINGW* | MSYS* | CYGWIN*) gradlew="./gradlew.bat" ;;
   *) gradlew="sh ./gradlew" ;;

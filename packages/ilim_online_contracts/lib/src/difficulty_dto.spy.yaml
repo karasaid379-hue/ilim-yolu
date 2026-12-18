@@ -1,0 +1,8 @@
+### Zorluk filtresi. Dal 1 `Difficulty` (ilim_core) ile birebir aynı değerler.
+enum: DifficultyDto
+serialized: byName
+values:
+  - easy
+  - medium
+  - hard
+  - mixed

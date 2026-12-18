@@ -12,6 +12,12 @@
 #    listesindeki izinleri isteyebilir (tool/izinli_android_izinleri.txt);
 #    INTERNET ve RECORD_AUDIO listede olsa da yasaktır (ADR 0016). Ana manifest
 #    android:allowBackup="false" içermek zorundadır.
+#  - Sözleşme ve istemci paketleri (ilim_online_contracts, ilim_online_client) sunucu
+#    paketlerini (serverpod, serverpod_database, serverpod_test, postgres, relic ...)
+#    alamaz; contracts'ın çalışma zamanı bağımlılığı yalnız serverpod_serialization'dır.
+#    Her ikisi de yasak_paketler.txt'in "# [izleme]" bölümündeki analitik, reklam ve
+#    çökme raporlayıcı paketlerini (firebase_*, sentry*, posthog* ...) alamaz; genel ağ
+#    paketleri (http, dio) yalnız istemcide serbesttir.
 # Geçişli bağımlılık grafiği ayrıca tool/sinir_gecisli.dart ile denetlenir.
 # macOS, Linux ve Windows (Git Bash) üzerinde çalışır.
 # Öz testi: bash tool/test/sinir_kontrol_test.sh (SINIR_KOK ile taranan kök değiştirilir).
@@ -24,6 +30,15 @@ DAL2="ilim_online_[a-z0-9_]+|ilim_server[a-z0-9_]*"
 YASAK="$(tr -d '\r' < "$BETIK_DIZINI/yasak_paketler.txt" | grep -vE '^[[:space:]]*(#|$)' | paste -sd '|' -)"
 if [ -z "$YASAK" ]; then
   echo "HATA: yasaklı paket listesi okunamadı"
+  exit 1
+fi
+# "# [izleme]" bölümü (analitik, reklam, çökme raporlayıcı): Dal 2 veri paketlerine de uygulanır.
+IZLEME="$(tr -d '\r' < "$BETIK_DIZINI/yasak_paketler.txt" | awk '
+  /^#[ \t]*\[[a-z0-9_]+\]/ { b = ($0 ~ /^#[ \t]*\[izleme\]/); next }
+  /^[ \t]*(#|$)/ { next }
+  b { print }' | paste -sd '|' -)"
+if [ -z "$IZLEME" ]; then
+  echo "HATA: yasak_paketler.txt içinde '# [izleme]' bölümü okunamadı"
   exit 1
 fi
 
@@ -74,6 +89,99 @@ done
 
 # Uygulamada Dal 2 paket bağımlılığı serbesttir (main_online), yasaklı paketler değildir.
 pubspec_denetle "apps/ilim_yolu" "$YASAK" "yasaklı paket"
+
+# Sözleşme (ilim_online_contracts) ve istemci (ilim_online_client) paketleri ana
+# workspace üyesidir ve uygulamaya girebilir; sunucuya ait paketleri (serverpod,
+# serverpod_database, serverpod_test, postgres, relic, ilim_server ...) alamaz.
+# İzinli serverpod paketleri: contracts yalnız serverpod_serialization, istemci
+# serverpod_client ve serverpod_serialization. Contracts'ın ÇALIŞMA ZAMANI
+# (dependencies) bağımlılığı yalnız serverpod_serialization olabilir; ayrıca saf veri
+# paketi olduğu için tool/yasak_paketler.txt'nin tamamı (serverpod* izinlileri hariç)
+# onun için de geçerlidir. Backend (ilim_server) bilerek burada denetlenmez.
+SUNUCU_PAKETI="serverpod[a-z0-9_]*|postgres[a-z0-9_]*|relic[a-z0-9_]*|ilim_server[a-z0-9_]*"
+
+# "bölüm ad" çiftleri: dependencies, dev_dependencies ve dependency_overrides altındaki adlar.
+# Tanınan biçimler: blok biçimi herhangi bir girintiyle (bölümün ilk anahtarı girintiyi
+# belirler; daha derin satırlar bağımlılığın alt alanıdır), tırnaklı anahtar ve akış biçimi
+# (`dependencies: {a: 1, b: {path: ..}}`, birden çok satıra yayılabilir).
+bagimlilik_listesi() {
+  tr -d '\r' < "$1" | awk '
+    function tara(s,   i, c, n) {
+      n = length(s)
+      for (i = 1; i <= n; i++) {
+        c = substr(s, i, 1)
+        if (q != "") {
+          if (c == q) q = ""
+          else if (derinlik == 1 && anahtar_bekle) anahtar = anahtar c
+          continue
+        }
+        if (c == "\"" || c == "\047") { q = c; continue }
+        if (c == "{" || c == "[") {
+          derinlik++
+          if (derinlik == 1) { anahtar_bekle = 1; anahtar = "" }
+          continue
+        }
+        if (c == "}" || c == "]") { derinlik--; continue }
+        if (derinlik == 1) {
+          if (c == ":" && anahtar_bekle) {
+            gsub(/[ \t]/, "", anahtar)
+            if (anahtar != "") print sec " " anahtar
+            anahtar_bekle = 0
+          } else if (c == ",") { anahtar_bekle = 1; anahtar = "" }
+          else if (anahtar_bekle && c != " " && c != "\t") anahtar = anahtar c
+        }
+      }
+    }
+    /^[ \t]*(#|$)/ { next }
+    /^[A-Za-z_]+[ \t]*:/ {
+      sec = $0; sub(/[ \t]*:.*/, "", sec)
+      girinti = -1; derinlik = 0; q = ""
+      if (sec == "dependencies" || sec == "dev_dependencies" || sec == "dependency_overrides") {
+        kalan = $0; sub(/^[^:]*:/, "", kalan)
+        tara(kalan)
+      }
+      next
+    }
+    !(sec == "dependencies" || sec == "dev_dependencies" || sec == "dependency_overrides") { next }
+    derinlik > 0 { tara($0); next }
+    match($0, /^[ \t]+/) {
+      if (girinti < 0) girinti = RLENGTH
+      if (RLENGTH != girinti) next
+      if (match($0, /^[ \t]+["\047]?[A-Za-z0-9_]+["\047]?[ \t]*:/)) {
+        k = substr($0, 1, RLENGTH)
+        gsub(/[ \t:"\047]/, "", k)
+        print sec " " k
+      }
+    }'
+}
+
+sozlesme_denetle() {
+  # $1: klasör, $2: izinli sunucu paketleri (boşlukla), $3: "kati" ise çalışma zamanı
+  # bağımlılıkları yalnız izinlilerden oluşur ve yasak paket listesinin tamamı uygulanır;
+  # "serbest" ise yalnız listenin "# [izleme]" bölümü uygulanır.
+  local pubspec="$ROOT/$1/pubspec.yaml" bolum ad izinli i
+  [ -f "$pubspec" ] || return 0
+  while read -r bolum ad; do
+    [ -n "$ad" ] || continue
+    izinli=0
+    for i in $2; do
+      [ "$ad" = "$i" ] && izinli=1
+    done
+    [ "$izinli" = "1" ] && continue
+    if printf '%s\n' "$ad" | grep -qxE "$SUNUCU_PAKETI"; then
+      echo "HATA: $1 pubspec'inde sunucu paketi: $ad ($bolum); izinli sunucu paketleri: $2"; hata=1
+    elif [ "$3" = "kati" ] && [ "$bolum" = "dependencies" ]; then
+      echo "HATA: $1 çalışma zamanı bağımlılığı yalnız $2 olabilir: $ad"; hata=1
+    elif [ "$3" = "kati" ] && printf '%s\n' "$ad" | grep -qxE "$YASAK"; then
+      echo "HATA: $1 pubspec'inde yasaklı paket: $ad ($bolum)"; hata=1
+    elif [ "$3" != "kati" ] && printf '%s\n' "$ad" | grep -qxE "$IZLEME"; then
+      echo "HATA: $1 pubspec'inde yasaklı paket (analitik, reklam ya da çökme raporlayıcı): $ad ($bolum)"; hata=1
+    fi
+  done < <(bagimlilik_listesi "$pubspec")
+}
+
+sozlesme_denetle "packages/ilim_online_contracts" "serverpod_serialization" kati
+sozlesme_denetle "packages/ilim_online_client" "serverpod_client serverpod_serialization" serbest
 
 # Geliştirme aracı (tools/svg_kod): vector_graphics_compiler ve svg_kod yalnızca
 # araç paketinin kendisinde olabilir; uygulamaya ve paketlere bağımlılık olarak girmez.

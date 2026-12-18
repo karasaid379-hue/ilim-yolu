@@ -3,6 +3,9 @@ name: Kapı
 on:
   push:
   pull_request:
+  # Elle tetikleme: "sunucu-pg17" yalnız bu olayla koşar (isteğe bağlı); diğer işler de
+  # (kapi, sunucu, golden-windows) elle tetiklemede koşar.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,6 +18,9 @@ jobs:
   kapi:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Dal 2 sunucu kapısı (gömülü PostgreSQL, Serverpod CLI) ayrı "sunucu" işinde koşar.
+      KAPI_SUNUCU: "0"
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -24,6 +30,101 @@ jobs:
           cache: true
       - run: dart pub get
       - run: bash tool/kapi.sh
+
+  # Dal 2 sunucusu (B0, ADR 0019/0020): sürüm tutarlılığı, üretilen kod, analiz, testler,
+  # sıfırdan göç ve duman testi (tool/sunucu_kontrol.sh). Gömülü PostgreSQL 16 kullanır.
+  # Gizli bilgi yok: veritabanı parolası ve servis sırrı betik içinde rastgele üretilir
+  # (GITHUB_ACTIONS=true iken betik değerleri ::add-mask:: ile maskeler).
+  sunucu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Gömülü PostgreSQL ikilileri bu klasöre iner; önbellek aynı klasörü saklar.
+      SERVERPOD_PG_CACHE_DIR: ${{ github.workspace }}/.pg-cache
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      # Anahtar Serverpod sürümünü içerir (tool/sunucu_kontrol.sh ile aynı 4.2.0):
+      # sürüm değişince önbellek yenilenir. Pub önbelleği Serverpod CLI'yı da kapsar.
+      - name: Gömülü PostgreSQL ikili önbelleği
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.SERVERPOD_PG_CACHE_DIR }}
+          key: serverpod-pg-${{ runner.os }}-${{ runner.arch }}-4.2.0
+      - name: Pub önbelleği (sunucu bağımlılıkları ve CLI)
+        uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-sunucu-${{ runner.os }}-4.2.0-${{ hashFiles('pubspec.lock', 'backend/pubspec.lock') }}
+          restore-keys: |
+            pub-sunucu-${{ runner.os }}-4.2.0-
+      - name: Serverpod CLI 4.2.0 (sabit sürüm)
+        run: |
+          dart pub global activate serverpod_cli 4.2.0
+          echo "${PUB_CACHE:-$HOME/.pub-cache}/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: bash tool/sunucu_kontrol.sh
+
+  # İSTEĞE BAĞLI, B0'da yalnız elle tetiklenir (varsayılan koşmaz). Serverpod göçünü
+  # harici bir PostgreSQL 17'ye (servis konteyneri) uygular. Üretimde PG17 kullanılacaksa
+  # dağıtımdan önce bu işin yeşil olması ZORUNLUDUR (ADR 0004/0020, runbook, B7).
+  # Harici veritabanı config'e dokunmadan ortam değişkenleriyle seçilir
+  # (anahtarlar serverpod_shared 4.2.0 environment_variables.dart'tan doğrulandı):
+  # SERVERPOD_DATABASE_HOST/PORT/NAME/USER ve boş SERVERPOD_DATABASE_DATA_PATH
+  # (boş dataPath gömülü PostgreSQL'i kapatır). Parola betik içinde rastgele üretilir;
+  # konteyner `trust` kimlik doğrulamasıyla yalnız runner'ın loopback'inde dinler.
+  # NOT: Bu iş yerelde çalıştırılamadı (Docker daemon kapalıydı); ilk elle koşuda
+  # doğrulanmalıdır.
+  sunucu-pg17:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: ilim_pg17
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - run: cd backend && dart pub get
+      - name: Göç, harici PostgreSQL 17 (iki koşu)
+        working-directory: backend/ilim_server
+        env:
+          SERVERPOD_DATABASE_DATA_PATH: ""
+          SERVERPOD_DATABASE_HOST: 127.0.0.1
+          SERVERPOD_DATABASE_PORT: "5432"
+          SERVERPOD_DATABASE_NAME: ilim_pg17
+          SERVERPOD_DATABASE_USER: postgres
+        run: |
+          set -euo pipefail
+          SERVERPOD_DATABASE_PASSWORD="$(openssl rand -hex 24)"
+          SERVERPOD_SERVICE_SECRET="$(openssl rand -hex 24)"
+          # Değerler üretilir üretilmez maskelenir (loga düşerse ***); değer yazdırılmaz.
+          echo "::add-mask::$SERVERPOD_DATABASE_PASSWORD"
+          echo "::add-mask::$SERVERPOD_SERVICE_SECRET"
+          export SERVERPOD_DATABASE_PASSWORD SERVERPOD_SERVICE_SECRET
+          dart run bin/main.dart --mode test --role maintenance --apply-migrations 2>&1 | tee ilk.log
+          grep -q "Applied database migration" ilk.log
+          dart run bin/main.dart --mode test --role maintenance --apply-migrations 2>&1 | tee ikinci.log
+          grep -q "Latest database migration already applied" ikinci.log
 
   # Golden görselleri Windows'ta üretildi; ubuntu işi golden'ları atlar
   # (tool/kapi.sh). Burada yalnızca golden testleri koşar.

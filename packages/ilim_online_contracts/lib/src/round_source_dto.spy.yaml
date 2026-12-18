@@ -1,0 +1,7 @@
+### Turun kaynağı. Dal 1 `RoundSource` ile birebir aynı değerler.
+### Tekrar turu (review) genel puana ve sıralamaya girmez.
+enum: RoundSourceDto
+serialized: byName
+values:
+  - standard
+  - review

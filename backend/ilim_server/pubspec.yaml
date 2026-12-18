@@ -1,0 +1,29 @@
+name: ilim_server
+description: İlim Yolu çevrimiçi sunucusu (Serverpod, Dal 2).
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dependencies:
+  # Bütün serverpod* paketleri ve CLI tam olarak aynı sürümde tutulur (ADR 0019).
+  serverpod: 4.2.0
+  # Puan hesabı yalnız ilim_core'dadır (B2'de sunucu aynı kodu kullanır).
+  # Workspace dışı kökten bağlandığı için açık path gerekir; `any` çözümlemeyi bozar.
+  ilim_core:
+    path: ../../packages/ilim_core
+  ilim_online_contracts:
+    path: ../../packages/ilim_online_contracts
+
+dev_dependencies:
+  lints: '>=3.0.0 <7.0.0'
+  path: ^1.9.1
+  serverpod_test: 4.2.0
+  test: ^1.32.0
+  yaml: ^3.1.4
+
+serverpod:
+  # Yerel geliştirmede masaüstü bildirimi gerekmez.
+  enable_development_notifications: false
