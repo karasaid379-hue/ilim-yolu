@@ -1,0 +1,14 @@
+name: ilim_core
+description: İlim Yolu ilim_core (saf Dart).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  test: ^1.32.0
+dependencies:
+  characters: ^1.4.1
+  collection: ^1.19.1
+  meta: ^1.19.0

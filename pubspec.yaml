@@ -1,0 +1,30 @@
+name: ilim_yolu_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/ilim_core
+  - packages/ilim_ui
+  - packages/ilim_offline_data
+  - packages/ilim_audio
+  - packages/ilim_l10n
+  - packages/ilim_features
+  - tools/icerik_cli
+  - tools/svg_kod
+  - packages/ilim_online_contracts
+  - packages/ilim_online_client
+  - packages/ilim_online_data
+  - packages/ilim_online_features
+  - apps/ilim_yolu
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+# flutter_soloud derleme kancası: Xiph (Ogg/Vorbis/Opus/FLAC) kitaplıkları
+# derleme sırasında GitHub'dan indirilmesin; efektler WAV, döngüler WAV/MP3
+# olduğundan gerekmez (ADR 0018).
+hooks:
+  user_defines:
+    flutter_soloud:
+      no_xiph_libs: true

@@ -1,0 +1,22 @@
+# Dal 2 sunucusunun ayrı workspace kökü.
+#
+# `ilim_server` ana workspace'e giremez: serverpod_database 4.2.0 `sqlparser
+# ^0.45.1` ister, Dal 1'deki drift_dev 2.36.0 ise `sqlparser ^0.46.0`
+# (docs/arastirma/2026-12-18-b0-surum-dogrulama.md). Bu yüzden backend kendi
+# kökünde ve kendi pubspec.lock dosyasıyla çözülür; Dal 1 kilidi değişmez.
+name: ilim_backend
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - ilim_server
+
+# Üretilen istemci (packages/ilim_online_client) sözleşme paketine ana
+# workspace'te `any` ile bağlanır; bu kökte aynı paketin yol bağımlılığına
+# çözülmesi için. Yalnız ilim_server'ın B5 uçtan uca testi (dev) istemciyi
+# kullanır; sözleşme paketi zaten yol bağımlılığıdır, sürüm değişmez.
+dependency_overrides:
+  ilim_online_contracts:
+    path: ../packages/ilim_online_contracts

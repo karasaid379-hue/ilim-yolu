@@ -1,0 +1,19 @@
+### Akıllı Rehber çevrimiçi anlama yanıt durumu (ADR 0024 §2). Adla serileştirilir;
+### bilinmeyen ad seriden çözülürken hata verir ve istemci bunu yedeğe düşme sayar.
+### `ok` dışındaki her durumda istemci kural tabanlı sonucu birebir kullanır.
+enum: AssistantParseStatus
+serialized: byName
+values:
+  - ok
+  - disabled
+  - disclosureOutdated
+  - badRequest
+  - rejectedTooLong
+  - rejectedPii
+  - rejectedInappropriate
+  - rateLimited
+  - budgetExhausted
+  - busy
+  - catalogUnsupported
+  - providerUnavailable
+  - invalidOutput

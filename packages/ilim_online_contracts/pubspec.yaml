@@ -1,0 +1,20 @@
+name: ilim_online_contracts
+description: İlim Yolu çevrimiçi API sözleşmeleri (Serverpod shared package, Dal 2).
+version: 0.3.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# Çalışma zamanı bağımlılığı YALNIZ serverpod_serialization'dır
+# (test/dependency_rules_test.dart tam eşitlikle denetler).
+dependencies:
+  serverpod_serialization: 4.2.0
+
+dev_dependencies:
+  # Yalnız outbox_payload_compat_test için. Çalışma zamanına girmez: backend
+  # bu paketi path ile bağladığı için buraya dev dışında `ilim_core: any`
+  # yazılırsa çözümleme çöker (docs/arastirma/2026-12-18-b0-surum-dogrulama.md).
+  ilim_core: any
+  test: ^1.32.0

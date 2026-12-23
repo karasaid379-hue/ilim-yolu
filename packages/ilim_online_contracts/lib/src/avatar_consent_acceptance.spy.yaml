@@ -1,0 +1,11 @@
+### Açık onay kabul işlemi (B6; plan §3.2 `grantConsent`). İZİN LİSTESİ: yalnız bu
+### dört alan. İstemcinin kullanıcıya GÖSTERDİĞİ sürümler ve sağlayıcı kimliği taşınır;
+### sunucunun güncel değerleriyle birebir eşleşmezse yetki üretilmez. Yaş, ad ve
+### profil bilgisi YOKTUR.
+class: AvatarConsentAcceptance
+fields:
+  disclosureVersion: int
+  processingPolicyVersion: int
+  providerId: String
+  ### Kuruluma özel rastgele kimlik; yetkinin cihaza bağlanması ve hız sınırı için.
+  installId: String

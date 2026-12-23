@@ -1,0 +1,15 @@
+### `avatar.suggest` yanıtı (B6; plan §8.1). Kullanıcı metnini taşımaz. Sunucu yalnız
+### doğrulanmış yapay zekâ taslaklarını döndürür; eksik önerileri istemci yerel
+### adaylarla tamamlar (§5.4) ve cihazda kalan alanları kendisi birleştirir.
+class: AvatarSuggestResponse
+fields:
+  status: AvatarApiStatus
+  ### Yalnız `ok`'ta: 1-3 adet kanonik `AvatarDraft` JSON metni
+  ### (`AvatarCodec.encodeDraft`). İstemci yeniden doğrular.
+  drafts: List<String>?
+  ### `catalogUnsupported`'ta sunucunun güncel katalog sürümü.
+  currentCatalogVersion: int?
+  ### Ölçüm için (yalnız `ok`'ta).
+  promptVersion: String?
+  modelId: String?
+  providerId: String?

@@ -1,0 +1,25 @@
+### Yapay zekâ avatarı uçlarının durum kodu (B6; plan §8.1, hat sırasıyla). Adla
+### serileştirilir; bilinmeyen ad seriden çözülürken hata verir ve istemci bunu yerel
+### yedeğe düşme sayar. Kodlar metin taşımaz.
+enum: AvatarApiStatus
+serialized: byName
+values:
+  - ok
+  - disabled
+  - consentRequired
+  - consentInvalid
+  - badRequest
+  - disclosureOutdated
+  - rejectedTooLong
+  - rejectedChildSignal
+  - rejectedPii
+  - rejectedSensitive
+  - nothingToSend
+  - rejectedInappropriate
+  - rejectedOffTopic
+  - rateLimited
+  - budgetExhausted
+  - catalogUnsupported
+  - busy
+  - providerUnavailable
+  - invalidOutput

@@ -1,0 +1,27 @@
+name: ilim_audio
+description: İlim Yolu ilim_audio.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ilim_core: any
+  # Ses ve metin okuma eklentileri yalnız bu pakette yaşar (ADR 0018) ve
+  # yalnız `package:ilim_audio/platform.dart` altındaki bağdaştırıcılardan
+  # kullanılır; saf kısım eklentiye hiç dokunmaz.
+  flutter_soloud: ^5.6.0
+  flutter_tts: ^4.2.5
+  audio_session: ^0.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/sounds/

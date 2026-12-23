@@ -1,0 +1,98 @@
+name: ilim_ui
+description: İlim Yolu ilim_ui.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ilim_core: any
+  ilim_l10n: any
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Simgeler (Icons) için; yalnızca bu paketin kendi testlerinde yazı tipi
+  # bildirimine girer, uygulama kendi ayarını kullanır.
+  uses-material-design: true
+  assets:
+    - assets/backgrounds/
+    - assets/licenses/
+    - assets/fonts/Sora/OFL.txt
+    - assets/fonts/PlusJakartaSans/OFL.txt
+    - assets/fonts/Amiri/OFL.txt
+    - assets/fonts/Baloo2/OFL.txt
+    - assets/fonts/Nunito/OFL.txt
+    - assets/fonts/InstrumentSerif/OFL.txt
+    - assets/fonts/Manrope/OFL.txt
+  fonts:
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora/Sora-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Sora/Sora-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Sora/Sora-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Sora/Sora-Bold.ttf
+          weight: 700
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri/Amiri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Amiri/Amiri-Bold.ttf
+          weight: 700
+    - family: Baloo 2
+      fonts:
+        - asset: assets/fonts/Baloo2/Baloo2-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Baloo2/Baloo2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Baloo2/Baloo2-ExtraBold.ttf
+          weight: 800
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito/Nunito-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Nunito/Nunito-Black.ttf
+          weight: 900
+    - family: Instrument Serif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif/InstrumentSerif-Regular.ttf
+        - asset: assets/fonts/InstrumentSerif/InstrumentSerif-Italic.ttf
+          style: italic
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope/Manrope-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope/Manrope-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope/Manrope-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope/Manrope-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope/Manrope-ExtraBold.ttf
+          weight: 800

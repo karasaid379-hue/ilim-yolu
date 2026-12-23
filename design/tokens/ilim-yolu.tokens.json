@@ -1,0 +1,4579 @@
+{
+  "$description": "İlim Yolu tasarım tokenları. Değerler tasarım tuvalindeki (design/canvas-kaynak) ekranlardan alınmıştır. Renkler sRGB hex; rgba değerleri 0–1 alfa ile.",
+  "version": "1.0.0",
+  "shared": {
+    "brand": {
+      "inci": "#FFF4D6",
+      "acikMavi": "#8FD8FF",
+      "turkuaz": "#1FB5B0",
+      "zumrut": "#1F9D6B",
+      "kobalt": "#1E5AA8"
+    },
+    "avatar": {
+      "$aciklama": "Birleşik avatar renkleri (B6). Ten ve palet kimlikleri avatar katalogundaki kimliklerdir; ayrıntı (detail) her ten tonunda koyudur (koyu tenlerde biraz daha koyu); göz beyazı (eyeWhite) her ten tonunda aynı sabit renktir; saç rengi hairColors (haircolor.*) kimliklerinden gelir; zemin renkleri (backdrop, backdropAlt) paletten gelir. Ten üzerinde ayrıntı kontrastı t1–t4 için en az 4.5:1, t5 için en az 3:1; t6'da okunurluğu göz beyazı ve ayrıntı çevresi sağlar. Ayrılmış yer tutucu renkler (#FF00F1..#FF00F9) yalnız parça SVG'lerinde bulunur ve çalışma zamanında bu değerlere çevrilir.",
+      "hairColors": {
+        "haircolor.siyah": "#2B2320",
+        "haircolor.koyu_kahve": "#3F291F",
+        "haircolor.kahve": "#5E3B2A",
+        "haircolor.kumral": "#8F6646",
+        "haircolor.kizil": "#9A4C2E",
+        "haircolor.sari": "#CFA262",
+        "haircolor.kir": "#A8A4A1"
+      },
+      "eyeWhite": "#FFFFFF",
+      "skin": {
+        "skin.t1": { "base": "#FBE0CC", "detail": "#23150F" },
+        "skin.t2": { "base": "#F7CFB3", "detail": "#23150F" },
+        "skin.t3": { "base": "#E9B78F", "detail": "#23150F" },
+        "skin.t4": { "base": "#CB9068", "detail": "#23150F" },
+        "skin.t5": { "base": "#A9734E", "detail": "#1C100B" },
+        "skin.t6": { "base": "#7A4F36", "detail": "#140A06" }
+      },
+      "palette": {
+        "pal.turkuaz": { "primary": "#467F7E", "secondary": "#EFE0CC", "accent": "#F3D9A6", "backdrop": "#DDEBE9", "backdropAlt": "#B4CFCB" },
+        "pal.lacivert": { "primary": "#425A7C", "secondary": "#D9CBBB", "accent": "#EBC98F", "backdrop": "#E0E7EF", "backdropAlt": "#BAC8D8" },
+        "pal.yesil": { "primary": "#66866D", "secondary": "#F1EBDD", "accent": "#F7E3B5", "backdrop": "#E3ECE2", "backdropAlt": "#BDD0BD" },
+        "pal.bordo": { "primary": "#A04E59", "secondary": "#EAD5CA", "accent": "#F3D3A8", "backdrop": "#F0E4DD", "backdropAlt": "#DBC3B7" },
+        "pal.mor": { "primary": "#755872", "secondary": "#EADFE6", "accent": "#EFC9B4", "backdrop": "#E9E3ED", "backdropAlt": "#CCC1D7" },
+        "pal.turuncu": { "primary": "#B5674A", "secondary": "#F3E7D3", "accent": "#FBE6C4", "backdrop": "#F5E6DA", "backdropAlt": "#E3C8B2" },
+        "pal.sari": { "primary": "#D6A045", "secondary": "#F5E8CB", "accent": "#4F3B2A", "backdrop": "#F5EBD5", "backdropAlt": "#E3D0A8" },
+        "pal.gri": { "primary": "#5F6A75", "secondary": "#E2E1DD", "accent": "#F0CDA0", "backdrop": "#E7EAEC", "backdropAlt": "#C6CDD3" }
+      }
+    },
+    "spacing": {
+      "xxs": 4,
+      "xs": 6,
+      "s": 8,
+      "m": 12,
+      "l": 16,
+      "xl": 20,
+      "xxl": 24,
+      "xxxl": 32
+    },
+    "touch": {
+      "minTarget": 48,
+      "answerMinHeight": 56
+    },
+    "motion": {
+      "micro": 150,
+      "feedbackIn": 250,
+      "pop": 500,
+      "flash": 900,
+      "feedbackHold": 1300,
+      "countdownStep": 1000,
+      "readingMin": 3000,
+      "readingMax": 20000,
+      "pointsRise": 1100,
+      "pointsRiseModern": 1000,
+      "countUp": 1200,
+      "transfer": 1400,
+      "streakPop": 450,
+      "streakFade": 250,
+      "bonusDropFall": 700,
+      "bonusDropSplash": 300,
+      "overflowPulse": 2400,
+      "scoreFill": 700,
+      "starBurst": 600,
+      "starPop": 420,
+      "fullSweep": 700,
+      "overflowShift": 1200,
+      "leadFade": 250,
+      "overflowSpill": 900,
+      "easeStandard": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "easeSpring": [
+        0.2,
+        0.9,
+        0.3,
+        1.2
+      ],
+      "easeDrop": [
+        0.55,
+        0,
+        1,
+        0.45
+      ],
+      "easeFill": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "easeOverflow": [
+        0.37,
+        0,
+        0.63,
+        1
+      ],
+      "pressSlide": 80,
+      "switchSlide": 200,
+      "countdownStarSpin": 6000,
+      "assistantPulse": 900,
+      "mascotCycle": 15600,
+      "startBreathOyun": 2400,
+      "startBreathCam": 4800,
+      "startBreathModern": 4000,
+      "$aciklama": "kullanıcı kararı 2026-12-14: puan barı v4 \"Nur akışı\" (tuvalden sapma). scoreFill 600 → 700 ms ve easeFill (0.16, 1, 0.3, 1): dolgu yumuşak yavaşlayarak durur, su gibi çalkalanmaz. overflowShift 1200 ms ve easeOverflow (0.37, 0, 0.63, 1): taşmada bar yeniden dolmaz; dolu barın rengi soldan, taşma oranıyla orantılı ve yavaşça dönüşür (dolgu geçişi bittikten sonra başlar). overflowPulse 1200 → 2400 ms (sakin nefes). starBurst 800 → 600 ms (eşik halkası), starPop 420 ms (eşik işareti bir kez büyüyüp döner), leadFade 250 ms (hareket bitince ön kenar ışığı dinlenme değerine iner)."
+    },
+    "score": {
+      "barCapacityPerQuestion": 100,
+      "starThresholds": [
+        0.3,
+        0.6,
+        0.8
+      ],
+      "streakBadges": [
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6"
+      ],
+      "showMaxScore": false,
+      "showPercent": false,
+      "fullAtCapacity": true,
+      "overflowLayer": "same-bar-color-shift",
+      "segmentTicks": true,
+      "thresholdIcon": "sekiz-kollu-yildiz",
+      "overflowSpillCount": 5,
+      "overflowSpillDistance": 16,
+      "overflowSpillSize": 7,
+      "$aciklama": "kullanıcı kararı 2026-12-14: taşma ikinci bir dolgu katmanı değil, aynı barın renk dönüşümüdür (same-bar-color-shift); eşik işaretleri 16 köşeli Nur yıldızı yerine düz üstlü sekizgen kristaldir (sönük: kontur, ulaşılmış: dolu ve kristal yüzeyli). Kullanıcı kararı 2026-12-14 (ikinci tur): eşik işareti 3 tane (%30/%60/%80); uçtaki 4. işaret ve endScale kalktı; işaret sekizgen yerine sekiz kollu yıldız (hatem: iki karenin birleşimi, motiflerdeki geometri; iç kristal yüzeyi küçük sekizgen olarak kalır). Taşmada her ek puanda barın sağ ucundan yıldız parıltısı saçılır (shared.score.overflowSpill*, shared.motion.overflowSpill) ve uçta bir yıldız nefesle parlar; renk dönüşümü sağ uçtan başlar ve ek puanla orantılı olarak sola ilerler; sol taraf aynı kalır (overflowFeather saydamlaşması cephenin sol ucunda, ön kenar ışığı cephenin sağında). Seri bonusu damla yerine yıldız olarak düşer (themes.*.score.drop adları tuvaldeki damladan kalmadır): Oyun ve Cam sekiz kollu yıldız, Modern (round: true) dört köşeli parıltı; dönerek düşer, arkasında sönen parıltı izi bırakır, bara değince kısa parlama, yukarı saçılan parıltılar ve ince halka."
+    },
+    "ageTheme": [
+      {
+        "maxAge": 14,
+        "theme": "oyun"
+      },
+      {
+        "maxAge": 29,
+        "theme": "cam"
+      },
+      {
+        "maxAge": 999,
+        "theme": "modern"
+      }
+    ],
+    "motifs": {
+      "nurStar16": {
+        "viewBox": 104,
+        "tipRadii": [
+          100,
+          78,
+          92,
+          78
+        ],
+        "innerRadius": 31,
+        "strokeWidth": 0.4,
+        "facets": [
+          "#E7CA5C",
+          "#9F7C1D",
+          "#F0D669",
+          "#927016",
+          "#F3DA6E",
+          "#8E6C14",
+          "#F0D669",
+          "#927016",
+          "#E7CA5C",
+          "#9F7C1D",
+          "#D9B849",
+          "#B28E27",
+          "#C9A332",
+          "#C9A332",
+          "#B28E27",
+          "#D9B849",
+          "#9F7C1D",
+          "#E7CA5C",
+          "#927016",
+          "#F0D669",
+          "#8E6C14",
+          "#F3DA6E",
+          "#927016",
+          "#F0D669",
+          "#9F7C1D",
+          "#E7CA5C",
+          "#B28E27",
+          "#D9B849",
+          "#C9A332",
+          "#C9A332",
+          "#D9B849",
+          "#B28E27"
+        ]
+      },
+      "facetStar5": {
+        "viewBox": 104,
+        "tipRadius": 100,
+        "innerRadius": 40,
+        "strokeWidth": 0.4,
+        "facets": [
+          "#E7CA5C",
+          "#9F7C1D",
+          "#EED467",
+          "#947217",
+          "#C09A2D",
+          "#D0AC3B",
+          "#8F6D14",
+          "#F2D96D",
+          "#AE8A24",
+          "#DCBC4D"
+        ]
+      },
+      "oyunDesen": {
+        "tile": 64,
+        "radius": 13,
+        "stroke": "rgba(255,255,255,0.08)",
+        "strokeWidth": 1.6,
+        "dot": "rgba(255,255,255,0.106)",
+        "dotRadius": 1.6,
+        "centerDotRadius": 2
+      },
+      "modernFiligran": {
+        "tile": 520,
+        "stroke": "rgba(30,90,168,0.07)",
+        "strokeWidth": 2,
+        "outerRadius": 250,
+        "midRadius": 190,
+        "circleRadius": 120,
+        "innerRadius": 110,
+        "screenEdge": 620,
+        "screenOriginX": -115,
+        "screenOriginY": 300
+      }
+    },
+    "detail": {
+      "$aciklama": "Bileşenlerin tuvaldeki (design/canvas-kaynak) sabit ölçü, süre ve oranları; kodda doğrudan sayı yazılmaması için burada toplanır. dp ve ms birimleri. Tuvalden bilerek ayrılan yerler (ilke 4 ve teknik bütçe): (1) Alan ipucu metni textMuted kullanır; tuvaldeki #7D93AB, #7A8F99 ve .5-.6 alfa 4.5:1 vermez. (2) Modern başlat düğmesi alt başlığı opak beyazdır (tuval .82 alfa, 4.5:1 altı). (3) Oyun Hazır kartı bağlantı, not simgesi ve teşekkür renkleri (#1467B8, #A06800, #12703A) kontrast için korunur. (4) Cam camNight meSubText alfası .85 yerine 1.0 (4.5:1). (5) Sıkı sekmeler (Cam 32, Oyun/Modern 36 dp) görünür boyutunu korur, dokunma hedefi 44 dp olur. (6) Modern geri bildirim hapı tuvaldeki 40 dp yükseklikte; yalnızca gösterim amaçlıdır, dokunulmaz. (7) Kullanıcı kararı 2026-12-15 (Yüksek = azami kalite): Yüksek'te bulanıklık bütçesi yoktur; bir IyGlassScope içindeki her üst düzey cam yüzey (kart, düğme, çip, şık, hap, seri rozeti, başlat küresi, geri sayım diski, anahtar, alt sayfa) tuvaldeki kendi blur + saturate değeriyle gerçek bulanıklık alır (themes.cam.glass.backdrop); iletişim kutuları okunabilirlik için her kalitede opaktır. Gerçek bulanıklıklı bir camın içindeki cam ikinci bulanıklık çizmez (tuvalde backdrop root): dolgusu, kenarı ve ışığı üst camın canlı bulanıklığı üstüne çizilir; taklit zemin görüntüsü kullanılmaz (canlı zeminle kayardı), dolgunun altına ise kontrast için koyu alt katman (themes.cam.glass.imitationUnderlay) serilir. Kalite değişince bileşenlerin ağacı aynı kalır (yalnızca arka katman değişir; odak ve durum korunur). Dengeli ve Pil dostu'nda çalışma zamanı bulanıklığı yoktur (taklit; değişmedi). (8) Modern dinî hüküm kartı simgesi 16 yerine 22 dp, çizgi 2.2 yerine 2.6 (30 dp dairede \"i\" ~6 dp kalıyor, okunmuyordu). (9) Başlat küresinin alt yazısının altına ince bir katman serilir (components.startSubtitleScrim: Cam gece rgba(3,19,31,0.18), Cam gündüz rgba(255,255,255,0.12), Modern rgba(3,19,31,0.08), Oyun yok); küre degradesi ve iç gölgesi alt yazının altında 4.30-4.47:1 veriyordu. (10) \"Süre doldu\" hapında saat simgesi tuvalde yalnızca Cam'dadır; üç temada aynı bilgi aynı biçimde verilsin diye Oyun ve Modern'de de çizilir (boyut ve kalınlık o temanın çarpı simgesiyle aynı). (11) Kullanıcı kararı 2026-12-14 (Cam tutarlılığı): bütün cam yüzeylerin kenarı ve üst iç ışığı tek reçeteden çizilir (glassRimWidth 1 dp, dört kenarda eşit; glassSheenOffset 1 dp = tuval inset 0 1px 0). Işık çerçevenin üstüne binmez, çerçevenin içinde köşe yarıçapını izler ve glassSheenSoftness 2 dp (bulanıklık sigması) ile kenara yaslanan yumuşak bir parıltı olarak çizilir; önceki çizimde ışık çerçevenin üstüne binen, köşe yarıçapında kesilen düz bir çizgiydi (üst kenar yan ve alt kenarlardan farklı görünüyordu). Şık ve hap üst ışıkları (eski tileInset*/pillInset*) themes.*.component.answer/feedback.*.highlight altına taşındı. (12) Kullanıcı kararı 2026-12-14: answerCorrectScaleCam 1.02 → 1.0; doğru şıkkın durağan büyümesi kutuyu sayfa kenar boşluğuna (her yandan ~3 dp) taşırıyordu. Vurgu ışıma, renk ve tek seferlik büyüme hareketiyle kalır.",
+      "focusRadius": 12,
+      "focusRingWidth": 2,
+      "disabledOpacity": 0.5,
+      "pressScale": 0.98,
+      "pressDepthFraction": 0.6,
+      "textButtonLabelSizeOyun": 15,
+      "segmentedMinWidth": 52,
+      "answerCorrectScaleCam": 1.0,
+      "answerPopFromOyun": 0.3,
+      "answerPopFromCam": 0.5,
+      "answerKeyLabelSize": 14,
+      "answerKeyLabelSizeModern": 13,
+      "answerKeyBorderWidth": 1,
+      "answerKeyBorderWidthModern": 1.5,
+      "answerResultIconSize": 24,
+      "answerPadExtra": 2,
+      "answerWrongMsOyun": 450,
+      "answerWrongMsCam": 400,
+      "answerWrongMsModern": 350,
+      "answerCorrectMsOyun": 550,
+      "answerCorrectMsCam": 500,
+      "startBob": 6,
+      "startBottomExtra": 18,
+      "startShadowDrop": 18,
+      "startShadowBlur": 40,
+      "startHalo": 16,
+      "startHaloPad": 6,
+      "startHaloOpacity": 0.7,
+      "startHaloScaleFrom": 0.92,
+      "startHaloScaleSpan": 0.26,
+      "startBreathScaleCam": 0.025,
+      "startBreathScaleModern": 0.015,
+      "startOrbBorderWidth": 1.5,
+      "startHighlightTop": 12,
+      "startHighlightSide": 42,
+      "startHighlightHeight": 54,
+      "startModernInset": 12,
+      "startModernShadowDrop": 20,
+      "startSubtitleSize": 11.5,
+      "startRingStroke": 3,
+      "countdownLabelSizeOyun": 34,
+      "countdownLabelSizeCam": 22,
+      "countdownLabelSizeModern": 20,
+      "countdownNumberSpacingModern": -2,
+      "countdownTextGlowBlur": 28,
+      "countdownTextGlowAlpha": 0.7,
+      "countdownOrbGlowBlur": 60,
+      "countdownOrbGlowAlpha": 0.35,
+      "countdownRingWidth": 5,
+      "countdownRingWidthModern": 4,
+      "countdownRingInset": 0.04,
+      "countdownRingInsetModern": 0.05,
+      "countdownRingTrackAlpha": 0.12,
+      "timerGlowBlur": 12,
+      "assistantTailRadius": 3,
+      "readyStackGapModern": 10,
+      "readyPlaySizeModern": 16,
+      "readyPlayGapModern": 8,
+      "readyOkHeightModern": 48,
+      "readyOkRadiusModern": 14,
+      "readySuggestHeightModern": 50,
+      "noteIconStrokeOyun": 2.6,
+      "noteIconStroke": 2,
+      "rulingGlyphSizeModern": 22,
+      "rulingGlyphStrokeModern": 2.6,
+      "sheetExamplesGapModern": 10,
+      "sendStrokeOyun": 3,
+      "sendStrokeCam": 2.4,
+      "sendStrokeModern": 2.2,
+      "leaderRankCam": "rgba(226,244,255,0.82)",
+      "leaderMeAvatarSizeOyun": 40,
+      "leaderMeAvatarSize": 38,
+      "profileCardAvatarSize": 64,
+      "profileRowAvatarSize": 40,
+      "profileRowGlyphSize": 22,
+      "noteGlyphSize": 18,
+      "mutedSettingOpacity": 0.6,
+      "profileSmallGlyphSize": 20,
+      "leaderMeAvatarBorderModern": "#B9DFE2",
+      "pickerSelectedScale": 1.06,
+      "pickerShadowOyun": "0 4 0 #C9DEF0",
+      "pickerBadgeSizeOyun": 22,
+      "pickerBadgeOffsetOyun": -6,
+      "pickerBadgeBorderOyun": 3,
+      "pickerBadgeGlyphOyun": 11,
+      "pickerBadgeStrokeOyun": 4,
+      "pickerRingAlphaCam": 0.25,
+      "pickerRingSpreadCam": 3,
+      "pickerGlowAlphaCam": 0.55,
+      "pickerGlowBlurCam": 22,
+      "pickerRingGapModern": 3,
+      "pickerRingWidthModern": 2,
+      "pickerFillCam": "rgba(255,255,255,0.08)",
+      "pickerHeadingGap": 10,
+      "pickerTabsGap": 14,
+      "segCompactHeightCam": 32,
+      "segCompactRadiusCam": 9,
+      "segCompactLabelSizeCam": 12.5,
+      "segCompactTrackRadiusCam": 12,
+      "segCompactTrackPadCam": 3,
+      "segCompactTrackGapCam": 2,
+      "segCompactPadXCam": 12,
+      "segCompactSelectedFillCam": "rgba(255,255,255,0.9)",
+      "segCompactUnselectedCam": "rgba(226,244,255,0.85)",
+      "selectedGlowCam": "0 0 18 rgba(43,212,199,0.35)",
+      "countdownSubDepthOyun": 4,
+      "countdownGapOyun": 22,
+      "countdownGapCam": 20,
+      "countdownGapModern": 22,
+      "countdownLabelShadowOyun": "0 4 0 rgba(11,37,69,0.35)",
+      "countdownSubPillPadX": 14,
+      "countdownSubPillPadYOyun": 6,
+      "countdownSubPillPadYCam": 7,
+      "countdownSubSizeOyun": 14,
+      "countdownSubSizeCam": 13.5,
+      "countdownSubSizeModern": 14,
+      "countdownSubCam": "rgba(236,250,255,0.9)",
+      "countdownTextGlowAlphaLast": 0.75,
+      "countdownDotSize": 8,
+      "countdownDotGap": 8,
+      "countdownDotOffAlpha": 0.25,
+      "countdownDotGlowBlur": 10,
+      "countdownDotGlowAlpha": 0.8,
+      "countdownOrbInset": "0 1 0 rgba(255,255,255,0.4)",
+      "countdownPolygonTurnMs": 24000,
+      "countdownPolygonRadius": 0.3,
+      "countdownPolygonStrokeHatem": 1.2,
+      "countdownPolygonStrokeStar": 1,
+      "countdownPolygonStarTurnDeg": 22.5,
+      "countdownPolygonHatemColor": "rgba(191,234,255,0.35)",
+      "countdownPolygonStarColor": "rgba(255,244,214,0.22)",
+      "countdownNumMsModern": 400,
+      "countdownNumPopAt": 0.3,
+      "countdownNumFromModern": 0.85,
+      "answerColorMs": 200,
+      "feedbackSlideDistance": 8,
+      "answerCrossSizeOyun": 22,
+      "answerTickSizeCam": 22,
+      "answerCrossSizeCam": 20,
+      "answerTickSizeModern": 20,
+      "answerCrossSizeModern": 18,
+      "answerIconStrokeOyun": 3.4,
+      "answerIconStrokeCam": 2.8,
+      "answerIconStrokeModern": 2.6,
+      "answerIconGapOyun": 12,
+      "answerKeyLabelSizeOyun": 16,
+      "answerKeyLabelSizeCam": 13.5,
+      "feedbackTickSizeOyun": 24,
+      "feedbackCrossSizeOyun": 22,
+      "feedbackTickSizeCam": 20,
+      "feedbackCrossSizeCam": 18,
+      "feedbackClockSizeCam": 18,
+      "feedbackClockStrokeCam": 2.4,
+      "feedbackTickSizeModern": 18,
+      "feedbackCrossSizeModern": 16,
+      "feedbackLateLabelSizeOyun": 22,
+      "feedbackPadXOyunOk": 20,
+      "feedbackPadXOyun": 22,
+      "feedbackPadXModern": 14,
+      "feedbackInModernMs": 220,
+      "tileShadowIdleCam": "0 8 22 rgba(0,8,20,0.25)",
+      "tileGlowCorrectCam": "0 0 30 rgba(34,197,94,0.55)",
+      "tileGlowRevealCam": "0 0 18 rgba(34,197,94,0.35)",
+      "tileGlowWrongCam": "0 0 24 rgba(220,60,70,0.45)",
+      "pillGlowCorrectCam": "0 0 26 rgba(34,197,94,0.5)",
+      "pillGlowWrongCam": "0 0 22 rgba(220,60,70,0.45)",
+      "timerSecondsWidthOyun": 34,
+      "timerSecondsWidthCam": 42,
+      "timerSecondsWidthModern": 40,
+      "timerGap": 10,
+      "timerClockSizeOyun": 38,
+      "timerClockGlyphSizeOyun": 22,
+      "timerClockStrokeOyun": 2.6,
+      "timerClockDepthOyun": 3,
+      "timerTrackInsetOyun": "0 3 0 rgba(11,37,69,0.18)",
+      "timerColorMs": 300,
+      "fieldLabelCam": "rgba(226,244,255,0.82)",
+      "fieldPadXOyun": 14,
+      "fieldLabelGapModern": 8,
+      "stepperGlyphSizeOyun": 24,
+      "stepperGlyphSizeCam": 22,
+      "stepperGlyphSizeModern": 20,
+      "stepperGlyphCam": "#FFFFFF",
+      "stepperGapCam": 6,
+      "segmentedPadX": 10,
+      "segmentedPadXFill": 6,
+      "segDarkHeight": 42,
+      "segDarkRadius": 14,
+      "segDarkLabelSize": 15,
+      "segDarkTrackRadius": 18,
+      "segDarkTrackPad": 4,
+      "segDarkCompactHeight": 36,
+      "segDarkCompactRadius": 10,
+      "segDarkCompactLabelSize": 13.5,
+      "segDarkCompactTrackRadius": 14,
+      "segDarkCompactPadX": 12,
+      "segScopeHeight": 40,
+      "segScopeRadius": 11,
+      "segScopeLabelSize": 14,
+      "segScopeTrackRadius": 14,
+      "segScopeTrackPad": 3,
+      "segScopeTrackGap": 2,
+      "segScopeTrack": "#E9EFF2",
+      "segUnderlineHeight": 44,
+      "segUnderlineCompactHeight": 36,
+      "segUnderlineLabelSize": 15,
+      "segUnderlineCompactLabelSize": 13.5,
+      "segUnderlineGap": 18,
+      "segUnderlinePadX": 2,
+      "segUnderlineThickness": 2,
+      "chipFilterLabelSize": 13.5,
+      "chipChevronSize": 14,
+      "chipCheckSizeOyun": 16,
+      "chipCheckStrokeOyun": 3.4,
+      "chipCheckSizeModern": 15,
+      "chipCheckStrokeModern": 2.6,
+      "glassGradientAngle": 160,
+      "glassRimWidth": 1,
+      "glassSheenOffset": 1,
+      "glassSheenSoftness": 2,
+      "popCurveOyun0": 0.2,
+      "popCurveOyun1": 0.9,
+      "popCurveOyun2": 0.3,
+      "popCurveOyun3": 1.3,
+      "popPeakOyun": 1.2,
+      "popSettleOyun": 0.95,
+      "popCurveCam0": 0.2,
+      "popCurveCam1": 0.9,
+      "popCurveCam2": 0.3,
+      "popCurveCam3": 1.2,
+      "popPeakCam": 1.12,
+      "startGapOyun": 2,
+      "startGapCam": 4,
+      "startGapModern": 4,
+      "chipCheckSizeCam": 16,
+      "chipCheckStrokeCam": 2.6,
+      "startPlayIconOyun": 46,
+      "startPlayIconCam": 38,
+      "startPlayIconModern": 30,
+      "homeTaglineTracking": 2.4,
+      "homeStatValueSizeModern": 30,
+      "welcomeTitleSizeOyun": 38,
+      "welcomeTitleSizeCam": 34,
+      "welcomeTitleSizeModern": 44,
+      "brandLabelSize": 16,
+      "selectedTintAlpha": 0.16,
+      "ageBandTintAlpha": 0.14,
+      "ageFieldWidth": 104,
+      "parentGateAnswerWidth": 140,
+      "settingsHeadingSizeOyun": 20,
+      "settingsHeadingTracking": 1.2,
+      "dialogMaxWidth": 440,
+      "sliderTrackHeight": 6,
+      "sliderTrackHeightOyun": 10,
+      "sliderThumb": 24,
+      "sliderThumbOyun": 28,
+      "startOrbRadiusCam": 0.8766,
+      "startOrbRadiusModern": 0.97,
+      "startRingInsetModern": 4,
+      "startLabelCam": "#FFFFFF",
+      "startSubtitleCam": "rgba(236,250,255,0.85)",
+      "startInsetBottomCam": "0 -20 40 rgba(31,181,176,0.45)",
+      "startInsetTopCam": "0 10 24 rgba(255,255,255,0.3)",
+      "startInsetHighlightModern": "0 1 0 rgba(255,255,255,0.25)",
+      "textButtonCamNight": "#BFEAFF",
+      "textButtonLabelSize": 14,
+      "buttonMediumHeight": 56,
+      "buttonMediumRadius": 20,
+      "buttonMediumDepthOyun": 6,
+      "buttonMediumLabelSizeOyun": 22,
+      "sheenPeriodMs": 5500,
+      "sheenHold": 0.62,
+      "sheenFrom": -0.6,
+      "sheenTo": 1.3,
+      "sheenWidth": 0.5,
+      "sheenSkewDeg": -18,
+      "sheenAngleDeg": 105,
+      "sheenColor": "rgba(255,255,255,0.28)",
+      "answerShakeOyun": [
+        -9,
+        8,
+        -5,
+        3
+      ],
+      "answerShakeCam": [
+        -7,
+        6,
+        -3
+      ],
+      "answerShakeModern": [
+        -5,
+        4
+      ],
+      "startOrbStops": [
+        0,
+        0.2,
+        0.48,
+        0.78,
+        1
+      ],
+      "flashPeakCam": 0.18,
+      "flashPeakModern": 0.2,
+      "flashCenterYCam": 0.62,
+      "flashStopCam": 0.7,
+      "flashCorrectCam": "rgba(34,197,94,0.36)",
+      "flashWrongCam": "rgba(220,60,70,0.34)",
+      "flashRingModern": 4,
+      "flashGlowModern": 60,
+      "flashRingCorrectModern": "rgba(27,127,83,0.55)",
+      "flashGlowCorrectModern": "rgba(27,127,83,0.18)",
+      "flashRingWrongModern": "rgba(192,57,43,0.55)",
+      "flashGlowWrongModern": "rgba(192,57,43,0.16)",
+      "risePeak": 0.25,
+      "riseFromCam": 6,
+      "riseToCam": -30,
+      "riseFromOyun": 6,
+      "riseToOyun": -40,
+      "riseFromModern": 4,
+      "riseToModern": -24,
+      "riseScaleFromOyun": 0.8,
+      "riseScalePeakOyun": 1.15,
+      "riseSizeCam": 18,
+      "riseSizeOyun": 26,
+      "riseSizeModern": 15,
+      "riseColorCamNight": "#B9FFE0",
+      "riseOutlineOyun": "#0B2545",
+      "riseOutlineWidthOyun": 2,
+      "readingPillRadius": 18,
+      "readingPillPadX": 18,
+      "readingPillDepthOyun": 4,
+      "readingPillButtonGap": 10,
+      "readingPillStackBelow": 240,
+      "readingTitleSize": 15,
+      "readingIconSize": 20,
+      "readingIconStroke": 2.4,
+      "readingBarWidth": 140,
+      "readingBarHeight": 6,
+      "questionCardMinHeightOyun": 168,
+      "questionCardMinHeightCam": 172,
+      "questionCardMinHeightModern": 150,
+      "questionCardRadiusOyun": 28,
+      "questionCardRadiusCam": 26,
+      "questionCardDepthOyun": 7,
+      "questionCardPadXOyun": 18,
+      "questionCardGap": 10,
+      "questionChipSizeOyun": 13,
+      "questionChipSizeCam": 12.5,
+      "questionChipSizeModern": 12,
+      "questionChipTrackingModern": 1.4,
+      "questionChipPadX": 11,
+      "questionChipPadYCam": 5,
+      "questionChipTextCamNight": "#C9F7F1",
+      "readAloudSize": 40,
+      "readAloudIconSize": 20,
+      "readAloudStrokeOyun": 2.4,
+      "readAloudStrokeCam": 2,
+      "readAloudStrokeModern": 1.8,
+      "readAloudDepthOyun": 3,
+      "readAloudRadiusModern": 12,
+      "overlayScrimCamNight": "rgba(3,18,32,0.5)",
+      "overlayScrimCamDay": "rgba(214,238,246,0.6)",
+      "overlayScrimOyun": "rgba(11,37,69,0.55)",
+      "overlayScrimModern": "rgba(15,36,48,0.35)",
+      "overlayPadOyun": 22,
+      "overlayCardRadiusOyun": 30,
+      "overlayCardRadiusCam": 28,
+      "overlaySheetRadiusModern": 28,
+      "overlayCardDepthOyun": 8,
+      "overlaySheetPadTopModern": 28,
+      "overlaySheetPadBottomModern": 30,
+      "overlayGap": 10,
+      "overlayTitleSizeOyun": 32,
+      "overlayDialogTitleSizeOyun": 26,
+      "overlayTitleSizeCam": 26,
+      "overlayTitleSizeModern": 13,
+      "overlayTitleTrackingModern": 1.4,
+      "overlayCountsSize": 15,
+      "overlayCountsCamNight": "rgba(226,244,255,0.85)",
+      "overlayScoreSizeOyun": 36,
+      "overlayScoreSizeCam": 34,
+      "overlayScoreSizeModern": 40,
+      "overlayScoreUnitSize": 14,
+      "overlayScoreUnitSizeModern": 15,
+      "overlayScoreUnitCamNight": "rgba(226,244,255,0.8)",
+      "overlayStarSizeOyun": 52,
+      "overlayStarSizeCam": 40,
+      "overlayStarSizeModern": 32,
+      "overlayStarStroke": 1.2,
+      "overlayStarOffTopOyun": "#F2F7FC",
+      "overlayStarOffBottomOyun": "#B9CADC",
+      "roundGapModern": 14,
+      "roundDotsGapModern": 10,
+      "resultDotHeight": 6,
+      "resultDotBreak": 2,
+      "resultDotStroke": 1.5,
+      "roundSlotHeightOyun": 54,
+      "roundSlotHeightCam": 48,
+      "roundSlotHeightModern": 44,
+      "roundAnswerGap": 10,
+      "roundCounterPadYCam": 7,
+      "roundCounterSizeOyun": 19,
+      "roundCounterSizeCam": 14,
+      "roundCounterSizeModern": 15,
+      "roundCounterDepthOyun": 4,
+      "roundInfoTextSize": 13.5,
+      "roundInfoTextSizeOyun": 14,
+      "roundInfoIconSize": 16,
+      "roundInfoIconStroke": 2,
+      "roundInfoIconGap": 10,
+      "roundInfoLineGap": 8,
+      "roundInfoPadX": 16,
+      "roundInfoPadY": 12,
+      "roundInfoRadiusOyun": 20,
+      "roundInfoRadiusCam": 18,
+      "roundInfoDepthOyun": 4,
+      "roundInfoPadTopModern": 14,
+      "roundScoreRadiusOyun": 24,
+      "roundScoreRadiusCam": 22,
+      "roundScoreDepthOyun": 6,
+      "roundScorePadTopCam": 14,
+      "roundScorePadBottom": 18,
+      "roundScorePadTopModern": 14
+    }
+  },
+  "themes": {
+    "cam": {
+      "name": "Nur camı",
+      "fonts": {
+        "display": "Sora",
+        "body": "Plus Jakarta Sans",
+        "arabic": "Amiri"
+      },
+      "color": {
+        "bgTop": "#07304D",
+        "bgMid": "#05223B",
+        "bgBottom": "#03131F",
+        "aurora": [
+          "#1FB5B0",
+          "#2F7FD0",
+          "#1F9D6B",
+          "#8FD8FF"
+        ],
+        "lamp": "#FFF4D6",
+        "text": "#F2FBFF",
+        "textMuted": "rgba(226,244,255,0.78)",
+        "accent": "#7FE7DC",
+        "accentStrong": "#2BD4C7",
+        "gold": "#F6D27E",
+        "scoreLiquid": "#2BD4C7",
+        "scoreBonus": "#F6D27E",
+        "overflowGlow": "#FFE7A3",
+        "motifStar": "rgba(220,245,255,0.60)",
+        "$aciklama": "success tuvalde rgba(74,222,128,0.55) idi; üstünde text rengi 4.11:1 verdiği için alfa 0.45 yapıldı (5.18:1, ilke 4).",
+        "success": "rgba(74,222,128,0.45)",
+        "successBorder": "rgba(190,255,215,0.85)",
+        "error": "rgba(248,113,113,0.60)",
+        "errorBorder": "rgba(255,200,205,0.85)",
+        "warning": "rgba(250,204,21,0.55)",
+        "latticeLine": "rgba(143,216,255,0.11)",
+        "lightWave": "rgba(220,250,255,0.55)",
+        "nurStarLight": "#F3DA6E",
+        "nurStarMid": "#C9A332",
+        "nurStarDark": "#8E6C14",
+        "scoreOverflowLayer": "#FFE7A3"
+      },
+      "glass": {
+        "surface": {
+          "fillTop": "rgba(255,255,255,0.18)",
+          "fillBottom": "rgba(255,255,255,0.05)",
+          "border": "rgba(255,255,255,0.22)",
+          "blur": 22,
+          "saturate": 1.6,
+          "highlight": "rgba(255,255,255,0.38)",
+          "shadow": "0 12 32 rgba(0,8,20,0.38)"
+        },
+        "subtle": {
+          "fill": "rgba(255,255,255,0.08)",
+          "border": "rgba(255,255,255,0.18)",
+          "blur": 16,
+          "saturate": 1.5,
+          "highlight": "rgba(255,255,255,0.22)"
+        },
+        "tinted": {
+          "fillTop": "rgba(94,234,212,0.50)",
+          "fillBottom": "rgba(31,181,176,0.20)",
+          "border": "rgba(178,255,244,0.65)",
+          "blur": 22,
+          "saturate": 1.7,
+          "highlight": "rgba(255,255,255,0.45)",
+          "glow": "0 12 34 rgba(31,181,176,0.38)"
+        },
+        "selected": {
+          "$aciklama": "Seçili (açık) cam: Cam-Ayarlar glassOn (seçili çip, karışık zorluk düğmesi) ve Cam-Siralama me kutusu / seçili pano. Işıma shared.detail.selectedGlowCam.",
+          "fillTop": "rgba(94,234,212,0.42)",
+          "fillBottom": "rgba(31,181,176,0.16)",
+          "border": "rgba(178,255,244,0.75)",
+          "blur": 22,
+          "saturate": 1.7,
+          "highlight": "rgba(255,255,255,0.45)"
+        },
+        "orb": {
+          "stops": [
+            "rgba(255,255,255,0.50)",
+            "rgba(170,255,246,0.34)",
+            "rgba(43,212,199,0.28)",
+            "rgba(18,104,140,0.26)",
+            "rgba(8,52,84,0.34)"
+          ],
+          "border": "rgba(200,255,250,0.75)",
+          "glow": "0 0 54 rgba(43,212,199,0.45)"
+        },
+        "imitationUnderlay": "rgba(3,19,31,0.62)",
+        "realUnderlay": "rgba(3,19,31,0.62)",
+        "backdrop": {
+          "$aciklama": "Yüksek kalitede bileşenlerin kendi arka plan bulanıklığı (tuvaldeki backdrop-filter: blur px = sigma, saturate çarpanı; design/canvas-kaynak). Kart, soluk, renkli ve seçili cam yukarıdaki blur/saturate değerlerini kullanır. sheet: Cam-Hazir .sheet; answer: Cam-Soru şık; feedback: Cam-Soru doğru/yanlış/süre doldu hapı; streak: Cam-Soru altın seri rozeti; control: Cam-Ayarlar çip ve ikincil düğme; switchTrack: Cam-Ayarlar anahtar yolu; orb: Cam-Ana başlat küresi; questionCard: Cam-Soru soru kartı (.g); overlay: Cam-Soru tur sonu örtüsü (tam ekran tur katmanları). Geri sayım diski .g (surface) değerini kullanır. İç içe camda (gerçek bulanıklıklı bir camın içindeki cam) ikinci bulanıklık çizilmez: tuvalde backdrop-filter taşıyan öğe bir backdrop root'tur, içindeki camın arkası yalnızca üst camın dolgusudur (docs/06 §5).",
+          "sheet": {"blur": 26, "saturate": 1.6},
+          "answer": {"blur": 18, "saturate": 1.6},
+          "feedback": {"blur": 16, "saturate": 1},
+          "streak": {"blur": 12, "saturate": 1},
+          "control": {"blur": 14, "saturate": 1},
+          "switchTrack": {"blur": 12, "saturate": 1},
+          "orb": {"blur": 14, "saturate": 1.8},
+          "questionCard": {"blur": 22, "saturate": 1.6},
+          "overlay": {"blur": 10, "saturate": 1}
+        },
+        "$aciklama": "imitationUnderlay: cam yüzey bulanıklıksız (taklit: Dengeli / Pil dostu kalite ya da bulanıklık bütçesi dolu) ve önceden bulanıklaştırılmış zemin görüntüsü olmadan çizildiğinde dolgunun altına serilen koyu katman. Tuvalde yoktur (tuval her camda gerçek bulanıklık varsayar); katmansız gece kartında gövde metni kafes ve ışık geçişlerinde 2.5:1'e iniyordu, katmanla döngü boyunca en kötü 4.56:1 (renkli cam; kart 4.76:1) (ilke 4). Gündüz gerekmez (en kötü 5.33:1). Kullanıcı kararı 2026-12-14: tinted.highlight tuvalde rgba(255,255,255,0.60); ışık artık çerçevenin içinde (tuvaldeki gibi inset) çizildiği için renkli camın üst kenarında gövde metni kontrastı taklit kipte 4.50:1 altına iniyordu (iy_surface_contrast_test). 0.45 (seçili camla aynı) ile en kötü 4.56:1; ışıklar da düğmeler arasında eşitlendi. realUnderlay: Yüksek'te gerçek bulanıklıkla çizilen üst düzey camın dolgusunun altındaki koyu katman (tuvalde yok, ilke 4). Bulanıklık aydınlık bölgeleri ve nur yıldızının ışığını yayar ama karartmaz; katmansız gece kartında gövde metni 3.45:1'e iniyordu, 0.45 ile 4.36:1, 0.55 ile renkli camda 4.36:1; 0.62 ile bütün türlerde döngü boyunca ≥ 4.5:1 (iy_surface_contrast_test). Gerçek camın içindeki cam imitationUnderlay alır (üst camın dolgusu üstüne binen renkli/soluk dolgu aksi hâlde 3.76:1)."
+      },
+      "radius": {
+        "chip": 999,
+        "button": 18,
+        "card": 24,
+        "cardLarge": 26,
+        "field": 15
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "weight": 600,
+          "tracking": -1,
+          "lineHeight": 1.04
+        },
+        "title": {
+          "size": 22,
+          "weight": 600
+        },
+        "question": {
+          "size": 22,
+          "weight": 600,
+          "lineHeight": 1.34
+        },
+        "body": {
+          "size": 15,
+          "weight": 500
+        },
+        "label": {
+          "size": 13,
+          "weight": 600
+        },
+        "caption": {
+          "size": 12,
+          "weight": 600
+        }
+      },
+      "component": {
+        "buttonHeight": 56,
+        "buttonRadius": 18,
+        "buttonLabelSize": 17,
+        "secondaryHeight": 48,
+        "secondaryRadius": 16,
+        "chipHeight": 48,
+        "chipLabelSize": 14,
+        "chipDepth": 0,
+        "segmentedHeight": 38,
+        "segmentedRadius": 11,
+        "segmentedPadding": 3,
+        "segmentedGap": 3,
+        "segmentedTrackRadius": 14,
+        "segmentedLabelSize": 13.5,
+        "segmentedDepth": 0,
+        "switchWidth": 54,
+        "switchHeight": 32,
+        "switchKnob": 24,
+        "stepperButton": 48,
+        "stepperValueWidth": 42,
+        "stepperValueSize": 22,
+        "fieldHeight": 50,
+        "fieldRadius": 15,
+        "fieldBorderWidth": 1,
+        "fieldTextSize": 17,
+        "fieldNumericTextSize": 20,
+        "feedbackHeight": 44,
+        "feedbackRadius": 999,
+        "feedbackLabelSize": 16,
+        "timerHeight": 12,
+        "timerPadding": 2,
+        "timerLowThreshold": 0.3,
+        "answerHeight": 60,
+        "answerRadius": 18,
+        "answerKeySize": 32,
+        "answerLabelSize": 16.5,
+        "countdownSize": 212,
+        "countdownNumberSize": 92,
+        "startSize": 196,
+        "startRing": 0,
+        "startLabelSize": 21,
+        "$aciklama": "Tuvalde okuma süresindeki şıkta metin de dolguyla birlikte sönüyordu (4.07-4.39:1). İlke 4 (erişilebilirlik) gereği saydamlık dolgu, çerçeve ve rozete uygulanır; metin ayrı saydamlıkla çizilir ve en az 4.5:1 korunur. Cam sönük şıkta zaten saydamlık yok. Kullanıcı kararı 2026-12-14: şık ve hapların üst iç ışığı (highlight) tuvalde yalnız boşta, doğru ve yanlış şıkta ile doğru/yanlış hapındaydı; aynı kenar reçetesi için doğruyu göster (.30), sönük (.12) ve süre doldu (.45) da ışık alır.",
+        "readingOpacity": 0.6,
+        "dimOpacity": 1,
+        "readingTextOpacity": 0.7,
+        "dimTextOpacity": 1,
+        "fieldFill": "rgba(255,255,255,0.08)",
+        "fieldBorder": "rgba(255,255,255,0.18)",
+        "fieldFillNumeric": "rgba(255,255,255,0.08)",
+        "fieldBorderNumeric": "rgba(255,255,255,0.18)",
+        "fieldFocusBorder": "#7FE7DC",
+        "switchOnTrack": "rgba(94,234,212,0.55)",
+        "switchOnEdge": "rgba(178,255,244,0.80)",
+        "switchOffTrack": "rgba(255,255,255,0.12)",
+        "switchOffEdge": "rgba(255,255,255,0.26)",
+        "switchKnobColor": "#FFFFFF",
+        "switchKnobEnd": "#D9F3FF",
+        "switchKnobShadow": "0 2 6 rgba(0,0,0,0.35)",
+        "switchOnGlow": "0 0 16 rgba(43,212,199,0.45)",
+        "segmentedSelectedShadow": "0 2 10 rgba(0,0,0,0.18)",
+        "segmentedTrack": "rgba(255,255,255,0.08)",
+        "segmentedSelectedFill": "rgba(255,255,255,0.88)",
+        "segmentedSelectedEdge": "rgba(0,0,0,0.00)",
+        "segmentedSelectedText": "#05324A",
+        "segmentedUnselectedText": "rgba(226,244,255,0.88)",
+        "timerTrack": "rgba(255,255,255,0.08)",
+        "timerFill": "#8FD8FF",
+        "timerFillEnd": "#7FE7DC",
+        "timerLowFill": "#F6D27E",
+        "timerLowFillEnd": "#F2A93B",
+        "timerGlow": "rgba(127,231,220,0.70)",
+        "timerLowGlow": "rgba(246,210,126,0.80)",
+        "startHighlight": "rgba(255,255,255,0.60)",
+        "startRingTrack": "rgba(0,0,0,0.00)",
+        "startShadow": "rgba(0,10,25,0.45)",
+        "startHalo": "rgba(143,216,255,0.50)",
+        "keyFill": "rgba(255,255,255,0.14)",
+        "keyBorder": "rgba(255,255,255,0.28)",
+        "keyText": "#F2FBFF",
+        "keyResultFill": "rgba(255,255,255,0.92)",
+        "keyResultBorder": "rgba(0,0,0,0.00)",
+        "keyCorrectText": "#0F7A4F",
+        "keyWrongText": "#B4232F",
+        "answer": {
+          "idle": {
+            "fill": "rgba(255,255,255,0.16)",
+            "fillEnd": "rgba(255,255,255,0.05)",
+            "border": "rgba(255,255,255,0.24)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#F2FBFF",
+            "highlight": "rgba(255,255,255,0.30)"
+          },
+          "correct": {
+            "fill": "rgba(74,222,128,0.55)",
+            "fillEnd": "rgba(22,140,90,0.42)",
+            "border": "rgba(190,255,215,0.85)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.50)"
+          },
+          "reveal": {
+            "fill": "rgba(34,197,94,0.18)",
+            "fillEnd": "rgba(34,197,94,0.18)",
+            "border": "rgba(134,239,172,0.90)",
+            "borderWidth": 2,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.30)"
+          },
+          "wrong": {
+            "fill": "rgba(248,113,113,0.60)",
+            "fillEnd": "rgba(170,30,45,0.48)",
+            "border": "rgba(255,200,205,0.85)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.45)"
+          },
+          "dim": {
+            "fill": "rgba(255,255,255,0.04)",
+            "fillEnd": "rgba(255,255,255,0.04)",
+            "border": "rgba(255,255,255,0.12)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "rgba(242,251,255,0.55)",
+            "highlight": "rgba(255,255,255,0.12)"
+          }
+        },
+        "feedback": {
+          "correct": {
+            "fill": "rgba(74,222,128,0.55)",
+            "fillEnd": "rgba(22,140,90,0.40)",
+            "border": "rgba(190,255,215,0.80)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.50)"
+          },
+          "wrong": {
+            "fill": "rgba(248,113,113,0.60)",
+            "fillEnd": "rgba(170,30,45,0.45)",
+            "border": "rgba(255,200,205,0.80)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.45)"
+          },
+          "late": {
+            "fill": "rgba(250,204,21,0.55)",
+            "fillEnd": "rgba(180,120,10,0.40)",
+            "border": "rgba(255,236,170,0.80)",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(255,255,255,0.45)"
+          }
+        }
+      },
+      "zemin": {
+        "$aciklama": "Yıldız hareketi tuvalden bilinçli sapar (kullanıcı kararı 2026-12-14: yavaş ve zemine kaynaşık yıldızlar, tuvalden sapma): nurStarTurn 120 → 300 sn; pulse rise/fall 0.35/1.2 → 0.8/1.8 sn, scale 1.09 → 1.045, doğrusal yerine ease eğrisi; twinkle base/peak 0.3/1 → 0.45/0.8, keyTimes .42/.5/.58 → .38/.5/.62, slowdown 1.8 (faset döngüleri 1.8 kat uzun). Renk ve saydamlık: themes.cam.nurOrgu. Halka, yol ve süpürme zamanlaması tuvaldekiyle aynıdır.",
+        "cycle": 36,
+        "frameRate": 30,
+        "stillAt": 15,
+        "frameWidth": 390,
+        "frameHeight": 844,
+        "gradient": {
+          "x2": 0.35,
+          "y2": 1,
+          "stops": [
+            0,
+            0.5,
+            1
+          ]
+        },
+        "aurora": [
+          {
+            "cx": 80,
+            "cy": 180,
+            "r": 260,
+            "dx": 40,
+            "dy": 30,
+            "period": 34
+          },
+          {
+            "cx": 330,
+            "cy": 520,
+            "r": 280,
+            "dx": -36,
+            "dy": 26,
+            "period": 41
+          },
+          {
+            "cx": 140,
+            "cy": 760,
+            "r": 240,
+            "dx": 30,
+            "dy": -34,
+            "period": 38
+          }
+        ],
+        "auroraEase": [
+          0.45,
+          0,
+          0.55,
+          1
+        ],
+        "lattice": {
+          "tile": 72,
+          "starRadius": 20,
+          "nodeRadius": 7,
+          "strokeWidth": 0.9
+        },
+        "ring": {
+          "duration": 6,
+          "rise": 0.15,
+          "stops": [
+            0.78,
+            0.9,
+            1
+          ]
+        },
+        "rings": [
+          {
+            "star": 0,
+            "start": 0
+          },
+          {
+            "star": 0,
+            "start": 1.8
+          },
+          {
+            "star": 0,
+            "start": 3.6
+          },
+          {
+            "star": 1,
+            "start": 22
+          },
+          {
+            "star": 1,
+            "start": 23.8
+          }
+        ],
+        "blob": {
+          "fade": 0.5,
+          "stops": [
+            0,
+            0.55,
+            1
+          ],
+          "alphas": [
+            1,
+            0.55,
+            0
+          ]
+        },
+        "paths": [
+          {
+            "from": [
+              -50,
+              468
+            ],
+            "to": [
+              180,
+              468
+            ],
+            "start": 7,
+            "end": 10.5,
+            "radius": 46
+          },
+          {
+            "from": [
+              180,
+              468
+            ],
+            "to": [
+              440,
+              468
+            ],
+            "start": 10.5,
+            "end": 14,
+            "radius": 46
+          },
+          {
+            "from": [
+              180,
+              468
+            ],
+            "to": [
+              480,
+              168
+            ],
+            "start": 10.5,
+            "end": 14.5,
+            "radius": 46
+          },
+          {
+            "from": [
+              180,
+              468
+            ],
+            "to": [
+              180,
+              -60
+            ],
+            "start": 10.5,
+            "end": 14.5,
+            "radius": 46
+          },
+          {
+            "from": [
+              324,
+              900
+            ],
+            "to": [
+              324,
+              -60
+            ],
+            "start": 28,
+            "end": 33,
+            "radius": 40
+          },
+          {
+            "from": [
+              36,
+              756
+            ],
+            "to": [
+              436,
+              356
+            ],
+            "start": 29,
+            "end": 34.5,
+            "radius": 40
+          }
+        ],
+        "sweep": {
+          "start": 16,
+          "end": 23,
+          "fade": 0.8,
+          "angle": 24,
+          "pivot": [
+            195,
+            422
+          ],
+          "fromX": -520,
+          "toX": 640,
+          "y": -400,
+          "width": 170,
+          "height": 1700
+        },
+        "sparkleFade": 0.5,
+        "nurStars": [
+          {
+            "x": 324,
+            "y": 180,
+            "scale": 0.4,
+            "glowRadius": 96,
+            "spin": 1,
+            "ringRadius": 780
+          },
+          {
+            "x": 108,
+            "y": 612,
+            "scale": 0.22,
+            "glowRadius": 53,
+            "spin": -1,
+            "ringRadius": 720
+          }
+        ],
+        "nurStarTurn": 300,
+        "pulse": {
+          "rise": 0.8,
+          "fall": 1.8,
+          "scale": 1.045,
+          "ease": [
+            0.45,
+            0,
+            0.55,
+            1
+          ],
+          "glowBase": 0.7
+        },
+        "facetStrokeWidth": 0.5,
+        "outlineWidth": 1,
+        "facetStars": [
+          {
+            "x": 144,
+            "y": 216,
+            "scale": 0.07,
+            "period": 5,
+            "offset": 0
+          },
+          {
+            "x": 288,
+            "y": 72,
+            "scale": 0.06,
+            "period": 6.3,
+            "offset": 1.7
+          },
+          {
+            "x": 72,
+            "y": 360,
+            "scale": 0.06,
+            "period": 7.6,
+            "offset": 3.4
+          },
+          {
+            "x": 360,
+            "y": 432,
+            "scale": 0.07,
+            "period": 8.9,
+            "offset": 0.1
+          },
+          {
+            "x": 216,
+            "y": 576,
+            "scale": 0.08,
+            "period": 6.2,
+            "offset": 1.8
+          },
+          {
+            "x": 288,
+            "y": 720,
+            "scale": 0.06,
+            "period": 7.5,
+            "offset": 3.5
+          },
+          {
+            "x": 72,
+            "y": 792,
+            "scale": 0.06,
+            "period": 8.8,
+            "offset": 0.2
+          },
+          {
+            "x": 360,
+            "y": 648,
+            "scale": 0.06,
+            "period": 6.1,
+            "offset": 1.9
+          },
+          {
+            "x": 144,
+            "y": 504,
+            "scale": 0.05,
+            "period": 7.4,
+            "offset": 3.6
+          }
+        ],
+        "twinkle": {
+          "base": 0.45,
+          "peak": 0.8,
+          "slowdown": 1.8,
+          "keyTimes": [
+            0.38,
+            0.5,
+            0.62
+          ]
+        },
+        "hatems": [
+          {
+            "x": 108,
+            "y": 180,
+            "period": 7,
+            "offset": 0
+          },
+          {
+            "x": 252,
+            "y": 324,
+            "period": 8.5,
+            "offset": 2
+          },
+          {
+            "x": 180,
+            "y": 756,
+            "period": 10,
+            "offset": 4
+          },
+          {
+            "x": 324,
+            "y": 540,
+            "period": 11.5,
+            "offset": 6
+          }
+        ],
+        "hatem": {
+          "radius": 13,
+          "strokeWidth": 1.2,
+          "opacity": [
+            0.35,
+            0.9
+          ]
+        },
+        "vignette": {
+          "cx": 0.5,
+          "cy": 0.45,
+          "r": 0.75,
+          "stop": 0.55
+        },
+        "color": {
+          "aurora": [
+            "rgba(31,181,176,0.22)",
+            "rgba(47,127,208,0.20)",
+            "rgba(31,157,107,0.14)"
+          ],
+          "latticeLit": "#E9FCFF",
+          "glow": "rgba(255,236,170,0.55)",
+          "hatem": "rgba(246,210,126,0.55)",
+          "vignette": "rgba(1,8,16,0.62)",
+          "textScrim": "rgba(3,19,31,0.25)"
+        },
+        "latticeLitWidth": 1.5,
+        "lightGlow": 0.1
+      },
+      "nurOrgu": {
+        "$aciklama": "Kullanıcı kararı 2026-12-14: yavaş ve zemine kaynaşık yıldızlar, tuvalden sapma. Tuvalde yıldızlar tam saydam ve zemin rengiyle karışmamıştı; zeminden kopuk duruyordu. Yıldız yüzey renkleri starTint (gece bgMid, gündüz bgTop) ile starBlend oranında karışır; Nur yıldızı ve faset yıldız ayrı genel saydamlıkla çizilir; gündüz dış çizgisi (themes.cam.gunduz.nurStarOutline) rgba(110,80,10,0.38) yerine kafes çizgisi ailesinden rgba(11,60,93,0.24). saveLayer eklenmez. Hareket değerleri: themes.cam.zemin (nurStarTurn, pulse, twinkle).",
+        "starBlend": 0.35,
+        "nurStarOpacity": 0.82,
+        "facetStarOpacity": 0.72,
+        "starTint": {
+          "gece": "#05223B",
+          "gunduz": "#EAF6FB"
+        }
+      },
+      "gunduz": {
+        "zemin": {
+          "color": {
+            "aurora": [
+              "rgba(255,255,255,0.60)",
+              "rgba(143,216,255,0.35)",
+              "rgba(191,242,230,0.40)"
+            ],
+            "latticeLit": "#B9850F",
+            "glow": "rgba(255,214,120,0.50)",
+            "hatem": "rgba(150,110,20,0.45)",
+            "vignette": "rgba(90,150,180,0.22)",
+            "textScrim": "rgba(0,0,0,0)"
+          },
+          "latticeLitWidth": 1.6,
+          "lightGlow": 0.45
+        },
+        "bgTop": "#EAF6FB",
+        "bgMid": "#D6EEF6",
+        "bgBottom": "#C3E3EE",
+        "latticeLine": "rgba(11,60,93,0.11)",
+        "lightWave": "rgba(255,226,150,0.45)",
+        "text": "#0B2545",
+        "textMuted": "rgba(11,37,69,0.72)",
+        "glassFillTop": "rgba(255,255,255,0.62)",
+        "glassFillBottom": "rgba(255,255,255,0.38)",
+        "glassBorder": "rgba(11,60,93,0.14)",
+        "glassHighlight": "rgba(255,255,255,0.90)",
+        "glassSubtleHighlight": "rgba(255,255,255,0.75)",
+        "nurStarOutline": "rgba(11,60,93,0.24)",
+        "accent": "#0E7C86",
+        "accentStrong": "#0A5A61",
+        "gold": "#6B4F00",
+        "success": "#1B7F53",
+        "error": "#C0392B",
+        "warning": "#E0A100",
+        "scoreLiquid": "#0E7C86",
+        "scoreBonus": "#E0A100",
+        "overflowGlow": "#E0A100",
+        "orbBorder": "rgba(11,60,93,0.30)",
+        "component": {
+          "fieldFill": "rgba(255,255,255,0.62)",
+          "fieldBorder": "rgba(11,60,93,0.14)",
+          "fieldFillNumeric": "rgba(255,255,255,0.62)",
+          "fieldBorderNumeric": "rgba(11,60,93,0.14)",
+          "fieldFocusBorder": "#0E7C86",
+          "switchOnTrack": "#0E7C86",
+          "switchOnEdge": "#0A5A61",
+          "switchOffTrack": "rgba(11,60,93,0.18)",
+          "switchOffEdge": "rgba(11,60,93,0.45)",
+          "switchKnobEnd": "#FFFFFF",
+          "switchOnGlow": "0 0 0 rgba(0,0,0,0.00)",
+          "segmentedSelectedShadow": "0 0 0 rgba(0,0,0,0.00)",
+          "segmentedTrack": "rgba(255,255,255,0.38)",
+          "segmentedSelectedFill": "#0A5A61",
+          "segmentedSelectedText": "#FFFFFF",
+          "segmentedUnselectedText": "#0B2545",
+          "timerTrack": "rgba(11,60,93,0.12)",
+          "timerFill": "#0E7C86",
+          "timerFillEnd": "#0A5A61",
+          "timerLowFill": "#C0392B",
+          "timerLowFillEnd": "#C0392B",
+          "timerGlow": "rgba(0,0,0,0.00)",
+          "timerLowGlow": "rgba(0,0,0,0.00)",
+          "startHalo": "rgba(11,60,93,0.30)",
+          "keyFill": "rgba(255,255,255,0.62)",
+          "keyBorder": "rgba(11,60,93,0.28)",
+          "keyText": "#0B2545",
+          "keyResultFill": "#FFFFFF",
+          "keyCorrectText": "#1B7F53",
+          "keyWrongText": "#C0392B",
+          "answer": {
+            "idle": {
+              "fill": "rgba(255,255,255,0.62)",
+              "fillEnd": "rgba(255,255,255,0.38)",
+              "border": "rgba(11,60,93,0.14)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.90)"
+            },
+            "correct": {
+              "fill": "rgba(74,222,128,0.46)",
+              "fillEnd": "rgba(27,127,83,0.26)",
+              "border": "rgba(27,127,83,0.55)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.85)"
+            },
+            "reveal": {
+              "fill": "rgba(222,244,232,0.70)",
+              "fillEnd": "rgba(186,230,207,0.46)",
+              "border": "#1B7F53",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.90)"
+            },
+            "wrong": {
+              "fill": "rgba(248,113,113,0.46)",
+              "fillEnd": "rgba(192,57,43,0.24)",
+              "border": "rgba(192,57,43,0.50)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.85)"
+            },
+            "dim": {
+              "fill": "rgba(255,255,255,0.42)",
+              "fillEnd": "rgba(255,255,255,0.24)",
+              "border": "rgba(11,60,93,0.10)",
+              "text": "rgba(11,37,69,0.72)",
+              "highlight": "rgba(255,255,255,0.60)"
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "rgba(74,222,128,0.50)",
+              "fillEnd": "rgba(27,127,83,0.30)",
+              "border": "rgba(27,127,83,0.55)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.85)"
+            },
+            "wrong": {
+              "fill": "rgba(248,113,113,0.50)",
+              "fillEnd": "rgba(192,57,43,0.28)",
+              "border": "rgba(192,57,43,0.50)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.85)"
+            },
+            "late": {
+              "fill": "rgba(250,204,21,0.55)",
+              "fillEnd": "rgba(224,161,0,0.30)",
+              "border": "rgba(185,133,0,0.55)",
+              "text": "#0B2545",
+              "highlight": "rgba(255,255,255,0.85)"
+            }
+          },
+          "$aciklama": "Kullanıcı kararı 2026-12-14 (Cam gündüz tutarlılığı): şıklar ve geri bildirim hapları öteki gündüz cam yüzeyleriyle aynı dokudadır: 160° degrade dolgu, taklit zemin, dört kenarda eşit çerçeve ve üst iç ışık. Doğruyu göster ve sönük şık düz yarı saydam renk yerine buzlu beyaz degrade aldı (durum farkı ton ve saydamlıkla); doğru, yanlış ve süre doldu dolguları koyulaşan degrade ve gündüz cam çerçevesi rgba(11,60,93,0.30) aldı. Kullanıcı kararı 2026-12-14 (görsel denetim): doğru, yanlış ve süre doldu (şık ve hap) artık opak düz renk değil, gündüz birincil düğmesi gibi renkli buzlu camdır: yeşil/kırmızı/amber yarı saydam degrade (.46-.55 → .24-.30), durum renginde çerçeve, .85 üst ışık ve koyu metin #0B2545 (gece gibi beyaz metin açık camda 4.5:1 vermez). Metin kontrastı her durumda ≥ 4.5:1 (contrast_test)."
+        },
+        "score": {
+          "header": {
+            "iconFill": [
+              "#E0A100",
+              "#E0A100"
+            ],
+            "labelColor": "rgba(11,37,69,0.72)"
+          },
+          "tag": {
+            "text": "#6B4F00",
+            "fill": [
+              "#FDF2D3",
+              "#FDF2D3"
+            ],
+            "border": "#E0A100",
+            "borderWidth": 1,
+            "shadow": "0 0 0 rgba(0,0,0,0.00)"
+          },
+          "bar": {
+            "track": "rgba(255,255,255,0.38)",
+            "trackBorder": "rgba(11,60,93,0.14)",
+            "trackInset": "rgba(255,255,255,0.60)",
+            "trackSolid": "#E6F5F9",
+            "raw": [
+              "#1C97A0",
+              "#0E7C86",
+              "#0A5A61"
+            ],
+            "rawEdge": "rgba(0,40,50,0.25)",
+            "rawGlow": "rgba(14,124,134,0.35)",
+            "bonus": [
+              "#F6D27E",
+              "#E0A100",
+              "#B98500"
+            ],
+            "bonusGlow": "rgba(224,161,0,0.45)",
+            "overflow": [
+              "#5B93DB",
+              "#1E5AA8",
+              "#163F7A"
+            ],
+            "overflowEdge": "#FFFFFF",
+            "pulseMin": "rgba(30,90,168,0.20)",
+            "pulseMax": "rgba(30,90,168,0.45)",
+            "pulseBlurMin": 4,
+            "pulseBlurMax": 10,
+            "leadGlow": "rgba(255,255,255,0.70)",
+            "highlight": "rgba(255,255,255,0.55)",
+            "slice": "rgba(11,60,93,0.18)"
+          },
+          "star": {
+            "off": "rgba(11,37,69,0.72)",
+            "on": [
+              "#F6D27E",
+              "#E0A100"
+            ],
+            "outline": "#8E6C14",
+            "outlineWidth": 1,
+            "glow": "rgba(224,161,0,0.45)",
+            "burst": "#E0A100"
+          },
+          "badge": {
+            "border": "#E0A100",
+            "borderMax": "#E0A100",
+            "dotOn": "#E0A100",
+            "dotOff": "rgba(11,60,93,0.18)",
+            "glow": "rgba(224,161,0,0.55)",
+            "halo": "rgba(224,161,0,0.30)",
+            "maxGlow": "rgba(224,161,0,0.70)",
+            "maxBlurMin": 4,
+            "maxBlurMax": 14,
+            "fx": {
+              "color": "rgba(224,161,0,0.85)"
+            }
+          },
+          "drop": {
+            "fill": [
+              "#FFF1C4",
+              "#E0A100",
+              "#B98500"
+            ],
+            "stroke": "rgba(107,79,0,0.55)",
+            "glow": "rgba(224,161,0,0.55)",
+            "splashBorder": "#E0A100",
+            "splashGlow": "rgba(224,161,0,0.45)"
+          },
+          "$aciklama": "kullanıcı kararı 2026-12-14: puan barı v4 gündüz farkları: taşma tonu kobalt #5B93DB/#1E5AA8/#163F7A (görsel denetim: önceki inci beyazı #FFFFFF/#FFFBE8 açık zeminde ve açık izde seçilmiyordu; kobalt markanın İznik mavisidir, turkuaz ham puandan ve altın bonustan ayrılır, ize karşı ≥ 3:1), overflowEdge #FFFFFF, nefes rgba(30,90,168) .20↔.45 ve 4↔10 blur, leadGlow beyaz .70, trackSolid #E6F5F9; işaret sönük konturu textMuted, ulaşılmış dolgu #F6D27E → #E0A100 ve #8E6C14 kontur (3:1), ışıma .70 → .45."
+        },
+        "shell": {
+          "avatarFill": "rgba(255,255,255,0.38)",
+          "avatarBorder": "rgba(11,60,93,0.30)",
+          "navSelectedText": "#0B2545",
+          "navUnselectedText": "rgba(11,37,69,0.72)",
+          "rowDivider": "rgba(11,60,93,0.10)",
+          "meRankText": "#0B2545",
+          "meSubText": "rgba(11,37,69,0.80)",
+          "sheetScrim": "rgba(11,37,69,0.40)",
+          "sheetFill": "rgba(255,255,255,0.78)",
+          "sheetFillEnd": "rgba(236,247,251,0.94)",
+          "sheetBorderTop": "rgba(11,60,93,0.14)",
+          "sheetShadow": "0 -18 40 rgba(11,37,69,0.18)",
+          "sheetHandle": "rgba(11,60,93,0.25)",
+          "sourceDeviceText": "#0A5A61",
+          "sourceDeviceFill": "rgba(31,181,176,0.14)",
+          "sourceDeviceBorder": "rgba(10,90,97,0.40)",
+          "sourceOnlineText": "#6B4F00",
+          "sourceOnlineFill": "rgba(224,161,0,0.16)",
+          "sourceOnlineBorder": "rgba(107,79,0,0.40)",
+          "headIconColor": "#6B4F00",
+          "sendIcon": "#0B2545",
+          "rowsDivider": "rgba(11,60,93,0.12)",
+          "rowsLabelText": "rgba(11,37,69,0.72)",
+          "savedText": "#6B4F00",
+          "savedBorder": "rgba(107,79,0,0.45)",
+          "noteText": "#6B4F00",
+          "noteIcon": "#6B4F00",
+          "readyStartScrim": "rgba(0,0,0,0)",
+          "readyStartText": "#0B2545",
+          "readyChangeText": "#0B2545",
+          "readyBadgeIcon": "#0B2545",
+          "rulingIconColor": "#6B4F00",
+          "reportLink": "#0A5A61",
+          "thanksText": "#0A5A61",
+          "medal1Edge": "#627C90",
+          "medal2Edge": "#627C90",
+          "medal3Edge": "#627C90"
+        },
+        "$aciklama": "Kullanıcı kararı 2026-12-14: glassHighlight (.38 → .90) ve glassSubtleHighlight (yok → .75): gündüz camının açık dolgusunda gece ışık değerleri görünmüyordu; ışık yalnız renkli camda seçildiği için düğmelerin bir kısmında üstte çizgi var, bir kısmında yok gibi duruyordu."
+      },
+      "score": {
+        "header": {
+          "rowHeight": 32,
+          "rowGap": 24,
+          "gap": 8,
+          "iconSize": 20,
+          "iconFill": [
+            "#F6D27E",
+            "#F6D27E"
+          ],
+          "iconStops": [
+            0,
+            1
+          ],
+          "iconStroke": "rgba(0,0,0,0.00)",
+          "iconStrokeWidth": 0,
+          "labelSize": 13,
+          "labelWeight": 600,
+          "labelColor": "rgba(226,244,255,0.82)",
+          "numberSize": 20,
+          "numberWeight": 600,
+          "numberFont": "display",
+          "numberTabular": false
+        },
+        "tag": {
+          "text": "#3A2600",
+          "fill": [
+            "#FFF1C4",
+            "#F6D27E"
+          ],
+          "border": "rgba(0,0,0,0.00)",
+          "borderWidth": 0,
+          "shadow": "0 0 14 rgba(246,210,126,0.70)",
+          "size": 12,
+          "weight": 800,
+          "font": "body",
+          "padH": 9,
+          "padV": 3,
+          "minHeight": 0,
+          "upper": false
+        },
+        "bar": {
+          "height": 18,
+          "inset": 0,
+          "track": "rgba(255,255,255,0.08)",
+          "trackBorder": "rgba(255,255,255,0.18)",
+          "trackBorderWidth": 1,
+          "trackInset": "rgba(255,255,255,0.22)",
+          "trackInsetHeight": 1,
+          "trackSolid": "#19344B",
+          "raw": [
+            "#9FF7EE",
+            "#2BD4C7",
+            "#1B9C8D"
+          ],
+          "rawStops": [
+            0,
+            0.55,
+            1
+          ],
+          "rawEdge": "rgba(0,60,70,0.25)",
+          "rawGlow": "rgba(43,212,199,0.60)",
+          "rawGlowBlur": 12,
+          "bonus": [
+            "#FFF3CF",
+            "#F6D27E",
+            "#D9A032"
+          ],
+          "bonusStops": [
+            0,
+            0.55,
+            1
+          ],
+          "bonusEdge": "rgba(0,0,0,0.00)",
+          "bonusGlow": "rgba(246,210,126,0.85)",
+          "bonusGlowBlur": 12,
+          "edgeHeight": 0,
+          "overflow": [
+            "#A9D4FF",
+            "#5B9BF0",
+            "#2F7FD0"
+          ],
+          "overflowStops": [
+            0,
+            0.5,
+            1
+          ],
+          "overflowFeather": 20,
+          "overflowEdge": "#A9D4FF",
+          "overflowEdgeWidth": 1,
+          "pulseMin": "rgba(91,155,240,0.25)",
+          "pulseMax": "rgba(91,155,240,0.60)",
+          "pulseBlurMin": 8,
+          "pulseBlurMax": 16,
+          "leadGlow": "rgba(159,247,238,0.70)",
+          "leadWidth": 32,
+          "leadRest": 0.3,
+          "leadSolidWidth": 2,
+          "frontEdge": "rgba(0,0,0,0.00)",
+          "frontEdgeWidth": 0,
+          "highlight": "rgba(255,255,255,0.42)",
+          "highlightInset": 6,
+          "highlightTop": 3,
+          "highlightHeight": 1.5,
+          "highlightOnFill": true,
+          "slice": "rgba(255,255,255,0.22)",
+          "sliceWidth": 1,
+          "sweep": "rgba(255,255,255,0.80)",
+          "sweepWidth": 0.3,
+          "sweepSkew": -20
+        },
+        "star": {
+          "size": 12,
+          "centerY": -6,
+          "off": "rgba(226,244,255,0.78)",
+          "offFill": "rgba(0,0,0,0.00)",
+          "offWidth": 1.25,
+          "on": [
+            "#F3DA6E",
+            "#C9A332"
+          ],
+          "onStops": [
+            0,
+            1
+          ],
+          "outline": "rgba(0,0,0,0.00)",
+          "outlineWidth": 0,
+          "facet": "rgba(255,255,255,0.45)",
+          "facetRatio": 0.5,
+          "glow": "rgba(255,220,140,0.95)",
+          "glowRadius": 0.9,
+          "burst": "rgba(255,236,190,0.95)",
+          "burstWidth": 1.5,
+          "burstScale": [
+            1.0,
+            2.0
+          ],
+          "popScale": [
+            [
+              0,
+              0.7
+            ],
+            [
+              0.45,
+              1.18
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnDeg": 45
+        },
+        "badge": {
+          "height": 30,
+          "minWidth": 48,
+          "padStart": 11,
+          "padEnd": 11,
+          "gap": 0,
+          "textSize": 16,
+          "textWeight": 700,
+          "font": "display",
+          "tracking": 0.3,
+          "text": "#3A2600",
+          "textMax": "#3A2600",
+          "ladder": false,
+          "fill": [
+            "rgba(255,241,196,0.90)",
+            "rgba(246,210,126,0.85)"
+          ],
+          "fillStops": [
+            0,
+            1
+          ],
+          "fillMax": [
+            "rgba(255,241,196,0.90)",
+            "rgba(246,210,126,0.85)"
+          ],
+          "fillMaxStops": [
+            0,
+            1
+          ],
+          "border": "rgba(255,236,180,0.85)",
+          "borderMax": "rgba(255,236,180,0.85)",
+          "borderWidth": 1,
+          "outline": "rgba(0,0,0,0.00)",
+          "outlineWidth": 0,
+          "shadow": "0 0 0 rgba(0,0,0,0.00)",
+          "insetHighlight": "rgba(255,255,255,0.55)",
+          "starFrom": 1.6,
+          "starTo": 2.3,
+          "starOpacity": 0.85,
+          "glow": "rgba(255,226,150,0.95)",
+          "glowBlurMax": 16,
+          "halo": "rgba(246,210,126,0.45)",
+          "haloScale": 2.6,
+          "haloSpin": 24000,
+          "maxGlow": "rgba(255,226,150,0.95)",
+          "maxBlurMin": 10,
+          "maxBlurMax": 30,
+          "maxScale": 1,
+          "maxSpread": 0,
+          "maxCycle": 1200,
+          "pop": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.45,
+              1.32
+            ],
+            [
+              0.7,
+              0.94
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "popTurn": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "dotSize": 5,
+          "dotGap": 3,
+          "dotTop": 4,
+          "dotOn": "#F6D27E",
+          "dotOff": "rgba(255,255,255,0.25)",
+          "dotOutline": "rgba(0,0,0,0.00)",
+          "dotOutlineWidth": 0,
+          "fx": {
+            "kind": "ripple",
+            "color": "rgba(255,236,190,0.95)",
+            "glow": "rgba(0,0,0,0.00)",
+            "size": 1.5,
+            "scale": [
+              0.7,
+              1.9
+            ],
+            "travel": 0,
+            "duration": 700
+          }
+        },
+        "drop": {
+          "width": 16,
+          "height": 22,
+          "fill": [
+            "#FFFBE8",
+            "#F6D27E",
+            "#D99A2B"
+          ],
+          "stops": [
+            0,
+            0.55,
+            1
+          ],
+          "stroke": "rgba(255,250,230,0.95)",
+          "strokeWidth": 1,
+          "shine": "rgba(255,255,255,0.85)",
+          "glow": "rgba(255,220,140,0.90)",
+          "glowBlur": 6,
+          "round": false,
+          "lift": 6,
+          "land": 2,
+          "splashWidth": 24,
+          "splashHeight": 12,
+          "splashBorder": "rgba(255,240,200,0.95)",
+          "splashBorderWidth": 1.5,
+          "splashGlow": "rgba(255,220,140,0.85)",
+          "splashGlowBlur": 10,
+          "splashTop": -3,
+          "splashScale": [
+            0.2,
+            2.6
+          ],
+          "splashPeak": 0.12
+        },
+        "$aciklama": "kullanıcı kararı 2026-12-14: puan barı v4 \"Nur akışı\" (tuvalden sapma). Kaldırılanlar: akış şeritleri (flow*), gerilme (strain), çatlak (crack), ayrı taşma kapsülü (overflowThickness, overflowOpacityMin), yıldız titremesi (jig*) ve bulanık yıldız ışıması (glowBlur). Taşma: dolu barın rengi soldan, taşma oranıyla orantılı dönüşür (overflow/overflowStops gövde, overflowFeather dp saydamlaşma şeridi); şeffaflığı azaltta sınır keskin ve overflowEdge çizgisiyle. pulseMin/Max ve pulseBlurMin/Max sakin nefes ışıması. leadGlow/leadWidth/leadRest: blur yerine gradyanla çizilen ön kenar ışığı (hareket bitince leadRest); şeffaflığı azaltta leadSolidWidth dp düz uç çizgisi. trackSolid: şeffaflığı azaltta opak iz. sweepWidth .45 → .30. Eşik işaretleri sekizgen kristal: size (Oyun 24 → 18, Cam 14 → 12, Modern 12 → 10) ve endScale uç işareti; off artık sönük kontur rengi (textMuted ailesi; Oyun #0B2545), offFill/offWidth; on/onStops ulaşılmış dolgu, outline/outlineWidth ulaşılmış konturu, facet/facetRatio iç kristal yüzeyi, glowRadius radyal ışıma; burstScale [0.3, 1.9] → [1.0, 2.0] sekizgen halka; popScale ve turnDeg bir kerelik büyüme ve 45° dönüş. Cam: taşma tonu gecede aurora mavisi (#A9D4FF/#5B9BF0/#2F7FD0; kullanıcı kararı 2026-12-14 ikinci tur: inci/nur beyazı #FFFBE8 barın solunda boş ya da ayrı bir parça gibi okunuyordu), nefes rgba(91,155,240) .25↔.60; sıvının alt kenarı kalktı (edgeHeight 3 → 0); parlama çizgisi yalnız dolu kısımda (highlightOnFill true, highlightHeight 3 → 1.5, highlightInset 10 → 6). trackSolid #19344B = track (beyaz .08) bgMid üstüne bindirilmiş hali. Görsel denetim (kullanıcı kararı 2026-12-14): eşik işaretleri barın üst kenarına oturur (centerY -9 → -6, normal işaretin alt ucu barın üstüne değer) ve uç işareti kendi yarıçapı kadar içeri çekilir (sayfa kenarından taşmaz); başlık satırı ile bar arası rowGap 14 → 24 (tuvaldeki tüp üstü 60 → 70): uç işaret seri rozetinin basamak noktalarının (rozet altına 9 dp taşar) altında kalır, 1.6 ölçekte ilk işaret puan sayısına yaklaşmaz (iy_score_bar_test)."
+      },
+      "shell": {
+        "avatarFill": "rgba(255,255,255,0.12)",
+        "avatarBorder": "rgba(255,255,255,0.50)",
+        "avatarBorderWidth": 1,
+        "avatarSelectedRingWidth": 2,
+        "pickerAvatarSize": 64,
+        "pickerGap": 10,
+        "pickerColumns": 5,
+        "navBox": {
+          "kind": "glassCard",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 26
+        },
+        "navSelectedBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "navTopBorder": "rgba(0,0,0,0)",
+        "navTopBorderWidth": 0,
+        "navPadding": 7,
+        "navPaddingTop": 7,
+        "navItemPadH": 16,
+        "navItemPadV": 6,
+        "navItemGap": 3,
+        "navSelectedText": "#FFFFFF",
+        "navUnselectedText": "rgba(226,244,255,0.78)",
+        "navLabelSize": 11.5,
+        "navSelectedWeight": 700,
+        "navUnselectedWeight": 600,
+        "navIconSize": 22,
+        "navIconStroke": 1.9,
+        "podiumFirstRing": 60,
+        "podiumRing": 50,
+        "podiumRingBorder": 2,
+        "podiumRingShadow": "0 0 0 rgba(0,0,0,0.00)",
+        "podiumGlowBlurFirst": 26,
+        "podiumGlowBlur": 14,
+        "podiumGlowAlphaFirst": 0.65,
+        "podiumGlowAlpha": 0.35,
+        "podiumRingFillAlpha": 0.22,
+        "podiumBase1": 74,
+        "podiumBase2": 54,
+        "podiumBase3": 42,
+        "podiumBaseRadiusTop": 16,
+        "podiumBaseRadiusBottom": 8,
+        "podiumBasePadTop": 8,
+        "podiumBaseInset": 0,
+        "podiumFillAlphaTop": 0.55,
+        "podiumFillAlphaBottom": 0.12,
+        "podiumBorderAlpha": 0.8,
+        "podiumHighlight": "rgba(255,255,255,0.55)",
+        "podiumValuePill": "rgba(0,0,0,0)",
+        "podiumRankSize": 20,
+        "podiumNameSize": 13,
+        "podiumNameWeight": 700,
+        "podiumNameMinHeight": 31,
+        "podiumValueSize": 13,
+        "podiumValueWeight": 600,
+        "podiumGap": 5,
+        "podiumValuePadH": 0,
+        "podiumValuePadV": 0,
+        "medal1Face": "#F6D27E",
+        "medal1Edge": "#F6D27E",
+        "medal2Face": "#C9D6E3",
+        "medal2Edge": "#DFE8F2",
+        "medal3Face": "#D9A37A",
+        "medal3Edge": "#E3B08A",
+        "rowMinHeight": 56,
+        "rowGap": 12,
+        "rowDivider": "rgba(255,255,255,0.10)",
+        "rowDividerWidth": 1,
+        "rowRankWidth": 22,
+        "rowRankSize": 14,
+        "rowRankWeight": 600,
+        "rowRankBadge": 0,
+        "rowAvatarSize": 36,
+        "rowNameSize": 14.5,
+        "rowNameWeight": 700,
+        "rowSubSize": 12,
+        "rowSubWeight": 400,
+        "rowValueSize": 15,
+        "rowValueWeight": 600,
+        "meBox": {
+          "kind": "glassTinted",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 20
+        },
+        "meMinHeight": 60,
+        "mePadH": 14,
+        "meRankSize": 14,
+        "meRankMinWidth": 0,
+        "meNameWeight": 800,
+        "meValueSize": 15,
+        "meRankText": "#F2FBFF",
+        "meSubText": "rgba(236,250,255,1.0)",
+        "sheetScrim": "rgba(2,12,24,0.56)",
+        "sheetFill": "rgba(26,74,108,0.62)",
+        "sheetFillEnd": "rgba(5,28,48,0.86)",
+        "sheetBorderTop": "rgba(255,255,255,0.30)",
+        "sheetBorderTopWidth": 1,
+        "sheetShadow": "0 -18 40 rgba(0,8,20,0.45)",
+        "sheetRadius": 30,
+        "sheetPadTop": 10,
+        "sheetPadH": 18,
+        "sheetPadBottom": 22,
+        "sheetGap": 12,
+        "sheetItemGap": 10,
+        "sheetTitleGap": 5,
+        "sheetHandleWidth": 40,
+        "sheetHandleHeight": 5,
+        "sheetHandle": "rgba(255,255,255,0.35)",
+        "sheetTitleSize": 19,
+        "sheetTitleWeight": 600,
+        "sourceSize": 11.5,
+        "sourceWeight": 700,
+        "sourcePadH": 10,
+        "sourcePadV": 4,
+        "sourceDeviceText": "#9FF2E8",
+        "sourceDeviceFill": "rgba(43,212,199,0.12)",
+        "sourceDeviceBorder": "rgba(127,231,220,0.50)",
+        "sourceOnlineText": "#FFE7A3",
+        "sourceOnlineFill": "rgba(246,210,126,0.12)",
+        "sourceOnlineBorder": "rgba(246,210,126,0.60)",
+        "iconButtonBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 22
+        },
+        "iconButtonSize": 48,
+        "iconButtonGlyph": 16,
+        "iconButtonStroke": 2.2,
+        "headIconBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 21
+        },
+        "headIconSize": 42,
+        "headIconGlyph": 22,
+        "headIconColor": "#F6D27E",
+        "headIconStroke": 1.8,
+        "nurBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "nurSize": 0,
+        "nurGlyph": 0,
+        "nurStroke": 0,
+        "nurFlame": "rgba(0,0,0,0)",
+        "balloonFill": "rgba(0,0,0,0)",
+        "balloonRadius": 0,
+        "balloonTail": 0,
+        "balloonPadH": 0,
+        "balloonPadV": 0,
+        "balloonTextSize": 0,
+        "balloonTextWeight": 0,
+        "panelBox": {
+          "kind": "glassCard",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 24
+        },
+        "panelPad": 16,
+        "panelGap": 12,
+        "quoteSize": 13,
+        "quoteWeight": 400,
+        "inputBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "inputHeight": 54,
+        "inputPadStart": 16,
+        "inputPadEnd": 6,
+        "inputInset": 0,
+        "inputInsetColor": "rgba(0,0,0,0)",
+        "inputTextSize": 14.5,
+        "inputTextWeight": 500,
+        "sendBox": {
+          "kind": "glassTinted",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 21
+        },
+        "sendSize": 48,
+        "sendGlyph": 18,
+        "sendIcon": "#FFFFFF",
+        "chipBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 999
+        },
+        "chipPadH": 14,
+        "chipTextSize": 13.5,
+        "chipTextWeight": 600,
+        "chipsFadeStart": 0.86,
+        "rowsBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "rowsPadH": 14,
+        "rowsPadV": 2,
+        "rowsRowMinHeight": 44,
+        "rowsRowPadV": 6,
+        "rowsDivider": "rgba(255,255,255,0.12)",
+        "rowsDividerWidth": 1,
+        "rowsLabelText": "rgba(242,251,255,0.92)",
+        "rowsLabelSize": 13,
+        "rowsLabelWeight": 400,
+        "rowsValueSize": 15,
+        "rowsValueWeight": 700,
+        "savedText": "#FFE7A3",
+        "savedFill": "rgba(0,0,0,0)",
+        "savedBorder": "rgba(246,210,126,0.55)",
+        "savedSize": 10.5,
+        "savedWeight": 700,
+        "savedPadH": 7,
+        "savedPadV": 1,
+        "noteFill": "rgba(0,0,0,0)",
+        "noteText": "#FFE7A3",
+        "noteIcon": "#F6D27E",
+        "noteRadius": 0,
+        "notePadH": 0,
+        "notePadV": 0,
+        "noteSize": 13,
+        "noteIconSize": 16,
+        "noteIconTop": 1,
+        "noteGap": 8,
+        "noteWeight": 400,
+        "readyStartBox": {
+          "kind": "glassTinted",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "readyChangeBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "readyButtonHeight": 54,
+        "readyStartScrim": "rgba(3,19,31,0.22)",
+        "readyStartSize": 17,
+        "readyStartWeight": 600,
+        "readyStartText": "#FFFFFF",
+        "readyChangeSize": 15,
+        "readyChangeWeight": 700,
+        "readyChangeText": "#F2FBFF",
+        "readyTitleSize": 22,
+        "readyTitleWeight": 600,
+        "reviewTitleSize": 22,
+        "readyBadgeBox": {
+          "kind": "glassTinted",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "readyBadgeSize": 36,
+        "readyBadgeIcon": "#FFFFFF",
+        "helpTitleSize": 20,
+        "helpTitleWeight": 600,
+        "helpBodySize": 14,
+        "helpBodyWeight": 400,
+        "helpBodyHeight": 1.45,
+        "triesBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 14
+        },
+        "triesMinHeight": 48,
+        "triesSize": 14,
+        "triesWeight": 600,
+        "rulingIconBox": {
+          "kind": "glassSoft",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "rulingIconSize": 36,
+        "rulingIconColor": "#F6D27E",
+        "reportSize": 12.5,
+        "reportWeight": 400,
+        "reportLink": "#BFEAFF",
+        "thanksText": "#9FF2E8"
+      }
+    },
+    "oyun": {
+      "name": "Çini macerası",
+      "fonts": {
+        "display": "Baloo 2",
+        "body": "Nunito"
+      },
+      "color": {
+        "bg": "#1568BB",
+        "surface": "#FFFFFF",
+        "surfaceShadow": "#C9DEF0",
+        "surfaceSoft": "#EEF6FD",
+        "surfaceSoftShadow": "#D5E6F3",
+        "text": "#0B2545",
+        "textMuted": "#4A6584",
+        "onBg": "#FFFFFF",
+        "green": "#3CCF6E",
+        "greenShadow": "#24A052",
+        "yellow": "#FFCF3D",
+        "yellowShadow": "#D9A514",
+        "turquoise": "#2FD3C9",
+        "turquoiseShadow": "#1A9F97",
+        "pink": "#FF8FB1",
+        "pinkShadow": "#E0628A",
+        "blue": "#5AA9F5",
+        "orange": "#FF8A1F",
+        "purple": "#9B7BF0",
+        "purpleShadow": "#7556D1",
+        "correct": "#178543",
+        "correctShadow": "#0F5F2F",
+        "wrong": "#C8303D",
+        "wrongShadow": "#94202B",
+        "goldTop": "#FFF7C9",
+        "goldMid": "#FFD23F",
+        "goldBottom": "#F08A00",
+        "timerLow": "#FF6B57",
+        "scoreLiquid": "#3CCF6E",
+        "scoreBonus": "#FFD23F",
+        "overflowGlow": "#FF8A1F",
+        "streakLadder": [
+          "#FFCF3D",
+          "#FF8A1F",
+          "#FF8FB1",
+          "#9B7BF0",
+          "#FFD23F"
+        ]
+      },
+      "component": {
+        "buttonHeight": 60,
+        "buttonRadius": 22,
+        "buttonLabelSize": 24,
+        "secondaryHeight": 52,
+        "secondaryRadius": 18,
+        "chipHeight": 48,
+        "chipLabelSize": 14.5,
+        "chipDepth": 4,
+        "segmentedHeight": 40,
+        "segmentedRadius": 12,
+        "segmentedPadding": 4,
+        "segmentedGap": 4,
+        "segmentedTrackRadius": 16,
+        "segmentedLabelSize": 14,
+        "segmentedDepth": 3,
+        "switchWidth": 56,
+        "switchHeight": 34,
+        "switchKnob": 26,
+        "stepperButton": 48,
+        "stepperValueWidth": 40,
+        "stepperValueSize": 28,
+        "fieldHeight": 52,
+        "fieldRadius": 16,
+        "fieldBorderWidth": 3,
+        "fieldTextSize": 19,
+        "fieldNumericTextSize": 28,
+        "feedbackHeight": 50,
+        "feedbackRadius": 999,
+        "feedbackLabelSize": 24,
+        "timerHeight": 18,
+        "timerPadding": 3,
+        "timerLowThreshold": 0.3,
+        "answerHeight": 60,
+        "answerRadius": 20,
+        "answerKeySize": 36,
+        "answerLabelSize": 18,
+        "countdownSize": 230,
+        "countdownNumberSize": 110,
+        "startSize": 196,
+        "startRing": 9,
+        "startLabelSize": 34,
+        "$aciklama": "Tuvalde okuma ve sönük şıkta metin de dolguyla birlikte sönüyordu (sönük şık 4.22:1). İlke 4 (erişilebilirlik) gereği saydamlık dolgu, çerçeve ve rozete uygulanır; metin ayrı saydamlıkla çizilir ve en az 4.5:1 korunur.",
+        "readingOpacity": 0.6,
+        "dimOpacity": 0.5,
+        "readingTextOpacity": 0.8,
+        "dimTextOpacity": 0.8,
+        "fieldFill": "#F3F9FF",
+        "fieldBorder": "#D5E6F3",
+        "fieldFillNumeric": "#FFFAF0",
+        "fieldBorderNumeric": "#FFCF3D",
+        "fieldFocusBorder": "#1673C9",
+        "switchOnTrack": "#3CCF6E",
+        "switchOnEdge": "#24A052",
+        "switchOffTrack": "#C7D9EA",
+        "switchOffEdge": "#A9C1D8",
+        "switchKnobColor": "#FFFFFF",
+        "switchKnobEnd": "#FFFFFF",
+        "switchKnobShadow": "0 3 0 rgba(11,37,69,0.25)",
+        "switchOnGlow": "0 0 0 rgba(0,0,0,0.00)",
+        "segmentedSelectedShadow": "0 0 0 rgba(0,0,0,0.00)",
+        "segmentedTrack": "#EEF6FD",
+        "segmentedSelectedFill": "#2FD3C9",
+        "segmentedSelectedEdge": "#1A9F97",
+        "segmentedSelectedText": "#0B2545",
+        "segmentedUnselectedText": "#4A6584",
+        "timerTrack": "rgba(4,34,74,0.45)",
+        "timerFill": "#FFCF3D",
+        "timerFillEnd": "#FFCF3D",
+        "timerLowFill": "#FF6B57",
+        "timerLowFillEnd": "#FF6B57",
+        "timerGlow": "rgba(0,0,0,0.00)",
+        "timerLowGlow": "rgba(0,0,0,0.00)",
+        "startHighlight": "#3CCF6E",
+        "startRingTrack": "#FFFFFF",
+        "startShadow": "rgba(11,37,69,0.25)",
+        "startHalo": "rgba(0,0,0,0.00)",
+        "keyFill": "#5AA9F5",
+        "keyBorder": "rgba(0,0,0,0.00)",
+        "keyText": "#0B2545",
+        "keyResultFill": "#FFFFFF",
+        "keyResultBorder": "rgba(0,0,0,0.00)",
+        "keyCorrectText": "#0B2545",
+        "keyWrongText": "#0B2545",
+        "answer": {
+          "idle": {
+            "fill": "#FFFFFF",
+            "fillEnd": "#FFFFFF",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#C9DEF0",
+            "text": "#0B2545",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "correct": {
+            "fill": "#178543",
+            "fillEnd": "#178543",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#0F5F2F",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "reveal": {
+            "fill": "#E3F9EA",
+            "fillEnd": "#E3F9EA",
+            "border": "#3CCF6E",
+            "borderWidth": 3,
+            "edge": "#24A052",
+            "text": "#0B2545",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "wrong": {
+            "fill": "#C8303D",
+            "fillEnd": "#C8303D",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#94202B",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "dim": {
+            "fill": "#FFFFFF",
+            "fillEnd": "#FFFFFF",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#C9DEF0",
+            "text": "#0B2545",
+            "highlight": "rgba(0,0,0,0.00)"
+          }
+        },
+        "feedback": {
+          "correct": {
+            "fill": "#178543",
+            "fillEnd": "#178543",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#0F5F2F",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "wrong": {
+            "fill": "#C8303D",
+            "fillEnd": "#C8303D",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#94202B",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "late": {
+            "fill": "#FFCF3D",
+            "fillEnd": "#FFCF3D",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "#D9A514",
+            "text": "#0B2545",
+            "highlight": "rgba(0,0,0,0.00)"
+          }
+        }
+      },
+      "depth": {
+        "button": 5,
+        "buttonLarge": 7,
+        "card": 6,
+        "startButton": 10
+      },
+      "radius": {
+        "chip": 999,
+        "button": 20,
+        "card": 28,
+        "tile": 20
+      },
+      "type": {
+        "display": {
+          "size": 56,
+          "weight": 800,
+          "lineHeight": 0.95
+        },
+        "title": {
+          "size": 34,
+          "weight": 800
+        },
+        "question": {
+          "size": 25,
+          "weight": 800,
+          "lineHeight": 1.2
+        },
+        "body": {
+          "size": 15,
+          "weight": 800
+        },
+        "label": {
+          "size": 14,
+          "weight": 800
+        },
+        "caption": {
+          "size": 12.5,
+          "weight": 800
+        }
+      },
+      "score": {
+        "header": {
+          "rowHeight": 32,
+          "rowGap": 14,
+          "gap": 8,
+          "iconSize": 26,
+          "iconFill": [
+            "#FFF6C2",
+            "#FFD23F",
+            "#F28C00"
+          ],
+          "iconStops": [
+            0,
+            0.45,
+            1
+          ],
+          "iconStroke": "#0B2545",
+          "iconStrokeWidth": 1.4,
+          "labelSize": 0,
+          "labelWeight": 600,
+          "labelColor": "#4A6584",
+          "numberSize": 26,
+          "numberWeight": 800,
+          "numberFont": "display",
+          "numberTabular": false
+        },
+        "tag": {
+          "text": "#0B2545",
+          "fill": [
+            "#FFCF3D",
+            "#FFCF3D"
+          ],
+          "border": "#0B2545",
+          "borderWidth": 2,
+          "shadow": "0 3 0 #0B2545",
+          "size": 15,
+          "weight": 800,
+          "font": "display",
+          "padH": 9,
+          "padV": 0,
+          "minHeight": 26,
+          "upper": true
+        },
+        "bar": {
+          "height": 20,
+          "inset": 6,
+          "track": "#EEF6FD",
+          "trackBorder": "rgba(0,0,0,0.00)",
+          "trackBorderWidth": 0,
+          "trackInset": "#D5E6F3",
+          "trackInsetHeight": 3,
+          "trackSolid": "#EEF6FD",
+          "raw": [
+            "#5FE08C",
+            "#249E52"
+          ],
+          "rawStops": [
+            0,
+            1
+          ],
+          "rawEdge": "#1F8F4A",
+          "rawGlow": "rgba(60,207,110,0.60)",
+          "rawGlowBlur": 10,
+          "bonus": [
+            "#FFF6C2",
+            "#FFD23F",
+            "#F28C00"
+          ],
+          "bonusStops": [
+            0,
+            0.45,
+            1
+          ],
+          "bonusEdge": "#D07A00",
+          "bonusGlow": "rgba(255,190,40,0.90)",
+          "bonusGlowBlur": 12,
+          "edgeHeight": 4,
+          "overflow": [
+            "#FF8FB1",
+            "#9B7BF0",
+            "#7556D1"
+          ],
+          "overflowStops": [
+            0,
+            0.55,
+            1
+          ],
+          "overflowFeather": 20,
+          "overflowEdge": "#7556D1",
+          "overflowEdgeWidth": 1.5,
+          "pulseMin": "rgba(155,123,240,0.25)",
+          "pulseMax": "rgba(155,123,240,0.70)",
+          "pulseBlurMin": 4,
+          "pulseBlurMax": 12,
+          "leadGlow": "rgba(255,255,255,0.65)",
+          "leadWidth": 24,
+          "leadRest": 0,
+          "leadSolidWidth": 2,
+          "frontEdge": "rgba(0,0,0,0.00)",
+          "frontEdgeWidth": 0,
+          "highlight": "rgba(255,255,255,0.55)",
+          "highlightInset": 6,
+          "highlightTop": 3,
+          "highlightHeight": 4,
+          "highlightOnFill": true,
+          "slice": "rgba(11,37,69,0.18)",
+          "sliceWidth": 1.5,
+          "sweep": "rgba(255,255,255,0.80)",
+          "sweepWidth": 0.3,
+          "sweepSkew": -20
+        },
+        "star": {
+          "size": 18,
+          "centerY": 10,
+          "off": "#0B2545",
+          "offFill": "#FFFFFF",
+          "offWidth": 1.5,
+          "on": [
+            "#FFF7C9",
+            "#FFD23F",
+            "#F08A00"
+          ],
+          "onStops": [
+            0,
+            0.45,
+            1
+          ],
+          "outline": "#0B2545",
+          "outlineWidth": 1.5,
+          "facet": "rgba(255,255,255,0.55)",
+          "facetRatio": 0.5,
+          "glow": "rgba(255,210,63,0.95)",
+          "glowRadius": 0.9,
+          "burst": "#FFD23F",
+          "burstWidth": 2,
+          "burstScale": [
+            1.0,
+            2.0
+          ],
+          "popScale": [
+            [
+              0,
+              0.7
+            ],
+            [
+              0.45,
+              1.18
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnDeg": 45
+        },
+        "badge": {
+          "height": 34,
+          "minWidth": 0,
+          "padStart": 7,
+          "padEnd": 12,
+          "gap": 3,
+          "textSize": 21,
+          "textWeight": 800,
+          "font": "display",
+          "tracking": 0,
+          "text": "#0B2545",
+          "textMax": "#0B2545",
+          "ladder": true,
+          "fill": [
+            "#FFCF3D",
+            "#FFCF3D"
+          ],
+          "fillStops": [
+            0,
+            1
+          ],
+          "fillMax": [
+            "#FFF6C2",
+            "#FFD23F",
+            "#F28C00"
+          ],
+          "fillMaxStops": [
+            0,
+            0.45,
+            1
+          ],
+          "border": "#FFFFFF",
+          "borderMax": "#FFFFFF",
+          "borderWidth": 2.5,
+          "outline": "#0B2545",
+          "outlineWidth": 2,
+          "shadow": "0 3 0 rgba(11,37,69,0.35)",
+          "insetHighlight": "rgba(0,0,0,0.00)",
+          "starFrom": 1.5,
+          "starTo": 2.2,
+          "starOpacity": 1,
+          "glow": "rgba(255,210,63,0.95)",
+          "glowBlurMax": 12,
+          "halo": "rgba(255,210,63,0.55)",
+          "haloScale": 2.6,
+          "haloSpin": 24000,
+          "maxGlow": "rgba(255,190,40,1.00)",
+          "maxBlurMin": 4,
+          "maxBlurMax": 14,
+          "maxScale": 1.08,
+          "maxSpread": 0,
+          "maxCycle": 1100,
+          "pop": [
+            [
+              0,
+              0.2
+            ],
+            [
+              0.4,
+              1.45
+            ],
+            [
+              0.65,
+              0.88
+            ],
+            [
+              0.82,
+              1.08
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "popTurn": [
+            [
+              0,
+              -12
+            ],
+            [
+              0.4,
+              6
+            ],
+            [
+              0.65,
+              -3
+            ],
+            [
+              0.82,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "dotSize": 6,
+          "dotGap": 3,
+          "dotTop": 4,
+          "dotOn": "#FFD23F",
+          "dotOff": "#D5E6F3",
+          "dotOutline": "#0B2545",
+          "dotOutlineWidth": 1,
+          "flame": {
+            "size": 20,
+            "fill": [
+              "#FFF1A8",
+              "#FF9F1A",
+              "#E8431C"
+            ],
+            "stops": [
+              0,
+              0.5,
+              1
+            ],
+            "stroke": "#0B2545",
+            "strokeWidth": 1.3,
+            "cycle": 700,
+            "scale": 1.15,
+            "turn": 4
+          },
+          "fx": {
+            "kind": "spark",
+            "color": "#FFFFFF",
+            "glow": "#FFF7C2",
+            "size": 6,
+            "scale": [
+              0.4,
+              1
+            ],
+            "travel": 20,
+            "duration": 1500
+          }
+        },
+        "drop": {
+          "width": 20,
+          "height": 26,
+          "fill": [
+            "#FFF6C2",
+            "#FFD23F",
+            "#F28C00"
+          ],
+          "stops": [
+            0,
+            0.45,
+            1
+          ],
+          "stroke": "#0B2545",
+          "strokeWidth": 1.4,
+          "shine": "rgba(255,255,255,0.90)",
+          "glow": "rgba(255,190,40,0.90)",
+          "glowBlur": 5,
+          "round": false,
+          "lift": 6,
+          "land": 4,
+          "splashWidth": 28,
+          "splashHeight": 14,
+          "splashBorder": "#FFD23F",
+          "splashBorderWidth": 2.5,
+          "splashGlow": "rgba(255,190,40,0.90)",
+          "splashGlowBlur": 10,
+          "splashTop": -4,
+          "splashScale": [
+            0.2,
+            2.6
+          ],
+          "splashPeak": 0.12
+        },
+        "$aciklama": "kullanıcı kararı 2026-12-14: puan barı v4 \"Nur akışı\" (tuvalden sapma). Kaldırılanlar: akış şeritleri (flow*), gerilme (strain), çatlak (crack), ayrı taşma kapsülü (overflowThickness, overflowOpacityMin), yıldız titremesi (jig*) ve bulanık yıldız ışıması (glowBlur). Taşma: dolu barın rengi soldan, taşma oranıyla orantılı dönüşür (overflow/overflowStops gövde, overflowFeather dp saydamlaşma şeridi); şeffaflığı azaltta sınır keskin ve overflowEdge çizgisiyle. pulseMin/Max ve pulseBlurMin/Max sakin nefes ışıması. leadGlow/leadWidth/leadRest: blur yerine gradyanla çizilen ön kenar ışığı (hareket bitince leadRest); şeffaflığı azaltta leadSolidWidth dp düz uç çizgisi. trackSolid: şeffaflığı azaltta opak iz. sweepWidth .45 → .30. Eşik işaretleri sekizgen kristal: size (Oyun 24 → 18, Cam 14 → 12, Modern 12 → 10) ve endScale uç işareti; off artık sönük kontur rengi (textMuted ailesi; Oyun #0B2545), offFill/offWidth; on/onStops ulaşılmış dolgu, outline/outlineWidth ulaşılmış konturu, facet/facetRatio iç kristal yüzeyi, glowRadius radyal ışıma; burstScale [0.3, 1.9] → [1.0, 2.0] sekizgen halka; popScale ve turnDeg bir kerelik büyüme ve 45° dönüş. Oyun: taşma tonu mor-pembe (pink, purple, purpleShadow); burstWidth 3 → 2; 3B alt kenar (edgeHeight 4) korunur. Görsel denetim (kullanıcı kararı 2026-12-14): uç işareti kendi yarıçapı kadar içeri çekilir; sönük işaret dolgusu offFill .85 → opak #FFFFFF (yarı saydam dolguda izin yuvarlak başlığı hilal gibi görünüyordu); rowGap 12 → 14 (tuvaldeki tüp üstü 56 → 58): uç işaret seri rozetinin basamak noktalarına binmez. Ham puan degradesinin alt durağı #2FB35F → #249E52: opak ize (#EEF6FD) karşı 2.49:1 idi, arayüz eşiği 3:1 (contrast_test, ham puan dolgusu / opak iz)."
+      },
+      "shell": {
+        "avatarFill": "#C7F2EE",
+        "avatarBorder": "#FFFFFF",
+        "avatarBorderWidth": 3,
+        "avatarSelectedRingWidth": 4,
+        "pickerAvatarSize": 64,
+        "pickerGap": 10,
+        "pickerColumns": 5,
+        "navBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#C9DEF0",
+          "edgeDepth": 6,
+          "radius": 24
+        },
+        "navSelectedBox": {
+          "kind": "plain",
+          "fill": "#DCEFFF",
+          "fillEnd": "#DCEFFF",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 16
+        },
+        "navTopBorder": "rgba(0,0,0,0)",
+        "navTopBorderWidth": 0,
+        "navPadding": 6,
+        "navPaddingTop": 6,
+        "navItemPadH": 16,
+        "navItemPadV": 6,
+        "navItemGap": 2,
+        "navSelectedText": "#0B2545",
+        "navUnselectedText": "#4A6584",
+        "navLabelSize": 12,
+        "navSelectedWeight": 900,
+        "navUnselectedWeight": 800,
+        "navIconSize": 24,
+        "navIconStroke": 2.2,
+        "podiumFirstRing": 54,
+        "podiumRing": 42,
+        "podiumRingBorder": 4,
+        "podiumRingShadow": "0 4 0 rgba(11,37,69,0.25)",
+        "podiumGlowBlurFirst": 0,
+        "podiumGlowBlur": 0,
+        "podiumGlowAlphaFirst": 0,
+        "podiumGlowAlpha": 0,
+        "podiumRingFillAlpha": 1,
+        "podiumBase1": 102,
+        "podiumBase2": 84,
+        "podiumBase3": 72,
+        "podiumBaseRadiusTop": 18,
+        "podiumBaseRadiusBottom": 0,
+        "podiumBasePadTop": 12,
+        "podiumBaseInset": 7,
+        "podiumFillAlphaTop": 1,
+        "podiumFillAlphaBottom": 1,
+        "podiumBorderAlpha": 0,
+        "podiumHighlight": "rgba(0,0,0,0)",
+        "podiumValuePill": "#FFFFFF",
+        "podiumRankSize": 26,
+        "podiumNameSize": 14,
+        "podiumNameWeight": 900,
+        "podiumNameMinHeight": 0,
+        "podiumValueSize": 22,
+        "podiumValueWeight": 800,
+        "podiumGap": 4,
+        "podiumValuePadH": 8,
+        "podiumValuePadV": 2,
+        "medal1Face": "#FFCF3D",
+        "medal1Edge": "#D9A514",
+        "medal2Face": "#DFE8F2",
+        "medal2Edge": "#B6C6D8",
+        "medal3Face": "#F0A868",
+        "medal3Edge": "#C97D3C",
+        "rowMinHeight": 56,
+        "rowGap": 12,
+        "rowDivider": "#EEF6FD",
+        "rowDividerWidth": 2,
+        "rowRankWidth": 24,
+        "rowRankSize": 19,
+        "rowRankWeight": 800,
+        "rowRankBadge": 0,
+        "rowAvatarSize": 38,
+        "rowNameSize": 15,
+        "rowNameWeight": 900,
+        "rowSubSize": 12,
+        "rowSubWeight": 700,
+        "rowValueSize": 19,
+        "rowValueWeight": 800,
+        "meBox": {
+          "kind": "plain",
+          "fill": "#FFCF3D",
+          "fillEnd": "#FFCF3D",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D9A514",
+          "edgeDepth": 6,
+          "radius": 22
+        },
+        "meMinHeight": 62,
+        "mePadH": 14,
+        "meRankSize": 19,
+        "meRankMinWidth": 0,
+        "meNameWeight": 900,
+        "meValueSize": 20,
+        "meRankText": "#0B2545",
+        "meSubText": "#5A4300",
+        "sheetScrim": "rgba(11,37,69,0.50)",
+        "sheetFill": "#FFFFFF",
+        "sheetFillEnd": "#FFFFFF",
+        "sheetBorderTop": "rgba(0,0,0,0)",
+        "sheetBorderTopWidth": 0,
+        "sheetShadow": "0 -6 0 rgba(201,222,240,1.00)",
+        "sheetRadius": 32,
+        "sheetPadTop": 10,
+        "sheetPadH": 18,
+        "sheetPadBottom": 22,
+        "sheetGap": 10,
+        "sheetItemGap": 10,
+        "sheetTitleGap": 5,
+        "sheetHandleWidth": 44,
+        "sheetHandleHeight": 6,
+        "sheetHandle": "#C9DEF0",
+        "sheetTitleSize": 24,
+        "sheetTitleWeight": 800,
+        "sourceSize": 11.5,
+        "sourceWeight": 900,
+        "sourcePadH": 10,
+        "sourcePadV": 4,
+        "sourceDeviceText": "#0B5C57",
+        "sourceDeviceFill": "#D6F6F3",
+        "sourceDeviceBorder": "rgba(0,0,0,0)",
+        "sourceOnlineText": "#6B4600",
+        "sourceOnlineFill": "#FFF3C4",
+        "sourceOnlineBorder": "rgba(0,0,0,0)",
+        "iconButtonBox": {
+          "kind": "plain",
+          "fill": "#EEF6FD",
+          "fillEnd": "#EEF6FD",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D5E6F3",
+          "edgeDepth": 4,
+          "radius": 14
+        },
+        "iconButtonSize": 48,
+        "iconButtonGlyph": 18,
+        "iconButtonStroke": 3,
+        "headIconBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "headIconSize": 0,
+        "headIconGlyph": 0,
+        "headIconColor": "#0B2545",
+        "headIconStroke": 1.8,
+        "nurBox": {
+          "kind": "plain",
+          "fill": "#FFCF3D",
+          "fillEnd": "#FFCF3D",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D9A514",
+          "edgeDepth": 4,
+          "radius": 26
+        },
+        "nurSize": 52,
+        "nurGlyph": 34,
+        "nurStroke": 2,
+        "nurFlame": "#E8505B",
+        "balloonFill": "#FFF3C4",
+        "balloonRadius": 18,
+        "balloonTail": 14,
+        "balloonPadH": 13,
+        "balloonPadV": 9,
+        "balloonTextSize": 14.5,
+        "balloonTextWeight": 800,
+        "panelBox": {
+          "kind": "plain",
+          "fill": "#EEF6FD",
+          "fillEnd": "#EEF6FD",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 24
+        },
+        "panelPad": 14,
+        "panelGap": 10,
+        "quoteSize": 13,
+        "quoteWeight": 800,
+        "inputBox": {
+          "kind": "plain",
+          "fill": "#EEF6FD",
+          "fillEnd": "#EEF6FD",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 20
+        },
+        "inputHeight": 56,
+        "inputPadStart": 16,
+        "inputPadEnd": 6,
+        "inputInset": 3,
+        "inputInsetColor": "#D5E6F3",
+        "inputTextSize": 15.5,
+        "inputTextWeight": 800,
+        "sendBox": {
+          "kind": "plain",
+          "fill": "#3CCF6E",
+          "fillEnd": "#3CCF6E",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#24A052",
+          "edgeDepth": 4,
+          "radius": 15
+        },
+        "sendSize": 48,
+        "sendGlyph": 20,
+        "sendIcon": "#0B2545",
+        "chipBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#DCEFFF",
+          "borderWidth": 2,
+          "edge": "#C9DEF0",
+          "edgeDepth": 3,
+          "radius": 999
+        },
+        "chipPadH": 14,
+        "chipTextSize": 14,
+        "chipTextWeight": 900,
+        "chipsFadeStart": 0.86,
+        "rowsBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D5E6F3",
+          "edgeDepth": 4,
+          "radius": 18
+        },
+        "rowsPadH": 14,
+        "rowsPadV": 2,
+        "rowsRowMinHeight": 42,
+        "rowsRowPadV": 5,
+        "rowsDivider": "#EEF6FD",
+        "rowsDividerWidth": 2,
+        "rowsLabelText": "#4A6584",
+        "rowsLabelSize": 13,
+        "rowsLabelWeight": 800,
+        "rowsValueSize": 16,
+        "rowsValueWeight": 900,
+        "savedText": "#8A5A00",
+        "savedFill": "#FFF3C4",
+        "savedBorder": "rgba(0,0,0,0)",
+        "savedSize": 11,
+        "savedWeight": 900,
+        "savedPadH": 8,
+        "savedPadV": 1,
+        "noteFill": "#FFF3C4",
+        "noteText": "#6B4600",
+        "noteIcon": "#A06800",
+        "noteRadius": 14,
+        "notePadH": 10,
+        "notePadV": 8,
+        "noteSize": 13,
+        "noteIconSize": 16,
+        "noteIconTop": 1,
+        "noteGap": 8,
+        "noteWeight": 800,
+        "readyStartBox": {
+          "kind": "plain",
+          "fill": "#3CCF6E",
+          "fillEnd": "#3CCF6E",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#24A052",
+          "edgeDepth": 6,
+          "radius": 20
+        },
+        "readyChangeBox": {
+          "kind": "plain",
+          "fill": "#FFCF3D",
+          "fillEnd": "#FFCF3D",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D9A514",
+          "edgeDepth": 6,
+          "radius": 20
+        },
+        "readyButtonHeight": 56,
+        "readyStartScrim": "rgba(0,0,0,0)",
+        "readyStartSize": 21,
+        "readyStartWeight": 800,
+        "readyStartText": "#0B2545",
+        "readyChangeSize": 15,
+        "readyChangeWeight": 900,
+        "readyChangeText": "#0B2545",
+        "readyTitleSize": 30,
+        "readyTitleWeight": 800,
+        "reviewTitleSize": 28,
+        "readyBadgeBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "readyBadgeSize": 0,
+        "readyBadgeIcon": "#FFFFFF",
+        "helpTitleSize": 24,
+        "helpTitleWeight": 800,
+        "helpBodySize": 14.5,
+        "helpBodyWeight": 800,
+        "helpBodyHeight": 1.4,
+        "triesBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "#D5E6F3",
+          "edgeDepth": 4,
+          "radius": 16
+        },
+        "triesMinHeight": 48,
+        "triesSize": 14.5,
+        "triesWeight": 800,
+        "rulingIconBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "rulingIconSize": 0,
+        "rulingIconColor": "#0B2545",
+        "reportSize": 12.5,
+        "reportWeight": 800,
+        "reportLink": "#1467B8",
+        "thanksText": "#12703A"
+      }
+    },
+    "modern": {
+      "name": "Sade ışık",
+      "fonts": {
+        "display": "Instrument Serif",
+        "body": "Manrope"
+      },
+      "color": {
+        "bg": "#F5F8F8",
+        "surface": "#FFFFFF",
+        "border": "#D5E1E6",
+        "hairline": "#E3ECEF",
+        "text": "#0F2430",
+        "textMuted": "#546B77",
+        "accent": "#0E7C86",
+        "accentDark": "#0A5A61",
+        "accentSoft": "#E6F4F5",
+        "$aciklama": "success tuvalde #1B7F53 idi; successSoft üzerinde 4.34:1 verdiği için #197A4F (4.64:1) yapıldı (ilke 4). successBorder aynı renktir.",
+        "success": "#197A4F",
+        "successSoft": "#E3F3EA",
+        "error": "#C0392B",
+        "errorSoft": "#FBE9E7",
+        "warning": "#8A6100",
+        "warningSoft": "#FDF2D3",
+        "scoreLiquid": "#0E7C86",
+        "scoreBonus": "#E0A100",
+        "overflowGlow": "#E0A100"
+      },
+      "component": {
+        "buttonHeight": 56,
+        "buttonRadius": 16,
+        "buttonLabelSize": 17,
+        "secondaryHeight": 50,
+        "secondaryRadius": 16,
+        "chipHeight": 48,
+        "chipLabelSize": 14,
+        "chipDepth": 0,
+        "segmentedHeight": 38,
+        "segmentedRadius": 10,
+        "segmentedPadding": 3,
+        "segmentedGap": 2,
+        "segmentedTrackRadius": 12,
+        "segmentedLabelSize": 13.5,
+        "segmentedDepth": 0,
+        "switchWidth": 50,
+        "switchHeight": 30,
+        "switchKnob": 24,
+        "stepperButton": 48,
+        "stepperValueWidth": 40,
+        "stepperValueSize": 18,
+        "fieldHeight": 52,
+        "fieldRadius": 14,
+        "fieldBorderWidth": 1,
+        "fieldTextSize": 17,
+        "fieldNumericTextSize": 28,
+        "feedbackHeight": 40,
+        "feedbackRadius": 12,
+        "feedbackLabelSize": 15,
+        "timerHeight": 8,
+        "timerPadding": 0,
+        "timerLowThreshold": 0.3,
+        "answerHeight": 58,
+        "answerRadius": 16,
+        "answerKeySize": 30,
+        "answerLabelSize": 16.5,
+        "countdownSize": 132,
+        "countdownNumberSize": 64,
+        "startSize": 184,
+        "startRing": 0,
+        "startLabelSize": 20,
+        "$aciklama": "Tuvalde okuma ve sönük şıkta metin de dolguyla birlikte sönüyordu (okuma 4.39:1, sönük 2.83:1). İlke 4 (erişilebilirlik) gereği saydamlık dolgu, çerçeve ve rozete (readingOpacity, dimOpacity) uygulanır; metin ayrı saydamlıkla (readingTextOpacity, dimTextOpacity) çizilir ve en az 4.5:1 korunur.",
+        "readingOpacity": 0.6,
+        "dimOpacity": 0.45,
+        "readingTextOpacity": 0.7,
+        "dimTextOpacity": 0.7,
+        "fieldFill": "#FFFFFF",
+        "fieldBorder": "#D5E1E6",
+        "fieldFillNumeric": "#FFFFFF",
+        "fieldBorderNumeric": "#D5E1E6",
+        "fieldFocusBorder": "#0E7C86",
+        "switchOnTrack": "#0E7C86",
+        "switchOnEdge": "#0E7C86",
+        "switchOffTrack": "#CFDBE0",
+        "switchOffEdge": "#CFDBE0",
+        "switchKnobColor": "#FFFFFF",
+        "switchKnobEnd": "#FFFFFF",
+        "switchKnobShadow": "0 1 3 rgba(15,36,48,0.25)",
+        "switchOnGlow": "0 0 0 rgba(0,0,0,0.00)",
+        "segmentedSelectedShadow": "0 1 3 rgba(15,36,48,0.14)",
+        "segmentedTrack": "#EEF3F5",
+        "segmentedSelectedFill": "#FFFFFF",
+        "segmentedSelectedEdge": "rgba(0,0,0,0.00)",
+        "segmentedSelectedText": "#0E7C86",
+        "segmentedUnselectedText": "#546B77",
+        "timerTrack": "#E3ECEF",
+        "timerFill": "#0E7C86",
+        "timerFillEnd": "#0E7C86",
+        "timerLowFill": "#8A6100",
+        "timerLowFillEnd": "#8A6100",
+        "timerGlow": "rgba(0,0,0,0.00)",
+        "timerLowGlow": "rgba(0,0,0,0.00)",
+        "startHighlight": "#1C97A0",
+        "startRingTrack": "#CFDDE2",
+        "startShadow": "rgba(10,90,97,0.28)",
+        "startHalo": "rgba(0,0,0,0.00)",
+        "keyFill": "rgba(0,0,0,0.00)",
+        "keyBorder": "#C3D2D9",
+        "keyText": "#546B77",
+        "keyResultFill": "rgba(0,0,0,0.00)",
+        "keyResultBorder": "#FFFFFF",
+        "keyCorrectText": "#FFFFFF",
+        "keyWrongText": "#FFFFFF",
+        "answer": {
+          "idle": {
+            "fill": "#FFFFFF",
+            "fillEnd": "#FFFFFF",
+            "border": "#D5E1E6",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#0F2430",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "correct": {
+            "fill": "#1B7F53",
+            "fillEnd": "#1B7F53",
+            "border": "#1B7F53",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "reveal": {
+            "fill": "#E3F3EA",
+            "fillEnd": "#E3F3EA",
+            "border": "#1B7F53",
+            "borderWidth": 2,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#0F2430",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "wrong": {
+            "fill": "#C0392B",
+            "fillEnd": "#C0392B",
+            "border": "#C0392B",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#FFFFFF",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "dim": {
+            "fill": "#FFFFFF",
+            "fillEnd": "#FFFFFF",
+            "border": "#E3ECEF",
+            "borderWidth": 1,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#0F2430",
+            "highlight": "rgba(0,0,0,0.00)"
+          }
+        },
+        "feedback": {
+          "correct": {
+            "fill": "#E3F3EA",
+            "fillEnd": "#E3F3EA",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#14643F",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "wrong": {
+            "fill": "#FBE9E7",
+            "fillEnd": "#FBE9E7",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#A3261B",
+            "highlight": "rgba(0,0,0,0.00)"
+          },
+          "late": {
+            "fill": "#FDF2D3",
+            "fillEnd": "#FDF2D3",
+            "border": "rgba(0,0,0,0.00)",
+            "borderWidth": 0,
+            "edge": "rgba(0,0,0,0.00)",
+            "text": "#6B4F00",
+            "highlight": "rgba(0,0,0,0.00)"
+          }
+        }
+      },
+      "shadow": {
+        "card": "0 1 3 rgba(15,36,48,0.14)",
+        "sheet": "0 -12 32 rgba(15,36,48,0.14)"
+      },
+      "radius": {
+        "chip": 999,
+        "button": 16,
+        "card": 20,
+        "field": 14
+      },
+      "type": {
+        "display": {
+          "size": 62,
+          "weight": 400,
+          "tracking": -1,
+          "lineHeight": 1
+        },
+        "title": {
+          "size": 22,
+          "weight": 800
+        },
+        "question": {
+          "size": 26,
+          "weight": 700,
+          "tracking": -0.4,
+          "lineHeight": 1.28
+        },
+        "body": {
+          "size": 15,
+          "weight": 500
+        },
+        "label": {
+          "size": 13,
+          "weight": 700
+        },
+        "caption": {
+          "size": 12,
+          "weight": 600
+        }
+      },
+      "score": {
+        "header": {
+          "rowHeight": 30,
+          "rowGap": 21,
+          "gap": 8,
+          "iconSize": 0,
+          "iconFill": [
+            "#E0A100",
+            "#E0A100"
+          ],
+          "iconStops": [
+            0,
+            1
+          ],
+          "iconStroke": "rgba(0,0,0,0.00)",
+          "iconStrokeWidth": 0,
+          "labelSize": 13,
+          "labelWeight": 600,
+          "labelColor": "#546B77",
+          "numberSize": 22,
+          "numberWeight": 800,
+          "numberFont": "body",
+          "numberTabular": true
+        },
+        "tag": {
+          "text": "#6B4F00",
+          "fill": [
+            "#FDF2D3",
+            "#FDF2D3"
+          ],
+          "border": "rgba(0,0,0,0.00)",
+          "borderWidth": 0,
+          "shadow": "0 0 0 rgba(0,0,0,0.00)",
+          "size": 12,
+          "weight": 800,
+          "font": "body",
+          "padH": 9,
+          "padV": 3,
+          "minHeight": 0,
+          "upper": false
+        },
+        "bar": {
+          "height": 8,
+          "inset": 0,
+          "track": "#E3ECEF",
+          "trackBorder": "rgba(0,0,0,0.00)",
+          "trackBorderWidth": 0,
+          "trackInset": "rgba(0,0,0,0.00)",
+          "trackInsetHeight": 0,
+          "trackSolid": "#E3ECEF",
+          "raw": [
+            "#0E7C86",
+            "#0E7C86"
+          ],
+          "rawStops": [
+            0,
+            1
+          ],
+          "rawEdge": "rgba(0,0,0,0.00)",
+          "rawGlow": "rgba(0,0,0,0.00)",
+          "rawGlowBlur": 0,
+          "bonus": [
+            "#E0A100",
+            "#E0A100"
+          ],
+          "bonusStops": [
+            0,
+            1
+          ],
+          "bonusEdge": "rgba(0,0,0,0.00)",
+          "bonusGlow": "rgba(0,0,0,0.00)",
+          "bonusGlowBlur": 0,
+          "edgeHeight": 0,
+          "overflow": [
+            "#1E5AA8",
+            "#1E5AA8"
+          ],
+          "overflowStops": [
+            0,
+            1
+          ],
+          "overflowFeather": 20,
+          "overflowEdge": "#FFFFFF",
+          "overflowEdgeWidth": 2,
+          "pulseMin": "rgba(30,90,168,0.00)",
+          "pulseMax": "rgba(30,90,168,0.40)",
+          "pulseBlurMin": 0,
+          "pulseBlurMax": 6,
+          "leadGlow": "rgba(255,255,255,0.75)",
+          "leadWidth": 12,
+          "leadRest": 0,
+          "leadSolidWidth": 2,
+          "frontEdge": "rgba(255,255,255,0.75)",
+          "frontEdgeWidth": 2,
+          "highlight": "rgba(0,0,0,0.00)",
+          "highlightInset": 0,
+          "highlightTop": 0,
+          "highlightHeight": 0,
+          "highlightOnFill": false,
+          "slice": "rgba(255,255,255,0.90)",
+          "sliceWidth": 2,
+          "sweep": "rgba(255,255,255,0.70)",
+          "sweepWidth": 0.3,
+          "sweepSkew": -20
+        },
+        "star": {
+          "size": 10,
+          "centerY": -5,
+          "off": "#546B77",
+          "offFill": "rgba(0,0,0,0.00)",
+          "offWidth": 1.25,
+          "on": [
+            "#E0A100",
+            "#E0A100"
+          ],
+          "onStops": [
+            0,
+            1
+          ],
+          "outline": "#6B4F00",
+          "outlineWidth": 1,
+          "facet": "rgba(0,0,0,0.00)",
+          "facetRatio": 0.5,
+          "glow": "rgba(224,161,0,0.60)",
+          "glowRadius": 0.7,
+          "burst": "#E0A100",
+          "burstWidth": 1.5,
+          "burstScale": [
+            1.0,
+            2.0
+          ],
+          "popScale": [
+            [
+              0,
+              0.7
+            ],
+            [
+              0.45,
+              1.18
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnDeg": 45
+        },
+        "badge": {
+          "height": 26,
+          "minWidth": 0,
+          "padStart": 10,
+          "padEnd": 10,
+          "gap": 0,
+          "textSize": 14,
+          "textWeight": 800,
+          "font": "body",
+          "tracking": 0,
+          "text": "#0A5A61",
+          "textMax": "#6B4F00",
+          "ladder": false,
+          "fill": [
+            "#E6F4F5",
+            "#E6F4F5"
+          ],
+          "fillStops": [
+            0,
+            1
+          ],
+          "fillMax": [
+            "#FDF2D3",
+            "#FDF2D3"
+          ],
+          "fillMaxStops": [
+            0,
+            1
+          ],
+          "border": "#B9DFE2",
+          "borderMax": "#E0A100",
+          "borderWidth": 1,
+          "outline": "rgba(0,0,0,0.00)",
+          "outlineWidth": 0,
+          "shadow": "0 0 0 rgba(0,0,0,0.00)",
+          "insetHighlight": "rgba(0,0,0,0.00)",
+          "starFrom": 1.3,
+          "starTo": 1.9,
+          "starOpacity": 0,
+          "glow": "rgba(0,0,0,0.00)",
+          "glowBlurMax": 0,
+          "halo": "rgba(0,0,0,0.00)",
+          "haloScale": 0,
+          "haloSpin": 24000,
+          "maxGlow": "rgba(224,161,0,0.45)",
+          "maxBlurMin": 0,
+          "maxBlurMax": 0,
+          "maxScale": 1,
+          "maxSpread": 5,
+          "maxCycle": 1400,
+          "pop": [
+            [
+              0,
+              0.6
+            ],
+            [
+              0.6,
+              1.12
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "popTurn": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "dotSize": 5,
+          "dotGap": 3,
+          "dotTop": 4,
+          "dotOn": "#0E7C86",
+          "dotOff": "#DBE5E9",
+          "dotOutline": "rgba(0,0,0,0.00)",
+          "dotOutlineWidth": 0
+        },
+        "drop": {
+          "width": 8,
+          "height": 8,
+          "fill": [
+            "#E0A100",
+            "#E0A100"
+          ],
+          "stops": [
+            0,
+            1
+          ],
+          "stroke": "rgba(0,0,0,0.00)",
+          "strokeWidth": 0,
+          "shine": "rgba(0,0,0,0.00)",
+          "glow": "rgba(224,161,0,0.70)",
+          "glowBlur": 6,
+          "round": true,
+          "lift": 0,
+          "land": 4,
+          "splashWidth": 16,
+          "splashHeight": 16,
+          "splashBorder": "#E0A100",
+          "splashBorderWidth": 1.5,
+          "splashGlow": "rgba(0,0,0,0.00)",
+          "splashGlowBlur": 0,
+          "splashTop": -4,
+          "splashScale": [
+            0.2,
+            2.4
+          ],
+          "splashPeak": 0.15
+        },
+        "$aciklama": "kullanıcı kararı 2026-12-14: puan barı v4 \"Nur akışı\" (tuvalden sapma). Kaldırılanlar: akış şeritleri (flow*), gerilme (strain), çatlak (crack), ayrı taşma kapsülü (overflowThickness, overflowOpacityMin), yıldız titremesi (jig*) ve bulanık yıldız ışıması (glowBlur). Taşma: dolu barın rengi soldan, taşma oranıyla orantılı dönüşür (overflow/overflowStops gövde, overflowFeather dp saydamlaşma şeridi); şeffaflığı azaltta sınır keskin ve overflowEdge çizgisiyle. pulseMin/Max ve pulseBlurMin/Max sakin nefes ışıması. leadGlow/leadWidth/leadRest: blur yerine gradyanla çizilen ön kenar ışığı (hareket bitince leadRest); şeffaflığı azaltta leadSolidWidth dp düz uç çizgisi. trackSolid: şeffaflığı azaltta opak iz. sweepWidth .45 → .30. Eşik işaretleri sekizgen kristal: size (Oyun 24 → 18, Cam 14 → 12, Modern 12 → 10) ve endScale uç işareti; off artık sönük kontur rengi (textMuted ailesi; Oyun #0B2545), offFill/offWidth; on/onStops ulaşılmış dolgu, outline/outlineWidth ulaşılmış konturu, facet/facetRatio iç kristal yüzeyi, glowRadius radyal ışıma; burstScale [0.3, 1.9] → [1.0, 2.0] sekizgen halka; popScale ve turnDeg bir kerelik büyüme ve 45° dönüş. Modern: taşma tam yükseklikte (3 dp altın çizgi kalktı); ayrım konum ve renkle (taşma solda kobalt, bonus sağda altın). Görsel denetim (kullanıcı kararı 2026-12-14): taşma tonu bonusla aynı altın değil kobalt #1E5AA8 (marka kobaltı; taşma ikinci bir bonus gibi okunuyordu), nefes rgba(30,90,168) 0↔.40, overflowFeather 8 → 20 (sol uçtaki geçiş sertti). Eşik işaretleri barın üstüne oturur (centerY -7 → -5), uç işareti içeri çekilir; rowGap 10 → 21 (tuvaldeki tüp üstü 54 → 65): uç işaret seri rozetinin noktalarına binmez."
+      },
+      "shell": {
+        "avatarFill": "#FFFFFF",
+        "avatarBorder": "#D5E1E6",
+        "avatarBorderWidth": 1,
+        "avatarSelectedRingWidth": 3,
+        "pickerAvatarSize": 64,
+        "pickerGap": 10,
+        "pickerColumns": 5,
+        "navBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "navSelectedBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "navTopBorder": "#E3ECEF",
+        "navTopBorderWidth": 1,
+        "navPadding": 0,
+        "navPaddingTop": 8,
+        "navItemPadH": 14,
+        "navItemPadV": 6,
+        "navItemGap": 3,
+        "navSelectedText": "#0E7C86",
+        "navUnselectedText": "#546B77",
+        "navLabelSize": 12,
+        "navSelectedWeight": 700,
+        "navUnselectedWeight": 600,
+        "navIconSize": 22,
+        "navIconStroke": 1.7,
+        "podiumFirstRing": 0,
+        "podiumRing": 0,
+        "podiumRingBorder": 0,
+        "podiumRingShadow": "0 0 0 rgba(0,0,0,0.00)",
+        "podiumGlowBlurFirst": 0,
+        "podiumGlowBlur": 0,
+        "podiumGlowAlphaFirst": 0,
+        "podiumGlowAlpha": 0,
+        "podiumRingFillAlpha": 0,
+        "podiumBase1": 0,
+        "podiumBase2": 0,
+        "podiumBase3": 0,
+        "podiumBaseRadiusTop": 0,
+        "podiumBaseRadiusBottom": 0,
+        "podiumBasePadTop": 0,
+        "podiumBaseInset": 0,
+        "podiumFillAlphaTop": 0,
+        "podiumFillAlphaBottom": 0,
+        "podiumBorderAlpha": 0,
+        "podiumHighlight": "rgba(0,0,0,0)",
+        "podiumValuePill": "rgba(0,0,0,0)",
+        "podiumRankSize": 0,
+        "podiumNameSize": 0,
+        "podiumNameWeight": 0,
+        "podiumNameMinHeight": 0,
+        "podiumValueSize": 0,
+        "podiumValueWeight": 0,
+        "podiumGap": 0,
+        "podiumValuePadH": 0,
+        "podiumValuePadV": 0,
+        "medal1Face": "#F2C76E",
+        "medal1Edge": "#F2C76E",
+        "medal2Face": "#C9D6E3",
+        "medal2Edge": "#C9D6E3",
+        "medal3Face": "#E0A77A",
+        "medal3Edge": "#E0A77A",
+        "rowMinHeight": 58,
+        "rowGap": 12,
+        "rowDivider": "#EEF3F5",
+        "rowDividerWidth": 1,
+        "rowRankWidth": 28,
+        "rowRankSize": 13,
+        "rowRankWeight": 800,
+        "rowRankBadge": 28,
+        "rowAvatarSize": 36,
+        "rowNameSize": 14.5,
+        "rowNameWeight": 700,
+        "rowSubSize": 12,
+        "rowSubWeight": 400,
+        "rowValueSize": 15,
+        "rowValueWeight": 800,
+        "meBox": {
+          "kind": "plain",
+          "fill": "#E6F4F5",
+          "fillEnd": "#E6F4F5",
+          "border": "#0E7C86",
+          "borderWidth": 1.5,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 18
+        },
+        "meMinHeight": 62,
+        "mePadH": 16,
+        "meRankSize": 14,
+        "meRankMinWidth": 30,
+        "meNameWeight": 800,
+        "meValueSize": 15,
+        "meRankText": "#0A5A61",
+        "meSubText": "#3F5A66",
+        "sheetScrim": "rgba(15,36,48,0.40)",
+        "sheetFill": "#FFFFFF",
+        "sheetFillEnd": "#FFFFFF",
+        "sheetBorderTop": "rgba(0,0,0,0)",
+        "sheetBorderTopWidth": 0,
+        "sheetShadow": "0 -12 32 rgba(15,36,48,0.14)",
+        "sheetRadius": 26,
+        "sheetPadTop": 10,
+        "sheetPadH": 20,
+        "sheetPadBottom": 22,
+        "sheetGap": 14,
+        "sheetItemGap": 10,
+        "sheetTitleGap": 5,
+        "sheetHandleWidth": 38,
+        "sheetHandleHeight": 4,
+        "sheetHandle": "#D5E1E6",
+        "sheetTitleSize": 19,
+        "sheetTitleWeight": 800,
+        "sourceSize": 11.5,
+        "sourceWeight": 700,
+        "sourcePadH": 10,
+        "sourcePadV": 4,
+        "sourceDeviceText": "#0A5A61",
+        "sourceDeviceFill": "#E6F4F5",
+        "sourceDeviceBorder": "rgba(0,0,0,0)",
+        "sourceOnlineText": "#6D5200",
+        "sourceOnlineFill": "#FDF3D8",
+        "sourceOnlineBorder": "rgba(0,0,0,0)",
+        "iconButtonBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#D5E1E6",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 14
+        },
+        "iconButtonSize": 48,
+        "iconButtonGlyph": 16,
+        "iconButtonStroke": 1.9,
+        "headIconBox": {
+          "kind": "plain",
+          "fill": "#E6F4F5",
+          "fillEnd": "#E6F4F5",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 12
+        },
+        "headIconSize": 40,
+        "headIconGlyph": 20,
+        "headIconColor": "#0E7C86",
+        "headIconStroke": 1.7,
+        "nurBox": {
+          "kind": "plain",
+          "fill": "rgba(0,0,0,0)",
+          "fillEnd": "rgba(0,0,0,0)",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 0
+        },
+        "nurSize": 0,
+        "nurGlyph": 0,
+        "nurStroke": 0,
+        "nurFlame": "rgba(0,0,0,0)",
+        "balloonFill": "rgba(0,0,0,0)",
+        "balloonRadius": 0,
+        "balloonTail": 0,
+        "balloonPadH": 0,
+        "balloonPadV": 0,
+        "balloonTextSize": 0,
+        "balloonTextWeight": 0,
+        "panelBox": {
+          "kind": "plain",
+          "fill": "#F6FAFB",
+          "fillEnd": "#F6FAFB",
+          "border": "#E3ECEF",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 20
+        },
+        "panelPad": 16,
+        "panelGap": 12,
+        "quoteSize": 13,
+        "quoteWeight": 400,
+        "inputBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#D5E1E6",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 999
+        },
+        "inputHeight": 54,
+        "inputPadStart": 18,
+        "inputPadEnd": 6,
+        "inputInset": 0,
+        "inputInsetColor": "rgba(0,0,0,0)",
+        "inputTextSize": 14.5,
+        "inputTextWeight": 500,
+        "sendBox": {
+          "kind": "plain",
+          "fill": "#0E7C86",
+          "fillEnd": "#0E7C86",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 21
+        },
+        "sendSize": 48,
+        "sendGlyph": 18,
+        "sendIcon": "#FFFFFF",
+        "chipBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#D5E1E6",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 999
+        },
+        "chipPadH": 14,
+        "chipTextSize": 13.5,
+        "chipTextWeight": 600,
+        "chipsFadeStart": 0.86,
+        "rowsBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#E3ECEF",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 14
+        },
+        "rowsPadH": 14,
+        "rowsPadV": 2,
+        "rowsRowMinHeight": 44,
+        "rowsRowPadV": 6,
+        "rowsDivider": "#EEF3F5",
+        "rowsDividerWidth": 1,
+        "rowsLabelText": "#546B77",
+        "rowsLabelSize": 13,
+        "rowsLabelWeight": 400,
+        "rowsValueSize": 15,
+        "rowsValueWeight": 700,
+        "savedText": "#0A5A61",
+        "savedFill": "#E6F4F5",
+        "savedBorder": "rgba(0,0,0,0)",
+        "savedSize": 10.5,
+        "savedWeight": 700,
+        "savedPadH": 8,
+        "savedPadV": 2,
+        "noteFill": "rgba(0,0,0,0)",
+        "noteText": "#6D5200",
+        "noteIcon": "#B07F00",
+        "noteRadius": 0,
+        "notePadH": 0,
+        "notePadV": 0,
+        "noteSize": 13,
+        "noteIconSize": 16,
+        "noteIconTop": 1,
+        "noteGap": 8,
+        "noteWeight": 400,
+        "readyStartBox": {
+          "kind": "plain",
+          "fill": "#0E7C86",
+          "fillEnd": "#0E7C86",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 14
+        },
+        "readyChangeBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#D5E1E6",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 14
+        },
+        "readyButtonHeight": 52,
+        "readyStartScrim": "rgba(0,0,0,0)",
+        "readyStartSize": 16,
+        "readyStartWeight": 700,
+        "readyStartText": "#FFFFFF",
+        "readyChangeSize": 15,
+        "readyChangeWeight": 700,
+        "readyChangeText": "#0F2430",
+        "readyTitleSize": 21,
+        "readyTitleWeight": 800,
+        "reviewTitleSize": 21,
+        "readyBadgeBox": {
+          "kind": "plain",
+          "fill": "#0E7C86",
+          "fillEnd": "#0E7C86",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 15
+        },
+        "readyBadgeSize": 30,
+        "readyBadgeIcon": "#FFFFFF",
+        "helpTitleSize": 20,
+        "helpTitleWeight": 800,
+        "helpBodySize": 14,
+        "helpBodyWeight": 400,
+        "helpBodyHeight": 1.5,
+        "triesBox": {
+          "kind": "plain",
+          "fill": "#FFFFFF",
+          "fillEnd": "#FFFFFF",
+          "border": "#D5E1E6",
+          "borderWidth": 1,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 12
+        },
+        "triesMinHeight": 48,
+        "triesSize": 14,
+        "triesWeight": 600,
+        "rulingIconBox": {
+          "kind": "plain",
+          "fill": "#FDF3D8",
+          "fillEnd": "#FDF3D8",
+          "border": "rgba(0,0,0,0)",
+          "borderWidth": 0,
+          "edge": "rgba(0,0,0,0)",
+          "edgeDepth": 0,
+          "radius": 15
+        },
+        "rulingIconSize": 30,
+        "rulingIconColor": "#B07F00",
+        "reportSize": 12.5,
+        "reportWeight": 400,
+        "reportLink": "#0E7C86",
+        "thanksText": "#1B7F53"
+      }
+    }
+  },
+  "highContrast": {
+    "$aciklama": "Yüksek kontrast paleti (A6). Tuvalde YOK; erişilebilirlik hedeflerinden türetildi, tasarım onayı bekliyor (docs/06 §5). Yüksek kontrast, 'şeffaflığı azalt'tan ayrı bir özelliktir; platform highContrast VEYA profil anahtarı. Burada ana renkler, cam yüzeyler ve bileşen durumları listelenir; kabuk, puan ve sonuç türevleri (metin ve çizgi renkleri) kodda IyShellLook, IyScoreLook ve IyResultLook içindedir ve highContrast kontrast testleriyle doğrulanır.",
+    "targets": {
+      "bodyContrast": 7,
+      "largeTextContrast": 4.5,
+      "uiContrast": 3,
+      "borderWidth": 2,
+      "focusRingWidth": 3
+    },
+    "themes": {
+      "oyun": {
+        "color": {
+          "bgTop": "#0A3A78",
+          "bgMid": "#0A3A78",
+          "bgBottom": "#0A3A78",
+          "surface": "#FFFFFF",
+          "surfaceSoft": "#E8F1FA",
+          "border": "#061A33",
+          "text": "#061A33",
+          "textMuted": "#2B4766",
+          "onBackground": "#FFFFFF",
+          "accent": "#2FD3C9",
+          "accentStrong": "#075A55",
+          "onAccent": "#061A33",
+          "gold": "#FFD23F",
+          "success": "#0A6030",
+          "successBorder": "#06401F",
+          "error": "#A01520",
+          "errorBorder": "#6B0D15",
+          "warning": "#FFCF3D",
+          "scoreLiquid": "#52DB82",
+          "scoreBonus": "#FFD23F",
+          "overflowGlow": "#FF9F45"
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "#FFFFFF",
+              "text": "#061A33",
+              "border": "#061A33",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "#0A6030",
+              "text": "#FFFFFF",
+              "border": "#06401F",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "#E3F9EA",
+              "text": "#061A33",
+              "border": "#0A6030",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "#A01520",
+              "text": "#FFFFFF",
+              "border": "#6B0D15",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "#E8F1FA",
+              "text": "#2B4766",
+              "border": "#5B7391",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "#0A6030",
+              "text": "#FFFFFF",
+              "border": "#06401F",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "#A01520",
+              "text": "#FFFFFF",
+              "border": "#6B0D15",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FFCF3D",
+              "text": "#061A33",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#04224A",
+            "fill": "#FFCF3D",
+            "lowFill": "#FF8A75"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#061A33",
+            "focusBorder": "#0A3A78",
+            "borderWidth": 3
+          },
+          "switch": {
+            "onTrack": "#0A6030",
+            "onEdge": "#06401F",
+            "offTrack": "#5B7391",
+            "offEdge": "#061A33"
+          },
+          "segmented": {
+            "track": "#E8F1FA",
+            "selectedFill": "#2FD3C9",
+            "selectedText": "#061A33",
+            "unselectedText": "#2B4766"
+          }
+        }
+      },
+      "camGece": {
+        "color": {
+          "bgTop": "#07304D",
+          "bgMid": "#05223B",
+          "bgBottom": "#03131F",
+          "surface": "rgba(16,56,96,0.96)",
+          "surfaceSoft": "rgba(12,46,76,0.96)",
+          "border": "#FFFFFF",
+          "text": "#FFFFFF",
+          "textMuted": "#D6EAF8",
+          "onBackground": "#FFFFFF",
+          "accent": "#8FF0E6",
+          "accentStrong": "#4FE0D2",
+          "onAccent": "#021016",
+          "gold": "#FFE08A",
+          "success": "#0B5C34",
+          "successBorder": "#A6F7C4",
+          "error": "#8F1522",
+          "errorBorder": "#FFB8BE",
+          "warning": "#FFD84A",
+          "scoreLiquid": "#4FE0D2",
+          "scoreBonus": "#FFE08A",
+          "overflowGlow": "#FFE7A3"
+        },
+        "glass": {
+          "surface": {
+            "fillTop": "rgba(16,56,96,0.96)",
+            "fillBottom": "rgba(12,48,84,0.96)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "subtle": {
+            "fillTop": "rgba(12,46,76,0.96)",
+            "fillBottom": "rgba(12,46,76,0.96)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "tinted": {
+            "fillTop": "rgba(10,98,96,0.97)",
+            "fillBottom": "rgba(8,84,84,0.97)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          },
+          "selected": {
+            "fillTop": "rgba(12,110,106,0.97)",
+            "fillBottom": "rgba(10,96,94,0.97)",
+            "border": "#FFFFFF",
+            "borderWidth": 2
+          }
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "rgba(16,56,96,0.97)",
+              "text": "#FFFFFF",
+              "border": "#FFFFFF",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "rgba(11,92,52,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "rgba(5,34,59,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "rgba(143,21,34,0.98)",
+              "text": "#FFFFFF",
+              "border": "#FFB8BE",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "rgba(8,30,52,0.98)",
+              "text": "#C9DCEB",
+              "border": "#7FA3C0",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "rgba(11,92,52,0.98)",
+              "text": "#FFFFFF",
+              "border": "#A6F7C4",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "rgba(143,21,34,0.98)",
+              "text": "#FFFFFF",
+              "border": "#FFB8BE",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FFD84A",
+              "text": "#021016",
+              "border": "#FFFFFF",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#021016",
+            "fill": "#8FF0E6",
+            "lowFill": "#FFD84A"
+          },
+          "field": {
+            "fill": "rgba(5,34,59,0.97)",
+            "border": "#FFFFFF",
+            "focusBorder": "#8FF0E6",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#0A7A74",
+            "onEdge": "#FFFFFF",
+            "offTrack": "#3A5F80",
+            "offEdge": "#FFFFFF"
+          },
+          "segmented": {
+            "track": "rgba(5,34,59,0.97)",
+            "selectedFill": "#FFFFFF",
+            "selectedText": "#021016",
+            "unselectedText": "#FFFFFF"
+          }
+        }
+      },
+      "camGunduz": {
+        "color": {
+          "bgTop": "#F7FCFE",
+          "bgMid": "#EDF7FB",
+          "bgBottom": "#E3F2F8",
+          "surface": "rgba(255,255,255,0.97)",
+          "surfaceSoft": "rgba(240,249,253,0.97)",
+          "border": "#0B3C5D",
+          "text": "#031420",
+          "textMuted": "#243D4F",
+          "onBackground": "#031420",
+          "accent": "#055560",
+          "accentStrong": "#043E45",
+          "onAccent": "#FFFFFF",
+          "gold": "#5A4200",
+          "success": "#08532F",
+          "successBorder": "#08532F",
+          "error": "#92190B",
+          "errorBorder": "#92190B",
+          "warning": "#8A6100",
+          "scoreLiquid": "#055560",
+          "scoreBonus": "#8A6100",
+          "overflowGlow": "#8A6100"
+        },
+        "glass": {
+          "surface": {
+            "fillTop": "rgba(255,255,255,0.97)",
+            "fillBottom": "rgba(250,253,255,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "subtle": {
+            "fillTop": "rgba(240,249,253,0.97)",
+            "fillBottom": "rgba(240,249,253,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "tinted": {
+            "fillTop": "rgba(165,232,226,0.97)",
+            "fillBottom": "rgba(140,220,214,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          },
+          "selected": {
+            "fillTop": "rgba(165,232,226,0.97)",
+            "fillBottom": "rgba(150,224,218,0.97)",
+            "border": "#0B3C5D",
+            "borderWidth": 2
+          }
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "rgba(255,255,255,0.98)",
+              "text": "#031420",
+              "border": "#0B3C5D",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "rgba(207,239,221,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "rgba(255,255,255,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "rgba(250,215,210,0.98)",
+              "text": "#031420",
+              "border": "#92190B",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "rgba(232,241,245,0.98)",
+              "text": "#243D4F",
+              "border": "#6A8497",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "rgba(207,239,221,0.98)",
+              "text": "#031420",
+              "border": "#08532F",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "rgba(250,215,210,0.98)",
+              "text": "#031420",
+              "border": "#92190B",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "rgba(255,233,168,0.98)",
+              "text": "#031420",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#FFFFFF",
+            "fill": "#055560",
+            "lowFill": "#92190B"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#0B3C5D",
+            "focusBorder": "#055560",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#055560",
+            "onEdge": "#043E45",
+            "offTrack": "#6A8497",
+            "offEdge": "#0B3C5D"
+          },
+          "segmented": {
+            "track": "#E3F0F7",
+            "selectedFill": "#043E45",
+            "selectedText": "#FFFFFF",
+            "unselectedText": "#031420"
+          }
+        }
+      },
+      "modern": {
+        "color": {
+          "bgTop": "#FFFFFF",
+          "bgMid": "#FFFFFF",
+          "bgBottom": "#FFFFFF",
+          "surface": "#FFFFFF",
+          "surfaceSoft": "#E4F1F3",
+          "border": "#3F5864",
+          "text": "#08161D",
+          "textMuted": "#30495A",
+          "onBackground": "#08161D",
+          "accent": "#075A62",
+          "accentStrong": "#04464C",
+          "onAccent": "#FFFFFF",
+          "gold": "#5A4200",
+          "success": "#0A6038",
+          "successBorder": "#0A6038",
+          "error": "#961B0F",
+          "errorBorder": "#961B0F",
+          "warning": "#8A6100",
+          "scoreLiquid": "#075A62",
+          "scoreBonus": "#8A6100",
+          "overflowGlow": "#8A6100"
+        },
+        "component": {
+          "answer": {
+            "idle": {
+              "fill": "#FFFFFF",
+              "text": "#08161D",
+              "border": "#3F5864",
+              "borderWidth": 2
+            },
+            "correct": {
+              "fill": "#0A6038",
+              "text": "#FFFFFF",
+              "border": "#0A6038",
+              "borderWidth": 2
+            },
+            "reveal": {
+              "fill": "#E6F5EC",
+              "text": "#08161D",
+              "border": "#0A6038",
+              "borderWidth": 3
+            },
+            "wrong": {
+              "fill": "#A31F12",
+              "text": "#FFFFFF",
+              "border": "#A31F12",
+              "borderWidth": 2
+            },
+            "dim": {
+              "fill": "#F1F5F6",
+              "text": "#30495A",
+              "border": "#8399A5",
+              "borderWidth": 2
+            }
+          },
+          "feedback": {
+            "correct": {
+              "fill": "#E6F5EC",
+              "text": "#064A28",
+              "border": "#0A6038",
+              "borderWidth": 2
+            },
+            "wrong": {
+              "fill": "#FCEBE9",
+              "text": "#8A170C",
+              "border": "#A31F12",
+              "borderWidth": 2
+            },
+            "late": {
+              "fill": "#FDF3D2",
+              "text": "#5A4200",
+              "border": "#8A6100",
+              "borderWidth": 2
+            }
+          },
+          "timer": {
+            "track": "#E4F1F3",
+            "fill": "#075A62",
+            "lowFill": "#8A6100"
+          },
+          "field": {
+            "fill": "#FFFFFF",
+            "border": "#3F5864",
+            "focusBorder": "#075A62",
+            "borderWidth": 2
+          },
+          "switch": {
+            "onTrack": "#075A62",
+            "onEdge": "#04464C",
+            "offTrack": "#6B8290",
+            "offEdge": "#3F5864"
+          },
+          "segmented": {
+            "track": "#E4F1F3",
+            "selectedFill": "#FFFFFF",
+            "selectedText": "#04464C",
+            "unselectedText": "#30495A"
+          }
+        }
+      }
+    }
+  },
+  "composer": {
+    "$aciklama": "Avatar oluşturucunun (IyComposerLook) temadan türemeyen renkleri; kaynak B6-olustur taslağı. Cam gündüz ve kapalı düğme/seçim halkası değerleri türetilmiştir.",
+    "oyun": {
+      "stickyEdge": "rgba(11,37,69,0.349)",
+      "tileShadow": "#C9DEF0",
+      "tileRing": "#DCE9F4",
+      "selectedShadow": "#061730",
+      "why": "#8A3A00",
+      "link": "#1467B8",
+      "warnIcon": "#8A5A00",
+      "infoIcon": "#0B5C57",
+      "actionOffFill": "#CFE2F3",
+      "actionOffText": "#35506E",
+      "actionIcon": "#1467B8",
+      "barEdge": "rgba(11,37,69,0.302)",
+      "radioBorder": "#6F8DAB",
+      "primaryOffFill": "#BFD6EA",
+      "primaryOffInk": "#2C4766",
+      "primaryOffEdge": "#9DBAD3",
+      "cardButtonFill": "#EEF6FD",
+      "cardButtonEdge": "#D5E6F3",
+      "radioOffFill": "#FFFFFF"
+    },
+    "camNight": {
+      "night": "#05223B",
+      "sheetTop": "#314250",
+      "sheetBottom": "#112535",
+      "sheetMid": "#1B3145",
+      "tileBorder": "rgba(255,255,255,0.549)",
+      "selectedRing": "rgba(127,231,220,0.2588)",
+      "selectedGlow": "rgba(43,212,199,0.549)",
+      "tileFill": "rgba(255,255,255,0.1216)",
+      "onAccent": "#04201C",
+      "banGlyph": "#FFFFFF",
+      "banBorder": "rgba(255,255,255,0.6)",
+      "why": "#FFE2A6",
+      "link": "#9FF3E9",
+      "muted": "rgba(226,244,255,0.9216)",
+      "boxFill": "rgba(255,255,255,0.0784)",
+      "warnEdge": "rgba(250,204,21,0.749)",
+      "warnIcon": "#F6D27E",
+      "actionOffText": "rgba(226,244,255,0.7804)",
+      "barFill": "rgba(3,19,31,0.9686)",
+      "figureBorder": "rgba(255,255,255,0.302)",
+      "radioBorder": "rgba(226,244,255,0.8)",
+      "primaryOffFill": "rgba(255,255,255,0.0588)",
+      "primaryOffInk": "rgba(226,244,255,0.851)",
+      "primaryOffEdge": "rgba(255,255,255,0.4)"
+    },
+    "camDay": {
+      "sheet": "#F2FAFD",
+      "surface": "#FFFFFF",
+      "why": "#7A4200",
+      "warnFill": "#FDF2D3",
+      "warnEdge": "#E0A100",
+      "primaryOffFill": "rgba(11,37,69,0.0588)"
+    },
+    "modern": {
+      "why": "#8A4B00",
+      "actionOffText": "#5B717C",
+      "radioBorder": "#6F858F",
+      "primaryOffFill": "#E3ECEF",
+      "primaryOffInk": "#4A616D"
+    }
+  }
+}

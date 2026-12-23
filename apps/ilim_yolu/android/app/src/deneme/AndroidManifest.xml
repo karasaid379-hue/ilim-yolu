@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Yalnız deneme derlemesinin release kaynak kümesi (build.gradle.kts,
+         ILIM_DERLEME=deneme): telefonda gerçek uygulamadan ayırt edilen ad.
+         İzin ya da bileşen eklemez. -->
+    <application
+        android:label="İlim Yolu Deneme"
+        tools:replace="android:label" />
+</manifest>

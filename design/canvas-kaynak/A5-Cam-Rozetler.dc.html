@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 · Cam · Rozetler</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gt{background:linear-gradient(160deg,rgba(94,234,212,.5),rgba(31,181,176,.2));border:1px solid rgba(178,255,244,.65);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 12px 34px rgba(31,181,176,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,19,31,.42), rgba(3,19,31,.62) 40%, rgba(3,19,31,.66))"></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 22px; display: flex; flex-direction: column">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; flex: none">
+      <a href="A5-Cam-Gecmis.dc.html" aria-label="Geri" class="gs" style="width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px">Rozetler</h1>
+    </div>
+
+    <div class="scroll" style="margin-top: 8px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px">
+        <sc-for list="{{ badges }}" as="b" hint-placeholder-count="10">
+          <div style="{{ b.cell }}">
+            <span style="position: relative; display: flex">
+              <span style="{{ b.halo }}"></span>
+              <span style="position: relative; display: flex"><svg width="100" height="100" viewBox="0 0 96 96" aria-hidden="true" style="flex: none; {{ b.m.glow }}">
+            <path d="M48.0 2.0L61.5 15.5L80.5 15.5L80.5 34.5L94.0 48.0L80.5 61.5L80.5 80.5L61.5 80.5L48.0 94.0L34.5 80.5L15.5 80.5L15.5 61.5L2.0 48.0L15.5 34.5L15.5 15.5L34.5 15.5Z" fill="{{ b.m.rim }}" stroke="{{ b.m.rimEdge }}" stroke-width="1.5" stroke-linejoin="round"></path>
+            <circle cx="48" cy="48" r="31" fill="{{ b.m.disc }}" stroke="{{ b.m.discEdge }}" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="27" fill="none" stroke="{{ b.m.discEdge }}" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"></circle>
+            <path d="{{ b.m.d }}" fill="none" stroke="{{ b.m.ink }}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="48" y="61" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="21" fill="{{ b.m.ink }}">{{ b.m.n }}</text>
+          </svg></span>
+              <sc-if value="{{ b.locked }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -2px; bottom: 2px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #05223b; border: 1px solid rgba(226,244,255,.55)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="6" y="11" width="12" height="9" rx="2"></rect><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></span></sc-if>
+            </span>
+            <span style="margin-top: 8px; text-wrap: balance; font-family: Sora, sans-serif; font-weight: 600; font-size: 14px; line-height: 1.3; color: {{ b.title }}">{{ b.name }}</span>
+            <span style="margin-top: 3px; text-wrap: balance; font-size: 12px; line-height: 1.4; color: rgba(226,244,255,.82)">{{ b.desc }}</span>
+            <sc-if value="{{ b.earned }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 6px; display: flex; flex-direction: column; line-height: 1.3; color: #ffe7a3"><span style="font-size: 10.5px">Kazanılma tarihi</span><span style="font-size: 12px; font-weight: 800">{{ b.date }}</span></span></sc-if>
+            <sc-if value="{{ b.locked }}" hint-placeholder-val="{{ false }}"><span style="margin-top: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; color: rgba(226,244,255,.82)">Kilitli</span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"></stop><stop offset=".5" stop-color="#f6d27e"></stop><stop offset="1" stop-color="#d9a032"></stop></linearGradient></defs></svg>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  medal(key, earned) {
+    const M = {"first":{"d":"M40 63V33 M40 34h19l-5 7.5 5 7.5H40 M33 63h22","n":""},"streak5":{"d":"M48 26c.8 3.4 5 5 5 8.5a5 5 0 0 1-10 0c0-2 1-3.4 2.2-4.2 0 1.6.8 2.3 1.6 2.3 1.2-1.8.4-4 1.2-6.6z","n":"5"},"streak10":{"d":"M39 40l-2-11 7 5 4-7 4 7 7-5-2 11z","n":"10"},"days7":{"d":"M31.1 41.8h.1 M34.9 35.6h.1 M40.9 31.5h.1 M48.0 30.0h.1 M55.1 31.5h.1 M61.1 35.6h.1 M64.9 41.8h.1","n":"7"},"ilmihal":{"d":"M48 39c-4-3-9-4-15-3v24c6-1 11 0 15 3 4-3 9-4 15-3V36c-6-1-11 0-15 3z M48 39v24","n":""},"iman":{"d":"M48 27v7 M41 34h14 M42 34c-7 5-8 13-1 19h14c7-6 6-14-1-19 M43 53l-2 9h14l-2-9 M48 39c3 3 3.5 7 0 9-3.5-2-3-6 0-9z","n":""},"risale":{"d":"M48.0 29.0L51.1 40.6L61.4 34.6L55.4 44.9L67.0 48.0L55.4 51.1L61.4 61.4L51.1 55.4L48.0 67.0L44.9 55.4L34.6 61.4L40.6 51.1L29.0 48.0L40.6 44.9L34.6 34.6L44.9 40.6Z M48.0 42.0L50.1 45.9L54.0 48.0L50.1 50.1L48.0 54.0L45.9 50.1L42.0 48.0L45.9 45.9Z","n":""},"kuran":{"d":"M33 35c5-1 11 0 15 3 4-3 10-4 15-3v13c-5-1-11 0-15 3-4-3-10-4-15-3z M48 38v13 M37 55l22 11 M59 55L37 66","n":""},"siyer":{"d":"M48 67V50 M38 33c0 11 4 17 10 17s10-6 10-17l-5 4-5-9-5 9z M48 63c-3-6-7-9-12-8 1 6 5 9 12 8z","n":""},"patient":{"d":"M37 32h22 M37 64h22 M40 32c0 10 8 11 8 16s-8 6-8 16 M56 32c0 10-8 11-8 16s8 6 8 16 M44 60h8","n":""}}[key];
+    return {
+      d: M.d, n: M.n,
+      rim: earned ? 'url(#mg)' : 'rgba(255,255,255,.06)', rimEdge: earned ? '#fff3cf' : 'rgba(226,244,255,.4)',
+      disc: earned ? '#07304d' : 'rgba(3,19,31,.55)', discEdge: earned ? '#fff3cf' : 'rgba(226,244,255,.28)',
+      ink: earned ? '#ffe7a3' : 'rgba(226,244,255,.55)',
+      glow: earned ? 'filter: drop-shadow(0 0 10px rgba(246,210,126,.45))' : ''
+    };
+  }
+  renderVals() {
+    // Açıklamadaki "%80" kural tanımıdır; kullanıcıya ilerleme yüzdesi gösterilmez.
+    const all = [
+      ['İlk Adım', 'İlk yarışmanı tamamla.', '2 Kasım 2026', 'first'],
+      ['Seri Ustası', 'Bir yarışmada art arda 5 doğru cevap ver.', '9 Kasım 2026', 'streak5'],
+      ['Seri Şampiyonu', 'Bir yarışmada art arda 10 doğru cevap ver.', '15 Aralık 2026', 'streak10'],
+      ['7 Gün Serisi', 'Art arda 7 gün, her gün en az bir yarışma tamamla.', '16 Aralık 2026', 'days7'],
+      ['Konu Ustası: İlmihal', 'İlmihal konusunda 50 farklı soruda %80 başarı', '8 Aralık 2026', 'ilmihal'],
+      ['Konu Ustası: İman', 'İman konusunda 50 farklı soruda %80 başarı', '', 'iman'],
+      ['Konu Ustası: Risale-i Nur', 'Risale-i Nur konusunda 50 farklı soruda %80 başarı', '', 'risale'],
+      ['Konu Ustası: Kur’an-Hadis', 'Kur’an-Hadis konusunda 50 farklı soruda %80 başarı', '', 'kuran'],
+      ['Konu Ustası: Siyer-Ahlak', 'Siyer-Ahlak konusunda 50 farklı soruda %80 başarı', '', 'siyer'],
+      ['Sabırlı Okuyucu', 'En az 10 soruluk 10 süresiz yarışma tamamla.', '', 'patient']
+    ];
+    return {
+      badges: all.map((e, i) => {
+        const earned = e[2] !== '';
+        return {
+          name: e[0], desc: e[1], earned: earned, locked: !earned, date: e[2],
+          m: this.medal(e[3], earned),
+          title: earned ? '#ffffff' : 'rgba(226,244,255,.86)',
+          halo: earned ? 'position: absolute; inset: -20px; background: radial-gradient(closest-side, rgba(246,210,126,.3), rgba(246,210,126,0))' : 'display: none',
+          // Raf çizgisi: her satırın altında ince ışıklı ayraç
+          cell: 'display: flex; flex-direction: column; align-items: center; text-align: center; padding: 16px 4px 14px; ' + (i < all.length - 2 ? 'border-bottom: 1px solid rgba(178,255,244,.26)' : '')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

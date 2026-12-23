@@ -1,0 +1,6 @@
+### Avatar türü. Dal 1 `AvatarKind` (ilim_core) ile birebir aynı değerler.
+enum: AvatarKindDto
+serialized: byName
+values:
+  - character
+  - emblem

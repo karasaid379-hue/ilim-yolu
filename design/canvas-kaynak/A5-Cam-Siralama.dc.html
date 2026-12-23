@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 · Cam · Sıralama (Puan)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.gt{background:linear-gradient(160deg,rgba(94,234,212,.5),rgba(31,181,176,.2));border:1px solid rgba(178,255,244,.65);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 12px 34px rgba(31,181,176,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,19,31,.42), rgba(3,19,31,.62) 40%, rgba(3,19,31,.66))"></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 22px; display: flex; flex-direction: column">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 48px; flex: none">
+      <a href="Cam-Ana.dc.html" aria-label="Geri" class="gs" style="width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></a>
+      <div style="flex: 1; min-width: 0"><h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 22px">Sıralama</h1></div>
+      <div class="gs" role="group" aria-label="Sıralama kapsamı" style="flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 16px"><sc-for list="{{ scopes }}" as="o" hint-placeholder-count="2"><button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</button></sc-for></div>
+    </div>
+
+    <div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6px">
+      <a href="A5-Cam-Siralama.dc.html" aria-current="page" style="height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: #ffffff; border-bottom: 3px solid #7fe7dc; text-shadow: 0 0 14px rgba(43,212,199,.7)">Puan</a>
+      <a href="A5-Cam-EnHizli.dc.html" style="height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: rgba(226,244,255,.82); border-bottom: 1px solid rgba(255,255,255,.18)">En hızlı</a>
+    </div>
+
+    <sc-if value="{{ isDevice }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: none; display: flex; gap: 6px; margin-top: 10px">
+        <div class="gs" role="group" aria-label="Dönem" style="flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 16px; height: 50px; box-sizing: border-box"><sc-for list="{{ periods }}" as="o" hint-placeholder-count="2"><button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</button></sc-for></div>
+        <button class="gs" aria-haspopup="listbox" aria-label="Konu: {{ topic }}" onClick="{{ topicPick }}" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; border-radius: 16px; padding: 0 7px 0 9px; color: #f2fbff; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 3px; cursor: pointer; text-align: left">
+          <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><span style="font-size: 10.5px; font-weight: 600; color: rgba(226,244,255,.82)">Konu</span><span style="font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ topic }}</span></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <button class="gs" aria-haspopup="listbox" aria-label="Zorluk: {{ level }}" onClick="{{ levelPick }}" style="flex: none; width: 76px; min-width: 0; height: 50px; box-sizing: border-box; border-radius: 16px; padding: 0 7px 0 9px; color: #f2fbff; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 3px; cursor: pointer; text-align: left">
+          <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><span style="font-size: 10.5px; font-weight: 600; color: rgba(226,244,255,.82)">Zorluk</span><span style="font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ level }}</span></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </div>
+      <div style="flex: none; display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 11.5px; line-height: 1.4; color: rgba(226,244,255,.82)">
+        <span>Karışık: zorluk ayarı Karışık olan yarışmalar</span>
+        <sc-if value="{{ topicFiltered }}" hint-placeholder-val="{{ false }}"><span>Konu tablolarında her yarışma ayrı hesaplanır; konu puanlarının toplamı genel puanı aşabilir.</span></sc-if>
+      </div>
+
+      <div class="scroll" style="margin-top: 8px">
+        <div style="position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: end; padding-top: 8px">
+          <div style="position: absolute; left: 50%; top: -6px; width: 230px; height: 230px; margin-left: -115px; background: radial-gradient(closest-side, rgba(246,210,126,.22), rgba(246,210,126,0))"></div>
+          <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+            <div style="position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center">
+              <sc-if value="{{ p.first }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="margin-bottom: 6px; filter: drop-shadow(0 0 8px rgba(246,210,126,.9))"><path d="M12.0 1.0L15.2 4.2L19.8 4.2L19.8 8.8L23.0 12.0L19.8 15.2L19.8 19.8L15.2 19.8L12.0 23.0L8.8 19.8L4.2 19.8L4.2 15.2L1.0 12.0L4.2 8.8L4.2 4.2L8.8 4.2Z" fill="#f6d27e" stroke="#fff3cf" stroke-width="1" stroke-linejoin="round"></path></svg></sc-if>
+              <span style="{{ p.ring }}"><sc-if value="{{ p.has }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" width="{{ p.size }}" height="{{ p.size }}" style="display: block; border-radius: 50%"></sc-if></span>
+              <span style="max-width: 100%; min-height: 20px; margin-top: 8px; font-size: 14px; font-weight: 800; line-height: 1.4">{{ p.name }}</span>
+              <span style="min-height: 24px; font-family: Sora, sans-serif; font-weight: 600; font-size: {{ p.vsize }}px; line-height: 1.4; color: #f6d27e; white-space: nowrap">{{ p.value }}</span>
+              <span style="{{ p.subStyle }}">{{ p.sub }}</span>
+              <div style="{{ p.base }}">{{ p.rank }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: none; display: flex; flex-direction: column; margin-top: 4px">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+              <div style="{{ r.line }}">
+                <span style="width: 22px; flex: none; text-align: center; font-family: Sora, sans-serif; font-weight: 600; font-size: 14px; color: rgba(226,244,255,.82)">{{ r.rank }}</span>
+                <img src="{{ r.img }}" alt="" width="36" height="36" style="display: block; border-radius: 50%; flex: none">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-size: 14.5px; font-weight: 700">{{ r.name }}</span><sc-if value="{{ r.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: rgba(226,244,255,.82)">{{ r.sub }}</span></sc-if></span>
+                <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 16px; white-space: nowrap">{{ r.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 12px; min-height: 62px; margin-top: 6px; padding: 0 16px 0 14px; border-radius: 22px; background: linear-gradient(160deg, rgba(94,234,212,.4), rgba(31,181,176,.16)); border: 1px solid rgba(178,255,244,.7); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 0 24px rgba(43,212,199,.3), inset 0 1px 0 rgba(255,255,255,.5)">
+      <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15px">{{ meRank }}</span>
+      <img src="../assets/avatars/genc-kiz.svg" alt="" width="40" height="40" style="display: block; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12)">
+      <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3; min-width: 0"><span style="font-size: 14.5px; font-weight: 800">Elif (sen)</span><span style="font-size: 12px; color: rgba(236,250,255,.95)">{{ meSub }}</span></span>
+      <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">{{ meValue }}</span>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isOnline }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 80px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+          <svg width="132" height="132" viewBox="0 0 96 96" aria-hidden="true"><path d="M48.0 2.0L61.5 15.5L80.5 15.5L80.5 34.5L94.0 48.0L80.5 61.5L80.5 80.5L61.5 80.5L48.0 94.0L34.5 80.5L15.5 80.5L15.5 61.5L2.0 48.0L15.5 34.5L15.5 15.5L34.5 15.5Z" fill="rgba(127,231,220,.08)" stroke="rgba(178,255,244,.45)" stroke-width="1" stroke-linejoin="round"></path><path d="M48.0 16.0L57.4 25.4L70.6 25.4L70.6 38.6L80.0 48.0L70.6 57.4L70.6 70.6L57.4 70.6L48.0 80.0L38.6 70.6L25.4 70.6L25.4 57.4L16.0 48.0L25.4 38.6L25.4 25.4L38.6 25.4Z" fill="none" stroke="rgba(178,255,244,.25)" stroke-width="1"></path><g transform="translate(30 30) scale(1.5)" fill="none" stroke="#7fe7dc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c3 3 3 15 0 18"></path><path d="M12 3c-3 3-3 15 0 18"></path></g></svg>
+          <span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.35">Çevrimiçi sıralama yakında</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["3+ profil","Tek profil","Herkes (yakında)"],"default":"3+ profil"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.T = ['Tümü', 'İlmihal', 'İman', 'Risale-i Nur', 'Kur’an-Hadis', 'Siyer-Ahlak'];
+    this.L = ['Tümü', 'Kolay', 'Orta', 'Zor', 'Karışık'];
+    // Örnek profiller uydurmadır; "Bu cihaz" tablosu yalnız bu telefondaki profillerdir.
+    this.D = {
+      'Bu hafta': [['Ahmet', 'moon', 3840], ['Elif', 'star', 2610], ['Zeynep', 'tulip', 2185], ['Ali', 'dome', 1460], ['Fatma', 'lamp', 715]],
+      'Tüm zamanlar': [['Ahmet', 'moon', 15300], ['Elif', 'star', 13195], ['Zeynep', 'tulip', 9870], ['Ali', 'dome', 4210], ['Fatma', 'lamp', 1980]]
+    };
+    this.state = { online: null, period: 0, level: 0, topic: 0 };
+  }
+  componentDidUpdate(prev) { if (prev.durum !== this.props.durum && this.state.online !== null) this.setState({ online: null }); }
+  renderVals() {
+    const s = this.state, m = this.props.durum ?? '3+ profil';
+    const AV = { star: 'hatem', moon: 'hilal', tulip: 'lale', dome: 'kubbe', lamp: 'kandil' };
+    const H = [160, 120, 92];
+
+    const seg = (on, pad, size) => 'height: 44px; border-radius: 13px; border: 0; cursor: pointer; white-space: nowrap; padding: 0 ' + pad + 'px; font: 700 ' + size + 'px Plus Jakarta Sans, sans-serif; ' + (on ? 'background: rgba(255,255,255,.88); color: #05324a' : 'background: transparent; color: rgba(226,244,255,.9)');
+    const M = [['246,210,126', '#f6d27e'], ['201,214,227', '#dfe8f2'], ['217,163,122', '#e3b08a']];
+    const img = (k) => '../assets/avatars/amblem-' + AV[k] + '.svg';
+    // Ekran sırası: 2 · 1 · 3 (1. ortada ve en yüksek). Boş kaide: kesik çizgili, adsız.
+    const column = (e, k) => {
+      const c = M[k], size = k === 0 ? 76 : 58;
+      return {
+        has: !!e, first: k === 0, size: size, rank: k + 1,
+        ring: 'width: ' + (size + 8) + 'px; height: ' + (size + 8) + 'px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (e ? 'border: 2px solid ' + c[1] + '; box-shadow: 0 0 ' + (k === 0 ? 28 : 14) + 'px rgba(' + c[0] + ',' + (k === 0 ? '.6' : '.32') + ')' : 'border: 2px dashed rgba(255,255,255,.3)'),
+        base: 'width: 100%; height: ' + H[k] + 'px; margin-top: 8px; box-sizing: border-box; padding-top: 6px; border-radius: 14px 14px 0 0; font: 600 ' + (k === 0 ? 34 : 26) + 'px Sora, sans-serif; ' + (e ? 'color: #ffffff; background: linear-gradient(180deg, rgba(' + c[0] + ',.42), rgba(' + c[0] + ',0)); border-top: 2px solid ' + c[1] : 'color: rgba(226,244,255,.7); background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0)); border-top: 2px dashed rgba(255,255,255,.3)')
+      };
+    };
+    const online = s.online === null ? m === 'Herkes (yakında)' : s.online;
+
+    const periods = ['Bu hafta', 'Tüm zamanlar'].map((t, j) => ({ t: t, on: j === s.period, pick: () => this.setState({ period: j }), style: seg(j === s.period, 7, 11.5) }));
+    const scopes = ['Bu cihaz', 'Herkes'].map((t, j) => ({ t: t, on: (j === 1) === online, pick: () => this.setState({ online: j === 1 }), style: seg((j === 1) === online, 10, 12.5) }));
+    const filters = {
+      scopes: scopes, periods: periods,
+      level: this.L[s.level], levelPick: () => this.setState({ level: (s.level + 1) % this.L.length }),
+      topic: this.T[s.topic], topicPick: () => this.setState({ topic: (s.topic + 1) % this.T.length })
+    };
+    const period = ['Bu hafta', 'Tüm zamanlar'][s.period];
+    const list = m === 'Tek profil' ? this.D[period].filter((e) => e[0] === 'Elif') : this.D[period];
+    const f = (x) => x.toLocaleString('tr-TR');
+    const n = list.length;
+    const pod = [1, 0, 2].map((k) => {
+      const e = list[k];
+      return Object.assign(column(e, k), { name: e ? e[0] : '', value: e ? f(e[2]) : '', img: e ? img(e[1]) : '', vsize: k === 0 ? 20 : 16, sub: '', subStyle: 'display: none' });
+    });
+    const me = list.findIndex((e) => e[0] === 'Elif');
+    return Object.assign(filters, {
+      isDevice: !online, isOnline: online,
+      topicFiltered: s.topic > 0,
+      podium: pod,
+      hasRows: n > 3,
+      rows: list.slice(3).map((e, j) => ({ rank: j + 4, name: e[0], img: img(e[1]), value: f(e[2]), sub: '', line: 'display: flex; align-items: center; gap: 12px; min-height: 52px; ' + (j < n - 4 ? 'border-bottom: 1px solid rgba(255,255,255,.14)' : '') })),
+      meRank: '#' + (me + 1), meSub: period, meValue: f(list[me][2])
+    });
+  }
+}
+</script>
+</body>
+</html>

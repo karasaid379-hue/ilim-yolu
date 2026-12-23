@@ -1,0 +1,16 @@
+### "Yanlış anladı" bildirimi (ADR 0024 §7). Kullanıcı DENEYİMİ geri bildirimidir.
+### Kullanıcı metni, profil ve kurulum bilgisi YOKTUR. Sunucuda yalnız kişisel veri
+### içermeyen günlük toplam olarak 12 ay saklanır.
+class: MisunderstandingReport
+fields:
+  ### Sunucunun `ok` yanıtındaki tek kullanımlık kimlik (15 dk).
+  parseRequestId: String
+  ### Modelin döndürdüğü, sunucu çıktı kapısından geçmiş niyet JSON'u (şema v3;
+  ### kartın birleşik sonucu değil).
+  intentJson: String
+  promptVersion: String
+  intentSchemaVersion: int
+  modelId: String
+  appVersion: String
+  ### Yalnız gün (UTC gece yarısı); saat bilgisi taşımaz.
+  reportedAt: DateTime

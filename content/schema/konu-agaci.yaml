@@ -1,0 +1,69 @@
+# İlim Yolu konu ağacı (sürüm 2)
+# - id'ler değişmez; ad (görünen isim) değişebilir.
+# - onek: bu konudaki soru kimliklerinin öneki (namaz-0001).
+# - anahtar: Akıllı Rehber'in kural tabanlı ayrıştırıcısının eşleştirdiği kelimeler/kökler (küçük harf, Türkçe).
+#   Ek almış biçimler ("namazdan", "risale-i nur'dan") ayrıştırıcıda kök eşleştirmeyle yakalanır; buraya yazılmaz.
+#   Grup düzeyindeki anahtar eşleşirse o grubun bütün alt konuları seçilir; alt konu anahtarı daha özel olduğundan önceliklidir.
+#   icerik_cli bu listeleri content.db'deki topic_aliases tablosuna yazar.
+# - min_seviye: bu konudaki soruların en erken hangi seviyeden itibaren sorulabileceği.
+surum: 2
+gruplar:
+  - id: ilmihal
+    ad: İlmihal
+    ikon: kandil
+    anahtar: [ilmihal, ibadet, ibadetler, fıkıh, fikih]
+    konular:
+      - { id: ilmihal.islamin_sartlari, ad: İslam'ın şartları, onek: sart, min_seviye: fidan, anahtar: [islam'ın şartları, islamın şartları, beş şart, şehadet, kelime-i şehadet] }
+      - { id: ilmihal.namaz,  ad: Namaz,           onek: namaz,  min_seviye: fidan,  anahtar: [namaz, vakit, rekât, rekat, kıble, secde, rükû, ezan, cemaat] }
+      - { id: ilmihal.oruc,   ad: Oruç,            onek: oruc,   min_seviye: fidan,  anahtar: [oruç, oruc, ramazan, iftar, sahur, imsak] }
+      - { id: ilmihal.abdest, ad: Abdest ve temizlik, onek: abdest, min_seviye: fidan, anahtar: [abdest, gusül, gusul, teyemmüm, temizlik, taharet] }
+      - { id: ilmihal.zekat,  ad: Zekât ve sadaka, onek: zekat,  min_seviye: filiz,  anahtar: [zekât, zekat, sadaka, fitre, nisap] }
+      - { id: ilmihal.hac,    ad: Hac ve umre,     onek: hac,    min_seviye: filiz,  anahtar: [hac, umre, kâbe, kabe, ihram, tavaf, arafat] }
+      - { id: ilmihal.kurban, ad: Kurban,          onek: kurban, min_seviye: filiz,  anahtar: [kurban, bayram, adak] }
+
+  - id: iman
+    ad: İman
+    ikon: hilal
+    anahtar: [iman, inanç, inanc, akaid, amentü]
+    konular:
+      - { id: iman.esaslar,     ad: İman esasları,   onek: esaslar,   min_seviye: fidan, anahtar: [iman, âmentü, amentu, esas, şart] }
+      - { id: iman.esma,        ad: Esmâ-ül Hüsnâ,   onek: esma,      min_seviye: filiz, anahtar: [esma, esmâ, isim, güzel isimler, hüsna] }
+      - { id: iman.melekler,    ad: Melekler,        onek: melek,     min_seviye: fidan, anahtar: [melek, cebrail, mikail, israfil, azrail] }
+      - { id: iman.kitaplar,    ad: Kitaplar,        onek: kitap,     min_seviye: filiz, anahtar: [kitap, tevrat, zebur, incil, suhuf] }
+      - { id: iman.peygamberler, ad: Peygamberlere iman, onek: nebi,  min_seviye: fidan, anahtar: [peygamber, nebi, resul, elçi] }
+      - { id: iman.ahiret,      ad: Ahiret,          onek: ahiret,    min_seviye: filiz, anahtar: [ahiret, kıyamet, cennet, mahşer, hesap] }
+      - { id: iman.kader,       ad: Kader ve kaza,   onek: kader,     min_seviye: genc,  anahtar: [kader, kaza, tevekkül] }
+
+  - id: risale
+    ad: Risale-i Nur
+    ikon: kitap
+    anahtar: [risale-i nur, risalei nur, risale i nur, risale, nur külliyatı, külliyat]
+    konular:
+      - { id: risale.sozler,    ad: Sözler,          onek: soz,       min_seviye: genc,  anahtar: [söz, sözler, sozler] }
+      - { id: risale.mektubat,  ad: Mektubat,        onek: mektup,    min_seviye: genc,  anahtar: [mektubat, mektup] }
+      - { id: risale.lemalar,   ad: Lem'alar,        onek: lema,      min_seviye: genc,  anahtar: [lem'a, lema, lemalar, lem'alar] }
+      - { id: risale.sualar,    ad: Şuâlar,          onek: sua,       min_seviye: genc,  anahtar: [şuâ, şua, şualar, şuâlar] }
+      - { id: risale.diger,     ad: Diğer eserler,   onek: risale,    min_seviye: genc,  anahtar: [asâ-yı mûsâ, asa-yı musa, mesnevî-i nuriye, işârâtü'l-i'câz, barla, kastamonu, emirdağ, lahika] }
+      - { id: risale.hayat,     ad: Bediüzzaman'ın hayatı, onek: bediuzzaman, min_seviye: filiz, anahtar: [bediüzzaman, said nursi, said nursî, hayat] }
+
+  - id: kuran_hadis
+    ad: Kur'an-Hadis
+    ikon: hatem
+    anahtar: [kur'an-hadis, kuran-hadis, kuran hadis]
+    konular:
+      - { id: kuran_hadis.kuran,   ad: Kur'an bilgisi, onek: kuran, min_seviye: fidan, anahtar: [kur'an, kuran, mushaf, vahiy, cüz, hafız] }
+      - { id: kuran_hadis.sureler, ad: Sureler,        onek: sure,  min_seviye: fidan, anahtar: [sure, fatiha, ihlas, yasin, ayet, âyet] }
+      - { id: kuran_hadis.hadis,   ad: Hadis,          onek: hadis, min_seviye: filiz, anahtar: [hadis, sünnet, sunnet, peygamberimiz buyurdu] }
+      - { id: kuran_hadis.dualar,  ad: Dualar,         onek: dua,   min_seviye: fidan, anahtar: [dua, besmele, subhaneke, rabbena, tesbih] }
+
+  - id: siyer_ahlak
+    ad: Siyer-Ahlak
+    ikon: lale
+    anahtar: [siyer-ahlak, siyer ahlak]
+    konular:
+      - { id: siyer_ahlak.siyer,       ad: Peygamberimizin hayatı, onek: siyer, min_seviye: fidan, anahtar: [siyer, peygamberimiz, hicret, mekke, medine, sahabe] }
+      - { id: siyer_ahlak.peygamberler, ad: Peygamberler tarihi,   onek: kissa, min_seviye: filiz, anahtar: [nuh, ibrahim, musa, isa, yusuf, kıssa] }
+      - { id: siyer_ahlak.ahlak,       ad: Ahlak ve adap,          onek: ahlak, min_seviye: fidan, anahtar: [ahlak, adap, edep, dürüstlük, merhamet, saygı, komşu] }
+      - { id: siyer_ahlak.dini_gunler, ad: Dini günler ve geceler, onek: gun,  min_seviye: fidan, anahtar: [kandil, bayram, mevlid, kadir, regaib, miraç, berat, aşure] }
+
+# "Karışık" bir konu değildir: seçili konu yoksa tüm konulardan, kullanıcının seviyesine uygun (min_seviye) sorular dengeli dağıtılır.

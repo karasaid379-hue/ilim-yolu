@@ -1,0 +1,34 @@
+### Akıllı Rehber günlük kullanım ve harcama toplamı (ADR 0024 §6).
+###
+### Satır: UTC günü × sağlayıcı × model × katman × durum. Kişisel veri,
+### kullanıcı metni, installId ve IP YOKTUR. Tutarlar mikro-USD tamsayıdır
+### (yukarı yuvarlanır, tutucu). İstemciye GİTMEZ (serverOnly).
+class: AssistantDailyUsage
+table: assistant_daily_usage
+serverOnly: true
+fields:
+  ### UTC günü (00.00).
+  day: DateTime
+  providerId: String
+  modelId: String
+  ### Sağlayıcı katmanı: free, paid ya da none (sahte sağlayıcı).
+  tier: String
+  ### İsteğin sonuç durumu (AssistantParseStatus adı). Bellekte toplanır,
+  ### en çok 60 sn'de bir ve kapanışta toplu yazılır.
+  status: String
+  requestCount: int, default=0
+  ### Sağlayıcıya yapılan çağrı sayısı (yeniden deneme dahil).
+  providerCalls: int, default=0
+  promptTokens: int, default=0
+  candidatesTokens: int, default=0
+  thoughtsTokens: int, default=0
+  ### Yapılan rezervasyonların toplamı.
+  reservedMicroUsd: int, default=0
+  ### Bütçeden düşülen tutar: gerçek maliyet ya da yanıtsız çağrıda tam
+  ### rezervasyon. Ücretsiz katmanda varsayımsal maliyettir.
+  chargedMicroUsd: int, default=0
+  updatedAt: DateTime, default=now
+indexes:
+  assistant_daily_usage_key_idx:
+    fields: day, providerId, modelId, tier, status
+    unique: true

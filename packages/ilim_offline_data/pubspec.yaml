@@ -1,0 +1,19 @@
+name: ilim_offline_data
+description: İlim Yolu çevrimdışı veri katmanı (saf Dart).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  crypto: ^3.0.8
+  drift: ^2.36.0
+  ilim_core: any
+  sqlite3: ^3.9.3
+dev_dependencies:
+  build_runner: ^2.17.1
+  drift_dev: ^2.36.0
+  path: ^1.9.1
+  test: ^1.32.0
+  yaml: ^3.1.4

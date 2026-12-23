@@ -1,0 +1,11 @@
+assistant:
+  - parseQuizIntent:
+  - policy:
+  - reportMisunderstanding:
+avatar:
+  - policy:
+  - grantConsent:
+  - revokeConsent:
+  - suggest:
+version:
+  - get:

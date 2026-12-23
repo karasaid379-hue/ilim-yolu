@@ -1,0 +1,16 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          sql:
+            dialect: sqlite
+            options:
+              version: "3.45"
+              modules: [fts5]
+          # `dart run drift_dev make-migrations` için. content.db burada yok:
+          # paket yerinde güncellenmez.
+          databases:
+            user_db: lib/src/user/user_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/

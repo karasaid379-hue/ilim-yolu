@@ -1,0 +1,30 @@
+name: ilim_online_data
+description: İlim Yolu çevrimiçi veri katmanı (saf Dart, Dal 2). Akıllı Rehber istemci mantığı.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# Saf Dart: Flutter'a bağımlı değildir. Dal 1'e yalnız ilim_core arayüzleri
+# üzerinden bağlanır (ADR 0006, cevrimdisi-sinir); ilim_features'ı import
+# etmez.
+dependencies:
+  characters: ^1.4.1
+  crypto: ^3.0.8
+  http: ^1.7.0
+  ilim_core: any
+  ilim_online_client: any
+  ilim_online_contracts: any
+
+# Ölçüm aracı (tool/niyet_olcum.dart) yalnız geliştirmede çalışır; bağımlılıkları
+# dev'dir ve uygulamanın çalışma zamanı grafiğine girmez (eklenti yok).
+dev_dependencies:
+  # Komut satırı ayrıştırma. pub.dev 2.7.0 (2026-12-19).
+  args: ^2.7.0
+  # Konu ağacı, niyet şeması ve satır doğrulaması (içerik aracıyla aynı kod).
+  icerik_cli: any
+  # AES-256-GCM (saf Dart, FFI ve eklenti yok). pub.dev 4.0.0 (2026-12-19).
+  pointycastle: ^4.0.0
+  test: ^1.32.0
+  yaml: ^3.1.4

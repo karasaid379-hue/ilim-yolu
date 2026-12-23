@@ -1,0 +1,17 @@
+### `avatar.suggest` isteği (B6; plan §5.1, §8.1). İZİN LİSTESİ: yalnız bu yedi alan.
+### Kişi türü, ten, saç, saç rengi, başlık, sakal, yüz, yaş, ad ve profil alanı YOKTUR
+### ve eklenemez (sözleşme testi); bunlar cihazda kalır. `AvatarSpec` ya da
+### `AvatarDraft` taşımaz. Alan eklemek gizlilik değerlendirmesi ister.
+class: AvatarSuggestRequest
+fields:
+  ### Cihazda temizlenmiş kendini tanıtma metni (en çok 200 karakter; kırpılmaz).
+  text: String
+  kind: AvatarKindDto
+  ### İstemcinin avatar katalog sürümü; taslaklar bu sürümle doğrulanır.
+  catalogVersion: int
+  disclosureVersion: int
+  processingPolicyVersion: int
+  ### `grantConsent`'ten alınan imzalı yetki.
+  consentGrant: String
+  ### Yetki bu kuruluma bağlıdır; hız sınırında HMAC'li ve bellekte kullanılır.
+  installId: String

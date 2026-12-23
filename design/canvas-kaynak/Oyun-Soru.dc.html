@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Oyun · Geri sayım ve soru</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bg{background:#1673c9 url(/_blob/01aa0bdd60cf5e06aa3248b0bc4cda29) repeat;background-size:64px 64px}
+a{color:#0b2545}a:hover{color:#1673c9}
+@keyframes pop{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.2);opacity:1}75%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes rise{0%{transform:translateY(6px) scale(.8);opacity:0}25%{opacity:1;transform:translateY(0) scale(1.15)}100%{transform:translateY(-40px) scale(1);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes stripes{to{background-position:32px 0}}
+@keyframes glow{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(10deg)}}
+@keyframes burst{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes sp1{0%{transform:translate(-3px,-3px) rotate(45deg) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-19px,-19px) rotate(45deg) scale(1);opacity:0}}
+@keyframes sp2{0%{transform:translate(-3px,-3px) rotate(45deg) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(15px,-21px) rotate(45deg) scale(1);opacity:0}}
+@keyframes sp3{0%{transform:translate(-3px,-3px) rotate(45deg) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(18px,12px) rotate(45deg) scale(.9);opacity:0}}
+@keyframes sp4{0%{transform:translate(-3px,-3px) rotate(45deg) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-20px,10px) rotate(45deg) scale(.9);opacity:0}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.15) rotate(4deg)}}
+@keyframes drain{from{width:100%}to{width:0%}}
+@keyframes boing{0%{transform:scale(.2) rotate(-12deg);opacity:0}40%{transform:scale(1.45) rotate(6deg);opacity:1}65%{transform:scale(.88) rotate(-3deg)}82%{transform:scale(1.08)}100%{transform:scale(1) rotate(0)}}
+@keyframes maxp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px rgba(255,210,63,.8))}50%{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(255,190,40,1))}}
+@keyframes splash{0%{transform:scale(.2);opacity:0}12%{opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes wob{0%,100%{transform:scale(1,1) rotate(0)}20%{transform:scale(1.012,1.28) rotate(-.6deg)}40%{transform:scale(.996,.9) rotate(.6deg)}60%{transform:scale(1.008,1.18) rotate(-.3deg)}80%{transform:scale(1,.96)}}
+@keyframes glowO{0%,100%{box-shadow:inset 0 3px 0 #d5e6f3,0 0 0 rgba(255,138,31,0)}50%{box-shadow:inset 0 3px 0 #d5e6f3,0 0 18px rgba(255,138,31,.95)}}
+@keyframes jig{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,-2px)}50%{transform:translate(1px,0)}75%{transform:translate(0,-1px)}}
+@keyframes bulge{0%,100%{transform:scale(1)}50%{transform:scale(1.35,1.2)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}.shake{animation:shake .45s ease-in-out}.rise{animation:rise 1.1s ease-out both}.spin{animation:spin 6s linear infinite}
+.stripes{position:absolute;inset:0;border-radius:999px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.32) 0 8px,rgba(255,255,255,0) 8px 16px);background-size:32px 100%;animation:stripes .8s linear infinite}
+.lit{animation:glow 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,210,63,.95)) drop-shadow(0 0 2px #ffffff)}
+.burst{position:absolute;inset:-8px;border-radius:50%;border:3px solid #ffd23f;animation:burst .8s ease-out both}
+.sp{position:absolute;left:50%;top:50%;width:6px;height:6px;background:#ffffff;border-radius:1px;box-shadow:0 0 6px #fff7c2}
+.sp.a{animation:sp1 1.5s ease-out infinite}.sp.b{animation:sp2 1.5s ease-out .35s infinite}.sp.c{animation:sp3 1.5s ease-out .7s infinite}.sp.d{animation:sp4 1.5s ease-out 1.05s infinite}
+.flick{animation:flick .7s ease-in-out infinite;transform-origin:50% 80%}
+.drain{animation:drain 2.5s linear both}
+.boing{animation:boing .6s cubic-bezier(.2,.9,.3,1.3) both}
+.maxp{animation:maxp 1.1s ease-in-out infinite}
+.splash{animation:splash .5s ease-out both}
+.wob{animation:wob .8s ease-in-out infinite}
+.glowO{animation:glowO 1s ease-in-out infinite}
+.jig{animation:jig .35s linear infinite}
+.bulge{animation:bulge .8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pop,.shake,.rise,.spin,.stripes,.lit,.burst,.sp,.flick,.drain,.boing,.maxp,.splash,.wob,.glowO,.jig,.bulge{animation:none}.splash,.drop,.sp{display:none}}
+</style>
+</helmet>
+<div class="bg" style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 20px 24px; display: flex; flex-direction: column; gap: 12px; font-family: Nunito, sans-serif; color: #0b2545; overflow: hidden; position: relative">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+    <linearGradient id="os-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2"></stop><stop offset=".45" stop-color="#ffd23f"></stop><stop offset="1" stop-color="#f28c00"></stop></linearGradient>
+    <linearGradient id="os-off" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f7fc"></stop><stop offset="1" stop-color="#b9cadc"></stop></linearGradient>
+    <linearGradient id="os-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"></stop><stop offset=".5" stop-color="#ff9f1a"></stop><stop offset="1" stop-color="#e8431c"></stop></linearGradient>
+  </defs></svg>
+
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Oyun-Ana.dc.html" aria-label="Yarışmadan çık" style="width: 46px; height: 46px; border-radius: 16px; background: #ffffff; box-shadow: 0 5px 0 #c9def0; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </a>
+    <div style="flex: 1; display: flex; justify-content: center"><span style="background: #ffffff; border-radius: 999px; padding: 6px 16px; box-shadow: 0 4px 0 #c9def0; font-family: 'Baloo 2', sans-serif; font-size: 19px; font-weight: 800">Soru {{ num }}/{{ total }}</span></div>
+    <button aria-label="Sesi kapat" style="width: 46px; height: 46px; border-radius: 16px; border: 0; background: #ffffff; box-shadow: 0 5px 0 #c9def0; display: flex; align-items: center; justify-content: center; color: #0b2545; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6"></path><path d="M18 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px">
+    <span style="width: 38px; height: 38px; border-radius: 50%; flex: none; background: #ffcf3d; box-shadow: 0 3px 0 #d9a514; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9v4l2.5 2"></path><path d="M9.5 3h5"></path></svg></span>
+    <div role="progressbar" aria-label="Kalan süre" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{ secs }}" style="flex: 1; height: 18px; border-radius: 999px; background: rgba(255,255,255,.3); box-shadow: inset 0 3px 0 rgba(11,37,69,.18); overflow: hidden; padding: 3px; box-sizing: border-box">
+      <div style="{{ barStyle }}"></div>
+    </div>
+    <span style="width: 34px; text-align: right; font-family: 'Baloo 2', sans-serif; font-size: 24px; font-weight: 800; color: #ffffff">{{ secs }}</span>
+  </div>
+
+  <div style="background: #ffffff; border-radius: 28px; box-shadow: 0 7px 0 #c9def0; padding: 16px 18px 20px; min-height: 168px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <span style="font-size: 13px; font-weight: 900; background: #2fd3c9; border-radius: 999px; padding: 4px 11px">{{ topic }}</span>
+      <span style="font-size: 13px; font-weight: 900; background: #ffcf3d; border-radius: 999px; padding: 4px 11px">Orta</span>
+      <button aria-label="Soruyu sesli oku" style="margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #eef6fd; box-shadow: 0 3px 0 #d5e6f3; color: #1673c9; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6"></path></svg>
+      </button>
+    </div>
+    <p style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 25px; line-height: 1.2; font-weight: 800">{{ question }}</p>
+  </div>
+
+  <div style="height: 54px; display: flex; align-items: center; justify-content: center">
+    <sc-if value="{{ isRead }}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="display: flex; flex-direction: column; gap: 6px; align-items: center; background: #ffffff; border-radius: 18px; padding: 8px 18px; box-shadow: 0 4px 0 #c9def0">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1673c9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-2-1.3-5-1.8-8-1.3v12c3-.5 6 0 8 1.3 2-1.3 5-1.8 8-1.3v-12c-3-.5-6 0-8 1.3z"></path><path d="M12 6.5v12"></path></svg>Önce soruyu oku</span>
+        <span style="width: 140px; height: 6px; border-radius: 3px; background: #eef6fd; overflow: hidden"><span class="drain" style="display: block; height: 100%; border-radius: 3px; background: #1673c9"></span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; font-weight: 800; color: #ffffff">Hızlı ol, daha çok yıldız topla!</span></sc-if>
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 20px; border-radius: 999px; background: #178543; box-shadow: 0 5px 0 #0f5f2f; color: #ffffff; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        DOĞRU! {{ gainText }}
+      </div>
+    </sc-if>
+    <sc-if value="{{ isBad }}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 999px; background: #c8303d; box-shadow: 0 5px 0 #94202b; color: #ffffff; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+        YANLIŞ
+      </div>
+    </sc-if>
+    <sc-if value="{{ isLate }}" hint-placeholder-val="{{ false }}">
+      <div class="pop" style="display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 999px; background: #ffcf3d; box-shadow: 0 5px 0 #d9a514; color: #0b2545; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px">SÜRE DOLDU</div>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ answers }}" as="a" hint-placeholder-count="4">
+      <button onClick="{{ a.pick }}" class="{{ a.cls }}" style="{{ a.style }}">
+        <span style="{{ a.keyStyle }}">{{ a.key }}</span>
+        <span style="flex: 1; text-align: left">{{ a.t }}</span>
+        <sc-if value="{{ a.isOk }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+        <sc-if value="{{ a.isBad }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: auto; background: #ffffff; border-radius: 24px; box-shadow: 0 6px 0 #c9def0; padding: 12px 16px 18px; display: flex; flex-direction: column; gap: 12px; position: relative">
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}"><span class="rise" style="position: absolute; left: 96px; top: -14px; font-family: 'Baloo 2', sans-serif; font-size: 26px; font-weight: 800; color: #ffd23f; text-shadow: 0 2px 0 #0b2545, 2px 0 0 #0b2545, -2px 0 0 #0b2545, 0 -2px 0 #0b2545">{{ gainText }}</span></sc-if>
+    <div style="display: flex; align-items: center; gap: 8px; height: 32px">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="url(#os-gold)" stroke="#0b2545" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+      <span style="font-family: 'Baloo 2', sans-serif; font-size: 26px; line-height: 1; font-weight: 800">{{ raw }}</span>
+      <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><span class="pop" style="display: flex; align-items: center; gap: 4px; font-family: 'Baloo 2', sans-serif; font-size: 15px; font-weight: 800; background: #ffcf3d; border: 2px solid #0b2545; border-radius: 999px; padding: 0 9px; height: 26px; box-shadow: 0 3px 0 #0b2545">TAŞTI!</span></sc-if>
+      <sc-if value="{{ hasStreak }}" hint-placeholder-val="{{ false }}">
+        <span class="{{ badgeWrapCls }}" style="margin-left: auto; position: relative; display: flex">
+          <span class="{{ badgeCls }}" role="status" aria-label="{{ badgeLabel }}" style="{{ badgeStyle }}">
+            <svg class="flick" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1.2 3.4 5 5 5 9.6a5 5 0 0 1-10 0c0-1.9.8-3.2 1.9-4.2.4 1.6 1.2 2.4 2.2 2.4 0-3.4.9-5.6.9-7.8z" fill="url(#os-flame)" stroke="#0b2545" stroke-width="1.3" stroke-linejoin="round"></path></svg>
+            {{ badgeText }}
+          </span>
+          <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}"><span class="sp a"></span><span class="sp b"></span><span class="sp c"></span><span class="sp d"></span></sc-if>
+        </span>
+      </sc-if>
+    </div>
+    <div class="{{ wobCls }}" style="position: relative; height: 20px; margin: 0 6px">
+      <div class="{{ glowCls }}" role="progressbar" aria-label="Puan barı" aria-valuemin="0" aria-valuemax="{{ cap }}" aria-valuenow="{{ rawNum }}" style="position: absolute; inset: 0; border-radius: 999px; background: #eef6fd; box-shadow: inset 0 3px 0 #d5e6f3; overflow: hidden">
+        <div style="{{ rawStyle }}"><span class="stripes"></span><span style="position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.55)"></span></div>
+        <div style="{{ bonusStyle }}"><span class="stripes"></span><span style="position: absolute; left: 4px; right: 4px; top: 3px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.7)"></span></div>
+      </div>
+      <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><span class="bulge" style="position: absolute; right: -12px; top: -6px; width: 30px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fffbe0, #ffd23f 50%, #f28c00); border: 2.5px solid #0b2545; box-sizing: border-box; box-shadow: 0 0 16px rgba(255,170,40,.95)"></span></sc-if>
+      <div class="{{ jigCls }}" style="position: absolute; inset: 0; pointer-events: none">
+        <sc-for list="{{ marks }}" as="mk" hint-placeholder-count="3">
+          <span style="{{ mk.box }}">
+            <sc-if value="{{ mk.lit }}" hint-placeholder-val="{{ false }}"><span class="burst"></span><span class="sp a"></span><span class="sp b"></span><span class="sp c"></span><span class="sp d"></span></sc-if>
+            <svg class="{{ mk.cls }}" width="32" height="32" viewBox="0 0 24 24" style="position: relative; display: block" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="{{ mk.fill }}" stroke="#0b2545" stroke-width="1.5" stroke-linejoin="round"></path><ellipse cx="9.6" cy="8.8" rx="2.4" ry="1.2" fill="#ffffff" opacity=".85" transform="rotate(-30 9.6 8.8)"></ellipse></svg>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ showDrop }}" hint-placeholder-val="{{ false }}"><svg class="drop" width="20" height="26" viewBox="0 0 16 22" style="{{ dropStyle }}" aria-hidden="true"><path d="M8 1C8 1 2 9.2 2 14a6 6 0 0 0 12 0C14 9.2 8 1 8 1z" fill="url(#os-gold)" stroke="#0b2545" stroke-width="1.4"></path><ellipse cx="5.8" cy="13.2" rx="1.5" ry="2.4" fill="#ffffff" opacity=".9"></ellipse></svg></sc-if>
+    <sc-if value="{{ showSplash }}" hint-placeholder-val="{{ false }}"><span class="splash" style="{{ splashStyle }}"></span></sc-if>
+  </div>
+
+  <sc-if value="{{ isCount }}" hint-placeholder-val="{{ false }}">
+    <div class="bg" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+      <div style="position: relative; width: 230px; height: 230px; display: flex; align-items: center; justify-content: center">
+        <svg class="spin" width="230" height="230" viewBox="0 0 100 100" style="position: absolute; inset: 0" aria-hidden="true"><polygon points="50,2 62.2,20.6 84,16 79.4,37.8 98,50 79.4,62.2 84,84 62.2,79.4 50,98 37.8,79.4 16,84 20.6,62.2 2,50 20.6,37.8 16,16 37.8,20.6" fill="url(#os-gold)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"></polygon></svg>
+        <sc-if value="{{ is3 }}" hint-placeholder-val="{{ true }}"><span class="pop" style="position: relative; font-family: 'Baloo 2', sans-serif; font-size: 110px; line-height: 1; font-weight: 800">3</span></sc-if>
+        <sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: relative; font-family: 'Baloo 2', sans-serif; font-size: 110px; line-height: 1; font-weight: 800">2</span></sc-if>
+        <sc-if value="{{ is1 }}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: relative; font-family: 'Baloo 2', sans-serif; font-size: 110px; line-height: 1; font-weight: 800">1</span></sc-if>
+      </div>
+      <span style="font-family: 'Baloo 2', sans-serif; font-size: 34px; font-weight: 800; color: #ffffff; text-shadow: 0 4px 0 rgba(11,37,69,.35)">HAZIR OL!</span>
+      <span style="background: #ffffff; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 900; box-shadow: 0 4px 0 #c9def0">Karışık · Orta · 10 soru</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEnd }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(11,37,69,.55)">
+      <div class="pop" style="width: 100%; background: #ffffff; border-radius: 30px; box-shadow: 0 8px 0 #c9def0; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{ stars }}" as="st" hint-placeholder-count="3"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="{{ st.fill }}" stroke="#0b2545" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-for>
+        </div>
+        <span style="font-family: 'Baloo 2', sans-serif; font-size: 32px; line-height: 1; font-weight: 800">TUR BİTTİ!</span>
+        <span style="font-size: 15px; font-weight: 800; color: #4a6584">{{ right }} doğru · {{ wrong }} yanlış · {{ late }} boş</span>
+        <span style="font-family: 'Baloo 2', sans-serif; font-size: 36px; line-height: 1.1; font-weight: 800; color: #178543">{{ raw }} puan</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; color: #b8620a"><svg width="14" height="18" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1C8 1 2 9.2 2 14a6 6 0 0 0 12 0C14 9.2 8 1 8 1z" fill="url(#os-gold)" stroke="#0b2545" stroke-width="1.4"></path></svg>Seri bonusun sonuç ekranında!</span>
+        <a href="Oyun-Sonuc.dc.html" style="width: 100%; height: 56px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: #3ccf6e; box-shadow: 0 6px 0 #24a052; color: #0b2545; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none">SONUCU GÖR</a>
+        <button onClick="{{ again }}" style="width: 100%; height: 52px; margin-top: 6px; border-radius: 20px; border: 0; background: #eef6fd; box-shadow: 0 5px 0 #d5e6f3; color: #0b2545; font: 900 16px Nunito, sans-serif; cursor: pointer">Tekrar oyna</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["Canlı tur","Seri ve damla","Bar taştı"],"default":"Canlı tur"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.Q = [
+      { k: 'Namaz', t: 'Günde kaç vakit namaz kılınır?', o: ['3', '4', '5', '6'], a: 2 },
+      { k: 'Dualar', t: 'Bir işe başlarken hangisini söyleriz?', o: ['Elhamdülillâh', 'Sübhânallah', 'Allâhu ekber', 'Bismillâhirrahmânirrahîm'], a: 3 },
+      { k: 'Kur’an', t: 'Kur’an-ı Kerim kaç sureden oluşur?', o: ['114', '99', '120', '144'], a: 0 },
+      { k: 'Abdest', t: 'Hanefî mezhebine göre hangisi abdestin farzlarındandır?', o: ['Ağza su vermek', 'Kulakları meshetmek', 'Yüzü yıkamak', 'Burna su vermek'], a: 2 },
+      { k: 'Siyer', t: 'Peygamber Efendimiz hangi şehirde doğdu?', o: ['Medine', 'Taif', 'Kudüs', 'Mekke'], a: 3 },
+      { k: 'Oruç', t: 'Oruç hangi vakitte başlar?', o: ['İmsak vaktinde', 'Güneş doğunca', 'Öğle vaktinde', 'İkindi vaktinde'], a: 0 },
+      { k: 'İlmihal', t: 'Hangisi İslam’ın beş şartından biri değildir?', o: ['Namaz kılmak', 'Kurban kesmek', 'Oruç tutmak', 'Zekât vermek'], a: 1 },
+      { k: 'Risale-i Nur', t: 'Risale-i Nur Külliyatı’nın müellifi kimdir?', o: ['Yunus Emre', 'Mevlânâ', 'Bediüzzaman Said Nursî', 'İmam Gazâlî'], a: 2 },
+      { k: 'Hadis', t: 'Peygamberimiz “Kolaylaştırınız, …” buyurdu. Devamı nedir?', o: ['zorlaştırmayınız', 'acele etmeyiniz', 'çok konuşmayınız', 'geç kalmayınız'], a: 0 },
+      { k: 'Kur’an', t: 'Kur’an-ı Kerim’de ilk sırada hangi sure vardır?', o: ['Bakara', 'İhlâs', 'Nâs', 'Fâtiha'], a: 3 }
+    ];
+    // Puanlama v2 (10 yaş ve altı): her soru en çok 100; garanti payı c = 0,8; tolerans g = 1 sn;
+    // seri bonusu her adımda %3, en çok 5 adım. Soru önce 2,5 sn okunur, süre sonra başlar.
+    this.P = { B: 100, T: 10, g: 1, c: 0.8, s: 0.03, K: 5, read: 2500 };
+    this.G = { x0: 22, w: 306, barTop: 56, badgeX: 300, badgeY: 28 };
+    this.LADDER = ['#ffcf3d', '#ff8a1f', '#ff8fb1', '#9b7bf0'];
+    this.state = this.fresh();
+  }
+  fresh() { return { phase: 'count', n: 3, i: 0, left: 1, pick: -1, gain: 0, bonus: 0, streak: 0, raw: 0, bonusSum: 0, right: 0, wrong: 0, late: 0, drop: 'none', dropX: 0 }; }
+  mode() { return this.props.durum ?? 'Canlı tur'; }
+  componentDidMount() { this.start(); }
+  componentDidUpdate(prev) { if ((prev.durum ?? 'Canlı tur') !== this.mode()) this.start(); }
+  componentWillUnmount() { this.halt(); }
+  halt() { clearInterval(this.tick); clearTimeout(this.wait); clearInterval(this.loop); clearTimeout(this.d1); clearTimeout(this.d2); clearTimeout(this.d3); }
+  start() {
+    const m = this.mode();
+    if (m === 'Seri ve damla') {
+      this.halt();
+      this.setState({ phase: 'ok', n: 0, i: 3, left: 0.66, pick: 2, gain: 97, bonus: 9, streak: 4, raw: 384, bonusSum: 18, right: 4, wrong: 0, late: 0, drop: 'none', dropX: 0 });
+      this.cycle(false);
+      this.loop = setInterval(() => this.cycle(false), 2200);
+      return;
+    }
+    if (m === 'Bar taştı') {
+      this.halt();
+      this.setState({ phase: 'ok', n: 0, i: 9, left: 0.9, pick: 3, gain: 99, bonus: 15, streak: 10, raw: 984, bonusSum: 105, right: 10, wrong: 0, late: 0, drop: 'none', dropX: 0 });
+      return;
+    }
+    this.begin();
+  }
+  cap() { return this.Q.length * this.P.B; }
+  cycle(addBonus) {
+    const s = this.state, G = this.G;
+    const before = addBonus ? s.bonusSum : s.bonusSum - s.bonus;
+    const x = G.x0 + G.w * Math.min(1, (s.raw + before) / this.cap());
+    this.setState({ drop: 'start', dropX: x });
+    this.d1 = setTimeout(() => this.setState({ drop: 'fall' }), 50);
+    this.d2 = setTimeout(() => this.setState(addBonus ? { drop: 'land', bonusSum: this.state.bonusSum + this.state.bonus } : { drop: 'land' }), 760);
+    this.d3 = setTimeout(() => this.setState({ drop: 'none' }), 1280);
+  }
+  begin() {
+    this.halt();
+    this.setState(this.fresh());
+    let n = 3;
+    this.tick = setInterval(() => { n -= 1; if (n > 0) this.setState({ n: n }); else this.ask(0); }, 1000);
+  }
+  ask(i) {
+    this.halt();
+    this.setState({ phase: 'read', i: i, left: 1, pick: -1, gain: 0, bonus: 0, drop: 'none' });
+    this.wait = setTimeout(() => this.go(), this.P.read);
+  }
+  go() {
+    this.halt();
+    this.t0 = Date.now();
+    this.setState({ phase: 'q' });
+    this.tick = setInterval(() => {
+      const left = 1 - (Date.now() - this.t0) / (this.P.T * 1000);
+      if (left <= 0) this.answer(-1); else this.setState({ left: left });
+    }, 100);
+  }
+  answer(j) {
+    const s = this.state, P = this.P;
+    if (s.phase !== 'q') return;
+    this.halt();
+    if (j >= 0) this.used = true;
+    const ok = j === this.Q[s.i].a;
+    const t = (Date.now() - this.t0) / 1000;
+    const f = 1 - Math.min(1, Math.max(0, (t - P.g) / (P.T - P.g)));
+    const streak = ok ? s.streak + 1 : 0;
+    const gain = ok ? Math.round(P.B * (P.c + (1 - P.c) * f)) : 0;
+    const bonus = ok ? Math.round(P.B * P.s * Math.min(streak - 1, P.K)) : 0;
+    this.setState({ phase: ok ? 'ok' : (j < 0 ? 'late' : 'bad'), pick: j, left: Math.max(0, 1 - t / P.T), gain: gain, bonus: bonus, streak: streak, raw: s.raw + gain, right: s.right + (ok ? 1 : 0), wrong: s.wrong + (ok || j < 0 ? 0 : 1), late: s.late + (j < 0 ? 1 : 0) });
+    if (bonus > 0) this.cycle(true);
+    this.wait = setTimeout(() => {
+      const next = this.state.i + 1;
+      if (next < this.Q.length) { this.ask(next); return; }
+      this.setState({ phase: 'end' });
+      if (!this.used) this.wait = setTimeout(() => this.begin(), 6000);
+    }, 1300);
+  }
+  renderVals() {
+    const s = this.state, q = this.Q[s.i], P = this.P, G = this.G;
+    const shown = s.phase === 'ok' || s.phase === 'bad' || s.phase === 'late';
+    const cap = this.cap();
+    const frac = (s.raw + s.bonusSum) / cap;
+    const over = frac > 1;
+    const rawPct = Math.min(100, s.raw / cap * 100);
+    const bonusPct = Math.max(0, Math.min(100 - rawPct, s.bonusSum / cap * 100));
+    const k = Math.min(s.streak, P.K + 1);
+    const isMax = k >= P.K + 1;
+    const badgeBg = isMax ? 'linear-gradient(180deg, #fff6c2, #ffd23f 45%, #f28c00)' : this.LADDER[Math.max(0, k - 2)];
+    const atStart = s.drop === 'start';
+    const dx = atStart ? G.badgeX : s.dropX, dy = atStart ? G.badgeY - 6 : G.barTop + 4;
+    const reading = s.phase === 'read';
+    const base = 'width: 100%; min-height: 60px; border-radius: 20px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; font: 800 18px Nunito, sans-serif; text-align: left; transition: background .15s, opacity .2s; ';
+    const look = {
+      idle: 'border: 0; background: #ffffff; color: #0b2545; box-shadow: 0 5px 0 #c9def0' + (reading ? '; opacity: .6; pointer-events: none' : ''),
+      ok: 'border: 0; background: #178543; color: #ffffff; box-shadow: 0 5px 0 #0f5f2f',
+      reveal: 'border: 3px solid #3ccf6e; background: #e3f9ea; color: #0b2545; box-shadow: 0 5px 0 #24a052',
+      bad: 'border: 0; background: #c8303d; color: #ffffff; box-shadow: 0 5px 0 #94202b',
+      dim: 'border: 0; background: #ffffff; color: #0b2545; box-shadow: 0 5px 0 #c9def0; opacity: .5'
+    };
+    const faces = ['#5aa9f5', '#ffcf3d', '#3ccf6e', '#ff8fb1'];
+    const key = 'width: 36px; height: 36px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 16px Nunito, sans-serif; color: #0b2545; ';
+    const T = [0.3, 0.6, 0.8];
+    return {
+      isCount: s.phase === 'count', is3: s.n === 3, is2: s.n === 2, is1: s.n === 1,
+      isEnd: s.phase === 'end', isRead: reading, isAsk: s.phase === 'q' || s.phase === 'count',
+      isOk: s.phase === 'ok', isBad: s.phase === 'bad', isLate: s.phase === 'late',
+      num: s.i + 1, total: this.Q.length, topic: q.k, question: q.t,
+      answers: q.o.map((t, j) => {
+        let l = 'idle';
+        if (shown) l = j === q.a ? (j === s.pick ? 'ok' : 'reveal') : (j === s.pick ? 'bad' : 'dim');
+        return { t: t, key: 'ABCD'[j], isOk: l === 'ok' || l === 'reveal', isBad: l === 'bad', cls: l === 'bad' ? 'shake' : (l === 'ok' ? 'pop' : ''), style: base + look[l], keyStyle: key + 'background: ' + (l === 'ok' || l === 'bad' ? '#ffffff' : faces[j]), pick: () => this.answer(j) };
+      }),
+      secs: Math.ceil(s.left * P.T),
+      barStyle: 'height: 100%; border-radius: 999px; width: ' + (s.left * 100).toFixed(1) + '%; background: ' + (s.left > 0.3 ? '#ffcf3d' : '#ff6b57') + '; transition: width .1s linear, background .3s',
+      gainText: '+' + s.gain,
+      raw: s.raw.toLocaleString('tr-TR'), rawNum: s.raw, cap: cap,
+      hasStreak: s.streak >= 2, badgeText: 'x' + k, badgeLabel: isMax ? 'En yüksek seri' : 'Seri ' + k,
+      badgeCls: s.phase === 'ok' ? 'boing' : '', badgeWrapCls: isMax ? 'maxp' : '',
+      badgeStyle: 'display: flex; align-items: center; gap: 3px; height: 34px; padding: 0 12px 0 7px; box-sizing: border-box; border-radius: 999px; background: ' + badgeBg + '; border: 2.5px solid #ffffff; box-shadow: 0 3px 0 rgba(11,37,69,.35), 0 0 0 2px #0b2545; font-family: \'Baloo 2\', sans-serif; font-size: 21px; line-height: 1; font-weight: 800; color: #0b2545',
+      isOver: over, wobCls: over ? 'wob' : '', glowCls: over ? 'glowO' : '', jigCls: over ? 'jig' : '',
+      rawStyle: 'position: absolute; top: 0; bottom: 0; left: 0; width: ' + rawPct.toFixed(2) + '%; overflow: hidden; background: linear-gradient(180deg, #5fe08c, #2fb35f); box-shadow: inset 0 -4px 0 #1f8f4a, 0 0 10px rgba(60,207,110,.6); transition: width .6s cubic-bezier(.2,.8,.2,1)',
+      bonusStyle: 'position: absolute; top: 0; bottom: 0; overflow: hidden; left: ' + rawPct.toFixed(2) + '%; width: ' + bonusPct.toFixed(2) + '%; background: linear-gradient(180deg, #fff6c2, #ffd23f 45%, #f28c00); box-shadow: inset 0 -4px 0 #d07a00, 0 0 12px rgba(255,190,40,.9); transition: left .6s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1)',
+      marks: T.map((t) => {
+        const lit = frac >= t;
+        return { lit: lit, cls: lit ? 'lit' : '', fill: lit ? 'url(#os-gold)' : 'url(#os-off)', box: 'position: absolute; top: -6px; left: calc(' + (t * 100) + '% - 16px); width: 32px; height: 32px' };
+      }),
+      stars: T.map((t) => ({ fill: frac >= t ? 'url(#os-gold)' : '#e3ecf4' })),
+      showDrop: s.drop === 'start' || s.drop === 'fall',
+      dropStyle: 'position: absolute; z-index: 4; left: ' + (dx - 10).toFixed(1) + 'px; top: ' + (dy - 26).toFixed(1) + 'px; filter: drop-shadow(0 0 5px rgba(255,190,40,.9)); pointer-events: none; transition: ' + (s.drop === 'fall' ? 'left .7s linear, top .7s cubic-bezier(.55,0,1,.45)' : 'none'),
+      showSplash: s.drop === 'land',
+      splashStyle: 'position: absolute; z-index: 4; left: ' + (s.dropX - 14).toFixed(1) + 'px; top: ' + (G.barTop - 4) + 'px; width: 28px; height: 14px; border-radius: 50%; border: 2.5px solid #ffd23f; box-shadow: 0 0 10px rgba(255,190,40,.9); pointer-events: none',
+      right: s.right, wrong: s.wrong, late: s.late,
+      again: () => { this.used = true; this.begin(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

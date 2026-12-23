@@ -1,0 +1,59 @@
+# Akıllı Rehber sunucu koruması: uygunsuz sözcük listesi (B5 görev 8).
+#
+# - Yazım AKSANSIZDIR (ASCII'ye katlanmış, küçük harf): "ş" → "s", "ı" → "i" …
+#   Eşleşme katlanmış metnin TAM parçasıyladır (sözcük içinde alt dizi aranmaz).
+# - Sonu "*" ile biten satır önektir: o kökle başlayan her parça eşleşir.
+# - Katlanınca başka bir anlama gelen kısa biçimler BİLEREK YOK: "şık" (cevap
+#   şıkkı) "sik", "mal" (zekâtta mal), "göt"/"got", "piç"/"pic" gibi. Dinî
+#   terimlerde yanlış pozitif olmaması test edilir (inappropriate_filter_test).
+# - Metin hiçbir ikinci tarafa gönderilmez; denetim yalnız bu dosyayla yapılır.
+amk
+aq
+amina
+aminakoyim
+aminakoyayim
+amcik*
+orospu*
+yarrak*
+yarak
+siktir
+siktirgit
+sikerim
+sikeyim
+# "sikis*" öneki ve "sikim" BİLEREK YOK: katlanınca "sıkıştım", "sıkıştı",
+# "sıkışık", "sıkıştırma", "bir sıkım" ile karışır. Yalnız karışmayan (ön
+# ünlülü) tam biçimler:
+sikise
+sikiste
+sikisler
+sikismek
+sikisme
+sikisen
+sikisecek
+pezevenk*
+kahpe*
+gotveren*
+ibne
+yavsak*
+kaltak*
+surtuk*
+gavat*
+serefsiz*
+pust
+dalyarak*
+ananisikeyim
+bok
+boktan
+gerizekali*
+# Cinsel içerik: küçük ve TAM EŞLEŞMELİ liste (önek yok). Fıkıh ve sayı
+# sözcükleri ("seksen", "gusül", "cünüp", "cünüplük", "ihtilam") yakalanmaz;
+# test edilir.
+seks
+seksi
+sex
+sexy
+porno
+porn
+pornografi
+pornografik
+erotik

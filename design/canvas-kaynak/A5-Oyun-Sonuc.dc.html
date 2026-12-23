@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A5 · Oyun · Sonuç</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bg{background:#1673c9 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.13%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpolygon%20points%3D%2232.00%2C19.00%2035.81%2C22.81%2041.19%2C22.81%2041.19%2C28.19%2045.00%2C32.00%2041.19%2C35.81%2041.19%2C41.19%2035.81%2C41.19%2032.00%2C45.00%2028.19%2C41.19%2022.81%2C41.19%2022.81%2C35.81%2019.00%2C32.00%2022.81%2C28.19%2022.81%2C22.81%2028.19%2C22.81%22%2F%3E%20%3Cpolygon%20points%3D%220.00%2C-13.00%203.81%2C-9.19%209.19%2C-9.19%209.19%2C-3.81%2013.00%2C0.00%209.19%2C3.81%209.19%2C9.19%203.81%2C9.19%200.00%2C13.00%20-3.81%2C9.19%20-9.19%2C9.19%20-9.19%2C3.81%20-13.00%2C0.00%20-9.19%2C-3.81%20-9.19%2C-9.19%20-3.81%2C-9.19%22%2F%3E%3Cpolygon%20points%3D%2264.00%2C-13.00%2067.81%2C-9.19%2073.19%2C-9.19%2073.19%2C-3.81%2077.00%2C0.00%2073.19%2C3.81%2073.19%2C9.19%2067.81%2C9.19%2064.00%2C13.00%2060.19%2C9.19%2054.81%2C9.19%2054.81%2C3.81%2051.00%2C0.00%2054.81%2C-3.81%2054.81%2C-9.19%2060.19%2C-9.19%22%2F%3E%20%3Cpolygon%20points%3D%220.00%2C51.00%203.81%2C54.81%209.19%2C54.81%209.19%2C60.19%2013.00%2C64.00%209.19%2C67.81%209.19%2C73.19%203.81%2C73.19%200.00%2C77.00%20-3.81%2C73.19%20-9.19%2C73.19%20-9.19%2C67.81%20-13.00%2C64.00%20-9.19%2C60.19%20-9.19%2C54.81%20-3.81%2C54.81%22%2F%3E%3Cpolygon%20points%3D%2264.00%2C51.00%2067.81%2C54.81%2073.19%2C54.81%2073.19%2C60.19%2077.00%2C64.00%2073.19%2C67.81%2073.19%2C73.19%2067.81%2C73.19%2064.00%2C77.00%2060.19%2C73.19%2054.81%2C73.19%2054.81%2C67.81%2051.00%2C64.00%2054.81%2C60.19%2054.81%2C54.81%2060.19%2C54.81%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.16%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%220%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2232%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2232%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2264%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%20%3C%2Fsvg%3E") repeat;background-size:64px 64px}
+a{color:#0b2545}a:hover{color:#1673c9}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+@keyframes starin{0%{transform:scale(0) rotate(-40deg);opacity:0}55%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.s1{animation:starin .6s cubic-bezier(.2,.9,.3,1.3) .2s both}
+.s2{animation:starin .6s cubic-bezier(.2,.9,.3,1.3) .5s both}
+.s3{animation:starin .6s cubic-bezier(.2,.9,.3,1.3) .8s both}
+@media (prefers-reduced-motion:reduce){.s1,.s2,.s3{animation:none}}
+</style>
+</helmet>
+<div class="bg" style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 20px 0; display: flex; flex-direction: column; font-family: Nunito, sans-serif; color: #0b2545; overflow: hidden">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+    <linearGradient id="a5s-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c9"></stop><stop offset=".42" stop-color="#ffd23f"></stop><stop offset="1" stop-color="#f08a00"></stop></linearGradient>
+  </defs></svg>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; flex: none; position: relative; z-index: 1">
+    <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 36px; line-height: 1; color: #ffffff; text-shadow: 0 4px 0 rgba(11,37,69,.35)">MAŞALLAH!</h1>
+    <a href="Oyun-Ana.dc.html" aria-label="Ana sayfaya dön" style="width: 48px; height: 48px; border-radius: 16px; background: #ffffff; box-shadow: 0 5px 0 #c9def0; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+  </div>
+
+  <div class="scroll" style="margin: 0 -20px; padding: 0 20px 10px">
+    <div style="position: relative; height: 214px; margin-top: 2px">
+      <svg width="330" height="330" viewBox="0 0 200 200" style="position: absolute; left: 10px; top: -46px; opacity: .13; pointer-events: none" aria-hidden="true"><g fill="#ffffff"><path d="M100 100L91 0h18z" transform="rotate(0 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(30 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(60 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(90 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(120 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(150 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(180 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(210 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(240 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(270 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(300 100 100)"></path><path d="M100 100L91 0h18z" transform="rotate(330 100 100)"></path></g></svg>
+      <div style="position: absolute; left: 87px; top: 34px; width: 176px; height: 176px; box-sizing: border-box; border-radius: 50%; background: linear-gradient(180deg, #fff7c9, #ffd23f 45%, #f08a00); border: 3px solid #0b2545; box-shadow: 0 8px 0 rgba(11,37,69,.3); display: flex; align-items: center; justify-content: center">
+        <div style="width: 148px; height: 148px; border-radius: 50%; background: #ffffff; box-shadow: inset 0 5px 0 #d5e6f3; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 14px; box-sizing: border-box">
+          <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: {{ totalSize }}; line-height: 1">{{ total }}</span>
+          <span style="font-size: 14px; font-weight: 900; color: #4a6584">Toplam</span>
+        </div>
+      </div>
+      <div role="img" aria-label="{{ starsLabel }}">
+        <svg class="s1" width="58" height="58" viewBox="0 0 24 24" style="position: absolute; left: 70px; top: 27px; rotate: -18deg" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="url(#a5s-gold)" stroke="#0b2545" stroke-width="1.2" stroke-linejoin="round"></path><ellipse cx="9.4" cy="8.8" rx="2.3" ry="1.1" fill="#ffffff" opacity=".9" transform="rotate(-30 9.4 8.8)"></ellipse></svg>
+        <svg class="s2" width="76" height="76" viewBox="0 0 24 24" style="position: absolute; left: 137px; top: -3px; rotate: 0deg" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="url(#a5s-gold)" stroke="#0b2545" stroke-width="1.2" stroke-linejoin="round"></path><ellipse cx="9.4" cy="8.8" rx="2.3" ry="1.1" fill="#ffffff" opacity=".9" transform="rotate(-30 9.4 8.8)"></ellipse></svg>
+        <sc-if value="{{ threeStars }}" hint-placeholder-val="{{ false }}"><svg class="s3" width="58" height="58" viewBox="0 0 24 24" style="position: absolute; left: 222px; top: 27px; rotate: 18deg" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="url(#a5s-gold)" stroke="#0b2545" stroke-width="1.2" stroke-linejoin="round"></path><ellipse cx="9.4" cy="8.8" rx="2.3" ry="1.1" fill="#ffffff" opacity=".9" transform="rotate(-30 9.4 8.8)"></ellipse></svg></sc-if>
+        <sc-if value="{{ twoStars }}" hint-placeholder-val="{{ true }}"><svg class="" width="58" height="58" viewBox="0 0 24 24" style="position: absolute; left: 222px; top: 27px; rotate: 18deg" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="#c9def0" stroke="#0b2545" stroke-width="1.2" stroke-linejoin="round"></path></svg></sc-if>
+      </div>
+    </div>
+
+    <div style="position: relative; width: 310px; align-self: center; margin-top: 8px">
+      <div aria-hidden="true" style="position: relative; height: 22px; box-sizing: border-box; border: 2px solid #0b2545; border-radius: 999px; background: #eef6fd; overflow: hidden">
+        <div style="{{ rawStyle }}"></div>
+        <div style="{{ bonusStyle }}"></div>
+        <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 0; bottom: 0; right: 0; width: 10.5%; background: linear-gradient(90deg, #ff8fb1, #9b7bf0 55%, #7556d1)"></div></sc-if>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" style="position: absolute; left: 30%; top: 3px; margin-left: -8px" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="#ffffff" stroke="#0b2545" stroke-width="2" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" style="position: absolute; left: 60%; top: 3px; margin-left: -8px" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="#ffffff" stroke="#0b2545" stroke-width="2" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" style="position: absolute; left: 80%; top: 3px; margin-left: -8px" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="#ffffff" stroke="#0b2545" stroke-width="2" stroke-linejoin="round"></path></svg>
+      <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -14px; bottom: 30px; rotate: 6deg; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; background: #ffcf3d; border: 2px solid #0b2545; border-radius: 12px; padding: 6px 9px; box-shadow: 0 3px 0 #0b2545">Bar taştı!</span></sc-if>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 28px; box-shadow: 0 6px 0 #c9def0; margin-top: 16px; padding: 0 16px; display: flex; flex-direction: column">
+      <div style="{{ sumStyle }}">
+        <span style="display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #0b2545">{{ correct }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.2; color: #4a6584">Doğru cevap puanları</span></span>
+        <sc-if value="{{ hasPenalty }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #c8303d">{{ penalty }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.2; color: #4a6584">Yanlış cevap cezası</span></span></sc-if>
+        <span aria-hidden="true" style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2; color: #4a6584">+</span>
+        <span style="display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #0b2545">{{ bonus }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.2; color: #4a6584">Seri bonusu</span></span>
+      </div>
+
+      <div style="padding: 7px 0 8px; border-bottom: 2px solid #eef6fd; display: flex; flex-direction: column; gap: 3px">
+        <span style="align-self: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.2">{{ correctOfTotal }}</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1.15fr 1.35fr; align-items: start">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center"><span style="display: flex; align-items: center; gap: 5px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #3ccf6e"></span>{{ nCorrect }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.15; color: #4a6584">Doğru</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center"><span style="display: flex; align-items: center; gap: 5px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c8303d"></span>{{ nWrong }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.15; color: #4a6584">Yanlış</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center"><span style="display: flex; align-items: center; gap: 5px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #c9def0"></span>{{ nEmpty }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.15; color: #4a6584">Boş</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center"><span style="display: flex; align-items: center; gap: 5px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #ff8a1f"></span>{{ streak }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.15; color: #4a6584">En uzun seri</span></span><span style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center"><span style="display: flex; align-items: center; gap: 5px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; line-height: 1.15; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #5aa9f5"></span>{{ avg }}</span><span style="font-size: 12px; font-weight: 800; line-height: 1.15; color: #4a6584">Ortalama süre</span></span>
+        </div>
+      </div>
+
+      <sc-if value="{{ ranked }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: stretch; gap: 12px; padding: 8px 0; border-bottom: 2px solid #eef6fd">
+          <span style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
+            <span style="font-size: 12.5px; font-weight: 800; color: #4a6584">Genel puana ekleniyor</span>
+            <span style="display: flex; align-items: center; gap: 6px; white-space: nowrap">
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 17px; color: #4a6584">{{ before }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a6584" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 25px; line-height: 1.2">{{ general }}</span>
+              <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; line-height: 1; background: #ffcf3d; border-radius: 999px; padding: 5px 8px; box-shadow: 0 3px 0 #d9a514">{{ added }}</span>
+            </span>
+          </span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; border-left: 2px solid #eef6fd; padding-left: 8px">
+            <span style="font-size: 12px; font-weight: 800; color: #4a6584; text-align: right">Bu haftaki puan</span>
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.3">{{ week }}</span>
+          </span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notRanked }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-bottom: 2px solid #eef6fd; font-size: 14px; font-weight: 900; color: #4a6584"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a6584" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12c2.5-4 5.5-6 9-6s6.5 2 9 6c-2.5 4-5.5 6-9 6s-6.5-2-9-6zM4 20L20 4"></path></svg>Sıralamaya girmez</div>
+      </sc-if>
+
+      <a href="A5-Oyun-Rozetler.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 4px 0; text-decoration: none; color: #0b2545">
+        <svg width="48" height="48" viewBox="0 0 48 52" aria-hidden="true" style="flex: none"><path d="M13 26L8 50l8-4 6 5 4-22zM35 26l5 24-8-4-6 5-4-22z" fill="#c8303d" stroke="#0b2545" stroke-width="2" stroke-linejoin="round"></path><circle cx="24" cy="21" r="19" fill="#ffcf3d" stroke="#0b2545" stroke-width="2"></circle><circle cx="24" cy="21" r="13.5" fill="#fff7c9"></circle><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" transform="translate(13.2 10) scale(.9)" fill="#ffd23f" stroke="#0b2545" stroke-width="1.7" stroke-linejoin="round"></path></svg>
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2; min-width: 0">
+          <span style="display: flex; align-items: center; flex-wrap: wrap; column-gap: 8px"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">{{ badgeName }}</span><span style="font-size: 12px; font-weight: 900; background: #ffcf3d; border-radius: 999px; padding: 0 8px">Yeni rozet!</span></span>
+          <span style="font-size: 12.5px; font-weight: 700; color: #4a6584">{{ badgeDesc }}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a6584" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <div style="flex: none; display: flex; flex-direction: column; gap: 11px; padding-bottom: 24px">
+    <a href="Oyun-Soru.dc.html" style="height: 56px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: #3ccf6e; box-shadow: 0 7px 0 #24a052; color: #0b2545; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; text-decoration: none">Tekrar oyna</a>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-if value="{{ hasMistakes }}" hint-placeholder-val="{{ true }}"><a href="A5-Oyun-Yanlislar.dc.html" style="height: 50px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: #ffffff; box-shadow: 0 5px 0 #c9def0; color: #0b2545; font-weight: 900; font-size: 14.5px; text-decoration: none">Yanlışları incele</a></sc-if>
+      <sc-if value="{{ noMistakes }}" hint-placeholder-val="{{ false }}"><span style="height: 50px; box-sizing: border-box; border-radius: 18px; background: #eef6fd; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; line-height: 1.2; font-weight: 900; padding: 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#178543" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Bu yarışmada yanlışın yok.</span></sc-if>
+      <a href="A5-Oyun-Siralama.dc.html" style="height: 50px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: #ffcf3d; box-shadow: 0 5px 0 #d9a514; color: #0b2545; font-weight: 900; font-size: 14.5px; text-decoration: none">Sıralamaya bak</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["Cezalı tur","Bar taştı","Süresiz (puana girmez)"],"default":"Cezalı tur"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Puanlama v2 örnekleri: docs/03 Örnek A (cezalı: 727 − 33 + 21 = 715) ve Örnek C (taşma: 1.000 + 105 = 1.105).
+    const D = {
+      'Cezalı tur': { correct: '727', penalty: '−33', bonus: '21', total: '715', raw: 69.4, bon: 2.1, over: false, stars: 2, ranked: true, mistakes: true, n: [8, 1, 1], streak: 3, avg: '4,0 sn', before: '12.480', general: '13.195', week: '2.140', badge: '7 Gün Serisi', desc: 'Art arda 7 gün, her gün en az bir yarışma tamamla.' },
+      'Bar taştı': { correct: '1.000', penalty: null, bonus: '105', total: '1.105', raw: 100, bon: 0, over: true, stars: 3, ranked: true, mistakes: false, n: [10, 0, 0], streak: 10, avg: '0,9 sn', before: '12.480', general: '13.585', week: '2.530', badge: 'Seri Şampiyonu', desc: 'Bir yarışmada art arda 10 doğru cevap ver.' },
+      'Süresiz (puana girmez)': { correct: '800', penalty: null, bonus: '21', total: '821', raw: 80, bon: 2.1, over: false, stars: 3, ranked: false, mistakes: true, n: [8, 2, 0], streak: 3, avg: '7,4 sn', before: '', general: '', week: '', badge: 'Sabırlı Okuyucu', desc: 'En az 10 soruluk 10 süresiz yarışma tamamla.' }
+    };
+    const d = D[this.props.durum ?? 'Cezalı tur'] || D['Cezalı tur'];
+    return {
+      sumStyle: 'display: grid; grid-template-columns: ' + (d.penalty ? '1fr 1fr 14px 1fr' : '1fr 14px 1fr') + '; column-gap: 6px; align-items: start; padding: 10px 0 9px; border-bottom: 2px solid #eef6fd',
+      correct: d.correct, hasPenalty: !!d.penalty, penalty: d.penalty || '', bonus: d.bonus,
+      total: d.total, totalSize: d.total.length > 3 ? '48px' : '62px', isOver: d.over, threeStars: d.stars === 3, twoStars: d.stars === 2,
+      starsLabel: d.stars + ' yıldız', correctOfTotal: '10 sorudan ' + d.n[0] + ' doğru', nCorrect: d.n[0], nWrong: d.n[1], nEmpty: d.n[2], streak: d.streak, avg: d.avg,
+      ranked: d.ranked, notRanked: !d.ranked, added: '+' + d.total, before: d.before, general: d.general, week: d.week,
+      badgeName: d.badge, badgeDesc: d.desc, hasMistakes: d.mistakes, noMistakes: !d.mistakes,
+      rawStyle: 'position: absolute; top: 0; bottom: 0; left: 0; width: ' + d.raw + '%; background: #3ccf6e; box-shadow: inset 0 -4px 0 #24a052',
+      bonusStyle: 'position: absolute; top: 0; bottom: 0; left: ' + d.raw + '%; width: ' + d.bon + '%; background: linear-gradient(180deg, #fff7c9, #ffd23f 45%, #f08a00)'
+    };
+  }
+}
+</script>
+</body>
+</html>

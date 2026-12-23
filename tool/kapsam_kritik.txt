@@ -1,0 +1,45 @@
+# Kritik Dal 1 dosyaları: dosya başına satır ≥ %95, dal ≥ %90 (tool/kapsam.dart).
+# Listedeki bir dosya bulunamazsa ya da kapsam verisi yoksa kapı düşer.
+
+# Puanlama
+packages/ilim_core/lib/src/scoring/scoring_policy.dart
+packages/ilim_core/lib/src/scoring/streak_rules.dart
+packages/ilim_core/lib/src/round/round_scorer.dart
+packages/ilim_core/lib/src/stats/score_breakdown.dart
+
+# Tur motoru
+packages/ilim_core/lib/src/round/round_engine.dart
+
+# Soru seçimi
+packages/ilim_core/lib/src/content/question_selection.dart
+packages/ilim_core/lib/src/round/review_round_question_source.dart
+packages/ilim_offline_data/lib/src/content/drift_question_repository.dart
+
+# Soru doğrulama
+tools/icerik_cli/lib/src/validate/soru_kurallari.dart
+tools/icerik_cli/lib/src/validate/metin_kurallari.dart
+tools/icerik_cli/lib/src/validate/benzerlik.dart
+tools/icerik_cli/lib/src/validate/onay_kurallari.dart
+tools/icerik_cli/lib/src/kaynak_kaydi.dart
+
+# Profil ve tur depoları
+packages/ilim_offline_data/lib/src/user/drift_profile_repository.dart
+packages/ilim_offline_data/lib/src/user/drift_round_repository.dart
+
+# Göç ve geri tarama
+packages/ilim_offline_data/lib/src/user/user_database.dart
+packages/ilim_offline_data/lib/src/user/a5_backfill.dart
+
+# Paket kurucu (üretim ve cihaza kurma)
+tools/icerik_cli/lib/src/pack/pack_builder.dart
+tools/icerik_cli/lib/src/pack/release_gate.dart
+tools/icerik_cli/lib/src/verify/verify_pack.dart
+tools/icerik_cli/lib/src/verify/zip_reader.dart
+packages/ilim_offline_data/lib/src/content/content_hash.dart
+packages/ilim_offline_data/lib/content_pack_writer.dart
+packages/ilim_offline_data/lib/src/pack/content_pack_installer.dart
+
+# Veri dayanıklılığı: bozukluk ayrımı, kenara alma/silme, kurtarma kapısı
+packages/ilim_offline_data/lib/src/user/user_db_health.dart
+packages/ilim_offline_data/lib/src/user/user_data_vault.dart
+packages/ilim_offline_data/lib/src/user/file_parent_gate_store.dart

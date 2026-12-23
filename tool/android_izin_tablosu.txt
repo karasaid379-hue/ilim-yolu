@@ -1,0 +1,8 @@
+# Birleşik release manifesti izin tablosu (A7). tool/manifest_kontrol.sh yalnız
+# "İzinli" satırları kabul eder; tabloda olmayan her izin ayrı onay ister.
+# ${applicationId} derlemenin uygulama kimliğiyle değiştirilir.
+# izin|kaynak|gerekçe|çocuk etkisi|durum
+android.permission.INTERNET|-|Dal 1 çevrimdışı çalışır|Ağ üzerinden veri çıkışı mümkün olurdu|Yasak
+android.permission.RECORD_AUDIO|-|Sesli komut yok (ADR 0016)|Çocuğun sesi kaydedilebilirdi|Yasak
+com.google.android.gms.permission.AD_ID|-|Reklam ve analitik yok|Reklam kimliğiyle izleme olurdu|Yasak
+${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION|androidx.core (birleştirme raporuyla doğrulanır)|Uygulamanın kendi iç alıcı koruması (signature); veri erişimi vermez|Yok|İzinli

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- YALNIZ DEBUG YAPISI (B5, ADR 0023): çevrimiçi giriş noktasının
+     (lib/main_online.dart) yerel geliştirme ve sunum sunucusuna düz HTTP ile
+     bağlanabilmesi için. Release ve profile yapılarına girmez; yayın
+     manifestleri tool/sinir_kontrol.sh ve tool/manifest_kontrol.sh ile
+     denetlenir. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

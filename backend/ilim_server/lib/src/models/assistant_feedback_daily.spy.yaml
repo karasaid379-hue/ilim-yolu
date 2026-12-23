@@ -1,0 +1,24 @@
+### "Yanlış anladı" günlük toplamı (ADR 0024 §7).
+###
+### Tekil bildirim tutulmaz; yalnız gün başına sayı. intentJson kanonik niyet
+### JSON'udur ve kapalı değer kümesinden oluşur (konu kimlikleri, sayı,
+### zorluk, mod); kullanıcı metni, profil ve kurulum bilgisi YOKTUR.
+### Saklama 12 ay (günlük temizlik). İstemciye GİTMEZ (serverOnly).
+class: AssistantFeedbackDaily
+table: assistant_feedback_daily
+serverOnly: true
+fields:
+  ### UTC günü (00.00).
+  day: DateTime
+  providerId: String
+  modelId: String
+  promptVersion: String
+  intentSchemaVersion: int
+  ### Niyet türü (create_round, review_mistakes, unclear, refuse).
+  intentKind: String
+  intentJson: String
+  reportCount: int, default=0
+indexes:
+  assistant_feedback_daily_key_idx:
+    fields: day, providerId, modelId, promptVersion, intentSchemaVersion, intentJson
+    unique: true

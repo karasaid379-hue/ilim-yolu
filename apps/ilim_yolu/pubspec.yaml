@@ -1,0 +1,44 @@
+name: ilim_yolu
+description: "İlim Yolu uygulaması."
+publish_to: none
+resolution: workspace
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  ilim_audio: any
+  ilim_core: any
+  ilim_features: any
+  ilim_l10n: any
+  ilim_offline_data: any
+  # Dal 2: yalnız lib/main_online.dart ve lib/online/ kullanır
+  # (tool/sinir_kontrol.sh); çevrimdışı giriş noktası import etmez.
+  ilim_online_data: any
+  ilim_online_features: any
+  ilim_ui: any
+  material_ui: ^1.13.0
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_driver:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    # İçerik paketi burada üretilir (bkz. assets/content/notlar/OKU-BENI.md).
+    - assets/content/

@@ -1,0 +1,180 @@
+-- user.db: kullanıcı verisi. Yalnızca cihazda kalır.
+-- Şema değişikliğinde UserDatabase.schemaVersion artırılır, ardından paket
+-- klasöründe `dart run drift_dev make-migrations` çalıştırılır.
+-- Zaman damgaları UTC'dir: epoch'tan beri mikrosaniye.
+-- Profil silinince ona bağlı bütün satırlar ON DELETE CASCADE ile silinir
+-- (her bağlantıda PRAGMA foreign_keys = ON gerekir).
+
+-- AUTOINCREMENT: silinen profilin kimliği yeni profile verilmez.
+CREATE TABLE profiles (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER NOT NULL,
+    -- AgeLevel adı; yaştan türetilir.
+    level TEXT NOT NULL,
+    -- ThemeChoice adı.
+    theme_mode TEXT NOT NULL,
+    avatar_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    last_used_at INTEGER NOT NULL,
+    -- Görünüm tercihleri (şema v2). CamAppearance adı; anahtarlar uygulama
+    -- tercihidir, platform ayarıyla VEYA'lanır.
+    cam_appearance TEXT NOT NULL DEFAULT 'system',
+    reduce_motion BOOLEAN NOT NULL DEFAULT 0,
+    reduce_transparency BOOLEAN NOT NULL DEFAULT 0,
+    -- Yazı boyutu çarpanı 1.0–2.0, 0.1 adım (şema v3; v2'deki text_size
+    -- adının yerine).
+    text_scale REAL NOT NULL DEFAULT 1.0,
+    -- Ses, sesli okuma ve titreşim tercihleri (şema v6, A6). Yalnız cihazda
+    -- kalır, giden kutusuna girmez. Varsayılanlar göçte eski satırlara da
+    -- uygulanır (ALTER TABLE ADD COLUMN) ve SoundPrefs varsayılanlarıdır.
+    -- sound_muted: genel susturma; efekt ana anahtarından (sfx_enabled)
+    -- ayrıdır ve alttaki tercihlerin hiçbirini silmez.
+    sound_muted BOOLEAN NOT NULL DEFAULT 0,
+    sfx_enabled BOOLEAN NOT NULL DEFAULT 1,
+    sfx_correct BOOLEAN NOT NULL DEFAULT 1,
+    sfx_wrong BOOLEAN NOT NULL DEFAULT 1,
+    -- Düğme ve şık seçme sesi: varsayılan kapalı.
+    sfx_tap BOOLEAN NOT NULL DEFAULT 0,
+    sfx_streak BOOLEAN NOT NULL DEFAULT 1,
+    sfx_badge BOOLEAN NOT NULL DEFAULT 1,
+    sfx_round_end BOOLEAN NOT NULL DEFAULT 1,
+    -- Efekt ses düzeyi, 0–100.
+    sfx_volume INTEGER NOT NULL DEFAULT 80,
+    -- BackgroundSound saklama adı: off / nature / soft_tone. Bilinmeyen
+    -- değer okunurken off sayılır.
+    background_sound TEXT NOT NULL DEFAULT 'off',
+    -- Arka plan ses düzeyi, 0–100.
+    background_volume INTEGER NOT NULL DEFAULT 35,
+    -- Otomatik sesli okuma; NULL = yaş varsayılanı (1–6 yaş açık).
+    read_aloud BOOLEAN NULL,
+    haptics BOOLEAN NOT NULL DEFAULT 1,
+    -- Enstrümansız mod: ertelenmiş özellik, yalnız veri alanı.
+    instrument_free BOOLEAN NOT NULL DEFAULT 0,
+    -- "Yüksek kontrast" uygulama tercihi; platform ayarıyla VEYA'lanır.
+    high_contrast BOOLEAN NOT NULL DEFAULT 0
+) AS ProfileRow;
+
+CREATE TABLE profile_settings (
+    profile_id INTEGER NOT NULL PRIMARY KEY
+        REFERENCES profiles (id) ON DELETE CASCADE,
+    mixed BOOLEAN NOT NULL,
+    topic_ids_json TEXT NOT NULL,
+    difficulty TEXT NOT NULL,
+    count INTEGER NOT NULL,
+    mode TEXT NOT NULL,
+    penalty BOOLEAN NOT NULL,
+    remember BOOLEAN NOT NULL
+) AS ProfileSettingsRow;
+
+CREATE TABLE rounds (
+    run_id TEXT NOT NULL PRIMARY KEY,
+    profile_id INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE,
+    config_json TEXT NOT NULL,
+    source TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    pack_version TEXT NOT NULL,
+    started_at INTEGER NOT NULL,
+    finished_at INTEGER NOT NULL,
+    paused BOOLEAN NOT NULL,
+    raw_score INTEGER NOT NULL,
+    streak_bonus INTEGER NOT NULL,
+    score INTEGER NOT NULL,
+    bar_capacity INTEGER NOT NULL,
+    correct_count INTEGER NOT NULL,
+    wrong_count INTEGER NOT NULL,
+    late_count INTEGER NOT NULL,
+    best_streak INTEGER NOT NULL,
+    median_correct_ms INTEGER NULL,
+    -- Turun puanlama ayarı (şema v4, karar 15). Dal 2 sunucusu puanı yaş
+    -- bandından değil bu alanlardan yeniden hesaplar; yaş ve seviye yazılmaz.
+    -- Varsayılanlar yalnız göç içindir (ALTER TABLE ADD COLUMN, NOT NULL
+    -- sütuna varsayılan ister): v4'ten önceki satırlar puanlama v2 ile
+    -- yazılmıştır. Depo her sütunu açıkça yazar.
+    scoring_version INTEGER NOT NULL DEFAULT 2,
+    -- Cezaların toplamı (pozitif, bilgi amaçlı; raw_score'dan zaten düşülmüş).
+    penalty_points INTEGER NOT NULL DEFAULT 0,
+    -- Doğru ve yanlış cevapların ortalama süresi (ms); cevap yoksa NULL.
+    average_response_ms INTEGER NULL,
+    -- Garanti payı c (yüzde); v4'ten önceki satırlarda NULL.
+    guarantee_percent INTEGER NULL,
+    -- Göçte config_json'daki "penalty" değerinden doldurulur.
+    penalty_enabled BOOLEAN NOT NULL DEFAULT 0,
+    streak_step INTEGER NOT NULL DEFAULT 3,
+    streak_cap INTEGER NOT NULL DEFAULT 5,
+    -- Şema v5 (A5). Bayrakların kuralı ilim_core RoundRules'tadır; kayıt
+    -- anında yazılır, SQL yalnız okur. Varsayılanlar yalnız göç içindir.
+    -- RoundRules.countsTowardScore: genel ve haftalık puana girer.
+    counts_toward_score BOOLEAN NOT NULL DEFAULT 0,
+    -- RoundRules.qualifiesForFastest: "En hızlı" adayı.
+    speed_eligible BOOLEAN NOT NULL DEFAULT 0,
+    -- Turun bittiği andaki cihaz yerel günü (YYYY-MM-DD). Saat dilimi sonradan
+    -- değişse de sabit kalır. v4'ten kalan satırlarda a5 doldurmasına kadar
+    -- NULL.
+    local_day TEXT NULL
+) AS RoundRow;
+
+-- Geçmiş sayfalaması (keyset) ve "son turlar": profil, sonra bitiş ve run_id
+-- yeniden eskiye.
+CREATE INDEX rounds_profile_history
+    ON rounds (profile_id, finished_at DESC, run_id DESC);
+-- Haftalık tablolar: bütün profillerin belli bir andan sonraki turları.
+CREATE INDEX rounds_finished ON rounds (finished_at);
+-- Puan toplamları: profil başına yalnız sayılan turlar, dönem aralığıyla.
+CREATE INDEX rounds_profile_score
+    ON rounds (profile_id, counts_toward_score, finished_at);
+
+CREATE TABLE round_answers (
+    run_id TEXT NOT NULL REFERENCES rounds (run_id) ON DELETE CASCADE,
+    idx INTEGER NOT NULL,
+    question_id TEXT NOT NULL,
+    choice INTEGER NULL,
+    correct BOOLEAN NOT NULL,
+    reading_ms INTEGER NOT NULL,
+    answer_ms INTEGER NOT NULL,
+    points INTEGER NOT NULL,
+    bonus INTEGER NOT NULL,
+    -- Şema v5. Konu ve zorluk (Difficulty adı) bilinmiyorsa NULL: cevap,
+    -- filtreli tablolara ve konu sayımlarına girmez.
+    topic_id TEXT NULL,
+    difficulty TEXT NULL,
+    -- Turun finished_at değeri. Cevap sırasının tek tanımı:
+    -- answered_at, run_id, idx (profil ayrımlı).
+    answered_at INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (run_id, idx)
+) AS RoundAnswerRow;
+
+-- İlk cevap (konu sayımı) ve son cevap (çözülmemiş yanlış) sorguları: soru
+-- başına cevaplar, sıra tanımıyla dizili.
+CREATE INDEX answers_question_time
+    ON round_answers (question_id, answered_at, run_id, idx);
+
+-- AUTOINCREMENT: gönderici kimlikle işaretler; kimlik yeniden kullanılmaz.
+CREATE TABLE outbox (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    profile_id INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    sent_at INTEGER NULL
+) AS OutboxRow;
+
+CREATE INDEX outbox_pending ON outbox (sent_at, id);
+CREATE INDEX outbox_profile ON outbox (profile_id);
+
+CREATE TABLE badges (
+    profile_id INTEGER NOT NULL REFERENCES profiles (id) ON DELETE CASCADE,
+    badge_id TEXT NOT NULL,
+    earned_at INTEGER NOT NULL,
+    -- Kazandıran tur (şema v5); v4'ten kalan satırda boş.
+    run_id TEXT NOT NULL DEFAULT '',
+    -- Konu Ustası'nda konu grubu kimliği, öteki rozetlerde boş (şema v5).
+    -- NULL değil: SQLite'ta NULL'lar benzersizlik kısıtında eşit sayılmaz.
+    detail TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (profile_id, badge_id, detail)
+) AS BadgeRow;
+
+CREATE TABLE app_meta (
+    "key" TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+) AS AppMetaRow;

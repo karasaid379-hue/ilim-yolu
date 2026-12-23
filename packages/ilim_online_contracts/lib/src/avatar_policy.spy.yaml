@@ -1,0 +1,18 @@
+### Sunucunun yapay zekâ avatarı politikası (B6; plan §3.1). İstemci kendi 18+
+### kuralıyla bundan dar olanı uygular; bu uç yaş doğrulaması yapmaz.
+class: AvatarPolicy
+fields:
+  ### Özellik açık mı.
+  enabled: bool
+  ### İzinli kitle; yalnız `adults18`.
+  audience: String
+  ### Güncel avatar bilgilendirme sürümü (B5 bilgilendirmesinden ayrıdır).
+  disclosureVersion: int
+  ### Güncel veri işleme politikası sürümü.
+  processingPolicyVersion: int
+  ### İşlemi yapan sağlayıcının kimliği (görünen ad değil).
+  providerId: String
+  ### Sağlayıcının kullanıcıya gösterilen adı.
+  providerDisplayName: String
+  ### Sunucunun güncel avatar katalog sürümü.
+  catalogVersion: int

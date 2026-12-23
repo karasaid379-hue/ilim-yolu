@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Modern · A5 Yanlışları incele</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0e7c86}a:hover{color:#0a5c63}
+button{font-family:Manrope,sans-serif}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+.num{font-family:'Instrument Serif',serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 20px 24px; display: flex; flex-direction: column; gap: 8px; font-family: Manrope, sans-serif; color: #0f2430; background: #f6fafb; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 6px; min-height: 44px; flex: none">
+    <a href="A5-Modern-Sonuc.dc.html" aria-label="Geri" style="width: 44px; height: 44px; margin-left: -12px; flex: none; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; flex: 1; font-size: 22px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap">Yanlışları incele</h1>
+  </div>
+
+  <sc-if value="{{ hasMistakes }}" hint-placeholder-val="{{ true }}">
+    <div class="scroll" style="border-top: 1.5px solid #0f2430">
+      <sc-for list="{{ items }}" as="q" hint-placeholder-count="2">
+        <article style="{{ q.wrap }}">
+          <span class="num" style="font-size: 40px; line-height: .95; color: #0e7c86">{{ q.n }}</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+            <span style="font-size: 16.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.2px">{{ q.question }}</span>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 700; line-height: 1.35">
+              <span style="{{ q.givenStyle }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px" aria-hidden="true"><path d="{{ q.givenIcon }}"></path></svg>
+                <span>{{ q.given }}</span>
+              </span>
+              <span style="display: flex; gap: 8px; color: #14643f">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                <span>{{ q.correct }}</span>
+              </span>
+            </div>
+            <p style="margin: 2px 0 0; font-size: 13.5px; line-height: 1.6; color: #33505c">{{ q.explain }}</p>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; color: #546b77">
+              <svg width="14" height="14" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none" aria-hidden="true"><path d="M16 9c-3-2-7-2.5-11-2v17c4-.5 8 0 11 2 3-2 7-2.5 11-2V7c-4-.5-8 0-11 2z M16 9v17"></path></svg>
+              {{ q.source }}
+            </span>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <a href="Modern-Soru.dc.html" style="flex: none; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #0e7c86; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none">Bu soruları tekrar çözün</a>
+  </sc-if>
+
+  <sc-if value="{{ noMistakes }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#197a4f" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><path d="M7 12.5l3.5 3.5L17 9"></path></svg>
+      <span class="num" style="font-size: 28px; line-height: 1.25">Bu yarışmada yanlışınız yok.</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["Yanlışlar","Yanlış yok"],"default":"Yanlışlar"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const has = (this.props.durum ?? 'Yanlışlar') === 'Yanlışlar';
+    // Örnekler content/sorular/ornek-taslak.yaml'dan (abdest-0001, sart-0001; durum: taslak).
+    return {
+      hasMistakes: has, noMistakes: !has,
+      items: [
+        {
+          question: 'Hanefî mezhebine göre hangisi abdestin farzlarındandır?',
+          given: 'Sizin cevabınız: Ağza su vermek', correct: 'Doğru cevap: Yüzü yıkamak',
+          givenIcon: 'M6 6l12 12M18 6L6 18',
+          givenStyle: 'display: flex; gap: 8px; color: #a3261b',
+          explain: 'Hanefîlere göre abdestin farzları dörttür: yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın dörtte birini meshetmek ve ayakları topuklarla birlikte yıkamak. Ağza ve burna su vermek, kulakları meshetmek sünnettir.',
+          source: 'İlmihal I, TDV · Abdest'
+        },
+        {
+          question: 'Hangisi İslam\'ın beş şartından biri değildir?',
+          given: 'Cevap verilmedi', correct: 'Doğru cevap: Kurban kesmek',
+          givenIcon: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z M12 7.5V12l3 2',
+          givenStyle: 'display: flex; gap: 8px; color: #6b4f00',
+          explain: 'İslam\'ın şartları kelime-i şehâdet, namaz, oruç, zekât ve hacdır. Kurban kesmek önemli bir ibadettir ama bu beş şart arasında sayılmaz.',
+          source: 'İlmihal I, TDV'
+        }
+      ].map((q, k) => ({ ...q, n: k + 1, wrap: 'display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 16px 0 18px; ' + (k ? 'border-top: 1px solid #c3d2d9' : '') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

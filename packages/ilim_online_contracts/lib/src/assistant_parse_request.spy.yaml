@@ -1,0 +1,17 @@
+### Akıllı Rehber çevrimiçi anlama isteği (ADR 0024 §1). İZİN LİSTESİ: yalnız bu altı
+### alan. Yaş, ad, seviye, profil anahtarı, hesap kimliği ve cevap geçmişi YOKTUR
+### (ADR 0023 §4); alan eklemek gizlilik değerlendirmesi ister.
+class: AssistantParseRequest
+fields:
+  ### İstemci temizleyicisinden geçmiş komut metni (en çok 200 karakter; kırpılmaz).
+  text: String
+  ### İstemcinin konu kataloğu parmak izi (küçük harfli SHA-256 onaltılık).
+  catalogVersion: String
+  ### Kuruluma özel rastgele kimlik; yalnız hız sınırı için, sunucuda HMAC'li ve bellekte.
+  installId: String
+  ### Kullanıcının onayladığı bilgilendirme sürümü.
+  disclosureVersion: int
+  ### Uygulama sürümü (SemVer).
+  appVersion: String
+  ### Niyet şeması sürümü (bugün 3).
+  intentSchemaVersion: int

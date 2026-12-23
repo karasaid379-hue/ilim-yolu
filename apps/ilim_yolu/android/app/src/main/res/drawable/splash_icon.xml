@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/ikon/uret.mjs üretir; elle düzenlemeyin. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M18 54A36 36 0 1 1 90 54A36 36 0 1 1 18 54Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="18"
+                android:endX="54"
+                android:endY="90"
+                android:startColor="#FF47A29C"
+                android:endColor="#FF2C6F6B" />
+        </aapt:attr>
+    </path>
+    <group
+        android:scaleX="0.275"
+        android:scaleY="0.275"
+        android:translateX="15.5"
+        android:translateY="17.975">
+        <path
+            android:pathData="M23 131A117 117 0 1 1 257 131A117 117 0 1 1 23 131Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFF1DDA6"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M140 112C118 98 86 94 54 100V200C86 194 118 196 140 210C162 196 194 194 226 200V100C194 94 162 98 140 112Z"
+            android:fillColor="#FF1E5553" />
+        <path
+            android:pathData="M140 112C122 98 94 92 64 95V186C94 182 122 187 140 200Z"
+            android:fillColor="#FFFDFBF5" />
+        <path
+            android:pathData="M140 112C158 98 186 92 216 95V186C186 182 158 187 140 200Z"
+            android:fillColor="#FFFDFBF5" />
+        <path
+            android:pathData="M140 112C133 107 126 103 118 100C130 112 134 132 135.5 196.5L140 200Z"
+            android:fillColor="#FFE4DCCB" />
+        <path
+            android:pathData="M80 123C96 121 112 124 126 131M80 147C96 145 112 148 126 155M200 123C184 121 168 124 154 131M200 147C184 145 168 148 154 155"
+            android:fillColor="#00000000"
+            android:strokeColor="#FF5E8F8C"
+            android:strokeWidth="6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M152 104C156 101.5 160 100 165 98.5V208L158.5 201L152 210Z"
+            android:fillColor="#FFC8505E" />
+        <path
+            android:pathData="M140 40C143 61 149 69 170 72C149 75 143 83 140 104C137 83 131 75 110 72C131 69 137 61 140 40Z"
+            android:fillColor="#FFF5D07C" />
+    </group>
+</vector>

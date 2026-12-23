@@ -1,0 +1,6 @@
+{"istek": "kukla bir", "beklenen": {"intent": "create_round", "topics": ["ilmihal.namaz"], "question_count": 20, "difficulty": null, "time_mode": null, "refusal_reason": null}, "etiket": ["kukla"]}
+{"istek": "kukla bozuk", "beklenen": {
+{"istek": "kukla sayı", "beklenen": {"intent": "create_round", "topics": null, "question_count": 12, "difficulty": null, "time_mode": null, "refusal_reason": null}}
+
+{"istek": "kukla red", "beklenen": {"intent": "refuse", "topics": null, "question_count": null, "difficulty": null, "time_mode": null, "refusal_reason": null}}
+{"istek": "kukla konu", "beklenen": {"intent": "create_round", "topics": ["risale", "ilmihal.kukla"], "question_count": null, "difficulty": null, "time_mode": null, "refusal_reason": null}}

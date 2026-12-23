@@ -1,0 +1,57 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+*.iml
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/
+
+# Üretilen içerik paketleri (kaynak YAML depoda, çıktı değil)
+apps/ilim_yolu/assets/content/*
+!apps/ilim_yolu/assets/content/notlar/
+!apps/ilim_yolu/assets/content/notlar/OKU-BENI.md
+tools/icerik_cli/out/
+
+# Golden hata görselleri (flutter test üretir)
+**/test/**/failures/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+secrets/
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+
+# Geçici hata ayıklama
+packages/ilim_features/test/tmpdbg/
+
+# Dal 2 sunucusu (B0): gizli yapılandırma ve gömülü PostgreSQL çalışma dosyaları
+backend/**/config/passwords.yaml
+backend/**/.serverpod/
+backend/**/config/*service_account*.json
+
+# B5: YZ test setinin düz hâli depoya girmez (yalnız geçici klasörde üretilir);
+# şifreli hâli (yz-test-*.jsonl.enc) ve "kullanıldı" kilidi izlenir.
+content/yz-degerlendirme/yz-test-*.jsonl
+# B5: niyet ölçümünün ara kaydı (günlere yayılan ölçüm, --devam). Yerel
+# çalışma dosyasıdır; ölçüm bitince araç siler.
+content/yz-degerlendirme/.olcum-ara/
+
+# tool/kapsam.dart geçici yükleyici testi (yarıda kesilen koşuda kalabilir)
+**/test/_kapsam_yukleyici_test.dart

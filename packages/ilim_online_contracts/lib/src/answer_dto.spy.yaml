@@ -1,0 +1,13 @@
+### Turdaki tek cevap. `readingMs` bilerek YOK (yaş ve ekran okuyucu kullanımını
+### dolaylı olarak ele verir; puanda kullanılmaz). Doğruluk ve puan da yok:
+### sunucu bunları içerik paketinden ve ilim_core'dan hesaplar.
+class: AnswerDto
+fields:
+  ### Sorunun turdaki sırası (0'dan başlar).
+  idx: int
+  questionId: String
+  ### Seçilen şık; süre dolduysa null.
+  choice: int?
+  ### Cevap süresi (ms). Süre dolduysa null olabilir ya da ölçülen/sınır süre
+  ### yazılabilir (Dal 1 sınır değerini yazar); ikisi de geçerlidir.
+  answerMs: int?

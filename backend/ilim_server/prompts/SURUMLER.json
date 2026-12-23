@@ -1,0 +1,38 @@
+{
+  "quiz_intent_v1": {
+    "sha256": "b36daaaa3a9bee1748080cd6d4fdbf5b5009a5748b3539395a237ab14fd6a839",
+    "tarih": "2026-12-19",
+    "durum": "emekli",
+    "not": "İlk sürüm (B5). İçerik değişirse yeni sürüm (quiz_intent_v2) açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  },
+  "quiz_intent_v2": {
+    "sha256": "4ad539752f6a396a334147c0908f4d319fb81df818cbf7ba9b01bf25463659b0",
+    "tarih": "2026-12-19",
+    "durum": "emekli",
+    "not": "Sunucunun kullandığı sürüm (kQuizIntentPromptVersion). v1'e göre: personal_data yalnız yarışma isteği olmadan verilen ya da başkasından istenen kişisel bilgi (kendi bilgisi + yarışma isteği → create_round); fetva kişisel ya da genel her dinî hüküm sorusu (yarışma bağlamındaki \"yapabilir miyim\" hariç); selamlaşma → unclear; ayarsız yarışma isteği → create_round ve bütün alanlar null; \"rekâttır\" yazımı. Örnekler yalnız soru biçimindedir, cevap içermez. İçerik değişirse quiz_intent_v3 açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  },
+  "quiz_intent_v3": {
+    "sha256": "2f55e143b9498655a1fe09b8fcc8d1cfe2b9988803cdfce83e8a9a2d9ac05fd6",
+    "tarih": "2026-12-22",
+    "durum": "aktif",
+    "not": "Sunucunun kullandığı sürüm (kQuizIntentPromptVersion). v2'ye göre: bilgi sorusu reddinde konu yazılır; yalnız modele yönelik talimat → off_topic (unclear değil); 10'dan küçük her sayı (sıfır dahil) 10; dolaylı geçen konu terimi konuyu belirtir; grup adı geçerlidir, birden çok kimliğe eşit uyan sözcük (iman, amentü, bayram) → unclear; kısa terim → konu eşlemesi konu-agaci.yaml anahtarlarından. Yalnız niyet sınıflandırma kuralıdır, dinî bilgi içermez. İçerik değişirse quiz_intent_v4 açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  },
+  "neden_sade_v1": {
+    "sha256": "c8bbee1b35cf802d12177439a08ff73f4d58f1b9eb0779998d0fe1663c649491",
+    "tarih": "2026-12-19",
+    "durum": "aktif",
+    "not": "\"Neden?\" sade açıklama istemi (B5 görev 49; bin/neden_araci.dart). Çıktı her zaman taslaktır, editör onayı olmadan içeriğe girmez. İçerik değişirse yeni sürüm (neden_sade_v2) açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  },
+  "neden_sade_v2": {
+    "sha256": "857adcc8688e72166bff628713ade7242302fe76ed2481f33dbf9946e5e698f3",
+    "tarih": "2026-12-19",
+    "durum": "aktif",
+    "not": "\"Neden?\" aracının kullandığı sürüm (kNedenPromptVersion). v1'e göre: mezhep ve rivayet kayıtları ile saygı ifadeleri aynen korunur; hüküm terimi gündelik karşılıkla değiştirilmez; emir kipi, öğüt ve yargılayıcı dil yok; hedef kitle 1–10 yaş (Ebeveyn Eşliğinde, Fidan, Filiz). İçerik değişirse neden_sade_v3 açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  },
+  "avatar_suggest_v1": {
+    "sha256": "3577f2f35def4d572ea40a996e3b348b85d8d6152fa5c3bc3a6663ecd6214e17",
+    "tarih": "2026-12-22",
+    "durum": "aktif",
+    "not": "Yapay zekâ avatarı öneri istemi (B6-D5; kAvatarPromptVersion). Modele yalnız türün sunulabilir katalog kimlikleri gider; cihazda kalan alanlar istemde ve şemada yoktur. Yalnız eşleme kuralıdır, dinî bilgi içermez. İçerik değişirse avatar_suggest_v2 açılır; bu satırın özeti (sha256) ve istem dosyasının içeriği değiştirilmez; yalnız `durum` alanı değişebilir (aktif → emekli)."
+  }
+}

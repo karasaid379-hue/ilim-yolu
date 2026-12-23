@@ -1,0 +1,49 @@
+# Staging (ön üretim) yapılandırması. Yayın öncesi son deneme ortamıdır ve
+# üretime olabildiğince benzer olmalıdır.
+#
+# DİKKAT: Bu dosyadaki adresler YER TUTUCUDUR (`.invalid` uzantısı gerçek bir
+# alan adı değildir). Barındırma kararı (ADR 0020) ve danışman onayı gelene
+# kadar buraya dağıtım yapılmaz. Gerçek adresler dağıtım sırasında ortam
+# değişkenleriyle (SERVERPOD_API_SERVER_PUBLIC_HOST, SERVERPOD_DATABASE_HOST
+# vb.) ya da onaylı bir değişiklikle yazılır.
+#
+# Gizli bilgi bu dosyaya yazılmaz: parola ve servis sırrı SERVERPOD_DATABASE_PASSWORD,
+# SERVERPOD_SERVICE_SECRET ortam değişkenlerinden gelir.
+
+apiServer:
+  port: 8080
+  publicHost: ornek-staging-api.invalid
+  publicPort: 443
+  publicScheme: https
+
+# Insights sunucusu bilerek YOK: dışarıya açılmaz. (insightsServer bölümü
+# yazılmadığı sürece sunucu başlamaz; enableDatabaseAccess zaten varsayılan kapalıdır.)
+# Web sunucusu da yok.
+
+database:
+  host: ornek-staging-db.invalid
+  port: 5432
+  name: ilim
+  user: postgres
+  # Gömülü PostgreSQL yalnız geliştirme ve test içindir: dataPath YAZILMAZ.
+  requireSsl: true
+
+# Redis kullanılmaz.
+redis:
+  enabled: false
+
+maxRequestSize: 524288 # bayt
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: false
+  consoleLogFormat: json
+  # Saklama üç değeri birlikte ayarlıdır (30 gün önerisi; KVKK saklama süresi
+  # danışman onayına kadar kesin değildir, ADR 0020).
+  cleanupInterval: 1d
+  retentionPeriod: 30d
+  retentionCount: 100000
+# Not: kalıcı SORGU logu için ayrı bir yapılandırma anahtarı yoktur. Hangi
+# sorguların kaydedileceği Serverpod çalışma zamanı ayarındadır (logAllQueries
+# varsayılan false; yavaş ve başarısız sorgular kaydedilir). Bu yüzden oturum
+# logu saklaması kısa tutulur ve sorgu metnine kişisel veri koyulmaz (B1 kuralı).

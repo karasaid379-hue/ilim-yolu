@@ -1,0 +1,7 @@
+### Yarışma modu. Dal 1 `QuizMode` ile birebir aynı değerler.
+enum: QuizModeDto
+serialized: byName
+values:
+  - classic
+  - relaxed
+  - untimed

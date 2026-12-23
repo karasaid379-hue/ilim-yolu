@@ -1,0 +1,14 @@
+name: ilim_online_client
+description: İlim Yolu çevrimiçi Serverpod istemcisi (serverpod generate üretir, Dal 2).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  serverpod_client: 4.2.0
+  ilim_online_contracts: any
+
+dev_dependencies:
+  test: ^1.32.0

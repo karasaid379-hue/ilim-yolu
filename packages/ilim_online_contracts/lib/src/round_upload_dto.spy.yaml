@@ -1,0 +1,32 @@
+### Biten turun sunucuya yüklenen biçimi (Dal 1 giden kutusu yükü v2 ile eşlenir).
+### Yoktur: profil kimliği, ad, yaş, ham/toplam puan, seri bonusu, ceza puanı,
+### ortalama süre, doğru sayısı, okuma süresi. İstemcinin gönderdiği değerler
+### yalnız doğrulamada kullanılır; hesaplama kuralını istemci belirlemez.
+class: RoundUploadDto
+fields:
+  ### Yük şeması sürümü (outbox `v`).
+  uploadSchemaVersion: int
+  ### Küçük harfli UUID v4 (idempotency anahtarı).
+  runId: String
+  packVersion: String
+  scoringVersion: int
+  ### Soru sayısı (1-50); cevap sayısına eşit olmalı.
+  questionCount: int
+  mode: QuizModeDto
+  source: RoundSourceDto
+  difficulty: DifficultyDto
+  ### null: kayıtlı ayar ya da karışık; liste: seçilen konular; boş liste geçersiz.
+  topicIds: List<String>?
+  penaltyEnabled: bool
+  ### Ara verilmiş tur En hızlı sıralamasına girmez (outbox `paused`).
+  wasPaused: bool
+  ### Yalnız çapraz doğrulama; süresizde null. Puan moddan türetilen sınırla hesaplanır.
+  timeLimitMs: int?
+  ### Puanlama politikası parametreleri; sunucu körü körüne kabul etmez.
+  guaranteePercent: int
+  streakStep: int
+  streakCap: int
+  ### Yalnız bilgi amaçlı (haftaya hangisinin esas olacağı B2/B3'te seçilir).
+  startedAtUtc: DateTime
+  finishedAtUtc: DateTime
+  answers: List<AnswerDto>

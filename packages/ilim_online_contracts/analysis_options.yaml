@@ -1,0 +1,6 @@
+include: ../../analysis_options.yaml
+
+analyzer:
+  exclude:
+    # serverpod generate çıktısı; elle düzenlenmez.
+    - lib/src/generated/**

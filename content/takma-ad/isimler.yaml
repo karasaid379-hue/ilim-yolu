@@ -1,0 +1,35 @@
+# Takma ad isimleri: hayvanlar, kuşlar, bitkiler ve gök cisimleri (Dal 2, B1). TASLAK.
+# Kural: sevimli ve tanıdık varlıklar; alay konusu olabilecek veya korkutucu hayvanlar yok.
+# Takma ad = sıfat + isim ("Sabırlı Arı", "Neşeli Güvercin"); 3 kez yeniden üretme hakkı; serbest metin yok.
+durum: taslak
+isimler:
+  - Arı
+  - Güvercin
+  - Karınca
+  - Ceylan
+  - Kumru
+  - Bülbül
+  - Kırlangıç
+  - Yunus
+  - Kartal
+  - Sincap
+  - Tavşan
+  - Kelebek
+  - Leylek
+  - Martı
+  - Atmaca
+  - Kuzu
+  - Turna
+  - At
+  - Çınar
+  - Lale
+  - Gül
+  - Zeytin
+  - Hurma
+  - Nar
+  - Papatya
+  - Sümbül
+  - Menekşe
+  - Yıldız
+  - Hilal
+  - Kandil

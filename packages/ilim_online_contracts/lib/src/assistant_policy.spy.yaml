@@ -1,0 +1,14 @@
+### Sunucunun çevrimiçi anlama politikası (ADR 0023 §4). İstemci kendi 18+ kuralıyla
+### bundan dar olanı uygular; bu uç yaş doğrulaması yapmaz.
+class: AssistantPolicy
+fields:
+  ### Uç genel olarak açık mı.
+  enabled: bool
+  ### İzinli kitle; bugün yalnız `adults18`.
+  audience: String
+  ### Güncel bilgilendirme sürümü.
+  disclosureVersion: int
+  ### Sağlayıcının kullanıcıya gösterilen adı (ör. "Google Gemini").
+  providerDisplayName: String
+  ### Güncel katalog sürümü.
+  catalogVersion: String

@@ -1,0 +1,23 @@
+name: ilim_features
+description: İlim Yolu ilim_features.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  ilim_audio: any
+  ilim_core: any
+  ilim_l10n: any
+  ilim_ui: any
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

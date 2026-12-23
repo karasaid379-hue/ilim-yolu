@@ -1,0 +1,11 @@
+### `grantConsent` yanıtı (B6; plan §3.2). `grant` imzalı ve opak bir yetkidir:
+### istemci içini yorumlamaz, loglamaz, kalıcı günlüğe yazmaz. İmzalı yetki, sunucunun
+### bir onay beyanını kabul ettiğini gösterir; kullanıcının bilgilendirmeyi okuduğunu
+### kriptografik olarak kanıtlamaz.
+class: AvatarConsentGrant
+fields:
+  status: AvatarApiStatus
+  ### Yalnız `ok` durumunda dolu.
+  grant: String?
+  ### Yetkinin sona erme anı (UTC); yalnız `ok` durumunda dolu.
+  expiresAt: DateTime?

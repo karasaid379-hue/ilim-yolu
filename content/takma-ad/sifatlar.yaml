@@ -1,0 +1,34 @@
+# Takma ad sıfatları (Dal 2, B1). TASLAK: içerik ekibi gözden geçirip onaylayacak.
+# Kural: yalnızca olumlu, yaşa uygun, cinsiyet göstermeyen sıfatlar; kişi adı, yer adı, rakam yok.
+durum: taslak
+sifatlar:
+  - Sabırlı
+  - Neşeli
+  - Çalışkan
+  - Cömert
+  - Dürüst
+  - Merhametli
+  - Meraklı
+  - Güler yüzlü
+  - Yardımsever
+  - Nazik
+  - Azimli
+  - Sadık
+  - Şükreden
+  - Tertipli
+  - Tutumlu
+  - Cesur
+  - Sakin
+  - Vefalı
+  - Edepli
+  - Hoşgörülü
+  - Kanaatkâr
+  - Becerikli
+  - Dikkatli
+  - Hızlı
+  - Bilge
+  - Parlak
+  - Tatlı dilli
+  - Gayretli
+  - İyi kalpli
+  - Temiz kalpli

@@ -1,0 +1,19 @@
+### Akıllı Rehber çevrimiçi anlama yanıtı (ADR 0024 §1-2). Kullanıcı metnini taşımaz.
+class: AssistantParseResponse
+fields:
+  status: AssistantParseStatus
+  ### Doğrulanmış niyet JSON'u (şema v3, metin olarak); yalnız `ok` durumunda dolu.
+  intentJson: String?
+  ### Rastgele yanıt kimliği; yalnız `ok`'ta. 15 dk geçerli, tek kullanımlık ("Yanlış anladı").
+  parseRequestId: String?
+  promptVersion: String?
+  modelId: String?
+  providerId: String?
+  intentSchemaVersion: int
+  ### Sunucunun güncel katalog sürümü (özellikle `catalogUnsupported`'ta).
+  currentCatalogVersion: String?
+  ### Sağlayıcı istek biçimi ayarlarının kısa özeti (yalnız `ok`'ta; ADR 0024 §1).
+  ### Ör. `thinking=reasoning_effort;disableThinking=true;strict=false;format=json_object`.
+  ### Yalnız izinli anahtarlar; anahtar, URL, istem ya da kullanıcı metni taşımaz.
+  ### Eski sunucu göndermez (null).
+  requestSettings: String?

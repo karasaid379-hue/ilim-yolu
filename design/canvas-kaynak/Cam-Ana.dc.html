@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Cam · Ana ekran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#bfeaff}a:hover{color:#ffffff}
+.g{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,8,20,.38),inset 0 1px 0 rgba(255,255,255,.38)}
+.gs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.orb{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.5) 0%,rgba(170,255,246,.34) 20%,rgba(43,212,199,.28) 48%,rgba(18,104,140,.26) 78%,rgba(8,52,84,.34) 100%);border:1.5px solid rgba(200,255,250,.75);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 -20px 40px rgba(31,181,176,.45),inset 0 10px 24px rgba(255,255,255,.3),0 0 54px rgba(43,212,199,.45),0 18px 40px rgba(0,10,25,.45);animation:breathe 4.8s ease-in-out infinite}
+.orb::before{content:"";position:absolute;top:12px;left:42px;right:42px;height:54px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+.halo{position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(143,216,255,.5);animation:halo 4.8s ease-out infinite}
+.halo.b{animation-delay:2.4s}
+.word{background:linear-gradient(180deg,#ffffff 18%,#c9f1ff 62%,#7fe7dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(127,231,220,.35))}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes halo{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+@media (prefers-reduced-motion:reduce){.orb,.halo{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #041a2c; font-family: 'Plus Jakarta Sans', sans-serif; color: #f2fbff">
+  <div style="position: absolute; inset: 0"><dc-import name="Cam-Zemin" hint-size="390px,844px"></dc-import></div>
+  <div style="position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 48px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" class="gs" style="display: flex; align-items: center; gap: 10px; border-radius: 999px; padding: 5px 14px 5px 5px; text-decoration: none; color: #f2fbff">
+        <img src="/_blob/89c1dd466f08f22909f04294b3ec6263" alt="" style="width: 36px; height: 36px; border-radius: 50%; display: block; border: 1px solid rgba(255,255,255,.4)">
+        <span style="display: flex; flex-direction: column; line-height: 1.15">
+          <span style="font-weight: 700; font-size: 14px">Elif</span>
+          <span style="font-size: 12px; color: #f6d27e; font-weight: 700">12.480 puan</span>
+        </span>
+      </a>
+      <a href="Cam-Siralama.dc.html" aria-label="Sıralama" class="gs" style="width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3"></path><path d="M7 5H4v2a3 3 0 0 0 3 3"></path></svg>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 2px">
+      <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="İlim Yolu amblemi: yıldız içinde açık kitap ve nur">
+        <defs>
+          <linearGradient id="ca-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"></stop><stop offset=".5" stop-color="#8fd8ff"></stop><stop offset="1" stop-color="#2bd4c7"></stop></linearGradient>
+          <radialGradient id="ca-core" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"></stop><stop offset=".6" stop-color="#8fd8ff" stop-opacity=".12"></stop><stop offset="1" stop-color="#8fd8ff" stop-opacity="0"></stop></radialGradient>
+          <linearGradient id="ca-page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#cdeefa"></stop></linearGradient>
+          <linearGradient id="ca-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#fff1b8"></stop><stop offset="1" stop-color="#f6c64a"></stop></linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,0.07)" stroke="url(#ca-ring)" stroke-width="1.6"></circle>
+        <circle cx="50" cy="50" r="42.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width=".8" stroke-dasharray="1.4 3"></circle>
+        <circle cx="50" cy="50" r="40" fill="url(#ca-core)"></circle>
+        <g stroke="#fff4d6" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round"><path d="M80.4 56.0L89.2 57.8 M75.8 67.2L83.3 72.2 M67.2 75.8L72.2 83.3 M56.0 80.4L57.8 89.2 M44.0 80.4L42.2 89.2 M32.8 75.8L27.8 83.3 M24.2 67.2L16.7 72.2 M19.6 56.0L10.8 57.8 M19.6 44.0L10.8 42.2 M24.2 32.8L16.7 27.8 M32.8 24.2L27.8 16.7 M44.0 19.6L42.2 10.8 M56.0 19.6L57.8 10.8 M67.2 24.2L72.2 16.7 M75.8 32.8L83.3 27.8 M80.4 44.0L89.2 42.2"></path><animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="80s" repeatCount="indefinite"></animateTransform></g>
+        <polygon points="50.0,20.0 58.8,28.8 71.2,28.8 71.2,41.2 80.0,50.0 71.2,58.8 71.2,71.2 58.8,71.2 50.0,80.0 41.2,71.2 28.8,71.2 28.8,58.8 20.0,50.0 28.8,41.2 28.8,28.8 41.2,28.8" fill="rgba(255,255,255,0.10)" stroke="url(#ca-ring)" stroke-width="1.5" stroke-linejoin="round"></polygon>
+        <polygon points="58.8,28.8 62.4,37.6 71.2,41.2 67.6,50.0 71.2,58.8 62.4,62.4 58.8,71.2 50.0,67.6 41.2,71.2 37.6,62.4 28.8,58.8 32.4,50.0 28.8,41.2 37.6,37.6 41.2,28.8 50.0,32.4" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width=".8" stroke-linejoin="round"></polygon>
+        <circle cx="50" cy="40" r="11" fill="#fff4d6" opacity=".28"><animate attributeName="opacity" values=".16;.4;.16" dur="3.6s" repeatCount="indefinite"></animate></circle>
+        <path d="M50 30.5c4.6 5 5.4 9.4 0 14c-5.4-4.6-4.6-9 0-14z" fill="url(#ca-flame)"></path>
+        <path d="M50 65c-5-3.4-12-4.2-18-3.2V50.6c6-1 13-.2 18 3.4z" fill="url(#ca-page)"></path>
+        <path d="M50 65c5-3.4 12-4.2 18-3.2V50.6c-6-1-13-.2-18 3.4z" fill="url(#ca-page)"></path>
+        <path d="M30 63.4c7-1 14 0 20 3.6c6-3.6 13-4.6 20-3.6" fill="none" stroke="#8fd8ff" stroke-width="1.4" stroke-linecap="round"></path>
+        <g fill="#fff4d6"><circle cx="50" cy="3" r="1.8"></circle><circle cx="97" cy="50" r="1.8"></circle><circle cx="50" cy="97" r="1.8"></circle><circle cx="3" cy="50" r="1.8"></circle></g>
+      </svg>
+      <h1 class="word" style="margin: 6px 0 0; font-family: Sora, sans-serif; font-size: 48px; line-height: 1.04; font-weight: 600; letter-spacing: -1px">İlim Yolu</h1>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 34px; height: 1px; background: linear-gradient(90deg, rgba(255,244,214,0), rgba(255,244,214,.8))"></span>
+        <span lang="ar" dir="rtl" style="font-family: Amiri, serif; font-size: 22px; line-height: 1.3; color: #fff4d6">طريق العلم</span>
+        <span style="width: 34px; height: 1px; background: linear-gradient(90deg, rgba(255,244,214,.8), rgba(255,244,214,0))"></span>
+      </div>
+      <span style="font-size: 11.5px; font-weight: 700; letter-spacing: 3px; color: rgba(226,244,255,.78)">BİLGİ YARIŞMASI</span>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 8px; margin-top: 2px">
+      <span class="gs" style="display: flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f6d27e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.7 1.6-3.6.3 1.4 1 2.1 1.9 2.1 0-3 .5-5 .5-7z"></path></svg>
+        12 gün seri
+      </span>
+      <span class="gs" style="display: flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 600">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7fe7dc" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
+        Bugün 3/5 tur
+      </span>
+    </div>
+
+    <a href="Cam-Ayarlar.dc.html" class="g" style="display: flex; align-items: center; gap: 12px; border-radius: 20px; padding: 10px 14px 10px 10px; text-decoration: none; color: #f2fbff">
+      <span class="gs" style="width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bfeaff" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10"></path><path d="M18 7h2"></path><circle cx="16" cy="7" r="2"></circle><path d="M4 17h4"></path><path d="M12 17h8"></path><circle cx="10" cy="17" r="2"></circle></svg>
+      </span>
+      <span style="display: flex; flex-direction: column; flex: 1; line-height: 1.25">
+        <span style="font-size: 12px; color: rgba(226,244,255,.72); font-weight: 600">Yarışma ayarları</span>
+        <span style="font-size: 15.5px; font-weight: 700">Karışık · Orta · 10 soru</span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dff6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+
+    <div style="position: relative; width: 196px; height: 196px; align-self: center; margin-top: 12px">
+      <span class="halo"></span><span class="halo b"></span>
+      <a href="Cam-Soru.dc.html" class="orb" aria-label="Yarışmayı başlat" style="position: absolute; inset: 0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #ffffff">
+        <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" style="position: relative"><path d="M8.5 5.6v12.8c0 .7.8 1.2 1.4.8l9.6-6.4c.5-.4.5-1.2 0-1.6L9.9 4.8c-.6-.4-1.4.1-1.4.8z" fill="#ffffff"></path></svg>
+        <span style="position: relative; font-family: Sora, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 3px">BAŞLAT</span>
+        <span style="position: relative; font-size: 11.5px; color: rgba(236,250,255,.85)">10 soru · yaklaşık 2 dk</span>
+      </a>
+    </div>
+
+    <a href="Cam-Hazir.dc.html" aria-label="Akıllı Rehber: yarışmanı yazarak kur" class="g" style="margin-top: 14px; display: flex; align-items: center; gap: 10px; height: 56px; border-radius: 18px; padding: 0 8px 0 14px; color: #f2fbff; text-decoration: none; box-sizing: border-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6d27e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25">
+        <span style="font-size: 14.5px; font-weight: 700">Akıllı Rehber</span>
+        <span style="font-size: 12px; color: rgba(226,244,255,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Örn. “Namazdan 20 soru sor”</span>
+      </span>
+      <span class="gs" style="width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2fbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+      </span>
+    </a>
+
+    <nav class="g" style="margin-top: auto; border-radius: 26px; display: flex; justify-content: space-around; padding: 7px">
+      <a href="Cam-Ana.dc.html" class="gs" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 16px; border-radius: 18px; color: #ffffff; text-decoration: none; font-size: 11.5px; font-weight: 700">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>
+        Ana sayfa
+      </a>
+      <a href="Cam-Siralama.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 16px; color: rgba(226,244,255,.78); text-decoration: none; font-size: 11.5px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10"></path><path d="M12 20V4"></path><path d="M19 20v-7"></path></svg>
+        Sıralama
+      </a>
+      <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 16px; color: rgba(226,244,255,.78); text-decoration: none; font-size: 11.5px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+        Profil
+      </a>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

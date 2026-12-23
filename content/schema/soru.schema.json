@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ilimyolu.local/schema/soru.schema.json",
+  "title": "İlim Yolu soru dosyası",
+  "description": "content/sorular/*.yaml dosyalarının biçimi: soru kayıtlarından oluşan bir liste. Şemanın ifade edemediği kurallar (dogru < siklar uzunluğu, benzersiz id, konu kimliğinin konu-agaci.yaml'da bulunması, id önekinin konuya uyması) icerik_cli validate tarafından denetlenir.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/soru" },
+  "$defs": {
+    "soru": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "konu", "seviye", "zorluk", "soru", "siklar", "dogru", "aciklama", "kaynak", "durum", "yazar", "surum"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*-[0-9]{4}$", "description": "konu öneki + 4 hane (namaz-0001). Silinen soruların id'si yeniden kullanılmaz." },
+        "tur": { "enum": ["coktan_secmeli"], "default": "coktan_secmeli", "description": "Sürüm 1'de yalnızca çoktan seçmeli." },
+        "konu": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$", "description": "konu-agaci.yaml içindeki alt konu kimliği (ilmihal.namaz)." },
+        "seviye": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["fidan", "filiz", "genc", "yetiskin"] }
+        },
+        "zorluk": { "enum": ["kolay", "orta", "zor"] },
+        "soru": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "siklar": {
+          "type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+        },
+        "dogru": { "type": "integer", "minimum": 0, "maximum": 3, "description": "Doğru şıkkın sıfırdan başlayan indeksi." },
+        "aciklama": { "type": "string", "minLength": 10, "maxLength": 400, "description": "1–3 cümle; sonuç ekranındaki 'Neden?' metni." },
+        "aciklama_sade": { "type": ["string", "null"], "maxLength": 240, "description": "Fidan/Filiz için sadeleştirilmiş açıklama (editör onaylı)." },
+        "kaynak": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "#/$defs/kaynak" }
+        },
+        "hadis": { "$ref": "#/$defs/hadis" },
+        "ayet": { "$ref": "#/$defs/ayet" },
+        "etiketler": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "durum": { "enum": ["taslak", "inceleme", "onayli", "geri_cekildi"] },
+        "yazar": { "type": "string", "minLength": 2 },
+        "onaylayan": { "type": ["string", "null"] },
+        "onay_tarihi": { "type": ["string", "null"], "format": "date" },
+        "inceleme_notu": { "type": ["string", "null"] },
+        "surum": { "type": "integer", "minimum": 1 },
+        "benzerlik_istisnasi": {
+          "type": "array",
+          "description": "Bilerek benzer yazılan sorular: öteki sorunun kimliği ve gerekçe (ADR 0028). Pakete girmez.",
+          "items": { "$ref": "#/$defs/benzerlikIstisnasi" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "durum": { "const": "onayli" } }, "required": ["durum"] },
+          "then": {
+            "required": ["onaylayan", "onay_tarihi"],
+            "properties": { "onaylayan": { "type": "string", "minLength": 2 }, "onay_tarihi": { "type": "string" } }
+          }
+        },
+        {
+          "if": { "properties": { "konu": { "const": "kuran_hadis.hadis" } }, "required": ["konu"] },
+          "then": { "required": ["hadis"] }
+        },
+        {
+          "$comment": "Onaylı bir soruda hadis yalnızca sahih veya hasen olabilir. İstisna: 'uydurma-egitimi' etiketli, uydurma sözleri tanıtan eğitici sorular.",
+          "if": {
+            "required": ["hadis", "durum"],
+            "properties": { "durum": { "const": "onayli" } },
+            "not": { "required": ["etiketler"], "properties": { "etiketler": { "contains": { "const": "uydurma-egitimi" } } } }
+          },
+          "then": { "properties": { "hadis": { "properties": { "derece": { "enum": ["sahih", "hasen"] } } } } }
+        }
+      ]
+    },
+    "benzerlikIstisnasi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "gerekce"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*-[0-9]{4}$" },
+        "gerekce": { "type": "string", "minLength": 10 }
+      }
+    },
+    "kaynak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eser"],
+      "properties": {
+        "eser": { "type": "string", "minLength": 2 },
+        "yayinevi": { "type": ["string", "null"] },
+        "baski": { "type": ["string", "null"] },
+        "cilt": { "type": ["integer", "null"] },
+        "sayfa": { "type": ["integer", "string", "null"], "minimum": 1 },
+        "bolum": { "type": ["string", "null"], "description": "Risale-i Nur için Söz/Mektup/Lem'a/Şuâ; ilmihal için bölüm adı." },
+        "url": { "type": ["string", "null"], "format": "uri" },
+        "not": { "type": ["string", "null"] }
+      }
+    },
+    "hadis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eser", "numara", "numaralandirma", "derece", "degerlendiren", "tercume_kaynagi"],
+      "properties": {
+        "eser": { "type": "string", "description": "Sahîh-i Buhârî, Sahîh-i Müslim, Sünen-i Tirmizî…" },
+        "numara": { "type": "string" },
+        "numaralandirma": { "type": "string", "description": "sunnah.com | Türkçe baskı: <kitap> <bab/no>" },
+        "derece": { "enum": ["sahih", "hasen", "zayif", "mevzu"] },
+        "degerlendiren": { "type": "string" },
+        "tercume_kaynagi": { "type": "string", "description": "Türkçe metnin alındığı eser (ör. Diyanet, Hadislerle İslam)." },
+        "diger_kaynaklar": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ayet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sure", "ayet", "meal_kaynagi"],
+      "properties": {
+        "sure": { "type": "string" },
+        "ayet": { "type": "string", "description": "Tek ayet (5) veya aralık (1-5)." },
+        "meal_kaynagi": { "type": "string" }
+      }
+    }
+  }
+}

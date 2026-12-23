@@ -1,0 +1,19 @@
+### Sürüm politikası: yalnız sunucuda yaşayan, tek satırlık tablo.
+###
+### Tek etkin kayıt `singletonKey` üzerindeki benzersiz indeksle zorlanır;
+### anahtar her zaman 'active'tir. İlk satır göç SQL'ine elle eklenir
+### (migrations/*-b0-v1/migration.sql, idempotent). İstemciye GİTMEZ
+### (serverOnly); istemci yalnız VersionInfo görür.
+class: AppVersionPolicy
+table: app_version_policy
+serverOnly: true
+fields:
+  singletonKey: String, default='active'
+  minimumSupportedAppVersion: String
+  latestAppVersion: String
+  maintenance: bool, default=false
+  updatedAt: DateTime, default=now
+indexes:
+  app_version_policy_singleton_idx:
+    fields: singletonKey
+    unique: true

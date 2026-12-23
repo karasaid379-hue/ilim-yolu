@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<!--
+    Nur Örgüsü — İlim Yolu için algoritmik arka plan.
+    Şablon: algorithmic-art/templates/viewer.html (yapı ve marka korunmuştur).
+    Değişken bölümler: algoritma, parametreler, kontroller.
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur Örgüsü · İlim Yolu</title>
+    <meta name="description" content="Sekiz kollu yıldızlardan oluşan İslami geometrik bir kafeste ışığın merkezden dalgalar halinde yayıldığı üretken sanat görüntüleyici. Tohum, tema, format, yıldız keskinliği, cam ve ışık parametreleri değiştirilerek mobil uygulama için gece ve gündüz arka planları üretilir. Algoritmik desen, generative art, hatem yıldızı, çini renkleri.">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Palet */
+        :root {
+            --palet-dark: #141413;
+            --palet-light: #faf9f5;
+            --palet-mid-gray: #b0aea5;
+            --palet-light-gray: #e8e6dc;
+            --palet-orange: #d97757;
+            --palet-blue: #6a9bcc;
+            --palet-green: #788c5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--palet-light) 0%, #f5f3ee 100%);
+            min-height: 100vh;
+            color: var(--palet-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar h1 {
+            font-family: 'Lora', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--palet-dark);
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: var(--palet-mid-gray);
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        /* Control Sections */
+        .control-section {
+            margin-bottom: 32px;
+        }
+
+        .control-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--palet-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-section h3::before {
+            content: '•';
+            color: var(--palet-orange);
+            font-weight: bold;
+        }
+
+        /* Seed Controls */
+        .seed-input {
+            width: 100%;
+            background: var(--palet-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--palet-light-gray);
+            text-align: center;
+        }
+
+        .seed-input:focus {
+            outline: none;
+            border-color: var(--palet-orange);
+            box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.1);
+            background: white;
+        }
+
+        .seed-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .regen-button {
+            margin-bottom: 0;
+        }
+
+        /* Parameter Controls */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--palet-dark);
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: var(--palet-light-gray);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--palet-orange);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #c86641;
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--palet-orange);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--palet-mid-gray);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .select-input {
+            width: 100%;
+            background: var(--palet-light);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            border: 1px solid var(--palet-light-gray);
+            color: var(--palet-dark);
+        }
+
+        /* Color Pickers */
+        .color-group {
+            margin-bottom: 16px;
+        }
+
+        .color-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--palet-mid-gray);
+            margin-bottom: 4px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-container input[type="color"] {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--palet-mid-gray);
+        }
+
+        /* Buttons */
+        .button {
+            background: var(--palet-orange);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #c86641;
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.secondary {
+            background: var(--palet-blue);
+        }
+
+        .button.secondary:hover {
+            background: #5a8bb8;
+        }
+
+        .button.tertiary {
+            background: var(--palet-green);
+        }
+
+        .button.tertiary:hover {
+            background: #6b7b52;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .button-row .button {
+            flex: 1;
+        }
+
+        .button-row + .button-row {
+            margin-top: 8px;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(20, 20, 19, 0.1);
+            background: white;
+        }
+
+        #canvas-container.phone {
+            max-width: 460px;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--palet-mid-gray);
+        }
+
+        /* Responsive - Stack on mobile */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .canvas-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Control Sidebar -->
+        <div class="sidebar">
+            <h1>Nur Örgüsü</h1>
+            <div class="subtitle">İlim Yolu için algoritmik arka plan. Sekiz kollu yıldız kafesinde, desenin kendi yollarını izleyerek yayılan ışık.</div>
+
+            <!-- Seed Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="12345" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+            </div>
+
+            <!-- Parameters Section -->
+            <div class="control-section">
+                <h3>Parametreler</h3>
+
+                <div class="control-group">
+                    <label>Tema</label>
+                    <select id="theme" class="select-input" onchange="updateParam('theme', this.value)">
+                        <option value="night" selected>Gece</option>
+                        <option value="day">Gündüz</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Format</label>
+                    <select id="format" class="select-input" onchange="updateParam('format', this.value)">
+                        <option value="square" selected>Kare (1200 × 1200)</option>
+                        <option value="phone">Telefon (720 × 1560)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Hücre boyutu</label>
+                    <div class="slider-container">
+                        <input type="range" id="cellSize" min="60" max="220" step="5" value="120" oninput="updateParam('cellSize', this.value)">
+                        <span class="value-display" id="cellSize-value">120</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Yıldız keskinliği</label>
+                    <div class="slider-container">
+                        <input type="range" id="starSharpness" min="0.40" max="0.80" step="0.01" value="0.56" oninput="updateParam('starSharpness', this.value)">
+                        <span class="value-display" id="starSharpness-value">0.56</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Işık kaynağı</label>
+                    <div class="slider-container">
+                        <input type="range" id="lightCount" min="1" max="3" step="1" value="1" oninput="updateParam('lightCount', this.value)">
+                        <span class="value-display" id="lightCount-value">1</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Dalga hızı</label>
+                    <div class="slider-container">
+                        <input type="range" id="waveSpeed" min="0.2" max="3.0" step="0.1" value="1.0" oninput="updateParam('waveSpeed', this.value)">
+                        <span class="value-display" id="waveSpeed-value">1.0</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Dalga aralığı</label>
+                    <div class="slider-container">
+                        <input type="range" id="wavePeriod" min="120" max="640" step="10" value="300" oninput="updateParam('wavePeriod', this.value)">
+                        <span class="value-display" id="wavePeriod-value">300</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Zerre sayısı</label>
+                    <div class="slider-container">
+                        <input type="range" id="particleCount" min="0" max="600" step="10" value="220" oninput="updateParam('particleCount', this.value)">
+                        <span class="value-display" id="particleCount-value">220</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Cam genişliği</label>
+                    <div class="slider-container">
+                        <input type="range" id="glassRadius" min="0" max="0.6" step="0.01" value="0.28" oninput="updateParam('glassRadius', this.value)">
+                        <span class="value-display" id="glassRadius-value">0.28</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Kırılma</label>
+                    <div class="slider-container">
+                        <input type="range" id="refraction" min="0" max="1" step="0.05" value="0.45" oninput="updateParam('refraction', this.value)">
+                        <span class="value-display" id="refraction-value">0.45</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colors Section -->
+            <div class="control-section">
+                <h3>Renkler</h3>
+                <div class="color-group">
+                    <label>İnci (kaynak)</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color1" value="#fff4d6" onchange="updateColor('color1', this.value)">
+                        <span class="color-value" id="color1-value">#fff4d6</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Açık mavi</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color2" value="#8fd8ff" onchange="updateColor('color2', this.value)">
+                        <span class="color-value" id="color2-value">#8fd8ff</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Turkuaz</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color3" value="#1fb5b0" onchange="updateColor('color3', this.value)">
+                        <span class="color-value" id="color3-value">#1fb5b0</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Zümrüt</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color4" value="#1f9d6b" onchange="updateColor('color4', this.value)">
+                        <span class="color-value" id="color4-value">#1f9d6b</span>
+                    </div>
+                </div>
+                <div class="color-group">
+                    <label>Kobalt</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color5" value="#1e5aa8" onchange="updateColor('color5', this.value)">
+                        <span class="color-value" id="color5-value">#1e5aa8</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Actions</h3>
+                <div class="button-row">
+                    <button class="button" onclick="regenerate()">Regenerate</button>
+                    <button class="button" onclick="resetParameters()">Reset</button>
+                </div>
+                <div class="button-row">
+                    <button class="button secondary" onclick="downloadPNG()">Download PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Nur örgüsü hazırlanıyor...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // PARAMETRELER
+        // ═══════════════════════════════════════════════════════════════════════
+
+        let params = {
+            seed: 12345,
+            theme: 'night',
+            format: 'square',
+            cellSize: 120,
+            starSharpness: 0.56,
+            lightCount: 1,
+            waveSpeed: 1.0,
+            wavePeriod: 300,
+            particleCount: 220,
+            glassRadius: 0.28,
+            refraction: 0.45,
+            colorPalette: ['#fff4d6', '#8fd8ff', '#1fb5b0', '#1f9d6b', '#1e5aa8']
+        };
+
+        const defaultParams = JSON.parse(JSON.stringify(params));
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // DURUM
+        // ═══════════════════════════════════════════════════════════════════════
+
+        let nodes = [];          // {x, y, rx, ry}
+        let adj = [];            // komşuluk: [[nodeIndex, uzunluk], ...]
+        let edges = [];          // {a, b, kind, d, sp}
+        let dist = [];           // kaynaktan grafik üzerindeki en kısa yol
+        let maxDist = 1;
+        let sourceNodes = [];
+        let mainSource = { x: 0, y: 0 };
+        let baseLayer = null;
+        let zerreler = [];
+        let lut = [];            // mesafe → renk tablosu
+        let t = 0;               // deterministik zaman (saniye)
+        let buckets = [];
+
+        const LUT_SIZE = 256;
+        const N_COLOR = 12;
+        const N_BRIGHT = 7;
+
+        function canvasSize() {
+            return params.format === 'phone' ? [720, 1560] : [1200, 1200];
+        }
+
+        function setup() {
+            const [w, h] = canvasSize();
+            const canvas = createCanvas(w, h);
+            canvas.parent('canvas-container');
+            pixelDensity(1);
+            frameRate(60);
+            initializeSystem();
+            const loading = document.querySelector('.loading');
+            if (loading) loading.style.display = 'none';
+        }
+
+        function initializeSystem() {
+            randomSeed(params.seed);
+            noiseSeed(params.seed);
+
+            const [w, h] = canvasSize();
+            if (width !== w || height !== h) resizeCanvas(w, h);
+            document.getElementById('canvas-container').classList.toggle('phone', params.format === 'phone');
+
+            buildPalette();
+            buildLattice();
+            placeSources();
+            computeDistances();
+            applyRefraction();
+            buildBaseLayer();
+            initZerreler();
+            t = 0;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // RENK: mesafeye göre çini paleti
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function hexToRgb(hex) {
+            const v = parseInt(hex.slice(1), 16);
+            return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+        }
+
+        function mix(a, b, u) {
+            return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+        }
+
+        function buildPalette() {
+            const p = params.colorPalette.map(hexToRgb);
+            const night = params.theme === 'night';
+            const navy = [8, 30, 56];
+            let stops;
+            if (night) {
+                stops = [[0.0, p[0]], [0.10, p[1]], [0.34, p[2]], [0.62, p[3]], [1.0, p[4]]];
+            } else {
+                // Gündüz: açık zeminde okunurluk için koyulaştırılmış tonlar
+                stops = [[0.0, mix(p[2], navy, 0.05)], [0.18, mix(p[2], navy, 0.15)], [0.45, mix(p[4], navy, 0.1)], [0.7, mix(p[3], navy, 0.2)], [1.0, mix(p[4], navy, 0.35)]];
+            }
+            lut = [];
+            for (let i = 0; i < LUT_SIZE; i++) {
+                const u = i / (LUT_SIZE - 1);
+                let k = 0;
+                while (k < stops.length - 2 && u > stops[k + 1][0]) k++;
+                const [u0, c0] = stops[k];
+                const [u1, c1] = stops[k + 1];
+                const s = constrain((u - u0) / (u1 - u0), 0, 1);
+                const e = s * s * (3 - 2 * s);
+                lut.push(mix(c0, c1, e));
+            }
+        }
+
+        function colorAt(u) {
+            return lut[Math.max(0, Math.min(LUT_SIZE - 1, Math.round(u * (LUT_SIZE - 1))))];
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // KAFES: sekiz kollu yıldız + haç düzeni (grafik olarak)
+        // ═══════════════════════════════════════════════════════════════════════
+
+        let nodeIndex = new Map();
+        let edgeKeys = new Set();
+
+        function nodeId(x, y) {
+            const key = Math.round(x * 8) + '_' + Math.round(y * 8);
+            let id = nodeIndex.get(key);
+            if (id === undefined) {
+                id = nodes.length;
+                nodes.push({ x: x, y: y, rx: x, ry: y });
+                adj.push([]);
+                nodeIndex.set(key, id);
+            }
+            return id;
+        }
+
+        function inView(x, y, m) {
+            return x > -m && x < width + m && y > -m && y < height + m;
+        }
+
+        function addEdge(p, q, kind) {
+            const m = params.cellSize;
+            if (!inView(p[0], p[1], m) && !inView(q[0], q[1], m)) return;
+            const a = nodeId(p[0], p[1]);
+            const b = nodeId(q[0], q[1]);
+            if (a === b) return;
+            const key = a < b ? a + '-' + b : b + '-' + a;
+            if (edgeKeys.has(key)) return;
+            edgeKeys.add(key);
+            const len = Math.hypot(p[0] - q[0], p[1] - q[1]);
+            adj[a].push([b, len]);
+            adj[b].push([a, len]);
+            edges.push({ a: a, b: b, kind: kind, d: 0, sp: random(TWO_PI) });
+        }
+
+        function buildLattice() {
+            nodes = []; adj = []; edges = [];
+            nodeIndex = new Map(); edgeKeys = new Set();
+
+            const s = params.cellSize;
+            const R = s * 0.42;                 // yıldız uç yarıçapı
+            const ri = R * params.starSharpness; // iç köşe yarıçapı
+            const R2 = R * 0.42;                // merkez gülçesi
+            const r2 = R2 * params.starSharpness;
+            const cq = s * 0.075;               // köşe karesi yarı boyu
+            const ox = random(-s * 0.5, s * 0.5);
+            const oy = random(-s * 0.5, s * 0.5);
+            const cols = Math.ceil(width / s) + 2;
+            const rows = Math.ceil(height / s) + 2;
+            const diagTips = [2, 6, 10, 14];               // 45°, 135°, 225°, 315°
+            const diagDirs = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+            const axisTips = [0, 4, 8, 12];                 // 0°, 90°, 180°, 270°
+            const axisDirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+
+            for (let j = -1; j < rows; j++) {
+                for (let i = -1; i < cols; i++) {
+                    const cx = ox + i * s;
+                    const cy = oy + j * s;
+
+                    // Sekiz kollu yıldız: 16 köşe, uçlar R, iç köşeler ri
+                    const pts = [];
+                    for (let k = 0; k < 16; k++) {
+                        const a = k * PI / 8;
+                        const r = (k % 2 === 0) ? R : ri;
+                        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+                    }
+                    for (let k = 0; k < 16; k++) addEdge(pts[k], pts[(k + 1) % 16], 0);
+
+                    // Merkez gülçesi (22.5° döndürülmüş küçük yıldız)
+                    const q = [];
+                    for (let k = 0; k < 16; k++) {
+                        const a = k * PI / 8 + PI / 8;
+                        const r = (k % 2 === 0) ? R2 : r2;
+                        q.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+                    }
+                    for (let k = 0; k < 16; k++) addEdge(q[k], q[(k + 1) % 16], 2);
+
+                    // İç köşelerden gülçe uçlarına ışınlar
+                    for (let m = 0; m < 8; m++) addEdge(pts[2 * m + 1], q[2 * m], 3);
+
+                    // Eksen uçlarından komşu yıldıza köprü (iki komşu aynı orta noktada buluşur)
+                    for (let c = 0; c < 4; c++) {
+                        addEdge(pts[axisTips[c]], [cx + axisDirs[c][0] * s / 2, cy + axisDirs[c][1] * s / 2], 4);
+                    }
+
+                    // Çapraz uçlardan hücre köşelerindeki küçük kareye (haç motifi)
+                    for (let c = 0; c < 4; c++) {
+                        const kx = cx + diagDirs[c][0] * s / 2;
+                        const ky = cy + diagDirs[c][1] * s / 2;
+                        addEdge(pts[diagTips[c]], [kx - diagDirs[c][0] * cq, ky - diagDirs[c][1] * cq], 4);
+                    }
+
+                    // Her hücre yalnızca sağ alt köşesindeki kareyi çizer (tekrarı önler)
+                    const kx = cx + s / 2, ky = cy + s / 2;
+                    const sq = [[kx + cq, ky + cq], [kx - cq, ky + cq], [kx - cq, ky - cq], [kx + cq, ky - cq]];
+                    for (let c = 0; c < 4; c++) addEdge(sq[c], sq[(c + 1) % 4], 1);
+                }
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // IŞIK KAYNAKLARI ve GRAFİK ÜZERİNDE EN KISA YOL
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function nearestNode(x, y) {
+            let best = 0, bd = Infinity;
+            for (let i = 0; i < nodes.length; i++) {
+                const d = (nodes[i].x - x) ** 2 + (nodes[i].y - y) ** 2;
+                if (d < bd) { bd = d; best = i; }
+            }
+            return best;
+        }
+
+        function placeSources() {
+            sourceNodes = [];
+            const mx = width * random(0.38, 0.62);
+            const my = height * (params.format === 'phone' ? random(0.18, 0.3) : random(0.28, 0.42));
+            sourceNodes.push(nearestNode(mx, my));
+            for (let i = 1; i < params.lightCount; i++) {
+                sourceNodes.push(nearestNode(width * random(0.12, 0.88), height * random(0.45, 0.9)));
+            }
+            const n = nodes[sourceNodes[0]];
+            mainSource = { x: n.x, y: n.y };
+        }
+
+        // Küçük ikili yığın (Dijkstra için)
+        class MinHeap {
+            constructor() { this.k = []; this.v = []; }
+            push(key, val) {
+                const k = this.k, v = this.v;
+                k.push(key); v.push(val);
+                let i = k.length - 1;
+                while (i > 0) {
+                    const p = (i - 1) >> 1;
+                    if (k[p] <= k[i]) break;
+                    [k[p], k[i]] = [k[i], k[p]];
+                    [v[p], v[i]] = [v[i], v[p]];
+                    i = p;
+                }
+            }
+            pop() {
+                const k = this.k, v = this.v;
+                const topK = k[0], topV = v[0];
+                const lastK = k.pop(), lastV = v.pop();
+                if (k.length > 0) {
+                    k[0] = lastK; v[0] = lastV;
+                    let i = 0;
+                    for (;;) {
+                        const l = 2 * i + 1, r = l + 1;
+                        let m = i;
+                        if (l < k.length && k[l] < k[m]) m = l;
+                        if (r < k.length && k[r] < k[m]) m = r;
+                        if (m === i) break;
+                        [k[m], k[i]] = [k[i], k[m]];
+                        [v[m], v[i]] = [v[i], v[m]];
+                        i = m;
+                    }
+                }
+                return [topK, topV];
+            }
+            get size() { return this.k.length; }
+        }
+
+        function computeDistances() {
+            dist = new Array(nodes.length).fill(Infinity);
+            const heap = new MinHeap();
+            for (const s of sourceNodes) { dist[s] = 0; heap.push(0, s); }
+            while (heap.size > 0) {
+                const [d, u] = heap.pop();
+                if (d > dist[u]) continue;
+                for (const [v, w] of adj[u]) {
+                    const nd = d + w;
+                    if (nd < dist[v]) { dist[v] = nd; heap.push(nd, v); }
+                }
+            }
+            maxDist = 1;
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (isFinite(dist[i]) && n.x >= 0 && n.x <= width && n.y >= 0 && n.y <= height) {
+                    maxDist = Math.max(maxDist, dist[i]);
+                }
+            }
+            for (const e of edges) e.d = (dist[e.a] + dist[e.b]) * 0.5;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CAM: kaynağın çevresinde kırılma
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function glassRadiusPx() {
+            return params.glassRadius * Math.min(width, height);
+        }
+
+        function applyRefraction() {
+            const G = glassRadiusPx();
+            const amp = params.refraction * params.cellSize * 0.32;
+            for (const n of nodes) {
+                const d = Math.hypot(n.x - mainSource.x, n.y - mainSource.y);
+                if (G > 0 && d < G) {
+                    const f = Math.pow(1 - d / G, 1.6);
+                    const nx = noise(n.x * 0.006, n.y * 0.006) - 0.5;
+                    const ny = noise(n.x * 0.006 + 71.3, n.y * 0.006 + 19.7) - 0.5;
+                    n.rx = n.x + nx * 2 * amp * f;
+                    n.ry = n.y + ny * 2 * amp * f;
+                } else {
+                    n.rx = n.x; n.ry = n.y;
+                }
+            }
+        }
+
+        function starPath(ctx, cx, cy, R, ratio, rot) {
+            ctx.beginPath();
+            for (let k = 0; k < 16; k++) {
+                const a = k * Math.PI / 8 + rot;
+                const r = (k % 2 === 0) ? R : R * ratio;
+                const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+                if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SABİT KATMAN: zemin, sönük kafes, cam
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function buildBaseLayer() {
+            if (baseLayer) baseLayer.remove();
+            baseLayer = createGraphics(width, height);
+            baseLayer.pixelDensity(1);
+            const g = baseLayer;
+            const ctx = g.drawingContext;
+            const night = params.theme === 'night';
+            const pal = params.colorPalette.map(hexToRgb);
+
+            // Zemin degradesi
+            const lg = ctx.createLinearGradient(0, 0, 0, height);
+            if (night) {
+                lg.addColorStop(0, '#05121f');
+                lg.addColorStop(0.55, '#0a2236');
+                lg.addColorStop(1, '#0b2c38');
+            } else {
+                lg.addColorStop(0, '#f4fbff');
+                lg.addColorStop(0.6, '#e6f5fb');
+                lg.addColorStop(1, '#dcf1ee');
+            }
+            ctx.fillStyle = lg;
+            ctx.fillRect(0, 0, width, height);
+
+            // Kaynak çevresinde geniş hale
+            const halo = ctx.createRadialGradient(mainSource.x, mainSource.y, 0, mainSource.x, mainSource.y, Math.max(width, height) * 0.75);
+            const tq = pal[2];
+            if (night) {
+                halo.addColorStop(0, `rgba(${tq[0]},${tq[1]},${tq[2]},0.20)`);
+                halo.addColorStop(0.45, `rgba(${tq[0]},${tq[1]},${tq[2]},0.05)`);
+                halo.addColorStop(1, 'rgba(0,0,0,0)');
+            } else {
+                halo.addColorStop(0, 'rgba(255,255,255,0.9)');
+                halo.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+                halo.addColorStop(1, 'rgba(255,255,255,0)');
+            }
+            ctx.fillStyle = halo;
+            ctx.fillRect(0, 0, width, height);
+
+            // Sönük kafes: türe göre iki kalınlık
+            const groups = [[0], [1, 2, 3, 4]];
+            const widths = [1.35, 0.8];
+            for (let gi = 0; gi < 2; gi++) {
+                ctx.beginPath();
+                for (const e of edges) {
+                    if (!groups[gi].includes(e.kind)) continue;
+                    const a = nodes[e.a], b = nodes[e.b];
+                    ctx.moveTo(a.rx, a.ry);
+                    ctx.lineTo(b.rx, b.ry);
+                }
+                if (night) {
+                    const c = pal[4];
+                    ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${gi === 0 ? 0.55 : 0.24})`;
+                } else {
+                    const c = mix(pal[4], [8, 30, 56], 0.1);
+                    ctx.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${gi === 0 ? 0.34 : 0.14})`;
+                }
+                ctx.lineWidth = widths[gi];
+                ctx.stroke();
+            }
+
+            // Cam bölge: kaynak çevresinde yıldız biçimli buzlu cam
+            const G = glassRadiusPx();
+            if (G > 4 && !night) {
+                ctx.save();
+                ctx.shadowColor = 'rgba(15,61,122,0.18)';
+                ctx.shadowBlur = 40;
+                ctx.shadowOffsetY = 14;
+                starPath(ctx, mainSource.x, mainSource.y, G, 0.78, Math.PI / 8);
+                ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                ctx.fill();
+                ctx.restore();
+            }
+            if (G > 4) {
+                ctx.save();
+                starPath(ctx, mainSource.x, mainSource.y, G, 0.78, Math.PI / 8);
+                const gg = ctx.createRadialGradient(mainSource.x, mainSource.y - G * 0.3, G * 0.05, mainSource.x, mainSource.y, G);
+                if (night) {
+                    gg.addColorStop(0, 'rgba(255,255,255,0.13)');
+                    gg.addColorStop(1, 'rgba(255,255,255,0.03)');
+                } else {
+                    gg.addColorStop(0, 'rgba(255,255,255,0.62)');
+                    gg.addColorStop(1, 'rgba(255,255,255,0.22)');
+                }
+                ctx.fillStyle = gg;
+                ctx.fill();
+                ctx.clip();
+                // buzlanma tanecikleri
+                const dots = Math.floor(G * G * 0.012);
+                for (let i = 0; i < dots; i++) {
+                    const x = mainSource.x + random(-G, G);
+                    const y = mainSource.y + random(-G, G);
+                    ctx.fillStyle = night ? `rgba(255,255,255,${random(0.02, 0.07)})` : `rgba(255,255,255,${random(0.15, 0.4)})`;
+                    ctx.fillRect(x, y, 1, 1);
+                }
+                ctx.restore();
+
+                // Cam kenarı: üstte parlak, altta sönük
+                ctx.save();
+                starPath(ctx, mainSource.x, mainSource.y, G, 0.78, Math.PI / 8);
+                const eg = ctx.createLinearGradient(0, mainSource.y - G, 0, mainSource.y + G);
+                if (night) {
+                    eg.addColorStop(0, 'rgba(255,255,255,0.45)');
+                    eg.addColorStop(1, 'rgba(255,255,255,0.06)');
+                } else {
+                    eg.addColorStop(0, 'rgba(255,255,255,1)');
+                    eg.addColorStop(1, 'rgba(255,255,255,0.4)');
+                }
+                ctx.strokeStyle = eg;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Kenar gölgesi
+            const vg = ctx.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.35, width / 2, height / 2, Math.max(width, height) * 0.8);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(1, night ? 'rgba(2,8,16,0.55)' : 'rgba(255,255,255,0.35)');
+            ctx.fillStyle = vg;
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // ZERRELER: düğümden düğüme, kaynaktan uzaklaşarak akan ışık taneleri
+        // ═══════════════════════════════════════════════════════════════════════
+
+        class Zerre {
+            constructor() {
+                this.trail = [];
+                this.reset(true);
+            }
+
+            reset(initial) {
+                const pick = random() < 0.75 || sourceNodes.length === 1 ? 0 : floor(random(1, sourceNodes.length));
+                this.from = sourceNodes[pick];
+                this.to = this.pickNext(this.from);
+                this.prog = 0;
+                this.speed = random(0.7, 1.5) * (0.6 + params.waveSpeed * 0.7);
+                this.trail.length = 0;
+                if (initial) {
+                    const steps = floor(random(0, 40));
+                    for (let i = 0; i < steps && this.to >= 0; i++) {
+                        this.from = this.to;
+                        this.to = this.pickNext(this.from);
+                    }
+                    if (this.to < 0) this.reset(false);
+                    this.prog = random();
+                }
+            }
+
+            pickNext(n) {
+                const out = [];
+                for (const [v] of adj[n]) {
+                    if (dist[v] > dist[n] + 0.01) out.push(v);
+                }
+                if (out.length === 0) return -1;
+                return out[floor(random(out.length))];
+            }
+
+            pos() {
+                const a = nodes[this.from], b = nodes[this.to];
+                return [a.rx + (b.rx - a.rx) * this.prog, a.ry + (b.ry - a.ry) * this.prog];
+            }
+
+            update() {
+                if (this.to < 0) { this.reset(false); return; }
+                const a = nodes[this.from], b = nodes[this.to];
+                const len = Math.max(0.001, Math.hypot(b.rx - a.rx, b.ry - a.ry));
+                this.prog += this.speed / len;
+                while (this.prog >= 1) {
+                    this.prog -= 1;
+                    this.from = this.to;
+                    this.to = this.pickNext(this.from);
+                    const n = nodes[this.from];
+                    if (this.to < 0 || dist[this.from] > maxDist * 0.92 || !inView(n.x, n.y, 10)) {
+                        this.reset(false);
+                        return;
+                    }
+                }
+                const p = this.pos();
+                this.trail.push(p);
+                if (this.trail.length > 16) this.trail.shift();
+            }
+
+            draw(ctx, night) {
+                if (this.to < 0 || this.trail.length < 2) return;
+                const u = Math.min(1, ((dist[this.from] || 0)) / maxDist);
+                const c = colorAt(u);
+                const fade = Math.max(0, 1 - u * 1.05);
+                for (let i = 1; i < this.trail.length; i++) {
+                    const k = i / this.trail.length;
+                    ctx.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${(night ? 0.55 : 0.45) * k * fade})`;
+                    ctx.lineWidth = 0.6 + 1.6 * k;
+                    ctx.beginPath();
+                    ctx.moveTo(this.trail[i - 1][0], this.trail[i - 1][1]);
+                    ctx.lineTo(this.trail[i][0], this.trail[i][1]);
+                    ctx.stroke();
+                }
+                const h = this.trail[this.trail.length - 1];
+                ctx.fillStyle = night ? `rgba(255,255,255,${0.85 * fade})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${0.9 * fade})`;
+                ctx.beginPath();
+                ctx.arc(h[0], h[1], 1.6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initZerreler() {
+            zerreler = [];
+            for (let i = 0; i < params.particleCount; i++) zerreler.push(new Zerre());
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // ÇİZİM DÖNGÜSÜ
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function draw() {
+            t += 1 / 60;
+            image(baseLayer, 0, 0);
+            const ctx = drawingContext;
+            const night = params.theme === 'night';
+            drawLitEdges(ctx, night);
+            ctx.globalCompositeOperation = night ? 'lighter' : 'source-over';
+            for (const z of zerreler) { z.update(); z.draw(ctx, night); }
+            ctx.globalCompositeOperation = 'source-over';
+            drawLamps(ctx, night);
+        }
+
+        function drawLitEdges(ctx, night) {
+            if (buckets.length !== N_COLOR * N_BRIGHT * 2) {
+                buckets = [];
+                for (let i = 0; i < N_COLOR * N_BRIGHT * 2; i++) buckets.push([]);
+            }
+            for (const b of buckets) b.length = 0;
+
+            const decay = maxDist * 0.62;
+            const v = params.waveSpeed * 70;
+            const P = params.wavePeriod;
+            const w = P * 0.16;
+            const front = t * v;
+
+            for (let i = 0; i < edges.length; i++) {
+                const e = edges[i];
+                const d = e.d;
+                if (!isFinite(d)) continue;
+                const base = Math.exp(-d / decay);
+                const ph = ((front - d) % P + P) % P;
+                const dd = Math.min(ph, P - ph);
+                const wave = Math.exp(-(dd * dd) / (2 * w * w));
+                let b = base * (0.22 + 0.78 * wave) * (0.88 + 0.12 * Math.sin(t * 0.8 + e.sp));
+                if (d > front) b *= Math.exp(-(d - front) / (w * 0.6));
+                if (b < 0.03) continue;
+                const ci = Math.min(N_COLOR - 1, Math.floor((d / maxDist) * N_COLOR));
+                const bi = Math.min(N_BRIGHT - 1, Math.floor(b * N_BRIGHT));
+                const wi = e.kind === 0 ? 0 : 1;
+                buckets[(wi * N_COLOR + ci) * N_BRIGHT + bi].push(i);
+            }
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            for (let pass = 0; pass < 2; pass++) {
+                ctx.globalCompositeOperation = night ? 'lighter' : 'source-over';
+                for (let wi = 0; wi < 2; wi++) {
+                    for (let ci = 0; ci < N_COLOR; ci++) {
+                        const c = colorAt((ci + 0.5) / N_COLOR);
+                        for (let bi = 0; bi < N_BRIGHT; bi++) {
+                            const list = buckets[(wi * N_COLOR + ci) * N_BRIGHT + bi];
+                            if (list.length === 0) continue;
+                            const bv = (bi + 0.5) / N_BRIGHT;
+                            let alpha, lw;
+                            if (pass === 0) {
+                                alpha = bv * (night ? 0.16 : 0.08);
+                                lw = (wi === 0 ? 6.5 : 4.5);
+                            } else {
+                                alpha = Math.min(1, bv * (night ? 1.0 : 0.85));
+                                lw = (wi === 0 ? 1.7 : 1.1);
+                            }
+                            ctx.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${alpha})`;
+                            ctx.lineWidth = lw;
+                            ctx.beginPath();
+                            for (const idx of list) {
+                                const e = edges[idx];
+                                const a = nodes[e.a], b = nodes[e.b];
+                                ctx.moveTo(a.rx, a.ry);
+                                ctx.lineTo(b.rx, b.ry);
+                            }
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawLamps(ctx, night) {
+            const pal = params.colorPalette.map(hexToRgb);
+            for (let i = 0; i < sourceNodes.length; i++) {
+                const n = nodes[sourceNodes[i]];
+                const main = i === 0;
+                const pulse = 1 + 0.06 * Math.sin(t * 1.3 + i);
+                const Rg = params.cellSize * (main ? 0.95 : 0.55) * pulse;
+                ctx.save();
+                ctx.globalCompositeOperation = night ? 'lighter' : 'source-over';
+                const g = ctx.createRadialGradient(n.rx, n.ry, 0, n.rx, n.ry, Rg);
+                const c0 = night ? pal[0] : [255, 255, 255];
+                const c1 = pal[2];
+                g.addColorStop(0, `rgba(${c0[0]},${c0[1]},${c0[2]},${night ? 0.9 : 0.95})`);
+                g.addColorStop(0.25, `rgba(${c0[0]},${c0[1]},${c0[2]},${night ? 0.35 : 0.6})`);
+                g.addColorStop(0.6, `rgba(${c1[0]},${c1[1]},${c1[2]},${night ? 0.12 : 0.15})`);
+                g.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(n.rx, n.ry, Rg, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Sekiz zayıf ışın, çok yavaş döner
+                const rays = 8;
+                const L = params.cellSize * (main ? 2.4 : 1.3);
+                const rot = t * 0.03 + Math.PI / 8;
+                for (let k = 0; k < rays; k++) {
+                    const a = rot + k * Math.PI / 4;
+                    const lg = ctx.createLinearGradient(n.rx, n.ry, n.rx + L * Math.cos(a), n.ry + L * Math.sin(a));
+                    lg.addColorStop(0, `rgba(${c0[0]},${c0[1]},${c0[2]},${night ? 0.28 : 0.5})`);
+                    lg.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.strokeStyle = lg;
+                    ctx.lineWidth = main ? 2.2 : 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(n.rx, n.ry);
+                    ctx.lineTo(n.rx + L * Math.cos(a), n.ry + L * Math.sin(a));
+                    ctx.stroke();
+                }
+
+                // Kandil çekirdeği
+                ctx.fillStyle = night ? 'rgba(255,255,255,0.95)' : `rgba(${pal[2][0]},${pal[2][1]},${pal[2][2]},0.9)`;
+                ctx.beginPath();
+                ctx.arc(n.rx, n.ry, main ? 3.2 : 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // ARAYÜZ
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const numericParams = ['cellSize', 'starSharpness', 'lightCount', 'waveSpeed', 'wavePeriod', 'particleCount', 'glassRadius', 'refraction'];
+
+        function updateParam(paramName, value) {
+            if (numericParams.includes(paramName)) {
+                params[paramName] = parseFloat(value);
+                const el = document.getElementById(paramName + '-value');
+                if (el) el.textContent = value;
+            } else {
+                params[paramName] = value;
+            }
+            if (paramName === 'waveSpeed' || paramName === 'wavePeriod') {
+                return; // canlı uygulanır, yeniden kurulum gerekmez
+            }
+            initializeSystem();
+        }
+
+        function updateColor(colorId, value) {
+            const idx = parseInt(colorId.replace('color', ''), 10) - 1;
+            params.colorPalette[idx] = value;
+            document.getElementById(colorId + '-value').textContent = value;
+            initializeSystem();
+        }
+
+        function regenerate() {
+            initializeSystem();
+        }
+
+        function downloadPNG() {
+            const url = document.querySelector('#canvas-container canvas').toDataURL('image/png');
+            let ov = document.getElementById('png-overlay');
+            if (!ov) {
+                ov = document.createElement('div');
+                ov.id = 'png-overlay';
+                ov.style.cssText = 'position:fixed;inset:0;background:rgba(20,20,19,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;z-index:50';
+                ov.innerHTML = '<img id="png-img" alt="Nur Örgüsü görseli" style="max-width:min(92vw,900px);max-height:78vh;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.4)">' +
+                    '<p style="color:#faf9f5;font-size:14px;text-align:center;max-width:520px">Görseli kaydetmek için üzerine sağ tıklayıp “Resmi farklı kaydet”i seçin; telefonda görsele basılı tutun.</p>' +
+                    '<button class="button" style="max-width:200px" id="png-close">Kapat</button>';
+                document.body.appendChild(ov);
+                ov.querySelector('#png-close').addEventListener('click', () => { ov.style.display = 'none'; });
+            }
+            ov.querySelector('#png-img').src = url;
+            ov.style.display = 'flex';
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SEED CONTROL FUNCTIONS - ALWAYS KEEP THESE
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateSeedDisplay() {
+            document.getElementById('seed-input').value = params.seed;
+        }
+
+        function updateSeed() {
+            let input = document.getElementById('seed-input');
+            let newSeed = parseInt(input.value);
+            if (newSeed && newSeed > 0) {
+                params.seed = newSeed;
+                initializeSystem();
+            } else {
+                updateSeedDisplay();
+            }
+        }
+
+        function previousSeed() {
+            params.seed = Math.max(1, params.seed - 1);
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function nextSeed() {
+            params.seed = params.seed + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function randomSeedAndUpdate() {
+            params.seed = Math.floor(Math.random() * 999999) + 1;
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        function resetParameters() {
+            params = JSON.parse(JSON.stringify(defaultParams));
+            for (const p of numericParams) {
+                document.getElementById(p).value = params[p];
+                document.getElementById(p + '-value').textContent = params[p];
+            }
+            document.getElementById('theme').value = params.theme;
+            document.getElementById('format').value = params.format;
+            for (let i = 0; i < 5; i++) {
+                document.getElementById('color' + (i + 1)).value = params.colorPalette[i];
+                document.getElementById('color' + (i + 1) + '-value').textContent = params.colorPalette[i];
+            }
+            updateSeedDisplay();
+            initializeSystem();
+        }
+
+        window.addEventListener('load', function() {
+            updateSeedDisplay();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Yollar bu klasöre (backend/ilim_server) göredir; mutlak yol kabul edilmez.
+type: server
+
+# İstemci adı ilim_online_client: Dal 2 adlandırma kalıbına (ilim_online_*) uyar.
+client_package_path: ../../packages/ilim_online_client
+server_test_tools_path: test/integration/test_tools
+
+# Sözleşme paketi (modeller burada yaşar, sunucu ve istemci paylaşır).
+shared_packages:
+  - ../../packages/ilim_online_contracts

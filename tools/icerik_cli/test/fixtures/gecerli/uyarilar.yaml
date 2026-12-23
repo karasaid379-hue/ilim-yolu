@@ -1,0 +1,25 @@
+# Kukla veri: yalnızca uyarı üretir.
+- id: namaz-9101
+  konu: ilmihal.namaz
+  seviye: [fidan]
+  zorluk: kolay
+  soru: "Bir iki üç dört beş altı yedi sekiz dokuz on onbir oniki onüç?"
+  siklar: ["Kukla A", "Kukla B", "Kukla C", "Hiçbiri"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  durum: taslak
+  yazar: kukla-yazar
+  surum: 1
+- id: namaz-9102
+  konu: ilmihal.namaz
+  seviye: [filiz]
+  zorluk: orta
+  soru: "Kukla soru metni hangisi?"
+  siklar: ["Hiçbir zaman", "Yukarıdakilerin HEPSİ"]
+  dogru: 0
+  aciklama: "Kukla açıklama metni."
+  kaynak: [{ eser: "Kukla Eser" }]
+  durum: inceleme
+  yazar: kukla-yazar
+  surum: 1

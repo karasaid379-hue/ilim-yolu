@@ -1,0 +1,37 @@
+name: ilim_online_features
+description: İlim Yolu çevrimiçi özellikleri (Flutter, Dal 2). Akıllı Rehber'in çevrimiçi anlaması ve yapay zekâ avatarı.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+# Dal 1'e ilim_core arayüzleri, ilim_features'tan yalnız
+# package:ilim_features/module_api.dart (ADR 0006, ADR 0009;
+# tool/sinir_kontrol.sh denetler) ve tasarım sistemi ilim_ui ile bağlanır.
+# Metinler bu paketin kendi ARB dosyasındadır (ADR 0010). Flutter eklentisi
+# yoktur.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  ilim_core: any
+  ilim_features: any
+  ilim_online_contracts: any
+  ilim_online_data: any
+  ilim_ui: any
+  intl: any
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Yalnız test: avatar seçicisi Dal 1 metinlerini kullanır.
+  ilim_l10n: any
+
+flutter:
+  generate: true

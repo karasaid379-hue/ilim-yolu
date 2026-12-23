@@ -1,0 +1,6 @@
+### `avatar.revokeConsent` isteği (B6; plan §3.2). Yetkinin kendisi gönderilir: yalnız
+### yetkiyi elinde tutan cihaz iptal edebilir.
+class: AvatarRevokeRequest
+fields:
+  consentGrant: String
+  installId: String

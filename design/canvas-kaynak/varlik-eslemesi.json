@@ -1,0 +1,25 @@
+{
+  "$aciklama": "Tasarım tuvalindeki /_blob/<kimlik> adreslerinin bu depodaki karşılıkları. .dc.html dosyalarını okurken görsel adreslerini bu tabloya göre çöz.",
+  "eslesme": {
+    "/_blob/8e8f2a74442a450fa84892da5511d6be": "design/assets/avatars/kiz-basortulu.svg",
+    "/_blob/7e3b4129548faa6971dc456a1de0a236": "design/assets/avatars/kiz-sacli.svg",
+    "/_blob/618172391d3921cb32194dcbb2b5bece": "design/assets/avatars/erkek-cocuk.svg",
+    "/_blob/403200fdc9e40e2ef9f6756fccdb4dd0": "design/assets/avatars/erkek-kivircik.svg",
+    "/_blob/89c1dd466f08f22909f04294b3ec6263": "design/assets/avatars/genc-kiz.svg",
+    "/_blob/8aff1fcaea26ba80fb5ad47e16c260ec": "design/assets/avatars/genc-erkek.svg",
+    "/_blob/5bd5012558e98cd7f80c6a4336f6b5e3": "design/assets/avatars/kadin-basortulu.svg",
+    "/_blob/e3181ea57375953e8b1e3b8f35a68950": "design/assets/avatars/erkek-sakalli.svg",
+    "/_blob/0ff9342db1ae63e32b5c511646504ae9": "design/assets/avatars/dede.svg",
+    "/_blob/36a252ccf2da1885b29d9b57ac4ed8f2": "design/assets/avatars/nine.svg",
+    "/_blob/b688298fe4b54c7d7a0d02e26ae6c165": "design/assets/avatars/amblem-kandil.svg",
+    "/_blob/e1d0ae733acbef8ca9af20593a1fe416": "design/assets/avatars/amblem-lale.svg",
+    "/_blob/04dd2a3532a7c15b36f7335cd47dafdd": "design/assets/avatars/amblem-hilal.svg",
+    "/_blob/06f015e772e7a3360863506728999aba": "design/assets/avatars/amblem-kitap.svg",
+    "/_blob/50988c8c07be2cb3c29d444071a1f3b5": "design/assets/avatars/amblem-kubbe.svg",
+    "/_blob/d6ca0cf238d551e961afd62e9653dd62": "design/assets/avatars/amblem-hatem.svg",
+    "/_blob/01aa0bdd60cf5e06aa3248b0bc4cda29": "design/assets/patterns/oyun-desen.svg",
+    "/_blob/fad517b6b069caf763575e6e04c855e8": "design/assets/patterns/modern-yildiz.svg",
+    "/_blob/7ef40b13967756865843340d81e1a105": "design/assets/backgrounds/nur-gece.jpg",
+    "/_blob/07f6f021b3d525d1cdd28e2170c44b5a": "design/assets/backgrounds/nur-gunduz.jpg"
+  }
+}

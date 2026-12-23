@@ -1,0 +1,643 @@
+{
+  "@@locale": "tr",
+  "onlineAssistTitle": "Çevrimiçi anlama",
+  "@onlineAssistTitle": {
+    "description": "Profil ekranındaki bölümün başlığı (yalnız 18 yaş ve üstü profillerde görünür)."
+  },
+  "onlineAssistOffNote": "Kapalı. Akıllı Rehber komutlarını yalnız bu cihazda anlar.",
+  "@onlineAssistOffNote": {
+    "description": "Bölüm kapalıyken açıklama."
+  },
+  "onlineAssistOnNote": "Açık. Yazdığın komutlar, otomatik güvenlik kontrollerinden sonra yapay zekâ sağlayıcısına gönderilebilir. Kişisel veya hassas bilgilerini yazma.",
+  "@onlineAssistOnNote": {
+    "description": "Bölüm açıkken açıklama. Mutlak güvence vermez (ADR 0023 §3); son cümle onaylı bilgilendirme metninin aynısıdır."
+  },
+  "onlineAssistLoadingNote": "Ayar okunuyor…",
+  "@onlineAssistLoadingNote": {
+    "description": "Profilin ayarı henüz okunmadıyken (açık ya da kapalı denmez)."
+  },
+  "onlineAssistCheckingNote": "Sunucu bilgisi alınıyor…",
+  "@onlineAssistCheckingNote": {
+    "description": "Açma dokunuşundan sonra sunucu politikası beklenirken; ekran okuyucuya duyurulur."
+  },
+  "onlineAssistUnavailable": "Çevrimiçi anlama şu anda açılamıyor. Akıllı Rehber bu cihazda çalışmaya devam eder.",
+  "@onlineAssistUnavailable": {
+    "description": "Sunucu politikası alınamadığında ya da kapalı olduğunda açma denemesinden sonra."
+  },
+  "onlineAssistDialogTitle": "Çevrimiçi anlama açılsın mı?",
+  "@onlineAssistDialogTitle": {
+    "description": "Onay diyaloğunun başlığı."
+  },
+  "onlineAssistDisclosure": "Yazdığın metin, otomatik güvenlik kontrollerinden sonra yapay zekâ sağlayıcısına gönderilebilir. Kişisel veya hassas bilgilerini yazma.",
+  "@onlineAssistDisclosure": {
+    "description": "Onaylı bilgilendirme metni (ADR 0023 §3). Değiştirmek bilgilendirme sürümünü artırmayı gerektirir."
+  },
+  "onlineAssistDisclosureSelfHosted": "Yazdığın metin, otomatik güvenlik kontrollerinden sonra İlim Yolu'nun kiraladığı bir sunucuda çalışan yapay zekâ modeline gönderilebilir; bir yapay zekâ şirketine gönderilmez. Kişisel veya hassas bilgilerini yazma.",
+  "@onlineAssistDisclosureSelfHosted": {
+    "description": "Kendi sunucumuzdaki açık model için bilgilendirme metni (ADR 0025, bilgilendirme sürüm 2). Mutlak güvence vermez (ADR 0023 §3). Değiştirmek bilgilendirme sürümünü artırmayı gerektirir."
+  },
+  "onlineAssistProvider": "Yapay zekâ sağlayıcısı: {provider}.",
+  "@onlineAssistProvider": {
+    "description": "Sağlayıcının sunucudan gelen görünen adı.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineAssistGoogleReview": "{provider}, kötüye kullanımı önlemek için gönderilen metni bir süre saklayabilir; sağlayıcının yetkili çalışanları bu metni inceleyebilir.",
+  "@onlineAssistGoogleReview": {
+    "description": "Sağlayıcının güvenlik amaçlı olası incelemesi (ADR 0022 §4.3, ADR 0023 §3). Sağlayıcı adı sunucudan gelir; sağlayıcı değişirse bilgilendirme sürümü artar (ADR 0023 §2).",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineAssistTurnOffAnytime": "Bu ayarı istediğin zaman Profil ekranından tek dokunuşla kapatabilirsin.",
+  "@onlineAssistTurnOffAnytime": {
+    "description": "Kapatmanın her zaman mümkün olduğu."
+  },
+  "onlineAssistAccept": "Onaylıyorum, aç",
+  "@onlineAssistAccept": {
+    "description": "Onay diyaloğunda açma düğmesi."
+  },
+  "onlineAssistCancel": "Vazgeç",
+  "@onlineAssistCancel": {
+    "description": "Onay diyaloğunda vazgeçme düğmesi."
+  },
+  "onlineAssistDevPreviewLink": "Geliştirici önizlemesi",
+  "@onlineAssistDevPreviewLink": {
+    "description": "Yalnız debug yapısında görünen bağlantı."
+  },
+  "devPreviewTitle": "Geliştirici önizlemesi",
+  "@devPreviewTitle": {
+    "description": "Yalnız debug yapısındaki önizleme sayfasının başlığı."
+  },
+  "devPreviewEmpty": "Henüz çözümleme yok. Akıllı Rehber'e bir komut yaz, sonra bu sayfaya dön.",
+  "@devPreviewEmpty": {
+    "description": "Önizlemede iz yokken."
+  },
+  "devPreviewOutcome": "Akış sonucu",
+  "@devPreviewOutcome": {
+    "description": "İz alanı: akışın bittiği yer."
+  },
+  "devPreviewCleanText": "Temiz metin",
+  "@devPreviewCleanText": {
+    "description": "İz alanı: temizleyiciden geçen metin."
+  },
+  "devPreviewModelIntent": "Model niyeti (JSON)",
+  "@devPreviewModelIntent": {
+    "description": "İz alanı: sunucunun döndürdüğü niyet."
+  },
+  "devPreviewValidation": "Doğrulama",
+  "@devPreviewValidation": {
+    "description": "İz alanı: istemci doğrulaması."
+  },
+  "devPreviewSources": "Alan kaynakları",
+  "@devPreviewSources": {
+    "description": "İz alanı: alan başına kaynak."
+  },
+  "devPreviewResult": "Karta giden niyet (JSON)",
+  "@devPreviewResult": {
+    "description": "İz alanı: birleşik sonuç."
+  },
+  "devPreviewModelUsed": "Model sonucu kullanıldı",
+  "@devPreviewModelUsed": {
+    "description": "Birleştirmede model sonucu kullanıldıysa."
+  },
+  "devPreviewModelNotUsed": "Model sonucu kullanılmadı",
+  "@devPreviewModelNotUsed": {
+    "description": "Birleştirmede model sonucu kullanılmadıysa."
+  },
+  "devPreviewSourceRules": "kural",
+  "@devPreviewSourceRules": {
+    "description": "Alan kaynağı: kural tabanlı ayrıştırıcı."
+  },
+  "devPreviewSourceModel": "model",
+  "@devPreviewSourceModel": {
+    "description": "Alan kaynağı: yapay zekâ."
+  },
+  "devPreviewSourceUnset": "boş",
+  "@devPreviewSourceUnset": {
+    "description": "Alan kaynağı: değer yok."
+  },
+  "devPreviewNone": "—",
+  "@devPreviewNone": {
+    "description": "Değer yok."
+  },
+  "devPreviewBack": "Geri",
+  "@devPreviewBack": {
+    "description": "Önizlemeden dönüş düğmesi."
+  },
+  "avatarAiTabLabel": "Yapay zekâ",
+  "@avatarAiTabLabel": {
+    "description": "Avatar seçicisindeki sekme adı (yalnız 18+)."
+  },
+  "avatarAiCreateNote": "Yapay zekâ önerisi, profili kaydettikten sonra profil düzenleme ekranında açılır.",
+  "@avatarAiCreateNote": {
+    "description": "Yeni profil ekranında (18+) yapay zekâ sekmesi yerine gösterilen açıklama."
+  },
+  "avatarAiLoading": "Ayar okunuyor…",
+  "@avatarAiLoading": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Cihazdaki onay kaydı okunurken."
+  },
+  "avatarAiOffNote": "Yapay zekâ önerisi kapalı. Açarsan yazdığın kısa tanıtıma göre avatar önerileri alabilirsin.",
+  "@avatarAiOffNote": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Onay yokken açıklama."
+  },
+  "avatarAiEnableButton": "Yapay zekâ önerisini aç",
+  "@avatarAiEnableButton": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Bilgilendirmeyi açan düğme."
+  },
+  "avatarAiChecking": "Sunucu bilgisi alınıyor…",
+  "@avatarAiChecking": {
+    "description": "Açma dokunuşundan sonra beklerken; ekran okuyucuya duyurulur."
+  },
+  "avatarAiUnavailable": "Yapay zekâ önerisi şu anda açılamıyor. “Elle oluştur” sekmesi bu cihazda çalışır.",
+  "@avatarAiUnavailable": {
+    "description": "Açma denemesi tamamlanamayınca."
+  },
+  "avatarAiClosed": "Yapay zekâ önerisi şu anda kapalı. “Elle oluştur” sekmesini kullanabilirsin.",
+  "@avatarAiClosed": {
+    "description": "Sunucu özelliği kapattığında."
+  },
+  "avatarAiOutdated": "Bilgilendirme güncellendi. Yapay zekâ önerisini yeniden açman gerekiyor.",
+  "@avatarAiOutdated": {
+    "description": "Onay eskidiğinde."
+  },
+  "avatarAiKindLabel": "Ne önerilsin?",
+  "@avatarAiKindLabel": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Karakter/amblem seçiminin başlığı."
+  },
+  "avatarAiKindCharacter": "Karakter",
+  "@avatarAiKindCharacter": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Öneri türü."
+  },
+  "avatarAiKindEmblem": "Amblem",
+  "@avatarAiKindEmblem": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Öneri türü."
+  },
+  "avatarAiFigureTitle": "Avatarın kim olsun?",
+  "@avatarAiFigureTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü seçimi (cihazda kalır)."
+  },
+  "avatarAiFigureGirl": "Kız çocuk",
+  "@avatarAiFigureGirl": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü."
+  },
+  "avatarAiFigureBoy": "Erkek çocuk",
+  "@avatarAiFigureBoy": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü."
+  },
+  "avatarAiFigureWoman": "Kadın",
+  "@avatarAiFigureWoman": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü."
+  },
+  "avatarAiFigureMan": "Erkek",
+  "@avatarAiFigureMan": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü."
+  },
+  "avatarAiDeviceNote": "Ten, saç, başlık ve sakalı “Elle oluştur” sekmesinden değiştirebilirsin.",
+  "@avatarAiDeviceNote": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türünün altındaki not (plan §4.1)."
+  },
+  "avatarAiFieldNote": "Ne iş yaptığını ve neyle uğraşmayı sevdiğini anlat.",
+  "@avatarAiFieldNote": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Metin alanının üstündeki yönlendirme."
+  },
+  "avatarAiPrivacyNever": "Adını, yaşını, okul ya da işyeri adını, adresini, sağlık bilgini, ailenin ya da arkadaşlarının adlarını yazma.",
+  "@avatarAiPrivacyNever": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Alanın altındaki bilgi kutusu; zorunlu uyarı."
+  },
+  "avatarAiFieldLabel": "Kendini kısaca anlat",
+  "@avatarAiFieldLabel": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Metin alanının etiketi."
+  },
+  "avatarAiFieldHint": "Örnek: Öğretmenim, kitap okumayı ve bahçeyle uğraşmayı severim.",
+  "@avatarAiFieldHint": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Boş alandaki ipucu (plan §4.1)."
+  },
+  "avatarAiCounter": "{count}/{max}",
+  "@avatarAiCounter": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Karakter sayacı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiCounterLabel": "{count} karakter yazıldı, en fazla {max}",
+  "@avatarAiCounterLabel": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Sayacın ekran okuyucu karşılığı.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiExampleJob": "Ne iş yaparsın?",
+  "@avatarAiExampleJob": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yazmaya yardım eden örnek düğmesi."
+  },
+  "avatarAiExampleFreeTime": "Boş vaktinde ne yaparsın?",
+  "@avatarAiExampleFreeTime": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yazmaya yardım eden örnek düğmesi."
+  },
+  "avatarAiExampleColors": "Hangi renkleri seversin?",
+  "@avatarAiExampleColors": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yazmaya yardım eden örnek düğmesi."
+  },
+  "avatarAiStartTitle": "Yazmaya başla",
+  "@avatarAiStartTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Örnek düğmelerinin başlığı."
+  },
+  "avatarAiStarterJob": "İşim ",
+  "@avatarAiStarterJob": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Örnek düğmesinin alana eklediği başlangıç."
+  },
+  "avatarAiStarterFreeTime": "Boş vaktimde ",
+  "@avatarAiStarterFreeTime": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Örnek düğmesinin alana eklediği başlangıç."
+  },
+  "avatarAiStarterColors": "Sevdiğim renkler ",
+  "@avatarAiStarterColors": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Örnek düğmesinin alana eklediği başlangıç."
+  },
+  "avatarAiPrefsShow": "Tercih ekle (isteğe bağlı)",
+  "@avatarAiPrefsShow": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yerel tercih seçicilerini açar."
+  },
+  "avatarAiPrefsHide": "Tercihleri gizle",
+  "@avatarAiPrefsHide": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yerel tercih seçicilerini kapatır."
+  },
+  "avatarAiPrefsNote": "Tercihler gönderilmez; cihazda hazırlanan önerilerde kullanılır.",
+  "@avatarAiPrefsNote": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tercihlerin nerede kullanıldığı."
+  },
+  "avatarAiHobbiesTitle": "Uğraşlar",
+  "@avatarAiHobbiesTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tercih başlığı."
+  },
+  "avatarAiColorsTitle": "Renkler",
+  "@avatarAiColorsTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tercih başlığı."
+  },
+  "avatarAiStyleTitle": "Tarz",
+  "@avatarAiStyleTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tercih başlığı."
+  },
+  "avatarAiHobbyBooks": "Kitap",
+  "@avatarAiHobbyBooks": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyGarden": "Bahçe",
+  "@avatarAiHobbyGarden": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbySports": "Spor",
+  "@avatarAiHobbySports": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyMusic": "Müzik",
+  "@avatarAiHobbyMusic": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyTechnology": "Teknoloji",
+  "@avatarAiHobbyTechnology": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyArt": "Sanat",
+  "@avatarAiHobbyArt": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyCooking": "Mutfak",
+  "@avatarAiHobbyCooking": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyCraft": "Zanaat",
+  "@avatarAiHobbyCraft": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyNature": "Doğa",
+  "@avatarAiHobbyNature": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiHobbyAnimals": "Hayvanlar",
+  "@avatarAiHobbyAnimals": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uğraş tercihi."
+  },
+  "avatarAiColorTurquoise": "Turkuaz",
+  "@avatarAiColorTurquoise": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorNavy": "Lacivert",
+  "@avatarAiColorNavy": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorGreen": "Yeşil",
+  "@avatarAiColorGreen": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorBurgundy": "Bordo",
+  "@avatarAiColorBurgundy": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorPurple": "Mor",
+  "@avatarAiColorPurple": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorOrange": "Turuncu",
+  "@avatarAiColorOrange": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorYellow": "Sarı",
+  "@avatarAiColorYellow": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiColorGray": "Gri",
+  "@avatarAiColorGray": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Renk tercihi."
+  },
+  "avatarAiStyleCasual": "Günlük",
+  "@avatarAiStyleCasual": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tarz tercihi."
+  },
+  "avatarAiStyleFormal": "Şık",
+  "@avatarAiStyleFormal": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tarz tercihi."
+  },
+  "avatarAiStyleSporty": "Sportif",
+  "@avatarAiStyleSporty": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tarz tercihi."
+  },
+  "avatarAiStyleCozy": "Rahat",
+  "@avatarAiStyleCozy": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tarz tercihi."
+  },
+  "avatarAiStyleWorkwear": "İş ve atölye",
+  "@avatarAiStyleWorkwear": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Tarz tercihi."
+  },
+  "avatarAiSuggest": "3 avatar öner",
+  "@avatarAiSuggest": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Öneri isteyen düğme."
+  },
+  "avatarAiWorking": "Öneriler hazırlanıyor…",
+  "@avatarAiWorking": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Öneri beklenirken; ekran okuyucuya duyurulur."
+  },
+  "avatarAiResultsTitle": "Öneriler",
+  "@avatarAiResultsTitle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Sonuç listesinin başlığı."
+  },
+  "avatarAiSourceAi": "Yapay zekâ",
+  "@avatarAiSourceAi": {
+    "description": "Önerinin kaynağı."
+  },
+  "avatarAiSourceRules": "Seçimine göre",
+  "@avatarAiSourceRules": {
+    "description": "Önerinin kaynağı: cihazdaki kurallar."
+  },
+  "avatarAiSourceDefault": "Hazır öneri",
+  "@avatarAiSourceDefault": {
+    "description": "Önerinin kaynağı: cihazdaki nötr öneri."
+  },
+  "avatarAiSuggestionLabel": "Öneri {number}",
+  "@avatarAiSuggestionLabel": {
+    "description": "Öneri avatarının ekran okuyucu adı.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiApply": "Seç",
+  "@avatarAiApply": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Öneriyi forma yazan düğme."
+  },
+  "avatarAiApplyLabel": "Öneri {number}: seç",
+  "@avatarAiApplyLabel": {
+    "description": "Uygula düğmesinin ekran okuyucu adı.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiApplied": "Seçildi",
+  "@avatarAiApplied": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Formda seçili öneri."
+  },
+  "avatarAiSaveNote": "Seçtiğin avatar, Kaydet’e dokununca kaydedilir.",
+  "@avatarAiSaveNote": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kaydın yalnız Kaydet ile olduğu."
+  },
+  "avatarAiPartial": "Yeterince farklı öneri bulunamadı. Daha fazlası için “Elle oluştur” sekmesini kullanabilirsin.",
+  "@avatarAiPartial": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). 3’ten az öneri olduğunda (plan §5.4)."
+  },
+  "avatarAiKeptOnDevice": "Bazı sözcükler yapay zekâya gönderilmedi; görünüşle ilgili olanlar bu cihazda uygulandı.",
+  "@avatarAiKeptOnDevice": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Metinden hassas sözcük çıkarıldığında."
+  },
+  "avatarAiPiiWarning": "Metinde kişisel bilgi olabilir. O kısmı çıkarıp yeniden dene. Metin yapay zekâya gönderilmedi.",
+  "@avatarAiPiiWarning": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi uyarısı; eşleşen parça gösterilmez."
+  },
+  "avatarAiPiiCategories": "Olası bilgi türü: {categories}.",
+  "@avatarAiPiiCategories": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Cihazda bulunan kişisel bilgi sınıfları (virgülle).",
+    "placeholders": {
+      "categories": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarAiPiiPhone": "telefon numarası",
+  "@avatarAiPiiPhone": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiEmail": "e-posta adresi",
+  "@avatarAiPiiEmail": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiUrl": "bağlantı",
+  "@avatarAiPiiUrl": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiHandle": "kullanıcı adı",
+  "@avatarAiPiiHandle": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiBirthDate": "doğum tarihi",
+  "@avatarAiPiiBirthDate": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiAge": "yaş",
+  "@avatarAiPiiAge": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiAddress": "adres",
+  "@avatarAiPiiAddress": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiLocation": "konum",
+  "@avatarAiPiiLocation": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiPersonName": "kişi adı",
+  "@avatarAiPiiPersonName": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiRelationName": "yakın adı",
+  "@avatarAiPiiRelationName": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiInstitutionName": "kurum adı",
+  "@avatarAiPiiInstitutionName": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiHealth": "sağlık bilgisi",
+  "@avatarAiPiiHealth": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiPiiPrivateLife": "özel hayat bilgisi",
+  "@avatarAiPiiPrivateLife": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişisel bilgi sınıfının adı (cümle içinde)."
+  },
+  "avatarAiSensitiveWarning": "Metinde din, köken ya da görünüşle ilgili hassas bir ifade kaldı. O kısmı çıkarıp yeniden dene. Metin yapay zekâya gönderilmedi.",
+  "@avatarAiSensitiveWarning": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Hassas bilgi uyarısı; eşleşen parça gösterilmez."
+  },
+  "avatarAiTooLong": "Metin en fazla {max} karakter olabilir.",
+  "@avatarAiTooLong": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Uzun metin uyarısı.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiFigureRequired": "Önce avatarın kim olacağını seç.",
+  "@avatarAiFigureRequired": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Kişi türü seçilmeden öneri istenince."
+  },
+  "avatarAiReasonChildSignal": "Metinde küçük yaşta olduğunu düşündüren bir ifade var; metin yapay zekâya gönderilmedi.",
+  "@avatarAiReasonChildSignal": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonNothingToSend": "Yapay zekâya gönderilecek bir şey kalmadı.",
+  "@avatarAiReasonNothingToSend": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonInappropriate": "Bu metinle yapay zekâ önerisi üretilemedi.",
+  "@avatarAiReasonInappropriate": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonOffTopic": "Metin avatarla ilgili görünmüyor. İşini ya da uğraşlarını anlatabilirsin.",
+  "@avatarAiReasonOffTopic": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonUnavailable": "Yapay zekâ önerisi şu anda alınamadı.",
+  "@avatarAiReasonUnavailable": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonTimeout": "Yapay zekâ zamanında yanıt vermedi.",
+  "@avatarAiReasonTimeout": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yapay zekânın kullanılmama nedeni."
+  },
+  "avatarAiReasonLimit": "Yapay zekâ önerisi için sınıra ulaşıldı. Daha sonra yeniden dene.",
+  "@avatarAiReasonLimit": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Hız ya da günlük sınır."
+  },
+  "avatarAiLocalFallback": "Aşağıdaki öneriler bu cihazda hazırlandı.",
+  "@avatarAiLocalFallback": {
+    "description": "Profil düzenlemede yapay zekâ avatarı sekmesi (yalnız 18+). Yedek önerilerin kaynağı."
+  },
+  "avatarAiDialogTitle": "Yapay zekâ önerisi açılsın\u00a0mı?",
+  "@avatarAiDialogTitle": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Başlık."
+  },
+  "avatarAiDialogServiceLabel": "Hizmet",
+  "@avatarAiDialogServiceLabel": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Hizmet satırının etiketi."
+  },
+  "avatarAiDialogServiceValue": "İlim Yolu",
+  "@avatarAiDialogServiceValue": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Hizmet satırının değeri."
+  },
+  "avatarAiDialogProviderLabel": "Yapay zekâ sağlayıcısı",
+  "@avatarAiDialogProviderLabel": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Sağlayıcı satırının etiketi; değer sunucudan gelen görünen addır."
+  },
+  "avatarAiDialogDisclosure": "Yazdığın metin, otomatik güvenlik kontrollerinden sonra yapay zekâ sağlayıcısına gönderilebilir. Kişisel veya hassas bilgilerini yazma.",
+  "@avatarAiDialogDisclosure": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Onaylı işlem metni; değiştirmek bilgilendirme sürümünü artırmayı gerektirir."
+  },
+  "avatarAiDialogReview": "{provider}, kötüye kullanımı önlemek için gönderilen metni bir süre saklayabilir; sağlayıcının yetkili çalışanları bu metni inceleyebilir.",
+  "@avatarAiDialogReview": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Sağlayıcının olası incelemesi.",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarAiDialogAbroad": "Metin yurt dışında işlenir.",
+  "@avatarAiDialogAbroad": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Yurt dışı işleme (danışman teyidi bekliyor, ADR 0026)."
+  },
+  "avatarAiDialogDeviceOnly": "Kız/erkek, başörtüsü, takke, ten rengi gibi seçimler cihazında kalır.",
+  "@avatarAiDialogDeviceOnly": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Cihazda kalan seçimler."
+  },
+  "avatarAiDialogLimits": "Otomatik kontroller her şeyi yakalayamayabilir.",
+  "@avatarAiDialogLimits": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Sınır."
+  },
+  "avatarAiDialogPolicy": "Veri işleme politikası sürümü: {version}.",
+  "@avatarAiDialogPolicy": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Onaylanan politika sürümü.",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarAiDialogTurnOff": "Bu ayarı istediğin zaman Profil ekranından kapatabilirsin.",
+  "@avatarAiDialogTurnOff": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Geri çekme."
+  },
+  "avatarAiAccept": "Onaylıyorum, aç",
+  "@avatarAiAccept": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Açma düğmesi."
+  },
+  "avatarAiCancel": "Vazgeç",
+  "@avatarAiCancel": {
+    "description": "Yapay zekâ avatarı bilgilendirme diyaloğu (plan §3.3). Vazgeçme düğmesi."
+  },
+  "avatarAiCloseFailed": "Kapatılamadı, yeniden dene.",
+  "@avatarAiCloseFailed": {
+    "description": "Profil ekranındaki yapay zekâ avatarı bölümü (yalnız 18+). Onay cihazdan silinemediğinde."
+  },
+  "avatarAiSectionTitle": "Yapay zekâ avatarı",
+  "@avatarAiSectionTitle": {
+    "description": "Profil ekranındaki bölümün başlığı (yalnız 18+)."
+  },
+  "avatarAiSectionOff": "Kapalı. Avatarını bu cihazda kendin kurabilirsin.",
+  "@avatarAiSectionOff": {
+    "description": "Profil bölümü kapalıyken."
+  },
+  "avatarAiSectionOn": "Açık. Profili düzenlerken “Yapay zekâ” sekmesinden öneri isteyebilirsin.",
+  "@avatarAiSectionOn": {
+    "description": "Profil bölümü açıkken."
+  }
+}

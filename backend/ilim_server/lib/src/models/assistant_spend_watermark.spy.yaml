@@ -1,0 +1,27 @@
+### Akıllı Rehber harcama filigranı (ADR 0024 §6 "Kalıcı yazma").
+###
+### Satır: UTC günü × sağlayıcı × model × katman. Sağlayıcı çağrısından ÖNCE
+### yazılır; değer yalnız yükselir. Çökmeden sonra bugünün harcaması en az bu
+### değerden başlar (tutucu). Kişisel veri, kullanıcı metni, installId ve IP
+### YOKTUR. Tutar mikro-USD tamsayıdır (yukarı yuvarlanır). İstemciye GİTMEZ.
+class: AssistantSpendWatermark
+table: assistant_spend_watermark
+serverOnly: true
+fields:
+  ### UTC günü (00.00).
+  day: DateTime
+  providerId: String
+  modelId: String
+  ### Sağlayıcı katmanı: free ya da paid.
+  tier: String
+  ### Bütçeden düşülebilecek en çok tutar.
+  leasedMicroUsd: int, default=0
+  ### En çok sağlayıcı çağrısı.
+  leasedCalls: int, default=0
+  ### En çok giriş + çıkış token.
+  leasedTokens: int, default=0
+  updatedAt: DateTime, default=now
+indexes:
+  assistant_spend_watermark_key_idx:
+    fields: day, providerId, modelId, tier
+    unique: true

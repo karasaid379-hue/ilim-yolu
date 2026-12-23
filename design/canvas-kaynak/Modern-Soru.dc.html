@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Modern · Geri sayım ve soru</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0e7c86}a:hover{color:#0a5c63}
+@keyframes fade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:339.3}}
+@keyframes num{0%{transform:scale(.85);opacity:0}30%{transform:scale(1);opacity:1}100%{opacity:1}}
+@keyframes rise{0%{transform:translateY(4px);opacity:0}25%{opacity:1}100%{transform:translateY(-24px);opacity:0}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+@keyframes grow{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes ping{0%,100%{box-shadow:0 0 0 0 rgba(224,161,0,.45)}50%{box-shadow:0 0 0 5px rgba(224,161,0,0)}}
+@keyframes over{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.75;filter:brightness(1.25)}}
+@keyframes splash{0%{transform:scale(.2);opacity:0}15%{opacity:1}100%{transform:scale(2.4);opacity:0}}
+.fade{animation:fade .9s ease-out both}.up{animation:up .22s ease-out both}.ring{animation:ring 1s linear both}.num{animation:num .4s ease-out both}.rise{animation:rise 1s ease-out both}.nudge{animation:nudge .35s ease-in-out}
+.grow{animation:grow .4s cubic-bezier(.2,.9,.3,1.2) both}.ping{animation:ping 1.4s ease-in-out infinite}.over{animation:over 1.2s ease-in-out infinite}.splash{animation:splash .45s ease-out both}
+@media (prefers-reduced-motion:reduce){.fade,.up,.ring,.num,.rise,.nudge,.grow,.ping,.over,.splash{animation:none}.splash,.drop{display:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 20px 24px; display: flex; flex-direction: column; gap: 14px; font-family: Manrope, sans-serif; color: #0f2430; background: #f6fafb; overflow: hidden; position: relative">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Modern-Ana.dc.html" aria-label="Yarışmadan çık" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #d5e1e6; background: #ffffff; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2430" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </a>
+    <div style="flex: 1; text-align: center; font-size: 15px; font-weight: 700">Soru {{ num }} / {{ total }}</div>
+    <button aria-label="Sesi kapat" style="width: 44px; height: 44px; border-radius: 14px; border: 1px solid #d5e1e6; background: #ffffff; display: flex; align-items: center; justify-content: center; color: #0f2430; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6"></path><path d="M18 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div role="progressbar" aria-label="Kalan süre" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{ secs }}" style="flex: 1; height: 8px; border-radius: 999px; background: #e3ecef; overflow: hidden"><div style="{{ barStyle }}"></div></div>
+    <span style="width: 40px; text-align: right; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums">{{ secs }} sn</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; min-height: 150px; margin-top: 10px">
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 1.4px; color: #0e7c86">{{ topicCaps }} · ORTA</span>
+    <p style="margin: 0; font-size: 26px; line-height: 1.28; font-weight: 700; letter-spacing: -0.4px">{{ question }}</p>
+  </div>
+
+  <div style="height: 44px; display: flex; align-items: center">
+    <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #546b77">Hızlı cevap daha çok puan getirir.</span></sc-if>
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}"><span class="up" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #e3f3ea; color: #14643f; font-weight: 800; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Doğru · {{ gainText }} puan</span></sc-if>
+    <sc-if value="{{ isBad }}" hint-placeholder-val="{{ false }}"><span class="up" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #fbe9e7; color: #a3261b; font-weight: 800; font-size: 15px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>Yanlış</span></sc-if>
+    <sc-if value="{{ isLate }}" hint-placeholder-val="{{ false }}"><span class="up" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #fdf2d3; color: #6b4f00; font-weight: 800; font-size: 15px">Süre doldu</span></sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ answers }}" as="a" hint-placeholder-count="4">
+      <button onClick="{{ a.pick }}" class="{{ a.cls }}" style="{{ a.style }}">
+        <span style="{{ a.keyStyle }}">{{ a.key }}</span>
+        <span style="flex: 1; text-align: left">{{ a.t }}</span>
+        <sc-if value="{{ a.isOk }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+        <sc-if value="{{ a.isBad }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #e3ecef; position: relative">
+    <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}"><span class="rise" style="position: absolute; left: 92px; top: 0; font-size: 15px; font-weight: 800; color: #14643f">{{ gainText }}</span></sc-if>
+    <div style="display: flex; align-items: center; gap: 8px; height: 30px">
+      <span style="font-size: 13px; font-weight: 600; color: #546b77">Puan</span>
+      <span style="font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">{{ raw }}</span>
+      <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><span class="grow" style="font-size: 12px; font-weight: 800; color: #6b4f00; background: #fdf2d3; border-radius: 999px; padding: 3px 9px">Taştı</span></sc-if>
+      <sc-if value="{{ hasStreak }}" hint-placeholder-val="{{ false }}"><span class="{{ badgeCls }}" role="status" aria-label="{{ badgeLabel }}" style="{{ badgeStyle }}">{{ badgeText }}</span></sc-if>
+    </div>
+    <div style="position: relative; height: 8px">
+      <div role="progressbar" aria-label="Puan barı" aria-valuemin="0" aria-valuemax="{{ cap }}" aria-valuenow="{{ rawNum }}" style="position: absolute; inset: 0; border-radius: 999px; background: #e3ecef; overflow: hidden">
+        <div style="{{ rawStyle }}"></div>
+        <div class="{{ overCls }}" style="{{ bonusStyle }}"></div>
+      </div>
+      <span style="{{ markStyle }}"></span>
+    </div>
+    <div role="img" aria-label="Soru sonuçları" style="display: flex; gap: 6px">
+      <sc-for list="{{ dots }}" as="o" hint-placeholder-count="10"><span style="{{ o.style }}"></span></sc-for>
+    </div>
+    <sc-if value="{{ showDrop }}" hint-placeholder-val="{{ false }}"><span class="drop" style="{{ dropStyle }}"></span></sc-if>
+    <sc-if value="{{ showSplash }}" hint-placeholder-val="{{ false }}"><span class="splash" style="{{ splashStyle }}"></span></sc-if>
+  </div>
+
+  <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}"><div class="fade" style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(27,127,83,.55), inset 0 0 60px rgba(27,127,83,.18)"></div></sc-if>
+  <sc-if value="{{ isBad }}" hint-placeholder-val="{{ false }}"><div class="fade" style="position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 4px rgba(192,57,43,.55), inset 0 0 60px rgba(192,57,43,.16)"></div></sc-if>
+
+  <sc-if value="{{ isCount }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: #f6fafb; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+      <div style="position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center">
+        <sc-if value="{{ is3 }}" hint-placeholder-val="{{ true }}"><svg width="132" height="132" viewBox="0 0 120 120" style="position: absolute; inset: 0; transform: rotate(-90deg)" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#e3ecef" stroke-width="4"></circle><circle class="ring" cx="60" cy="60" r="54" fill="none" stroke="#0e7c86" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.3"></circle></svg></sc-if>
+        <sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}"><svg width="132" height="132" viewBox="0 0 120 120" style="position: absolute; inset: 0; transform: rotate(-90deg)" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#e3ecef" stroke-width="4"></circle><circle class="ring" cx="60" cy="60" r="54" fill="none" stroke="#0e7c86" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.3"></circle></svg></sc-if>
+        <sc-if value="{{ is1 }}" hint-placeholder-val="{{ false }}"><svg width="132" height="132" viewBox="0 0 120 120" style="position: absolute; inset: 0; transform: rotate(-90deg)" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#e3ecef" stroke-width="4"></circle><circle class="ring" cx="60" cy="60" r="54" fill="none" stroke="#0e7c86" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.3"></circle></svg></sc-if>
+        <sc-if value="{{ is3 }}" hint-placeholder-val="{{ true }}"><span class="num" style="font-size: 64px; font-weight: 800; letter-spacing: -2px">3</span></sc-if>
+        <sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 64px; font-weight: 800; letter-spacing: -2px">2</span></sc-if>
+        <sc-if value="{{ is1 }}" hint-placeholder-val="{{ false }}"><span class="num" style="font-size: 64px; font-weight: 800; letter-spacing: -2px">1</span></sc-if>
+      </div>
+      <span style="font-size: 20px; font-weight: 800">Hazır ol</span>
+      <span style="font-size: 14px; color: #546b77">Karışık · Orta · 10 soru</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEnd }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(15,36,48,.35)">
+      <div class="up" style="background: #ffffff; border-radius: 28px 28px 0 0; padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; font-weight: 800; letter-spacing: 1.4px; color: #0e7c86">TUR BİTTİ</span>
+        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -1px">{{ raw }}</span><span style="font-size: 15px; font-weight: 600; color: #546b77">ham puan</span></div>
+        <span style="font-size: 15px; color: #546b77">{{ right }} doğru · {{ wrong }} yanlış · {{ late }} boş</span>
+        <span style="font-size: 14px; font-weight: 600; color: #6b4f00">Seri bonusu sonuç ekranında eklenecek.</span>
+        <a href="Modern-Sonuc.dc.html" style="margin-top: 6px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #0e7c86; color: #ffffff; font-weight: 700; font-size: 16px; text-decoration: none">Sonucu gör</a>
+        <button onClick="{{ again }}" style="height: 50px; border-radius: 16px; border: 1px solid #d5e1e6; background: #ffffff; color: #0f2430; font: 700 15px Manrope, sans-serif; cursor: pointer">Tekrar oyna</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"durum":{"editor":"enum","options":["Canlı tur","Seri ve damla","Bar taştı"],"default":"Canlı tur"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.Q = [
+      { k: 'Namaz', t: 'Günde kaç vakit namaz kılınır?', o: ['3', '4', '5', '6'], a: 2 },
+      { k: 'Dualar', t: 'Bir işe başlarken hangisini söyleriz?', o: ['Elhamdülillâh', 'Sübhânallah', 'Allâhu ekber', 'Bismillâhirrahmânirrahîm'], a: 3 },
+      { k: 'Kur’an', t: 'Kur’an-ı Kerim kaç sureden oluşur?', o: ['114', '99', '120', '144'], a: 0 },
+      { k: 'Abdest', t: 'Hanefî mezhebine göre hangisi abdestin farzlarındandır?', o: ['Ağza su vermek', 'Kulakları meshetmek', 'Yüzü yıkamak', 'Burna su vermek'], a: 2 },
+      { k: 'Siyer', t: 'Peygamber Efendimiz hangi şehirde doğdu?', o: ['Medine', 'Taif', 'Kudüs', 'Mekke'], a: 3 },
+      { k: 'Oruç', t: 'Oruç hangi vakitte başlar?', o: ['İmsak vaktinde', 'Güneş doğunca', 'Öğle vaktinde', 'İkindi vaktinde'], a: 0 },
+      { k: 'İlmihal', t: 'Hangisi İslam’ın beş şartından biri değildir?', o: ['Namaz kılmak', 'Kurban kesmek', 'Oruç tutmak', 'Zekât vermek'], a: 1 },
+      { k: 'Risale-i Nur', t: 'Risale-i Nur Külliyatı’nın müellifi kimdir?', o: ['Yunus Emre', 'Mevlânâ', 'Bediüzzaman Said Nursî', 'İmam Gazâlî'], a: 2 },
+      { k: 'Hadis', t: 'Peygamberimiz “Kolaylaştırınız, …” buyurdu. Devamı nedir?', o: ['zorlaştırmayınız', 'acele etmeyiniz', 'çok konuşmayınız', 'geç kalmayınız'], a: 0 },
+      { k: 'Kur’an', t: 'Kur’an-ı Kerim’de ilk sırada hangi sure vardır?', o: ['Bakara', 'İhlâs', 'Nâs', 'Fâtiha'], a: 3 }
+    ];
+    // Puanlama v2 (11 yaş ve üstü): her soru en çok 100; garanti payı 0,6; 1 sn tolerans; seri her adımda %3, en çok 5 adım.
+    this.P = { B: 100, T: 10, g: 1, c: 0.6, s: 0.03, K: 5 };
+    // Bar: kapasite (soru × 100) çizginin %87,5'inde işaretli; seri bonusu bu işareti geçerse taşma.
+    this.G = { w: 350, capAt: 0.875, barTop: 54, badgeX: 330, badgeY: 28 };
+    this.state = this.fresh();
+  }
+  fresh() { return { phase: 'count', n: 3, i: 0, left: 1, pick: -1, gain: 0, bonus: 0, streak: 0, raw: 0, bonusSum: 0, right: 0, wrong: 0, late: 0, res: [], drop: 'none', dropX: 0 }; }
+  mode() { return this.props.durum ?? 'Canlı tur'; }
+  componentDidMount() { this.start(); }
+  componentDidUpdate(prev) { if ((prev.durum ?? 'Canlı tur') !== this.mode()) this.start(); }
+  componentWillUnmount() { this.halt(); }
+  halt() { clearInterval(this.tick); clearTimeout(this.wait); clearInterval(this.loop); clearTimeout(this.d1); clearTimeout(this.d2); clearTimeout(this.d3); }
+  start() {
+    const m = this.mode();
+    if (m === 'Seri ve damla') {
+      this.halt();
+      this.setState({ phase: 'ok', n: 0, i: 3, left: 0.64, pick: 2, gain: 93, bonus: 9, streak: 4, raw: 367, bonusSum: 18, right: 4, wrong: 0, late: 0, res: ['ok', 'ok', 'ok', 'ok'], drop: 'none', dropX: 0 });
+      this.cycle(false);
+      this.loop = setInterval(() => this.cycle(false), 2200);
+      return;
+    }
+    if (m === 'Bar taştı') {
+      this.halt();
+      this.setState({ phase: 'ok', n: 0, i: 9, left: 0.84, pick: 3, gain: 97, bonus: 15, streak: 10, raw: 952, bonusSum: 105, right: 10, wrong: 0, late: 0, res: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'ok'], drop: 'none', dropX: 0 });
+      return;
+    }
+    this.begin();
+  }
+  cap() { return this.Q.length * this.P.B; }
+  pos(points) { return this.G.w * this.G.capAt * Math.min(1 / this.G.capAt, points / this.cap()); }
+  cycle(addBonus) {
+    const s = this.state;
+    const before = addBonus ? s.bonusSum : s.bonusSum - s.bonus;
+    this.setState({ drop: 'start', dropX: this.pos(s.raw + before) });
+    this.d1 = setTimeout(() => this.setState({ drop: 'fall' }), 50);
+    this.d2 = setTimeout(() => this.setState(addBonus ? { drop: 'land', bonusSum: this.state.bonusSum + this.state.bonus } : { drop: 'land' }), 720);
+    this.d3 = setTimeout(() => this.setState({ drop: 'none' }), 1200);
+  }
+  begin() {
+    this.halt();
+    this.setState(this.fresh());
+    let n = 3;
+    this.tick = setInterval(() => { n -= 1; if (n > 0) this.setState({ n: n }); else this.ask(0); }, 1000);
+  }
+  ask(i) {
+    this.halt();
+    this.t0 = Date.now();
+    this.setState({ phase: 'q', i: i, left: 1, pick: -1, gain: 0, bonus: 0, drop: 'none' });
+    this.tick = setInterval(() => {
+      const left = 1 - (Date.now() - this.t0) / (this.P.T * 1000);
+      if (left <= 0) this.answer(-1); else this.setState({ left: left });
+    }, 100);
+  }
+  answer(j) {
+    const s = this.state, P = this.P;
+    if (s.phase !== 'q') return;
+    this.halt();
+    if (j >= 0) this.used = true;
+    const ok = j === this.Q[s.i].a;
+    const t = (Date.now() - this.t0) / 1000;
+    const f = 1 - Math.min(1, Math.max(0, (t - P.g) / (P.T - P.g)));
+    const streak = ok ? s.streak + 1 : 0;
+    const gain = ok ? Math.round(P.B * (P.c + (1 - P.c) * f)) : 0;
+    const bonus = ok ? Math.round(P.B * P.s * Math.min(streak - 1, P.K)) : 0;
+    const phase = ok ? 'ok' : (j < 0 ? 'late' : 'bad');
+    this.setState({ phase: phase, pick: j, left: Math.max(0, 1 - t / P.T), gain: gain, bonus: bonus, streak: streak, raw: s.raw + gain, right: s.right + (ok ? 1 : 0), wrong: s.wrong + (ok || j < 0 ? 0 : 1), late: s.late + (j < 0 ? 1 : 0), res: s.res.concat([phase]) });
+    if (bonus > 0) this.cycle(true);
+    this.wait = setTimeout(() => {
+      const next = this.state.i + 1;
+      if (next < this.Q.length) { this.ask(next); return; }
+      this.setState({ phase: 'end' });
+      if (!this.used) this.wait = setTimeout(() => this.begin(), 6000);
+    }, 1300);
+  }
+  renderVals() {
+    const s = this.state, q = this.Q[s.i], P = this.P, G = this.G;
+    const shown = s.phase === 'ok' || s.phase === 'bad' || s.phase === 'late';
+    const cap = this.cap();
+    const over = s.raw + s.bonusSum > cap;
+    const rawW = this.pos(s.raw), totW = this.pos(s.raw + s.bonusSum);
+    const k = Math.min(s.streak, P.K + 1);
+    const isMax = k >= P.K + 1;
+    const atStart = s.drop === 'start';
+    const dx = atStart ? G.badgeX : s.dropX, dy = atStart ? G.badgeY : G.barTop + 4;
+    const base = 'width: 100%; min-height: 58px; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; font: 600 16.5px Manrope, sans-serif; text-align: left; transition: background .2s, opacity .2s; ';
+    const look = {
+      idle: 'border: 1px solid #d5e1e6; background: #ffffff; color: #0f2430',
+      ok: 'border: 1px solid #1b7f53; background: #1b7f53; color: #ffffff',
+      reveal: 'border: 2px solid #1b7f53; background: #e3f3ea; color: #0f2430',
+      bad: 'border: 1px solid #c0392b; background: #c0392b; color: #ffffff',
+      dim: 'border: 1px solid #e3ecef; background: #ffffff; color: #0f2430; opacity: .45'
+    };
+    const key = 'width: 30px; height: 30px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; box-sizing: border-box; ';
+    const dotColor = { ok: '#1b7f53', bad: '#c0392b', late: '#e0a100' };
+    return {
+      isCount: s.phase === 'count', is3: s.n === 3, is2: s.n === 2, is1: s.n === 1,
+      isEnd: s.phase === 'end', isAsk: s.phase === 'q' || s.phase === 'count',
+      isOk: s.phase === 'ok', isBad: s.phase === 'bad', isLate: s.phase === 'late',
+      num: s.i + 1, total: this.Q.length, topicCaps: q.k.toLocaleUpperCase('tr-TR'), question: q.t,
+      answers: q.o.map((t, j) => {
+        let l = 'idle';
+        if (shown) l = j === q.a ? (j === s.pick ? 'ok' : 'reveal') : (j === s.pick ? 'bad' : 'dim');
+        return { t: t, key: 'ABCD'[j], isOk: l === 'ok' || l === 'reveal', isBad: l === 'bad', cls: l === 'bad' ? 'nudge' : '', style: base + look[l], keyStyle: key + (l === 'ok' || l === 'bad' ? 'border: 1.5px solid #ffffff; color: #ffffff' : 'border: 1.5px solid #c3d2d9; color: #546b77'), pick: () => this.answer(j) };
+      }),
+      secs: Math.ceil(s.left * P.T),
+      barStyle: 'height: 100%; border-radius: 999px; width: ' + (s.left * 100).toFixed(1) + '%; background: ' + (s.left > 0.3 ? '#0e7c86' : '#e0a100') + '; transition: width .1s linear, background .3s',
+      gainText: '+' + s.gain,
+      raw: s.raw.toLocaleString('tr-TR'), rawNum: s.raw, cap: cap,
+      hasStreak: s.streak >= 2, badgeText: 'x' + k, badgeLabel: isMax ? 'En yüksek seri' : 'Seri ' + k,
+      badgeCls: (s.phase === 'ok' ? 'grow' : '') + (isMax ? ' ping' : ''),
+      badgeStyle: 'margin-left: auto; display: flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; ' + (isMax ? 'background: #fdf2d3; color: #6b4f00; border: 1px solid #e0a100' : 'background: #e6f4f5; color: #0a5a61; border: 1px solid #b9dfe2'),
+      isOver: over, overCls: over ? 'over' : '',
+      rawStyle: 'position: absolute; top: 0; bottom: 0; left: 0; width: ' + rawW.toFixed(1) + 'px; background: #0e7c86; transition: width .6s cubic-bezier(.2,.8,.2,1)',
+      bonusStyle: 'position: absolute; top: 0; bottom: 0; left: ' + rawW.toFixed(1) + 'px; width: ' + Math.max(0, totW - rawW).toFixed(1) + 'px; background: #e0a100; transition: left .6s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1)',
+      markStyle: 'position: absolute; top: -5px; left: ' + (G.w * G.capAt - 1).toFixed(1) + 'px; width: 2px; height: 18px; border-radius: 1px; background: ' + (over ? '#e0a100; box-shadow: 0 0 8px rgba(224,161,0,.8)' : 'rgba(15,36,48,.35)'),
+      dots: this.Q.map((x, n) => ({ style: 'flex: 1; height: 6px; border-radius: 3px; background: ' + (n < s.res.length ? dotColor[s.res[n]] : (n === s.i && s.phase !== 'end' ? '#0e7c86' : '#dbe5e9')) })),
+      showDrop: s.drop === 'start' || s.drop === 'fall',
+      dropStyle: 'position: absolute; z-index: 4; width: 8px; height: 8px; border-radius: 50%; background: #e0a100; box-shadow: 0 0 6px rgba(224,161,0,.7); left: ' + (dx - 4).toFixed(1) + 'px; top: ' + (dy - 8).toFixed(1) + 'px; pointer-events: none; transition: ' + (s.drop === 'fall' ? 'left .65s linear, top .65s cubic-bezier(.55,0,1,.45)' : 'none'),
+      showSplash: s.drop === 'land',
+      splashStyle: 'position: absolute; z-index: 4; left: ' + (s.dropX - 8).toFixed(1) + 'px; top: ' + (G.barTop - 4) + 'px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #e0a100; pointer-events: none',
+      right: s.right, wrong: s.wrong, late: s.late,
+      again: () => { this.used = true; this.begin(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

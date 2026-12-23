@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Açılış zemini: Cam gündüz zemininin orta rengi (profil yokken uygulama
+     Cam temasıyla açılır). design/ikon/uret.mjs içindeki SPLASH_LIGHT ile aynı. -->
+<resources>
+    <color name="splash_background">#D6EEF6</color>
+</resources>

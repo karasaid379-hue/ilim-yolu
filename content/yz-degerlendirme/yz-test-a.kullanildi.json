@@ -1,0 +1,30 @@
+{
+  "aciklama": "Bu set nihai ölçümde kullanıldı. İstem ayarı için kullanılmaz; yeniden ölçüm yalnız --yeniden ile yapılır (content/yz-degerlendirme/README.md).",
+  "set": "test-a",
+  "olcumler": [
+    {
+      "olcum_ani": "2026-12-21T23:45:19.487281Z",
+      "saglayici": "server",
+      "yeniden": false,
+      "git_commit": "7161b1813ee9ff0fd6de938bd17aadd054a61146",
+      "git_kirli": true,
+      "surumler_sha256": "089acb177fdd59c61e5e2b0c9702d320ff0ee336ced47028845990630a71fadd",
+      "set_sha256": "52a9c994dc52b984a33151277afb5bf980ab5102196e457a07e5c5c4b6bae455",
+      "katalog_surumu": "395f379d4378b28807de7feedaa5d4d8dcdab2dac61348824fb520d005785122",
+      "niyet_semasi": 3,
+      "model": [
+        "claude-haiku-5-5"
+      ],
+      "istem": [
+        "quiz_intent_v3"
+      ],
+      "istek_ayarlari": [
+        "thinking=low;disableThinking=false;format=json_schema"
+      ],
+      "ayar_ozeti_sha256": "baf1ac82bae5b62508e7e8294d258f450351a0885dfdb4b7ac68cf96cb14ef65",
+      "kosu_sayisi": 1,
+      "gun_sayisi": 1,
+      "durum": "tamam"
+    }
+  ]
+}

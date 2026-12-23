@@ -1,0 +1,877 @@
+{
+ "scoring_version": 2,
+ "description": "Puanlama v2 ortak test vektörleri (docs/03-puanlama-ve-siralama.md). Uygulama ve Dal 2 sunucusu aynı dosyayı okur. v2 düzeltmesi 2026-12-15: süresizde doğru cevap 100, iki şıklı soruda ceza 0.",
+ "formula": "P = (c*9000 + (100-c)*(9000-x) + 4500) ~/ 9000, x = clamp(ms-1000, 0, 9000)",
+ "doc_speed_table": [
+  {
+   "ms": 1000,
+   "c60": 100,
+   "c80": 100
+  },
+  {
+   "ms": 2000,
+   "c60": 96,
+   "c80": 98
+  },
+  {
+   "ms": 3000,
+   "c60": 91,
+   "c80": 96
+  },
+  {
+   "ms": 5000,
+   "c60": 82,
+   "c80": 91
+  },
+  {
+   "ms": 8000,
+   "c60": 69,
+   "c80": 84
+  },
+  {
+   "ms": 10000,
+   "c60": 60,
+   "c80": 80
+  }
+ ],
+ "correct_points": [
+  {
+   "ms": 0,
+   "mode": "classic",
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 0,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1000,
+   "mode": "classic",
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 1000,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1001,
+   "mode": "classic",
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 1001,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1112,
+   "mode": "classic",
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 1112,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1113,
+   "mode": "classic",
+   "c": 60,
+   "points": 99
+  },
+  {
+   "ms": 1113,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1225,
+   "mode": "classic",
+   "c": 60,
+   "points": 99
+  },
+  {
+   "ms": 1225,
+   "mode": "classic",
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 1226,
+   "mode": "classic",
+   "c": 60,
+   "points": 99
+  },
+  {
+   "ms": 1226,
+   "mode": "classic",
+   "c": 80,
+   "points": 99
+  },
+  {
+   "ms": 5500,
+   "mode": "classic",
+   "c": 60,
+   "points": 80
+  },
+  {
+   "ms": 5500,
+   "mode": "classic",
+   "c": 80,
+   "points": 90
+  },
+  {
+   "ms": 10000,
+   "mode": "classic",
+   "c": 60,
+   "points": 60
+  },
+  {
+   "ms": 10000,
+   "mode": "classic",
+   "c": 80,
+   "points": 80
+  },
+  {
+   "ms": 10001,
+   "mode": "relaxed",
+   "c": 60,
+   "points": 60
+  },
+  {
+   "ms": 10001,
+   "mode": "relaxed",
+   "c": 80,
+   "points": 80
+  },
+  {
+   "ms": 15000,
+   "mode": "relaxed",
+   "c": 60,
+   "points": 60
+  },
+  {
+   "ms": 15000,
+   "mode": "relaxed",
+   "c": 80,
+   "points": 80
+  },
+  {
+   "ms": 20000,
+   "mode": "relaxed",
+   "c": 60,
+   "points": 60
+  },
+  {
+   "ms": 20000,
+   "mode": "relaxed",
+   "c": 80,
+   "points": 80
+  }
+ ],
+ "untimed_points": [
+  {
+   "ms": 0,
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 0,
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 5000,
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 5000,
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 10001,
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 10001,
+   "c": 80,
+   "points": 100
+  },
+  {
+   "ms": 30000,
+   "c": 60,
+   "points": 100
+  },
+  {
+   "ms": 30000,
+   "c": 80,
+   "points": 100
+  }
+ ],
+ "streak": [
+  {
+   "k": 1,
+   "bonus": 0,
+   "badge": 0
+  },
+  {
+   "k": 2,
+   "bonus": 3,
+   "badge": 2
+  },
+  {
+   "k": 3,
+   "bonus": 6,
+   "badge": 3
+  },
+  {
+   "k": 4,
+   "bonus": 9,
+   "badge": 4
+  },
+  {
+   "k": 5,
+   "bonus": 12,
+   "badge": 5
+  },
+  {
+   "k": 6,
+   "bonus": 15,
+   "badge": 6
+  },
+  {
+   "k": 7,
+   "bonus": 15,
+   "badge": 6
+  },
+  {
+   "k": 8,
+   "bonus": 15,
+   "badge": 6
+  }
+ ],
+ "penalty": [
+  {
+   "choices": 2,
+   "penalty": 0
+  },
+  {
+   "choices": 3,
+   "penalty": 50
+  },
+  {
+   "choices": 4,
+   "penalty": 33
+  }
+ ],
+ "max_total": [
+  {
+   "n": 1,
+   "max": 100
+  },
+  {
+   "n": 2,
+   "max": 203
+  },
+  {
+   "n": 3,
+   "max": 309
+  },
+  {
+   "n": 4,
+   "max": 418
+  },
+  {
+   "n": 5,
+   "max": 530
+  },
+  {
+   "n": 10,
+   "max": 1105
+  },
+  {
+   "n": 15,
+   "max": 1680
+  },
+  {
+   "n": 20,
+   "max": 2255
+  },
+  {
+   "n": 30,
+   "max": 3405
+  },
+  {
+   "n": 40,
+   "max": 4555
+  },
+  {
+   "n": 50,
+   "max": 5705
+  }
+ ],
+ "examples": [
+  {
+   "name": "A",
+   "c": 60,
+   "preset": "elevenToTwelve",
+   "mode": "classic",
+   "steps": [
+    {
+     "ms": 3000,
+     "result": "correct",
+     "points": 91,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 5500,
+     "result": "correct",
+     "points": 80,
+     "bonus": 3,
+     "streak": 2
+    },
+    {
+     "ms": 2000,
+     "result": "correct",
+     "points": 96,
+     "bonus": 6,
+     "streak": 3
+    },
+    {
+     "ms": 4000,
+     "result": "wrong",
+     "points": 0,
+     "bonus": 0,
+     "streak": 0
+    },
+    {
+     "ms": 8000,
+     "result": "correct",
+     "points": 69,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 3,
+     "streak": 2
+    },
+    {
+     "ms": 4000,
+     "result": "correct",
+     "points": 87,
+     "bonus": 6,
+     "streak": 3
+    },
+    {
+     "ms": null,
+     "result": "timeout",
+     "points": 0,
+     "bonus": 0,
+     "streak": 0
+    },
+    {
+     "ms": 6000,
+     "result": "correct",
+     "points": 78,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 2500,
+     "result": "correct",
+     "points": 93,
+     "bonus": 3,
+     "streak": 2
+    }
+   ],
+   "expected": {
+    "rawScore": 694,
+    "streakBonus": 21,
+    "penaltyPoints": 0,
+    "totalScore": 715,
+    "barCapacity": 1000,
+    "overflow": 0,
+    "correctCount": 8,
+    "wrongCount": 1,
+    "timeoutCount": 1,
+    "longestStreak": 3,
+    "averageResponseMs": 4000,
+    "medianCorrectMs": 3500,
+    "stars": 2
+   }
+  },
+  {
+   "name": "B",
+   "c": 80,
+   "preset": "upToTen",
+   "mode": "classic",
+   "steps": [
+    {
+     "ms": 3000,
+     "result": "correct",
+     "points": 96,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 5500,
+     "result": "correct",
+     "points": 90,
+     "bonus": 3,
+     "streak": 2
+    },
+    {
+     "ms": 2000,
+     "result": "correct",
+     "points": 98,
+     "bonus": 6,
+     "streak": 3
+    },
+    {
+     "ms": 4000,
+     "result": "wrong",
+     "points": 0,
+     "bonus": 0,
+     "streak": 0
+    },
+    {
+     "ms": 8000,
+     "result": "correct",
+     "points": 84,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 3,
+     "streak": 2
+    },
+    {
+     "ms": 4000,
+     "result": "correct",
+     "points": 93,
+     "bonus": 6,
+     "streak": 3
+    },
+    {
+     "ms": null,
+     "result": "timeout",
+     "points": 0,
+     "bonus": 0,
+     "streak": 0
+    },
+    {
+     "ms": 6000,
+     "result": "correct",
+     "points": 89,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 2500,
+     "result": "correct",
+     "points": 97,
+     "bonus": 3,
+     "streak": 2
+    }
+   ],
+   "expected": {
+    "rawScore": 747,
+    "streakBonus": 21,
+    "penaltyPoints": 0,
+    "totalScore": 768,
+    "barCapacity": 1000,
+    "overflow": 0,
+    "correctCount": 8,
+    "wrongCount": 1,
+    "timeoutCount": 1,
+    "longestStreak": 3,
+    "averageResponseMs": 4000,
+    "medianCorrectMs": 3500,
+    "stars": 2
+   }
+  },
+  {
+   "name": "C",
+   "c": 60,
+   "preset": "elevenToTwelve",
+   "mode": "classic",
+   "steps": [
+    {
+     "ms": 0,
+     "result": "correct",
+     "points": 100,
+     "bonus": 0,
+     "streak": 1
+    },
+    {
+     "ms": 200,
+     "result": "correct",
+     "points": 100,
+     "bonus": 3,
+     "streak": 2
+    },
+    {
+     "ms": 500,
+     "result": "correct",
+     "points": 100,
+     "bonus": 6,
+     "streak": 3
+    },
+    {
+     "ms": 800,
+     "result": "correct",
+     "points": 100,
+     "bonus": 9,
+     "streak": 4
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 12,
+     "streak": 5
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 15,
+     "streak": 6
+    },
+    {
+     "ms": 300,
+     "result": "correct",
+     "points": 100,
+     "bonus": 15,
+     "streak": 7
+    },
+    {
+     "ms": 100,
+     "result": "correct",
+     "points": 100,
+     "bonus": 15,
+     "streak": 8
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 15,
+     "streak": 9
+    },
+    {
+     "ms": 1000,
+     "result": "correct",
+     "points": 100,
+     "bonus": 15,
+     "streak": 10
+    }
+   ],
+   "expected": {
+    "rawScore": 1000,
+    "streakBonus": 105,
+    "penaltyPoints": 0,
+    "totalScore": 1105,
+    "barCapacity": 1000,
+    "overflow": 105,
+    "correctCount": 10,
+    "wrongCount": 0,
+    "timeoutCount": 0,
+    "longestStreak": 10,
+    "averageResponseMs": 590,
+    "medianCorrectMs": 650,
+    "stars": 3
+   }
+  }
+ ],
+ "bar_layers": [
+  {
+   "raw": -20,
+   "bonus": 15,
+   "capacity": 1000,
+   "total": 0,
+   "visibleRaw": 0,
+   "visibleBonus": 0,
+   "stars": 0,
+   "overflow": 0
+  },
+  {
+   "raw": -40,
+   "bonus": 60,
+   "capacity": 1000,
+   "total": 20,
+   "visibleRaw": 0,
+   "visibleBonus": 20,
+   "stars": 0,
+   "overflow": 0
+  },
+  {
+   "raw": 0,
+   "bonus": 0,
+   "capacity": 1000,
+   "total": 0,
+   "visibleRaw": 0,
+   "visibleBonus": 0,
+   "stars": 0,
+   "overflow": 0
+  },
+  {
+   "raw": -100,
+   "bonus": 0,
+   "capacity": 1000,
+   "total": 0,
+   "visibleRaw": 0,
+   "visibleBonus": 0,
+   "stars": 0,
+   "overflow": 0
+  },
+  {
+   "raw": 694,
+   "bonus": 21,
+   "capacity": 1000,
+   "total": 715,
+   "visibleRaw": 694,
+   "visibleBonus": 21,
+   "stars": 2,
+   "overflow": 0
+  },
+  {
+   "raw": 300,
+   "bonus": 0,
+   "capacity": 1000,
+   "total": 300,
+   "visibleRaw": 300,
+   "visibleBonus": 0,
+   "stars": 1,
+   "overflow": 0
+  },
+  {
+   "raw": 500,
+   "bonus": 15,
+   "capacity": 1000,
+   "total": 515,
+   "visibleRaw": 500,
+   "visibleBonus": 15,
+   "stars": 1,
+   "overflow": 0
+  },
+  {
+   "raw": 1000,
+   "bonus": 105,
+   "capacity": 1000,
+   "total": 1105,
+   "visibleRaw": 1000,
+   "visibleBonus": 105,
+   "stars": 3,
+   "overflow": 105
+  },
+  {
+   "raw": 1050,
+   "bonus": 20,
+   "capacity": 1000,
+   "total": 1070,
+   "visibleRaw": 1050,
+   "visibleBonus": 20,
+   "stars": 3,
+   "overflow": 70
+  },
+  {
+   "raw": 190,
+   "bonus": 6,
+   "capacity": 300,
+   "total": 196,
+   "visibleRaw": 190,
+   "visibleBonus": 6,
+   "stars": 2,
+   "overflow": 0
+  }
+ ],
+ "stars": [
+  {
+   "total": 0,
+   "capacity": 1000,
+   "stars": 0
+  },
+  {
+   "total": 299,
+   "capacity": 1000,
+   "stars": 0
+  },
+  {
+   "total": 300,
+   "capacity": 1000,
+   "stars": 1
+  },
+  {
+   "total": 599,
+   "capacity": 1000,
+   "stars": 1
+  },
+  {
+   "total": 600,
+   "capacity": 1000,
+   "stars": 2
+  },
+  {
+   "total": 799,
+   "capacity": 1000,
+   "stars": 2
+  },
+  {
+   "total": 800,
+   "capacity": 1000,
+   "stars": 3
+  },
+  {
+   "total": 1000,
+   "capacity": 1000,
+   "stars": 3
+  },
+  {
+   "total": 1105,
+   "capacity": 1000,
+   "stars": 3
+  },
+  {
+   "total": 449,
+   "capacity": 1500,
+   "stars": 0
+  },
+  {
+   "total": 450,
+   "capacity": 1500,
+   "stars": 1
+  },
+  {
+   "total": 899,
+   "capacity": 1500,
+   "stars": 1
+  },
+  {
+   "total": 900,
+   "capacity": 1500,
+   "stars": 2
+  },
+  {
+   "total": 1199,
+   "capacity": 1500,
+   "stars": 2
+  },
+  {
+   "total": 1200,
+   "capacity": 1500,
+   "stars": 3
+  },
+  {
+   "total": 89,
+   "capacity": 300,
+   "stars": 0
+  },
+  {
+   "total": 90,
+   "capacity": 300,
+   "stars": 1
+  },
+  {
+   "total": 179,
+   "capacity": 300,
+   "stars": 1
+  },
+  {
+   "total": 180,
+   "capacity": 300,
+   "stars": 2
+  },
+  {
+   "total": 239,
+   "capacity": 300,
+   "stars": 2
+  },
+  {
+   "total": 240,
+   "capacity": 300,
+   "stars": 3
+  },
+  {
+   "total": 29,
+   "capacity": 100,
+   "stars": 0
+  },
+  {
+   "total": 30,
+   "capacity": 100,
+   "stars": 1
+  },
+  {
+   "total": 59,
+   "capacity": 100,
+   "stars": 1
+  },
+  {
+   "total": 60,
+   "capacity": 100,
+   "stars": 2
+  },
+  {
+   "total": 79,
+   "capacity": 100,
+   "stars": 2
+  },
+  {
+   "total": 80,
+   "capacity": 100,
+   "stars": 3
+  },
+  {
+   "total": 119,
+   "capacity": 400,
+   "stars": 0
+  },
+  {
+   "total": 120,
+   "capacity": 400,
+   "stars": 1
+  },
+  {
+   "total": 239,
+   "capacity": 400,
+   "stars": 1
+  },
+  {
+   "total": 240,
+   "capacity": 400,
+   "stars": 2
+  },
+  {
+   "total": 319,
+   "capacity": 400,
+   "stars": 2
+  },
+  {
+   "total": 320,
+   "capacity": 400,
+   "stars": 3
+  }
+ ]
+}

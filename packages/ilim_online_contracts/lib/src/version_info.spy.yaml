@@ -1,0 +1,7 @@
+### Sürüm ve bakım bilgisi (VersionEndpoint.get).
+class: VersionInfo
+fields:
+  apiVersion: String
+  minimumSupportedAppVersion: String
+  latestAppVersion: String
+  maintenance: bool

@@ -1,0 +1,228 @@
+{
+  "fingerprint": "395f379d4378b28807de7feedaa5d4d8dcdab2dac61348824fb520d005785122",
+  "groups": [
+    {
+      "id": "ilmihal",
+      "name": "İlmihal",
+      "order": 0
+    },
+    {
+      "id": "iman",
+      "name": "İman",
+      "order": 1
+    },
+    {
+      "id": "risale",
+      "name": "Risale-i Nur",
+      "order": 2
+    },
+    {
+      "id": "kuran_hadis",
+      "name": "Kur'an-Hadis",
+      "order": 3
+    },
+    {
+      "id": "siyer_ahlak",
+      "name": "Siyer-Ahlak",
+      "order": 4
+    }
+  ],
+  "topics": [
+    {
+      "id": "ilmihal.islamin_sartlari",
+      "groupId": "ilmihal",
+      "name": "İslam'ın şartları",
+      "order": 0,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "ilmihal.namaz",
+      "groupId": "ilmihal",
+      "name": "Namaz",
+      "order": 1,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "ilmihal.oruc",
+      "groupId": "ilmihal",
+      "name": "Oruç",
+      "order": 2,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "ilmihal.abdest",
+      "groupId": "ilmihal",
+      "name": "Abdest ve temizlik",
+      "order": 3,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "ilmihal.zekat",
+      "groupId": "ilmihal",
+      "name": "Zekât ve sadaka",
+      "order": 4,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "ilmihal.hac",
+      "groupId": "ilmihal",
+      "name": "Hac ve umre",
+      "order": 5,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "ilmihal.kurban",
+      "groupId": "ilmihal",
+      "name": "Kurban",
+      "order": 6,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "iman.esaslar",
+      "groupId": "iman",
+      "name": "İman esasları",
+      "order": 7,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "iman.esma",
+      "groupId": "iman",
+      "name": "Esmâ-ül Hüsnâ",
+      "order": 8,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "iman.melekler",
+      "groupId": "iman",
+      "name": "Melekler",
+      "order": 9,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "iman.kitaplar",
+      "groupId": "iman",
+      "name": "Kitaplar",
+      "order": 10,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "iman.peygamberler",
+      "groupId": "iman",
+      "name": "Peygamberlere iman",
+      "order": 11,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "iman.ahiret",
+      "groupId": "iman",
+      "name": "Ahiret",
+      "order": 12,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "iman.kader",
+      "groupId": "iman",
+      "name": "Kader ve kaza",
+      "order": 13,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.sozler",
+      "groupId": "risale",
+      "name": "Sözler",
+      "order": 14,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.mektubat",
+      "groupId": "risale",
+      "name": "Mektubat",
+      "order": 15,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.lemalar",
+      "groupId": "risale",
+      "name": "Lem'alar",
+      "order": 16,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.sualar",
+      "groupId": "risale",
+      "name": "Şuâlar",
+      "order": 17,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.diger",
+      "groupId": "risale",
+      "name": "Diğer eserler",
+      "order": 18,
+      "minLevel": "genc"
+    },
+    {
+      "id": "risale.hayat",
+      "groupId": "risale",
+      "name": "Bediüzzaman'ın hayatı",
+      "order": 19,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "kuran_hadis.kuran",
+      "groupId": "kuran_hadis",
+      "name": "Kur'an bilgisi",
+      "order": 20,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "kuran_hadis.sureler",
+      "groupId": "kuran_hadis",
+      "name": "Sureler",
+      "order": 21,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "kuran_hadis.hadis",
+      "groupId": "kuran_hadis",
+      "name": "Hadis",
+      "order": 22,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "kuran_hadis.dualar",
+      "groupId": "kuran_hadis",
+      "name": "Dualar",
+      "order": 23,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "siyer_ahlak.siyer",
+      "groupId": "siyer_ahlak",
+      "name": "Peygamberimizin hayatı",
+      "order": 24,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "siyer_ahlak.peygamberler",
+      "groupId": "siyer_ahlak",
+      "name": "Peygamberler tarihi",
+      "order": 25,
+      "minLevel": "filiz"
+    },
+    {
+      "id": "siyer_ahlak.ahlak",
+      "groupId": "siyer_ahlak",
+      "name": "Ahlak ve adap",
+      "order": 26,
+      "minLevel": "fidan"
+    },
+    {
+      "id": "siyer_ahlak.dini_gunler",
+      "groupId": "siyer_ahlak",
+      "name": "Dini günler ve geceler",
+      "order": 27,
+      "minLevel": "fidan"
+    }
+  ]
+}

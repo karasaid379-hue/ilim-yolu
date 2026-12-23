@@ -1,0 +1,44 @@
+name: ilim_server
+description: İlim Yolu çevrimiçi sunucusu (Serverpod, Dal 2).
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dependencies:
+  # Bütün serverpod* paketleri ve CLI tam olarak aynı sürümde tutulur (ADR 0019).
+  serverpod: 4.2.0
+  # Puan hesabı yalnız ilim_core'dadır (B2'de sunucu aynı kodu kullanır).
+  # Workspace dışı kökten bağlandığı için açık path gerekir; `any` çözümlemeyi bozar.
+  ilim_core:
+    path: ../../packages/ilim_core
+  ilim_online_contracts:
+    path: ../../packages/ilim_online_contracts
+  # B5: Unicode karakter sayımı (200 karakter sınırı; ADR 0024 §2). pub.dev 1.4.1 (2026-12-19).
+  characters: ^1.4.1
+  # B5: HMAC ve SHA-256 (katalog parmak izi, hız sınırı ve önbellek anahtarları). pub.dev 3.0.8 (2026-12-19).
+  crypto: ^3.0.8
+  # B5: Gemini generateContent REST istemcisi (SDK yok; ADR 0022). pub.dev 1.7.0 (2026-12-19).
+  http: ^1.7.0
+  # B5 "Neden?" editör aracı (bin/neden_araci.dart): komut satırı, soru YAML'ını okur
+  # ve yalnız `aciklama_sade` alanını biçimi koruyarak yazar. pub.dev args 2.7.0,
+  # yaml 3.1.4, yaml_edit 2.2.4 (2026-12-19). Sunucu giriş noktası (bin/main.dart)
+  # bunları import etmez.
+  args: ^2.7.0
+  yaml: ^3.1.4
+  yaml_edit: ^2.2.4
+
+dev_dependencies:
+  # B5 uçtan uca testi: üretilen istemci gerçek HTTP ile sunucuyu çağırır (yalnız test).
+  ilim_online_client:
+    path: ../../packages/ilim_online_client
+  lints: '>=3.0.0 <7.0.0'
+  path: ^1.9.1
+  serverpod_test: 4.2.0
+  test: ^1.32.0
+
+serverpod:
+  # Yerel geliştirmede masaüstü bildirimi gerekmez.
+  enable_development_notifications: false

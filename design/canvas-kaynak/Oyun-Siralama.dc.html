@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Oyun · Sıralama</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bg{background:#1673c9 url(/_blob/01aa0bdd60cf5e06aa3248b0bc4cda29) repeat;background-size:64px 64px}
+.row{scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+a{color:#0b2545}a:hover{color:#1673c9}
+</style>
+</helmet>
+<div class="bg" style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 20px 24px; display: flex; flex-direction: column; gap: 12px; font-family: Nunito, sans-serif; color: #0b2545; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+    <a href="Oyun-Ana.dc.html" aria-label="Geri" style="width: 48px; height: 48px; border-radius: 16px; background: #ffffff; box-shadow: 0 5px 0 #c9def0; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b2545" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 34px; line-height: 1; font-weight: 800; color: #ffffff; text-shadow: 0 4px 0 rgba(11,37,69,.3)">Sıralama</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 18px; background: #ffffff; box-shadow: 0 5px 0 #c9def0">
+    <sc-for list="{{ scopes }}" as="o" hint-placeholder-count="2"><button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</button></sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{ boards }}" as="o" hint-placeholder-count="2"><button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.t }}</button></sc-for>
+  </div>
+
+  <div class="row" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px">
+    <button style="flex: none; height: 44px; border-radius: 999px; border: 0; padding: 0 14px; background: #ffffff; box-shadow: 0 4px 0 #c9def0; color: #0b2545; font: 800 14px Nunito, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">Bu hafta <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button style="flex: none; height: 44px; border-radius: 999px; border: 0; padding: 0 14px; background: #ffffff; box-shadow: 0 4px 0 #c9def0; color: #0b2545; font: 800 14px Nunito, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">Filiz ligi (7–10) <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button style="flex: none; height: 44px; border-radius: 999px; border: 0; padding: 0 14px; background: #ffffff; box-shadow: 0 4px 0 #c9def0; color: #0b2545; font: 800 14px Nunito, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">Konu: Tümü <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button style="flex: none; height: 44px; border-radius: 999px; border: 0; padding: 0 14px; background: #ffffff; box-shadow: 0 4px 0 #c9def0; color: #0b2545; font: 800 14px Nunito, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">Zorluk: Orta <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end">
+    <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0">
+        <span style="{{ p.ring }}"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></span>
+        <span style="max-width: 100%; font-size: 13.5px; font-weight: 900; text-align: center; line-height: 1.15; color: #ffffff">{{ p.name }}</span>
+        <span style="font-size: 13px; font-weight: 900; background: #ffffff; border-radius: 999px; padding: 2px 8px">{{ p.value }}</span>
+        <div style="{{ p.base }}">{{ p.rank }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="background: #ffffff; border-radius: 24px; box-shadow: 0 6px 0 #c9def0; padding: 4px 14px; display: flex; flex-direction: column">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 2px solid #eef6fd">
+        <span style="width: 24px; font-family: 'Baloo 2', sans-serif; font-size: 19px; font-weight: 800; color: #4a6584">{{ r.rank }}</span>
+        <span style="{{ r.dot }}"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.icon }}"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2; min-width: 0"><span style="font-size: 15px; font-weight: 900">{{ r.name }}</span><span style="font-size: 12px; font-weight: 700; color: #4a6584">{{ r.sub }}</span></span>
+        <span style="font-family: 'Baloo 2', sans-serif; font-size: 19px; font-weight: 800">{{ r.value }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: auto; display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 14px; border-radius: 22px; background: #ffcf3d; box-shadow: 0 6px 0 #d9a514">
+    <span style="font-family: 'Baloo 2', sans-serif; font-size: 19px; font-weight: 800">{{ me.rank }}</span>
+    <img src="/_blob/8e8f2a74442a450fa84892da5511d6be" alt="" style="width: 40px; height: 40px; border-radius: 50%; flex: none; border: 3px solid #ffffff; background: #c7f2ee; box-sizing: border-box">
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 900">{{ me.name }}</span><span style="font-size: 12px; font-weight: 800; color: #5a4300">{{ me.sub }}</span></span>
+    <span style="font-family: 'Baloo 2', sans-serif; font-size: 20px; font-weight: 800">{{ me.value }}</span>
+  </div>
+  <span style="font-size: 12.5px; font-weight: 700; line-height: 1.4; color: #ffffff">{{ note }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.I = {
+      star: ['M9 9h14v14H9z M16 6.1 25.9 16 16 25.9 6.1 16z', '#9b7bf0'],
+      moon: ['M19 5a11 11 0 1 0 0 22 9 9 0 1 1 0-22z', '#5aa9f5'],
+      tulip: ['M16 28V15 M10 6c0 5 2.5 9 6 9s6-4 6-9l-3 2.5L16 4l-3 4.5z', '#ff8fb1'],
+      book: ['M16 9c-3-2-7-2.5-11-2v17c4-.5 8 0 11 2 3-2 7-2.5 11-2V7c-4-.5-8 0-11 2z M16 9v17', '#3ccf6e'],
+      dome: ['M4 27h24 M6 27v-7c0-5 3.5-8.5 8-9.5 4.5 1 8 4.5 8 9.5v7 M14 10.5V7', '#2fd3c9'],
+      lamp: ['M4 19c0-3 4.5-5 11-5s11 2 11 5-4.5 4-11 4-11-1-11-4z M12 14c0-2 1.3-3.5 3-3.5s3 1.5 3 3.5 M11 23l-1 4h10l-1-4', '#ffb547']
+    };
+    this.D = {
+      'all-0': { list: [['Sabırlı Arı', 'tulip', '4.820', 'Filiz · 52 tur'], ['Neşeli Güvercin', 'moon', '4.515', 'Filiz · 47 tur'], ['Cesur Kartal', 'dome', '4.270', 'Filiz · 44 tur'], ['Çalışkan Karınca', 'book', '3.980', 'Filiz · 40 tur'], ['Nazik Ceylan', 'lamp', '3.640', 'Filiz · 38 tur'], ['Vefalı Bülbül', 'star', '3.415', 'Filiz · 35 tur']], me: ['#14', 'Sevimli Kumru (sen)', '2.610', 'Bu hafta 21 tur'], note: 'Herkes: çevrimiçi sıralama. Takma adlar otomatik verilir; son güncelleme 5 dk önce.' },
+      'all-1': { list: [['Cesur Kartal', 'dome', '1,8 sn', '10/10 doğru'], ['Sabırlı Arı', 'tulip', '2,1 sn', '9/10 doğru'], ['Nazik Ceylan', 'lamp', '2,3 sn', '9/10 doğru'], ['Neşeli Güvercin', 'moon', '2,6 sn', '8/10 doğru'], ['Vefalı Bülbül', 'star', '2,9 sn', '10/10 doğru'], ['Çalışkan Karınca', 'book', '3,1 sn', '8/10 doğru']], me: ['#22', 'Sevimli Kumru (sen)', '3,4 sn', '8/10 doğru'], note: 'En hızlı: en az 8/10 doğru turlar, doğru cevapların ortanca süresi. Yalnızca çevrimiçi turlar sayılır.' },
+      'dev-0': { list: [['Ömer', 'moon', '15.300', 'Genç · 11–14'], ['Zeynep', 'star', '12.480', 'Filiz · 7–10'], ['Annem', 'lamp', '9.870', 'Yetişkin'], ['Dedem', 'book', '4.210', 'Yetişkin']], me: ['#2', 'Zeynep (sen)', '12.480', 'Tüm zamanlar'], note: 'Bu cihaz: bu tabletteki profiller. İnternet gerekmez.' },
+      'dev-1': { list: [['Zeynep', 'star', '3,4 sn', '8/10 doğru'], ['Ömer', 'moon', '3,9 sn', '9/10 doğru'], ['Annem', 'lamp', '4,6 sn', '8/10 doğru'], ['Dedem', 'book', '5,2 sn', '8/10 doğru']], me: ['#1', 'Zeynep (sen)', '3,4 sn', '8/10 doğru'], note: 'Bu cihaz: bu tabletteki profiller. İnternet gerekmez.' }
+    };
+    this.state = { scope: 1, board: 0 };
+  }
+  renderVals() {
+    const s = this.state, I = this.I;
+    const d = this.D[(s.scope ? 'all-' : 'dev-') + s.board];
+    const order = [1, 0, 2], heights = [70, 50, 40], blocks = [['#ffcf3d', '#d9a514'], ['#dfe8f2', '#b6c6d8'], ['#f0a868', '#c97d3c']];
+    return {
+      scopes: ['Bu cihaz', 'Herkes'].map((t, j) => ({ t: t, on: j === s.scope, pick: () => this.setState({ scope: j }), style: 'height: 42px; border-radius: 14px; border: 0; cursor: pointer; font: 900 15px Nunito, sans-serif; ' + (j === s.scope ? 'background: #0b2545; color: #ffffff' : 'background: transparent; color: #4a6584') })),
+      boards: ['Puan', 'En hızlı'].map((t, j) => ({ t: t, on: j === s.board, pick: () => this.setState({ board: j }), style: 'height: 50px; border-radius: 18px; border: 0; cursor: pointer; font-family: "Baloo 2", sans-serif; font-size: 21px; font-weight: 800; color: #0b2545; ' + (j === s.board ? (j === 0 ? 'background: #ffcf3d; box-shadow: 0 5px 0 #d9a514' : 'background: #2fd3c9; box-shadow: 0 5px 0 #1a9f97') : 'background: #ffffff; box-shadow: 0 5px 0 #c9def0; color: #4a6584') })),
+      podium: order.map((k) => {
+        const e = d.list[k], ic = I[e[1]], b = blocks[k];
+        return { name: e[0], value: e[2], icon: ic[0], rank: k + 1,
+          ring: 'width: ' + (k === 0 ? 60 : 50) + 'px; height: ' + (k === 0 ? 60 : 50) + 'px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: ' + ic[1] + '; border: 4px solid #ffffff; box-shadow: 0 4px 0 rgba(11,37,69,.25)',
+          base: 'width: 100%; height: ' + heights[k] + 'px; border-radius: 16px 16px 8px 8px; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; box-sizing: border-box; font-family: "Baloo 2", sans-serif; font-size: 26px; line-height: 1; font-weight: 800; color: #0b2545; background: ' + b[0] + '; box-shadow: inset 0 -6px 0 ' + b[1] };
+      }),
+      rows: d.list.slice(3).map((e, j) => ({ rank: j + 4, name: e[0], icon: I[e[1]][0], value: e[2], sub: e[3], dot: 'width: 38px; height: 38px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: ' + I[e[1]][1] })),
+      me: { rank: d.me[0], name: d.me[1], value: d.me[2], sub: d.me[3] },
+      note: d.note
+    };
+  }
+}
+</script>
+</body>
+</html>
